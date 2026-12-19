@@ -601,7 +601,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-19 | Một chuỗi màn duy nhất, độ khó tăng dần đơn giản. **Màn 1 vẽ tay, bấm bừa cũng thắng**; từ màn 2 vào thẳng luồng chơi |
 | 2026-12-19 | **6 màu cố định cho mọi màn** (nhiều hơn 5 chỗ trên vòng để luôn có thử thách); mỗi màu có chi tiết hình riêng cho người mù màu |
 | 2026-12-19 | **Số làn chờ là núm độ khó chính**: nhiều làn dễ, ít làn khó (4 → 3 theo tiến trình, ngược spec gốc) |
-| 2026-12-19 | **Xe rời vòng khi đầy hoặc khi hết khách cùng màu trên bàn**; xe trong bến của màu đã hết khách tự rời bến. Cần để booster Hốt Hàng Đáy không làm kẹt vĩnh viễn |
+| 2026-12-19 | **Xe rời vòng khi đầy hoặc khi hết khách cùng màu trên bàn**; xe trong bến của màu đã hết khách tự rời bến. Cần để booster Hốt Hàng Đáy không làm kẹt vĩnh viễn. Khi chơi bình thường luật này không bao giờ kích hoạt (tổng khách mỗi màu luôn bằng tổng chỗ). Chủ dự án chọn cách này thay vì cho khách bị hốt sang dãy ghế chờ, hoặc tính khách bị hốt như đã lên xe cùng màu |
 | 2026-12-19 | **Firebase Analytics + Remote Config từ ngày đầu** (Remote Config chỉ cho quảng cáo / giá / kinh tế) |
 | 2026-12-19 | Booster: Hốt Hàng Đáy, +1 Xe Vòng, Xáo Làn; mỗi booster là một lệnh của engine. Cơ chế mở rộng: khách "?", khách đóng băng, xe sức chứa khác |
 
