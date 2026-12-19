@@ -712,7 +712,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 **Đang làm (🟡)**
 
-- 🟡 Giai đoạn 5 (`feat/gameplay-loop`): `lib/engine/commands/` (Hốt Hàng
+- 🟡 Giai đoạn 5 (busloop#6, `feat/gameplay-loop`): `lib/engine/commands/` (Hốt Hàng
   Đáy, +1 Xe Vòng, Xáo Làn, hồi sinh, `BoosterCommands`; `World` thêm
   `seed`, `shuffleCount`, `extraLoopPlaces`; `LevelSpec.seed`), lưu trữ Hive
   (`GameStore`, 3 box), `EconomyConfig`, `RewardedAds` + `NoRewardedAds`
