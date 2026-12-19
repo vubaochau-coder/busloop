@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
@@ -7,6 +8,7 @@ import '../engine/simulation/world.dart' as sim;
 import 'arena_layout.dart';
 import 'painters/bus_painter.dart';
 import 'painters/depot_painter.dart';
+import 'painters/loop_badge_painter.dart';
 import 'painters/road_painter.dart';
 import 'painters/zone_painter.dart';
 import 'rect_road_geometry.dart';
@@ -24,6 +26,13 @@ class ArenaComponent extends PositionComponent with TapCallbacks {
     size = Vector2(tiles.width, tiles.height);
   }
 
+  /// Lets the depot reach down to [bottom] tiles, the bottom of the screen.
+  void fillDownTo(double bottom) {
+    final minimum = arena.minSize.height - arena.depotTop;
+    arena.depotHeight = math.max(minimum, bottom - arena.depotTop);
+    size = Vector2(arena.size.width, arena.size.height);
+  }
+
   final sim.World world;
   final void Function(int lane) onLaneTap;
   final RectRoadGeometry geometry;
@@ -37,6 +46,7 @@ class ArenaComponent extends PositionComponent with TapCallbacks {
     road.paint(canvas);
     const ZonePainter().paint(canvas, world);
     depot.paint(canvas, world);
+    LoopBadgePainter(arena).paint(canvas, world);
     buses.paintActive(canvas, world);
   }
 

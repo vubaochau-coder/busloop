@@ -6,7 +6,6 @@ void main() {
     await tester.pumpWidget(const BusLoopApp());
     await tester.pump();
     expect(find.text('0 / 240'), findsOneWidget);
-    expect(find.text('0/5'), findsOneWidget);
     expect(find.text('1x'), findsOneWidget);
   });
 }

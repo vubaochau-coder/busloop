@@ -91,20 +91,21 @@ class ArenaGame extends FlameGame {
     if (_arena != null) _fit(size);
   }
 
-  /// Largest zoom of whole 16-physical-pixel steps that fits, centered.
+  /// Largest zoom of whole 16-physical-pixel steps at which the loop and
+  /// two buses per lane fit; centered across, at the top, and the depot
+  /// fills the rest of the height.
   void _fit(Vector2 available) {
     final arena = _arena!;
     final ratio = devicePixelRatio;
+    final needed = arena.arena.minSize;
     final fit = math.min(
-      available.x * ratio / (arena.size.x * 16),
-      available.y * ratio / (arena.size.y * 16),
+      available.x * ratio / (needed.width * 16),
+      available.y * ratio / (needed.height * 16),
     );
     final tile = fit >= 1 ? fit.floor() * 16 / ratio : fit * 16 / ratio;
     arena
       ..scale = Vector2.all(tile)
-      ..position = Vector2(
-        (available.x - arena.size.x * tile) / 2,
-        (available.y - arena.size.y * tile) / 2,
-      );
+      ..position = Vector2((available.x - needed.width * tile) / 2, tile / 2)
+      ..fillDownTo(available.y / tile - 0.5);
   }
 }

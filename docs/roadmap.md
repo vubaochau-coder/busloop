@@ -421,9 +421,10 @@ kiến trúc:
 
 | Vùng | Chiều cao | Nội dung |
 |---|---|---|
-| HUD | ~10% | Số màn, thanh tiến độ `0–100%` kèm `142 / 360`, badge `3/5 🚌` (đỏ + rung khi đầy), nút `1x`/`2x`, âm thanh, chơi lại |
-| Arena | ~62% (giãn theo máy) | Layout (đường + vùng khách). Vùng khách có **mặt nạ cắt**, chỉ hiện các hàng gần lề, mép xa lề **mờ dần** để biết còn nhiều khách phía sau. Ô lề có vạch vàng nét đứt |
-| Bến xe | ~20% | 2–4 làn, mỗi làn hiện **3 xe đầu**, phía sau mờ dần, kèm `Còn N 🚌` |
+| HUD | ~10% | Số màn, thanh tiến độ `0–100%` kèm `142 / 360`, nút `1x`/`2x`, âm thanh, chơi lại |
+| Arena | ~62% (giãn theo máy) | Layout (đường + vùng khách). Vùng khách có **mặt nạ cắt**, chỉ hiện các hàng gần lề, mép xa lề **mờ dần** để biết còn nhiều khách phía sau. Đoạn đường dưới hàng lề sơn **ô đón khách** (khung vàng, hai đầu kẻ sọc, như vịnh đón xe buýt ngoài đường) để thấy rõ chỗ xe đón. Nền vùng khách xám có lưới, đường xám đậm, khách có viền tối cho dễ phân biệt màu |
+| Badge vòng | 1 dòng | `3/5 🚌` (đỏ + rung khi đầy) đặt **ngay trên bến**, giữa vòng và làn chờ: chỗ người chơi nhìn trước khi chạm |
+| Bến xe | phần còn lại | 2–4 làn, xe chờ xếp dọc kéo dài tới đáy màn hình (phần dưới bị cắt), **không hiện số xe còn lại** |
 | Thanh booster | ~8% | 3 booster kèm số lượng |
 
 Máy dài hơn 9:16 thì phần thừa nới cho Arena và bến xe, không kéo giãn hình.
@@ -632,7 +633,16 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   chỉnh tốc độ xe / trọng lực / nhịp đón; thẻ thắng / kẹt; chọn cỡ màn 120 /
   240 / 360 khách và màn ngẫu nhiên mới); `PrototypeLevels` (màn ngẫu nhiên
   tạm, cụm 2×2, **chưa kiểm có cách thắng**, giai đoạn 4 thay); font Nunito
-  đóng gói trong app. Bản web để chủ dự án chơi thử dựng riêng ngoài repo
+  đóng gói trong app. Sửa theo góp ý giao diện lần 1
+  (`feat/prototype-ui-feedback`): xe vẽ nhỏ hơn (2,3 × 1,1 tile) và đặt
+  giữa thân trên đường nên không tràn ở khúc cua; ô đón khách trên đường;
+  đường đậm, nền vùng khách xám có lưới, khách có viền; vạch giữa cho đường
+  nhập / lối ra, lấp góc chỗ đường nhập nối vòng; bến kéo tới đáy màn hình,
+  bỏ `+N`. Lần 2: badge `x/5` vẽ trong Arena ngay trên bến; đường nhập
+  ngắn lại 4 tile (đủ một xe chờ nhập + khúc cua); ô đón khách mờ hơn; bỏ
+  mọi điều khiển của bản thử khỏi màn hình (màn cố định 240 khách / 4 làn,
+  "chơi lại" và "màn mới" trên thẻ kết quả; bảng chỉnh thông số mở bằng
+  nhấn giữ thanh tiến độ). Bản web để chủ dự án chơi thử dựng riêng ngoài repo
   (không commit thư mục `web/`). Còn lại: chủ dự án chơi thử, chốt thông số
   vào `SimConfig`.
 
@@ -664,6 +674,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-19 | Luật tất định kiểm bằng máy: `check_conventions` cấm `dart:math` (toàn bộ, không chỉ `Random`), `double` và phép chia `/` trong cả `lib/engine/`, thay vì chỉ ba thư mục `simulation/`, `generator/`, `solver/` (đơn giản hơn, layout cũng phải tất định) |
 | 2026-12-19 | **Lên xe là tức thì trong engine** (cú nhảy chỉ là hình vẽ), nên điều kiện thắng / kẹt không cần "khách đang nhảy". Xe đang trên đường nhập / chờ nhập mà cùng màu với khách sát lề thì chưa tính là kẹt. Các xe xét đón theo thứ tự chạm. Chạm làn là `World.tapLane`, thư mục `commands/` để dành cho booster |
 | 2026-12-19 | **Prototype vẽ cả bến xe trong Flame** (xe từ bến chạy thẳng lên đường nhập), không phải widget Flutter như mục 5; chốt lại vị trí và cách vẽ bến ở giai đoạn 5. **Font đóng gói trong app** (Nunito như Akari, chờ font pixel ở giai đoạn 6): game chơi không cần mạng nên không tải font từ Google |
+| 2026-12-19 | Góp ý giao diện prototype: **bến không cho biết số xe còn lại** (xe xếp tới đáy màn hình, không `+N` / `Còn N`); **ô đón khách** sơn trên đường thay vạch lề nét đứt; xe vẽ ngắn hơn chiều dài 3 tile của engine (khoảng cách giữa xe trong engine giữ nguyên) |
+| 2026-12-19 | **Badge `x/5` đặt ngay trên bến** thay vì trên HUD (chỗ người chơi nhìn trước khi chạm). **Đường nhập 4 tile** (thay 6): chỉ cần đủ minh hoạ xe từ bến đi lên, một xe chờ nhập |
 | 2026-12-19 | Booster: Hốt Hàng Đáy, +1 Xe Vòng, Xáo Làn; mỗi booster là một lệnh của engine. Cơ chế mở rộng: khách "?", khách đóng băng, xe sức chứa khác |
 
 ## 13. Còn cần chốt
