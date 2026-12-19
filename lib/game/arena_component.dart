@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:flame/components.dart';
@@ -22,6 +23,13 @@ class ArenaComponent extends PositionComponent with TapCallbacks {
     depot = DepotPainter(arena, buses);
     final tiles = arena.size;
     size = Vector2(tiles.width, tiles.height);
+  }
+
+  /// Lets the depot reach down to [bottom] tiles, the bottom of the screen.
+  void fillDownTo(double bottom) {
+    final minimum = arena.minSize.height - arena.depotTop;
+    arena.depotHeight = math.max(minimum, bottom - arena.depotTop);
+    size = Vector2(arena.size.width, arena.size.height);
   }
 
   final sim.World world;

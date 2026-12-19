@@ -18,17 +18,14 @@ final class BusPainter {
   final RectRoadGeometry geometry;
 
   void paintActive(Canvas canvas, World world) {
+    final length = world.config.busLength;
     for (final bus in world.active) {
       final front = _pose(bus, bus.s);
-      final rear = _pose(bus, bus.s - world.config.busLength);
-      if (front == null || rear == null) continue;
+      final middle = _pose(bus, bus.s - length ~/ 2);
+      final rear = _pose(bus, bus.s - length);
+      if (front == null || middle == null || rear == null) continue;
       final axis = front.position - rear.position;
-      paintBus(
-        canvas,
-        bus,
-        (front.position + rear.position) / 2,
-        math.atan2(axis.dy, axis.dx),
-      );
+      paintBus(canvas, bus, middle.position, math.atan2(axis.dy, axis.dx));
     }
   }
 
@@ -53,14 +50,16 @@ final class BusPainter {
     }
   }
 
-  /// A bus 3 tiles long centered on [center], heading [angle].
+  /// A bus centered on [center] (a point of the road's centerline), heading
+  /// [angle]. Drawn smaller than the 2-tile road and its 3-tile length on
+  /// the engine side, so it stays on the road in corners.
   void paintBus(Canvas canvas, Bus bus, Offset center, double angle) {
     canvas.save();
     canvas.translate(center.dx, center.dy);
     canvas.rotate(angle);
     final body = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(-1.4, -0.75, 2.8, 1.5),
-      const Radius.circular(0.3),
+      const Rect.fromLTWH(-1.15, -0.55, 2.3, 1.1),
+      const Radius.circular(0.25),
     );
     canvas.drawRRect(body, Paint()..color = bus.color.paint);
     canvas.drawRRect(
@@ -73,12 +72,14 @@ final class BusPainter {
             : const Color(0x99000000),
     );
     canvas.drawRect(
-      const Rect.fromLTWH(1.0, -0.55, 0.25, 1.1),
+      const Rect.fromLTWH(0.78, -0.4, 0.2, 0.8),
       Paint()..color = const Color(0xCCFFFFFF),
     );
     canvas.restore();
     _label(canvas, center, '${bus.capacity - bus.passengerCount}');
   }
+
+  static const _labelScale = 0.062;
 
   static void _label(Canvas canvas, Offset center, String text) {
     final painter = TextPainter(
@@ -86,17 +87,20 @@ final class BusPainter {
         text: text,
         style: const TextStyle(
           fontFamily: 'Nunito',
-          fontSize: 0.8,
+          fontSize: 10,
           fontWeight: FontWeight.w800,
           color: Color(0xFFFFFFFF),
-          shadows: [Shadow(color: Color(0xAA000000), blurRadius: 0.1)],
+          shadows: [Shadow(color: Color(0xAA000000), blurRadius: 1.5)],
         ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
-    painter.paint(
-      canvas,
-      center - Offset(painter.width / 2, painter.height / 2),
-    );
+    // Laid out at a normal size and scaled down: text metrics at a font
+    // size under one unit are rounded and push the label off center.
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.scale(_labelScale);
+    painter.paint(canvas, Offset(-painter.width / 2, -painter.height / 2));
+    canvas.restore();
   }
 }

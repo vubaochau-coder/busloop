@@ -3,25 +3,34 @@ import 'dart:ui';
 import 'rect_road_geometry.dart';
 
 /// Where the depot sits under the loop, in tiles: lanes 2 tiles wide with a
-/// 1-tile gap, centered, each showing [visibleBuses] buses front first.
+/// 1-tile gap, centered, buses front first. The depot reaches down to the
+/// bottom of the screen; buses that do not fit are simply cut off.
 final class ArenaLayout {
   ArenaLayout(this.geometry, this.laneCount);
 
   final RectRoadGeometry geometry;
   final int laneCount;
 
-  static const int visibleBuses = 2;
-  static const double busLength = 3;
+  /// Buses per lane that must fit when choosing the zoom.
+  static const int minVisibleBuses = 2;
+
+  /// Space one depot bus takes in its lane, gap included.
+  static const double busPitch = 3.2;
   static const double laneWidth = 2;
   static const double laneGap = 1;
+
+  /// Height of the depot, set by the game to fill the screen.
+  double depotHeight = minVisibleBuses * busPitch;
 
   /// Top of the depot: just under the start of the entry road.
   double get depotTop => geometry.entryBottom + 0.5;
 
-  double get depotHeight => visibleBuses * (busLength + 0.5);
+  /// Size that must fit on screen, in tiles.
+  Size get minSize =>
+      Size(geometry.width, depotTop + minVisibleBuses * busPitch);
 
   /// Size of everything drawn, in tiles.
-  Size get size => Size(geometry.width, depotTop + depotHeight + 0.5);
+  Size get size => Size(geometry.width, depotTop + depotHeight);
 
   double laneLeft(int lane) {
     final total = laneCount * laneWidth + (laneCount - 1) * laneGap;
