@@ -4,6 +4,7 @@ import 'package:busloop/data/hive_boxes.dart';
 import 'package:busloop/data/hive_game_store.dart';
 import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/progress.dart';
+import 'package:busloop/data/settings.dart';
 import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -25,7 +26,7 @@ void main() {
     final store = await HiveGameStore.open();
     expect(await store.progress(), const Progress());
     expect(await store.inventory(), const Inventory());
-    expect(await store.speed(), 1);
+    expect(await store.settings(), const Settings());
   });
 
   test('saved values come back after reopening the boxes', () async {
@@ -37,12 +38,12 @@ void main() {
       gifted: {BoosterKind.clearCurb, BoosterKind.shuffleLanes},
     );
     await store.saveInventory(inventory);
-    await store.saveSpeed(2);
+    await store.saveSettings(const Settings(speed: 2, sound: false));
     await Hive.close();
     final again = await HiveGameStore.open();
     expect((await again.progress()).levelNumber, 12);
     expect(await again.inventory(), inventory);
-    expect(await again.speed(), 2);
+    expect(await again.settings(), const Settings(speed: 2, sound: false));
   });
 
   test('an unreadable value counts as a new player', () async {
@@ -51,4 +52,13 @@ void main() {
     final store = await HiveGameStore.open();
     expect(await store.progress(), const Progress());
   });
+  test(
+    'settings saved before sound existed keep sound and vibration on',
+    () async {
+      final box = await Hive.openBox<String>(HiveBoxes.settings);
+      await box.put(HiveGameStore.key, '{"v":1,"speed":2}');
+      final store = await HiveGameStore.open();
+      expect(await store.settings(), const Settings(speed: 2));
+    },
+  );
 }

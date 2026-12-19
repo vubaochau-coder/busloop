@@ -3,6 +3,7 @@ import 'package:busloop/ads/rewarded_placement.dart';
 import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/memory_game_store.dart';
 import 'package:busloop/data/progress.dart';
+import 'package:busloop/data/settings.dart';
 import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:busloop/screens/play/play_cubit.dart';
 import 'package:busloop/screens/play/play_state.dart';
@@ -142,7 +143,7 @@ void main() {
     expect(cubit.state.phase, PlayPhase.playing);
   });
 
-  test('restart gives the ad revive back; speed is saved', () async {
+  test('restart gives the ad revive back; settings are saved', () async {
     final store = MemoryGameStore();
     final cubit = await loaded(store);
     await cubit.jammed();
@@ -150,7 +151,12 @@ void main() {
     cubit.restart();
     expect(cubit.state.adReviveUsed, isFalse);
     await cubit.setSpeed(2);
-    expect(store.savedSpeed, 2);
+    await cubit.toggleSound();
+    await cubit.toggleHaptics();
+    expect(
+      store.savedSettings,
+      const Settings(speed: 2, sound: false, haptics: false),
+    );
     expect((await loaded(store)).state.speed, 2);
   });
 }

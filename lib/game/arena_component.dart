@@ -6,8 +6,10 @@ import 'package:flame/events.dart';
 
 import '../engine/simulation/world.dart' as sim;
 import 'arena_layout.dart';
+import 'effects/arena_effects.dart';
 import 'painters/bus_painter.dart';
 import 'painters/depot_painter.dart';
+import 'painters/effects_painter.dart';
 import 'painters/loop_badge_painter.dart';
 import 'painters/road_painter.dart';
 import 'painters/zone_painter.dart';
@@ -22,6 +24,7 @@ class ArenaComponent extends PositionComponent with TapCallbacks {
     road = RoadPainter(geometry);
     buses = BusPainter(geometry);
     depot = DepotPainter(arena, buses);
+    effects = ArenaEffects(buses);
     final tiles = arena.size;
     size = Vector2(tiles.width, tiles.height);
   }
@@ -40,14 +43,22 @@ class ArenaComponent extends PositionComponent with TapCallbacks {
   late final RoadPainter road;
   late final BusPainter buses;
   late final DepotPainter depot;
+  late final ArenaEffects effects;
+
+  @override
+  void update(double dt) {
+    super.update(dt);
+    effects.update(dt, world);
+  }
 
   @override
   void render(Canvas canvas) {
     road.paint(canvas);
-    const ZonePainter().paint(canvas, world);
+    const ZonePainter().paint(canvas, world, effects.bobOf);
     depot.paint(canvas, world);
-    LoopBadgePainter(arena).paint(canvas, world);
-    buses.paintActive(canvas, world);
+    LoopBadgePainter(arena).paint(canvas, world, effects.badgeShake);
+    buses.paintActive(canvas, world, effects.squashOf);
+    EffectsPainter(effects).paint(canvas, world);
   }
 
   @override

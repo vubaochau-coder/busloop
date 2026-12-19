@@ -1,18 +1,19 @@
 import 'game_store.dart';
 import 'inventory.dart';
 import 'progress.dart';
+import 'settings.dart';
 
 /// [GameStore] kept in memory, for tests.
 final class MemoryGameStore implements GameStore {
   MemoryGameStore({
     this.savedProgress = const Progress(),
     this.savedInventory = const Inventory(),
-    this.savedSpeed = 1,
+    this.savedSettings = const Settings(),
   });
 
   Progress savedProgress;
   Inventory savedInventory;
-  int savedSpeed;
+  Settings savedSettings;
 
   @override
   Future<Progress> progress() async => savedProgress;
@@ -29,8 +30,9 @@ final class MemoryGameStore implements GameStore {
       savedInventory = inventory;
 
   @override
-  Future<int> speed() async => savedSpeed;
+  Future<Settings> settings() async => savedSettings;
 
   @override
-  Future<void> saveSpeed(int speed) async => savedSpeed = speed;
+  Future<void> saveSettings(Settings settings) async =>
+      savedSettings = settings;
 }

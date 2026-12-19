@@ -6,6 +6,7 @@ import 'game_store.dart';
 import 'hive_boxes.dart';
 import 'inventory.dart';
 import 'progress.dart';
+import 'settings.dart';
 
 /// [GameStore] in three Hive boxes (roadmap 3.3), one JSON string with a
 /// `"v"` field per box under the key `data`. An unreadable value counts as
@@ -43,18 +44,12 @@ final class HiveGameStore implements GameStore {
       _inventory.put(key, jsonEncode(inventory.toJson()));
 
   @override
-  Future<int> speed() async =>
-      _read(_settings, (json) {
-        final speed = json['speed'];
-        return json['v'] == 1 && (speed == 1 || speed == 2)
-            ? speed! as int
-            : null;
-      }) ??
-      1;
+  Future<Settings> settings() async =>
+      _read(_settings, Settings.fromJson) ?? const Settings();
 
   @override
-  Future<void> saveSpeed(int speed) =>
-      _settings.put(key, jsonEncode({'v': 1, 'speed': speed}));
+  Future<void> saveSettings(Settings settings) =>
+      _settings.put(key, jsonEncode(settings.toJson()));
 
   static T? _read<T>(Box<String> box, T? Function(Map<String, Object?>) read) {
     final raw = box.get(key);

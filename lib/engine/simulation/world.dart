@@ -8,6 +8,7 @@ import '../model/column.dart';
 import '../model/depot.dart';
 import '../model/passenger.dart';
 import 'boarding.dart';
+import 'boarding_event.dart';
 import 'game_status.dart';
 import 'gravity.dart';
 import 'outcome.dart';
@@ -107,6 +108,13 @@ final class World {
 
   /// Places added to the loop by the +1 Loop Place booster.
   int extraLoopPlaces = 0;
+
+  /// Whether [step] records [boardings]. Off by default (the solver does
+  /// not need them); the game turns it on and empties the list each frame.
+  bool recordBoardings = false;
+
+  /// Boardings since the list was last emptied, oldest first.
+  final List<BoardingEvent> boardings = [];
 
   /// Passengers of each color still in the columns.
   final Map<BusColor, int> remaining;

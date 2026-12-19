@@ -14,6 +14,7 @@ class PlayOverlayWidget extends StatelessWidget {
     required this.state,
     required this.cubit,
     required this.onNext,
+    required this.onDouble,
     required this.onRevive,
     required this.onRestart,
   });
@@ -21,6 +22,7 @@ class PlayOverlayWidget extends StatelessWidget {
   final PlayState state;
   final PlayCubit cubit;
   final VoidCallback onNext;
+  final VoidCallback onDouble;
 
   /// Called with whether the revive is paid by an ad.
   final void Function({required bool byAd}) onRevive;
@@ -40,7 +42,7 @@ class PlayOverlayWidget extends StatelessWidget {
       PlayPhase.won => WinWidget(
         coins: state.winCoins,
         canDouble: !state.coinsDoubled,
-        onDouble: cubit.doubleCoins,
+        onDouble: onDouble,
         onNext: onNext,
       ),
       PlayPhase.jammed => JamWidget(
