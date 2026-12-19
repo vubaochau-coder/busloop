@@ -50,6 +50,7 @@ final class LevelGenerator {
       lanes: lanes,
       capacity: capacity,
       visibleRows: params.visibleRows,
+      seed: seed,
     );
   }
 

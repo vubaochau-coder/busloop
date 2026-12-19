@@ -9,6 +9,7 @@ final class LevelSpec {
     this.capacity = 20,
     this.maxLoopBuses = 5,
     this.visibleRows = 12,
+    this.seed = 0,
   });
 
   /// Passenger colors of each column, from the curb outwards.
@@ -25,6 +26,10 @@ final class LevelSpec {
 
   /// Rows of passengers drawn near the curb.
   final int visibleRows;
+
+  /// Seed the level was generated from (0 for levels drawn by hand). Also
+  /// seeds the Shuffle Lanes booster, so it stays deterministic.
+  final int seed;
 
   /// Reasons this level breaks the rules of roadmap 8.1, empty when valid:
   /// for every color, passengers must fill exactly that color's buses.

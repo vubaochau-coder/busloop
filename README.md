@@ -7,7 +7,7 @@ Flame, cùng họ với [Pixel Nonogram](https://github.com/vubaochau-coder/nono
 xe chạy vào vòng đường; xe chạy qua lề tự đón khách cùng màu, đầy 20 khách thì
 rời vòng. Đưa hết khách đi mà không để vòng kẹt xe.
 
-Trạng thái: **giai đoạn 4 – bộ sinh màn + solver** (hình khối tạm; màn 1 vẽ tay, màn 2–1000 sinh từ seed đã kiểm có cách thắng). Lộ trình, luật chơi
+Trạng thái: **giai đoạn 5 – gameplay đầy đủ** (hình khối tạm; booster, hồi sinh, xu, lưu tiến độ; quảng cáo chưa gắn). Lộ trình, luật chơi
 và mọi quyết định thiết kế nằm ở [`docs/roadmap.md`](docs/roadmap.md); việc đã
 xong / còn lại ở mục [Backlog](docs/roadmap.md#backlog). Quy tắc làm việc trên
 repo ở [`CLAUDE.md`](CLAUDE.md).

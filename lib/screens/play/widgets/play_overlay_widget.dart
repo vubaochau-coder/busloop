@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+
+import '../play_cubit.dart';
+import '../play_state.dart';
+import 'jam_widget.dart';
+import 'unlock_widget.dart';
+import 'win_widget.dart';
+
+/// The card over the arena for [state]: unlock, win or jam; nothing while
+/// playing.
+class PlayOverlayWidget extends StatelessWidget {
+  const PlayOverlayWidget({
+    super.key,
+    required this.state,
+    required this.cubit,
+    required this.onNext,
+    required this.onRevive,
+    required this.onRestart,
+  });
+
+  final PlayState state;
+  final PlayCubit cubit;
+  final VoidCallback onNext;
+
+  /// Called with whether the revive is paid by an ad.
+  final void Function({required bool byAd}) onRevive;
+  final VoidCallback onRestart;
+
+  @override
+  Widget build(BuildContext context) {
+    final unlocked = state.unlocked;
+    if (unlocked != null) {
+      return UnlockWidget(
+        kind: unlocked,
+        gift: cubit.economy.unlockGift,
+        onDone: cubit.unlockSeen,
+      );
+    }
+    return switch (state.phase) {
+      PlayPhase.won => WinWidget(
+        coins: state.winCoins,
+        canDouble: !state.coinsDoubled,
+        onDouble: cubit.doubleCoins,
+        onNext: onNext,
+      ),
+      PlayPhase.jammed => JamWidget(
+        adAvailable: !state.adReviveUsed,
+        revivePrice: cubit.economy.revivePrice,
+        coins: state.inventory.coins,
+        onReviveAd: () => onRevive(byAd: true),
+        onReviveCoins: () => onRevive(byAd: false),
+        onRestart: onRestart,
+      ),
+      PlayPhase.loading || PlayPhase.playing => const SizedBox.shrink(),
+    };
+  }
+}

@@ -28,6 +28,7 @@ final class World {
     required this.depot,
     required this.maxLoopBuses,
     required this.remaining,
+    required this.seed,
   });
 
   /// Builds the starting state of [spec] on the MVP rectangle layout.
@@ -66,6 +67,7 @@ final class World {
       depot: Depot(lanes),
       maxLoopBuses: spec.maxLoopBuses,
       remaining: remaining,
+      seed: spec.seed,
     );
   }
 
@@ -79,11 +81,14 @@ final class World {
           depot: depot.copy(),
           maxLoopBuses: maxLoopBuses,
           remaining: Map.of(remaining),
+          seed: seed,
         )
         ..active.addAll([for (final bus in active) bus.copy()])
         ..status = status
         ..tick = tick
-        ..stuckTicks = stuckTicks;
+        ..stuckTicks = stuckTicks
+        ..shuffleCount = shuffleCount
+        ..extraLoopPlaces = extraLoopPlaces;
 
   final SimConfig config;
   final Layout layout;
@@ -93,6 +98,15 @@ final class World {
   /// Buses that may take a place on the loop at once (a booster can raise
   /// it).
   int maxLoopBuses;
+
+  /// Seed of the level, for boosters that need random numbers.
+  final int seed;
+
+  /// Times the Shuffle Lanes booster was used in this level.
+  int shuffleCount = 0;
+
+  /// Places added to the loop by the +1 Loop Place booster.
+  int extraLoopPlaces = 0;
 
   /// Passengers of each color still in the columns.
   final Map<BusColor, int> remaining;

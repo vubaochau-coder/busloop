@@ -7,8 +7,8 @@
 >
 > Áp dụng cho mọi người và mọi công cụ AI làm việc trên repo này.
 
-Trạng thái: **giai đoạn 4 (bộ sinh màn + solver)**, đang làm; giai đoạn 3
-còn chờ chơi thử trên máy thật. Việc nào xong /
+Trạng thái: **giai đoạn 5 (gameplay đầy đủ)**, đang làm; giai đoạn 3 còn
+chờ chơi thử trên máy thật. Việc nào xong /
 còn lại xem ngay ở [Backlog](#backlog) (mục 11), không cần đọc mã nguồn.
 
 Ký hiệu trạng thái dùng trong file: ✅ đã xong và đã merge vào `main` ·
@@ -199,9 +199,9 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 
 | Việc | Thư viện / cách làm | Trạng thái |
 |---|---|---|
-| Vòng lặp game, vẽ Arena và bến xe | **`flame`**. Chỉ dùng phần vẽ (component, sprite, camera). **Không dùng** physics của Flame / `forge2d`: mọi chuyển động do engine tự tính | ⬜ |
-| State app (menu, HUD, tiến độ) | `flutter_bloc`, `equatable` | ⬜ |
-| Lưu trữ | `hive_flutter`, chia box theo nhóm dữ liệu (mục 3.3), giá trị là chuỗi JSON có `"v"` | ⬜ |
+| Vòng lặp game, vẽ Arena và bến xe | **`flame`**. Chỉ dùng phần vẽ (component, sprite, camera). **Không dùng** physics của Flame / `forge2d`: mọi chuyển động do engine tự tính | ✅ |
+| State app (menu, HUD, tiến độ) | `flutter_bloc`, `equatable` | ✅ |
+| Lưu trữ | `hive_flutter`, chia box theo nhóm dữ liệu (mục 3.3), giá trị là chuỗi JSON có `"v"` | ✅ |
 | Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ⬜ |
 | Giao diện ngoài Arena | HUD, bến xe, thanh booster, menu là widget Flutter; font pixel cho số và tiêu đề | ⬜ |
 | Âm thanh, rung | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`), haptic | ⬜ |
@@ -254,9 +254,14 @@ trường `"v"`.
 |---|---|
 | `busloop_settings_v1` | Âm thanh, rung, ngôn ngữ, tốc độ 1x / 2x đã chọn |
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
-| `busloop_inventory_v1` | Xu, số lượng từng booster |
+| `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá |
 | `busloop_premium_v1` | Gói không quảng cáo |
 | `busloop_cosmetics_v1` | Skin xe đã mở và đang dùng (chừa sẵn, làm sau) |
+
+Mỗi box lưu **một** chuỗi JSON dưới khoá `data` (ví dụ `{"v":1,"levelNumber":12,
+"levelsWon":11,"jams":3,"revives":1}`). Đọc lỗi thì coi như người chơi mới.
+Code đọc / ghi qua một interface `GameStore` (Hive trong app, bộ nhớ trong
+test), gọn hơn Akari (mỗi box một store) vì dữ liệu còn ít.
 
 ### 3.4. Tất định (bắt buộc)
 
@@ -383,7 +388,13 @@ Looping ──đầy, hoặc hết khách cùng màu──▶ Leaving ──rẽ
     cùng màu với bất kỳ khách sát lề nào,
   - không xe nào đang `Leaving` / `Exiting` (sắp trả chỗ),
   - và tình trạng đó kéo dài **90 tick** (1,5 giây ở 1x).
-- Kẹt thì hiện bảng: dùng booster / xem quảng cáo để hồi sinh, hoặc chơi lại.
+- Kẹt thì hiện bảng: hồi sinh, dùng booster ở thanh dưới, hoặc chơi lại.
+- **Hồi sinh = một lần Hốt Hàng Đáy miễn phí** (khách sát lề rời bàn, cột tụt
+  xuống, màu mới lộ ra). Có thể kẹt lại; khi đó được hồi sinh tiếp. Lần hồi
+  sinh **đầu tiên của mỗi lượt chơi màn là xem quảng cáo**, các lần sau trả
+  **150 xu**, không giới hạn. Chơi lại màn thì được lại lượt quảng cáo.
+- Booster Hốt Hàng Đáy và +1 Xe Vòng dùng được cả khi đang kẹt và gỡ kẹt
+  luôn; Xáo Làn thì không (vòng vẫn đầy).
 
 ### 4.7. Booster
 
@@ -393,11 +404,10 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
 | Booster | Tác dụng |
 |---|---|
 | 🚐 **Hốt Hàng Đáy** | Toàn bộ khách sát lề rời bàn (một xe nhỏ đến chở đi), các cột tụt xuống. Các xe cùng màu tự xử lý nhờ luật "hết khách cùng màu thì về" |
-| 🛣️ **+1 Xe Vòng** | `maxLoopBuses` + 1 cho tới hết màn (5 → 6: vừa đủ cho 6 màu, nên rất mạnh) |
-| 🔀 **Xáo Làn** | Xáo các xe trong bến. Dùng bộ sinh số của màn với seed `(seed màn, số lần đã xáo)` nên vẫn tất định |
+| 🛣️ **+1 Xe Vòng** | `maxLoopBuses` + 1 cho tới hết màn (5 → 6: vừa đủ cho 6 màu, nên rất mạnh). **Mỗi màn 1 lần** |
+| 🔀 **Xáo Làn** | Xáo các xe trong bến, mỗi làn giữ nguyên số xe. Dùng bộ sinh số của màn với seed `(seed màn, số lần đã xáo)` nên vẫn tất định |
 
-Kinh tế booster (giá, số lượng tặng, nguồn xu) và **cơ chế hồi sinh** chốt
-sau (mục 13).
+Kinh tế booster và hồi sinh: mục 10.
 
 ### 4.8. Tốc độ 1x / 2x
 
@@ -426,7 +436,8 @@ kiến trúc:
 | Arena | ~62% (giãn theo máy) | Layout (đường + vùng khách). Vùng khách có **mặt nạ cắt**, chỉ hiện các hàng gần lề, mép xa lề **mờ dần** để biết còn nhiều khách phía sau. Đoạn đường dưới hàng lề sơn **ô đón khách** (khung vàng, hai đầu kẻ sọc, như vịnh đón xe buýt ngoài đường) để thấy rõ chỗ xe đón. Nền vùng khách xám có lưới, đường xám đậm, khách có viền tối cho dễ phân biệt màu |
 | Badge vòng | 1 dòng | `3/5 🚌` (đỏ + rung khi đầy) đặt **ngay trên bến**, giữa vòng và làn chờ: chỗ người chơi nhìn trước khi chạm |
 | Bến xe | phần còn lại | 2–4 làn, xe chờ xếp dọc kéo dài tới đáy màn hình (phần dưới bị cắt), **không hiện số xe còn lại** |
-| Thanh booster | ~8% | 3 booster kèm số lượng |
+| Thanh booster | ~8% | 3 booster: số đang có (`x2`), hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N` |
+| Thẻ trên Arena | — | Mở khoá booster (kèm quà), thắng (xu + "Nhân đôi xu" bằng quảng cáo + "Màn tiếp"), kẹt (hồi sinh, gợi ý dùng booster, "Chơi lại"). Thẻ chỉ che Arena, không che thanh booster |
 
 Máy dài hơn 9:16 thì phần thừa nới cho Arena và bến xe, không kéo giãn hình.
 
@@ -597,7 +608,14 @@ prototype và số liệu phân tích):
 
 ## 10. Kiếm tiền & dữ liệu
 
-- **Quảng cáo có thưởng**: hồi sinh khi kẹt, nhận thêm booster.
+- **Quảng cáo có thưởng**: hồi sinh lần đầu mỗi màn, nhân đôi xu khi thắng.
+- **Kinh tế (giai đoạn 5, mặc định trong `EconomyConfig`, Remote Config ghi
+  đè được ở giai đoạn 7)**: thắng màn **+10 xu** (xem quảng cáo nhân đôi);
+  mỗi booster **100 xu** khi hết; hồi sinh sau lần đầu **150 xu**. Booster
+  **mở dần**: Hốt Hàng Đáy từ màn 3, +1 Xe Vòng từ màn 5, Xáo Làn từ màn 7;
+  mở ra **tặng 2** cái (người chơi vượt qua mốc mà chưa nhận thì nhận bù).
+- Trước giai đoạn 7, bản build chưa có quảng cáo: nút quảng cáo cho thưởng
+  ngay (như bản không quảng cáo của Akari).
 - **Quảng cáo xen kẽ**: sau một số màn thắng, **không hiện ở 3 màn đầu**; tần
   suất đặt qua Remote Config.
 - **IAP**: gói không quảng cáo, gói booster. Skin xe pixel là hướng mở rộng
@@ -619,8 +637,8 @@ khi giai đoạn trước đã merge và test pass.
 | 1 | ✅ Khởi tạo dự án | `flutter create` (`com.chauvb.busloop`, Android, dọc), `.fvmrc`, `pubspec`, lint, CI, workflow `Branch name`, `check_conventions` (thêm luật tất định), `release_notes/`, script Play chép từ Akari | CI xanh trên project rỗng |
 | 2 | ✅ Lõi engine | Fixed-point, RNG, model, layout chữ nhật, simulation: xe chạy, giãn cách, nhập làn, đón khách, trọng lực, thoát, kẹt, thắng; lệnh chạm xe | Test luật chơi pass; một màn chạy trọn bằng test |
 | 3 | 🟡 Prototype Flame | Vẽ hình khối tạm, chạm xe, HUD tối thiểu, 1x / 2x | Chơi được trên máy thật, **tinh chỉnh tốc độ, nhịp đón, trọng lực** |
-| 4 | 🟡 Bộ sinh + solver | Rải cụm, chia làn, solver bằng simulation, bảng tham số, `tools/build_seeds.dart`, `seeds.json`, golden test, màn 1 vẽ tay | Sinh ổn định theo seed, golden test xanh |
-| 5 | ⬜ Gameplay đầy đủ | Booster, bảng kẹt / hồi sinh, màn thắng, lưu tiến độ, kho booster | Chơi liên tục nhiều màn |
+| 4 | ✅ Bộ sinh + solver | Rải cụm, chia làn, solver bằng simulation, bảng tham số, `tools/build_seeds.dart`, `seeds.json`, golden test, màn 1 vẽ tay | Sinh ổn định theo seed, golden test xanh |
+| 5 | 🟡 Gameplay đầy đủ | Booster, bảng kẹt / hồi sinh, màn thắng, lưu tiến độ, kho booster | Chơi liên tục nhiều màn |
 | 6 | ⬜ Pixel art & âm thanh | Sprite 6 màu, hiệu ứng (khung hình), âm thanh, rung | Đủ "juice" như mục 5 của [spec gốc](bus_loop_spec.md) |
 | 7 | ⬜ Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, Firebase App Distribution | Bản thử nội bộ có quảng cáo test |
 | 8 | ⬜ Hoàn thiện | 15 ngôn ngữ, cài đặt, icon, splash, trang store | Sẵn sàng close testing |
@@ -678,9 +696,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   nhấn giữ thanh tiến độ). Bản web để chủ dự án chơi thử dựng riêng ngoài repo
   (không commit thư mục `web/`). `PrototypeLevels` đã bị giai đoạn 4 thay.
 
-**Đang làm (🟡)**
-
-- 🟡 Giai đoạn 4 (busloop#5, `feat/level-generator`): `lib/engine/generator/`
+- ✅ Giai đoạn 4 (busloop#5, `feat/level-generator`): `lib/engine/generator/`
   (`DifficultyTable`, `ClusterSplitter`, `ClusterPacker`, `LevelGenerator`
   phiên bản 1, `SeedFinder`), `lib/engine/solver/` (`Solver` tìm kiếm có
   giới hạn số nút, `SolverMoves`, `EveryOrderCheck` cho màn 1, `TapMove`),
@@ -694,6 +710,17 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   solver trong isolate (`compute`). Đường nhập 4 tile làm xe lên vòng nhanh
   hơn: seed đã kiểm với `SimConfig` hiện tại.
 
+**Đang làm (🟡)**
+
+- 🟡 Giai đoạn 5 (`feat/gameplay-loop`): `lib/engine/commands/` (Hốt Hàng
+  Đáy, +1 Xe Vòng, Xáo Làn, hồi sinh, `BoosterCommands`; `World` thêm
+  `seed`, `shuffleCount`, `extraLoopPlaces`; `LevelSpec.seed`), lưu trữ Hive
+  (`GameStore`, 3 box), `EconomyConfig`, `RewardedAds` + `NoRewardedAds`
+  (thưởng ngay tới giai đoạn 7), `PlayCubit` (thắng, kẹt, hồi sinh, trả
+  booster, mở khoá + quà, tốc độ), màn chơi: HUD có xu, thanh booster, thẻ mở
+  khoá / thắng / kẹt; tiếp tục đúng màn khi mở lại app. Test: từng booster và
+  hồi sinh, cubit, Hive.
+
 **Chưa làm (⬜)**
 
 - ⬜ **Chơi thử trên máy thật, chốt `SimConfig`** (còn lại của giai đoạn 3,
@@ -701,7 +728,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   artifact bản web trên điện thoại, `flutter run --release` qua cáp USB, hoặc
   thêm workflow build APK ký debug để tải từ GitHub Actions. Đổi `SimConfig`
   xong thì chạy lại `tools/build_seeds.dart` (mục 8.5).
-- ⬜ Giai đoạn 5–9 theo bảng trên.
+- ⬜ Giai đoạn 6–9 theo bảng trên.
 
 ## 12. Nhật ký quyết định
 
@@ -733,6 +760,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-19 | Bộ sinh phiên bản 1: **cụm xếp theo ô đôi 2 cột** (cụm rộng 2 hoặc 4 cột, không có 3 cột) nên hai cột cạnh nhau giống nhau lúc bắt đầu; chấp nhận cho MVP, xem lại khi có số liệu. Màn 31+ bắt đầu từ 18 xe (không giảm về 15 như bảng cũ) để độ khó không tụt |
 | 2026-12-19 | Solver: tìm kiếm theo chiều sâu, chọn "chạm làn" hoặc "chờ", tối đa 400 nút mỗi seed; seed đầu tiên thắng được là seed của màn. Màn 1 kiểm mọi thứ tự chạm (chạm ngay khi vòng có chỗ). Tool chạy song song bằng isolate |
 | 2026-12-19 | Chưa phát hành nên được chạy lại `build_seeds` và cập nhật golden; đổi `SimConfig` thì bắt buộc chạy lại |
+| 2026-12-19 | **Hồi sinh = Hốt Hàng Đáy miễn phí**; lần đầu mỗi màn xem quảng cáo, sau đó 150 xu, không giới hạn. **Kinh tế có xu**: thắng +10 (quảng cáo nhân đôi), booster 100 xu, mở dần ở màn 3 / 5 / 7, tặng 2. Chủ dự án chọn theo đề xuất |
+| 2026-12-19 | +1 Xe Vòng **mỗi màn 1 lần**; Hốt Hàng Đáy và +1 Xe Vòng gỡ được kẹt, Xáo Làn thì không. Lưu trữ qua một `GameStore` cho cả 3 box |
 | 2026-12-19 | Booster: Hốt Hàng Đáy, +1 Xe Vòng, Xáo Làn; mỗi booster là một lệnh của engine. Cơ chế mở rộng: khách "?", khách đóng băng, xe sức chứa khác |
 
 ## 13. Còn cần chốt
@@ -741,8 +770,6 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 |---|---|---|
 | Tốc độ xe, gia tốc trọng lực, nhịp đón chính xác | 3 | Chốt bằng prototype; giá trị trong file này là mục tiêu ban đầu |
 | Bảng 6 màu và chi tiết hình của từng màu | 6 | Kiểm tra với bộ lọc mù màu |
-| Cơ chế hồi sinh (hốt hàng đáy + 1 chỗ? miễn phí lần đầu?) | 5 | |
-| Kinh tế: xu, giá booster, booster tặng lúc đầu | 5 | Đặt được qua Remote Config |
 | Màn Boss: có không, bao lâu một lần | 4 | |
 | Tần suất quảng cáo xen kẽ ban đầu | 7 | Các game cũ dùng ≥ 5 phút giữa hai lần |
 | Phụ đề tên app trên store, kiểm tra nhãn hiệu | 9 | Tránh tên gần các game bus đang có trên store |
