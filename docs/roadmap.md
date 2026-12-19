@@ -7,7 +7,7 @@
 >
 > Áp dụng cho mọi người và mọi công cụ AI làm việc trên repo này.
 
-Trạng thái: **giai đoạn 0 (chốt quy tắc)**, chưa có code. Việc nào xong /
+Trạng thái: **giai đoạn 1 (khởi tạo dự án)**, đang làm. Việc nào xong /
 còn lại xem ngay ở [Backlog](#backlog) (mục 11), không cần đọc mã nguồn.
 
 Ký hiệu trạng thái dùng trong file: ✅ đã xong và đã merge vào `main` ·
@@ -264,11 +264,14 @@ này cần cho phân tích dữ liệu (mọi người chơi cùng một màn N)
 
 1. **Bộ sinh số ngẫu nhiên tự viết** trong `lib/engine/math/` (SplitMix32
    hoặc PCG32, chỉ phép tính số nguyên 32-bit có mặt nạ, chạy đúng cả trên
-   Dart VM lẫn web). **Cấm `dart:math` `Random`** trong engine.
+   Dart VM lẫn web). **Cấm import `dart:math`** trong toàn bộ `lib/engine/`
+   (cả `Random` lẫn `sin`, `sqrt`…); hàm toán cần dùng tự viết bằng số
+   nguyên trong `lib/engine/math/`.
 2. **Mô phỏng dùng số nguyên (fixed-point)**: vị trí và vận tốc tính bằng
-   đơn vị con của tile (1 tile = 4096 đơn vị). **Cấm `double`, `sin`, `cos`,
-   `sqrt`** trong `simulation/`, `generator/`, `solver/`. Đường cong (góc đường,
-   đường Bézier nhập làn) tính sẵn thành bảng số nguyên khi dựng layout.
+   đơn vị con của tile (1 tile = 4096 đơn vị). **Cấm `double` và phép chia
+   `/`** (ra `double`; dùng `~/`) trong toàn bộ `lib/engine/`. Đường cong (góc
+   đường, đường Bézier nhập làn) tính bằng thuật toán số nguyên khi dựng
+   layout.
 3. **Nhịp cố định 60 tick / giây.** Flame gọi engine theo thời gian thật nhưng
    engine chỉ tiến theo từng tick nguyên; **tốc độ 2x = 2 tick mỗi tick thời
    gian thật**, không đổi luật.
@@ -278,7 +281,9 @@ này cần cho phân tích dữ liệu (mọi người chơi cùng một màn N)
    không duyệt `Set` / `HashMap` khi kết quả phụ thuộc thứ tự.
 6. **Màn đã phát hành thì đóng băng**: xem mục 8.5.
 
-`check_conventions.dart` chặn `dart:math` và `double` trong các thư mục trên.
+`tools/check_conventions.dart` chặn `dart:math`, `double`, `.toDouble()` và
+`/` trong `lib/engine/` (bỏ qua comment và chuỗi). Test trong `test/` không bị
+giới hạn.
 
 ## 4. Luật chơi
 
@@ -556,8 +561,8 @@ khi giai đoạn trước đã merge và test pass.
 
 | # | Giai đoạn | Nội dung | Xong khi |
 |---|---|---|---|
-| 0 | 🟡 **Chốt quy tắc** | File này, `CLAUDE.md`, `README.md` | Chủ dự án duyệt, mục 13 có quyết định cho những gì giai đoạn 1–3 cần |
-| 1 | ⬜ Khởi tạo dự án | `flutter create` (`com.chauvb.busloop`, Android, dọc), `.fvmrc`, `pubspec`, lint, CI, workflow `Branch name`, `check_conventions` (thêm luật tất định), `release_notes/`, script Play chép từ Akari | CI xanh trên project rỗng |
+| 0 | ✅ **Chốt quy tắc** | File này, `CLAUDE.md`, `README.md` | Chủ dự án duyệt, mục 13 có quyết định cho những gì giai đoạn 1–3 cần |
+| 1 | 🟡 Khởi tạo dự án | `flutter create` (`com.chauvb.busloop`, Android, dọc), `.fvmrc`, `pubspec`, lint, CI, workflow `Branch name`, `check_conventions` (thêm luật tất định), `release_notes/`, script Play chép từ Akari | CI xanh trên project rỗng |
 | 2 | ⬜ Lõi engine | Fixed-point, RNG, model, layout chữ nhật, simulation: xe chạy, giãn cách, nhập làn, đón khách, trọng lực, thoát, kẹt, thắng; lệnh chạm xe | Test luật chơi pass; một màn chạy trọn bằng test |
 | 3 | ⬜ Prototype Flame | Vẽ hình khối tạm, chạm xe, HUD tối thiểu, 1x / 2x | Chơi được trên máy thật, **tinh chỉnh tốc độ, nhịp đón, trọng lực** |
 | 4 | ⬜ Bộ sinh + solver | Rải cụm, chia làn, solver bằng simulation, bảng tham số, `tools/build_seeds.dart`, `seeds.json`, golden test, màn 1 vẽ tay | Sinh ổn định theo seed, golden test xanh |
@@ -573,14 +578,26 @@ khi giai đoạn trước đã merge và test pass.
 Danh sách việc theo PR, để người / agent khác biết ngay cái gì đã có. Xong
 việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
+**Đã xong (✅, đã merge vào `main`)**
+
+- ✅ Giai đoạn 0: chốt quy tắc (file này, `CLAUDE.md`, `README.md`, spec gốc
+  `docs/bus_loop_spec.md`), đẩy thẳng lên `main`.
+
 **Đang làm (🟡)**
 
-- 🟡 Giai đoạn 0: chốt quy tắc (file này, `CLAUDE.md`, `README.md`), chờ chủ
-  dự án duyệt.
+- 🟡 Giai đoạn 1 (`chore/project-setup`): `flutter create` (Android,
+  `com.chauvb.busloop`, tên "Pixel Bus Loop", khoá màn hình dọc), `.fvmrc`
+  3.41.9, `pubspec` tối thiểu (`0.1.0`), lint, CI và workflow `Branch name`
+  chép từ Akari, `tools/check_conventions.dart` (thêm `lib/game/` vào nhóm
+  file UI, cấm Flame trong engine, luật tất định: cấm `dart:math`, `double`,
+  `/` trong `lib/engine/`), `release_notes/` 15 ngôn ngữ, script Play
+  (`play_upload.py`, `google_token.py` + test). Chưa có: workflow Distribute /
+  Store build / Crashlytics (giai đoạn 7), icon (giai đoạn 8). Chưa build thử
+  APK (máy CI không cần Android SDK cho các bước kiểm tra).
 
 **Chưa làm (⬜)**
 
-- ⬜ Giai đoạn 1–9 theo bảng trên.
+- ⬜ Giai đoạn 2–9 theo bảng trên.
 
 ## 12. Nhật ký quyết định
 
@@ -603,6 +620,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-19 | **Số làn chờ là núm độ khó chính**: nhiều làn dễ, ít làn khó (4 → 3 theo tiến trình, ngược spec gốc) |
 | 2026-12-19 | **Xe rời vòng khi đầy hoặc khi hết khách cùng màu trên bàn**; xe trong bến của màu đã hết khách tự rời bến. Cần để booster Hốt Hàng Đáy không làm kẹt vĩnh viễn. Khi chơi bình thường luật này không bao giờ kích hoạt (tổng khách mỗi màu luôn bằng tổng chỗ). Chủ dự án chọn cách này thay vì cho khách bị hốt sang dãy ghế chờ, hoặc tính khách bị hốt như đã lên xe cùng màu |
 | 2026-12-19 | **Firebase Analytics + Remote Config từ ngày đầu** (Remote Config chỉ cho quảng cáo / giá / kinh tế) |
+| 2026-12-19 | Luật tất định kiểm bằng máy: `check_conventions` cấm `dart:math` (toàn bộ, không chỉ `Random`), `double` và phép chia `/` trong cả `lib/engine/`, thay vì chỉ ba thư mục `simulation/`, `generator/`, `solver/` (đơn giản hơn, layout cũng phải tất định) |
 | 2026-12-19 | Booster: Hốt Hàng Đáy, +1 Xe Vòng, Xáo Làn; mỗi booster là một lệnh của engine. Cơ chế mở rộng: khách "?", khách đóng băng, xe sức chứa khác |
 
 ## 13. Còn cần chốt
