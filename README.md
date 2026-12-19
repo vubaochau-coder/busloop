@@ -7,7 +7,7 @@ Flame, cùng họ với [Pixel Nonogram](https://github.com/vubaochau-coder/nono
 xe chạy vào vòng đường; xe chạy qua lề tự đón khách cùng màu, đầy 20 khách thì
 rời vòng. Đưa hết khách đi mà không để vòng kẹt xe.
 
-Trạng thái: **giai đoạn 1 – khởi tạo dự án** (project Flutter rỗng, CI). Lộ trình, luật chơi
+Trạng thái: **giai đoạn 2 – lõi engine** (mô phỏng Dart thuần, chưa có màn chơi). Lộ trình, luật chơi
 và mọi quyết định thiết kế nằm ở [`docs/roadmap.md`](docs/roadmap.md); việc đã
 xong / còn lại ở mục [Backlog](docs/roadmap.md#backlog). Quy tắc làm việc trên
 repo ở [`CLAUDE.md`](CLAUDE.md).

@@ -7,7 +7,7 @@
 >
 > Áp dụng cho mọi người và mọi công cụ AI làm việc trên repo này.
 
-Trạng thái: **giai đoạn 1 (khởi tạo dự án)**, đang làm. Việc nào xong /
+Trạng thái: **giai đoạn 2 (lõi engine)**, đang làm. Việc nào xong /
 còn lại xem ngay ở [Backlog](#backlog) (mục 11), không cần đọc mã nguồn.
 
 Ký hiệu trạng thái dùng trong file: ✅ đã xong và đã merge vào `main` ·
@@ -218,11 +218,13 @@ lib/
   core/                 theme, màu, âm thanh, rung, l10n_ext
   engine/               ★ Lõi game – Dart thuần, KHÔNG import Flutter / Flame
     math/               Số fixed-point, bộ sinh số ngẫu nhiên tự viết (mục 3.4)
-    model/              Tile, BusColor, Passenger, Column, Zone, Bus, Depot, Lane
-    layout/             Mạng đường (Road, Segment, PickupSegment, Entry, Exit), Layout, đọc JSON
-    simulation/         World (trạng thái), tick: xe chạy, giãn cách, nhập làn,
-                        đón khách, trọng lực, thoát, kẹt, thắng
-    commands/           Lệnh từ người chơi: chạm xe, từng booster, revive
+    model/              BusColor, Passenger, Column, Bus, BusState, Depot
+    layout/             Layout (vòng, điểm nhập, lối thoát, vị trí ô lề),
+                        RectLayoutBuilder; sau này: mạng đường nhiều đoạn, đọc JSON
+    level/              LevelSpec: khách từng cột, xe từng làn, kiểm tra luật 8.1
+    simulation/         World (trạng thái + chạm làn + step), mỗi hệ một class:
+                        Traffic, Gravity, Boarding, Outcome; SimConfig
+    commands/           Booster, revive (giai đoạn 5); chạm làn là World.tapLane
     generator/          Rải cụm, chia xe vào làn, dựng Level từ (levelNumber, seed)
     solver/             Tìm một thứ tự chạm thắng bằng chính simulation
     progression/        Bảng tham số độ khó theo số màn, phiên bản bộ sinh
@@ -344,6 +346,24 @@ Looping ──đầy, hoặc hết khách cùng màu──▶ Leaving ──rẽ
   Nhiều cột thoả điều kiện thì chọn cột **gần đầu xe nhất**.
 - **Xe không dừng** để đón; chỉ giảm tốc khi bị xe trước chặn.
 - Khách lên xe là **của xe đó ngay lập tức** (không có hai xe tranh một khách).
+  Trong engine việc lên xe là **tức thì**; cú nhảy từ lề vào xe chỉ là hình
+  vẽ, không ảnh hưởng luật.
+- Cùng một tick, các xe được xét theo **thứ tự chạm** (xe chạm trước xét
+  trước).
+
+### 4.4a. Toạ độ và thứ tự trong một tick
+
+- Vị trí xe là `s` = khoảng cách **đầu xe** dọc theo đường đang đi (đường
+  nhập, vòng, đường thoát), tính bằng đơn vị fixed-point. Trên vòng `s` tăng
+  theo chiều chạy và quay về 0 ở `perimeter`.
+- Layout chữ nhật: `s = 0` là đầu trái cạnh đáy, cũng là **điểm nhập**; lối
+  thoát ở đầu phải cạnh đáy. Thân xe phủ `[s − 3 tile, s]`; ô lề nằm dưới thân
+  xe thì đón được.
+- Thứ tự một tick (`World.step`): **xe chạy** (đường thoát → vòng, giữ
+  `minGap` theo vị trí đầu tick → tối đa 1 xe nhập làn → đường nhập, xe sau
+  không vượt xe trước) → **trọng lực** → **đón khách** → **kết quả** (xe đầy /
+  hết khách cùng màu chuyển sang rời vòng, bến cho xe thừa về, thắng, đếm
+  kẹt).
 
 ### 4.5. Trọng lực cột
 
@@ -354,12 +374,12 @@ Looping ──đầy, hoặc hết khách cùng màu──▶ Leaving ──rẽ
 
 ### 4.6. Thắng / kẹt
 
-- **Thắng**: không còn khách nào trên bàn và không còn khách nào đang nhảy lên
-  xe.
+- **Thắng**: không còn khách nào trên bàn (lên xe là tức thì, mục 4.4).
 - **Kẹt (`jam`)**, khi đồng thời:
   - số xe chiếm vòng bằng `maxLoopBuses`,
-  - không có khách nào đang nhảy lên xe hay đang rơi,
-  - không xe nào trên vòng cùng màu với bất kỳ khách sát lề nào,
+  - không cột nào đang rơi,
+  - không xe nào đang chiếm vòng (kể cả xe đang trên đường nhập / chờ nhập)
+    cùng màu với bất kỳ khách sát lề nào,
   - không xe nào đang `Leaving` / `Exiting` (sắp trả chỗ),
   - và tình trạng đó kéo dài **90 tick** (1,5 giây ở 1x).
 - Kẹt thì hiện bảng: dùng booster / xem quảng cáo để hồi sinh, hoặc chơi lại.
@@ -562,8 +582,8 @@ khi giai đoạn trước đã merge và test pass.
 | # | Giai đoạn | Nội dung | Xong khi |
 |---|---|---|---|
 | 0 | ✅ **Chốt quy tắc** | File này, `CLAUDE.md`, `README.md` | Chủ dự án duyệt, mục 13 có quyết định cho những gì giai đoạn 1–3 cần |
-| 1 | 🟡 Khởi tạo dự án | `flutter create` (`com.chauvb.busloop`, Android, dọc), `.fvmrc`, `pubspec`, lint, CI, workflow `Branch name`, `check_conventions` (thêm luật tất định), `release_notes/`, script Play chép từ Akari | CI xanh trên project rỗng |
-| 2 | ⬜ Lõi engine | Fixed-point, RNG, model, layout chữ nhật, simulation: xe chạy, giãn cách, nhập làn, đón khách, trọng lực, thoát, kẹt, thắng; lệnh chạm xe | Test luật chơi pass; một màn chạy trọn bằng test |
+| 1 | ✅ Khởi tạo dự án | `flutter create` (`com.chauvb.busloop`, Android, dọc), `.fvmrc`, `pubspec`, lint, CI, workflow `Branch name`, `check_conventions` (thêm luật tất định), `release_notes/`, script Play chép từ Akari | CI xanh trên project rỗng |
+| 2 | 🟡 Lõi engine | Fixed-point, RNG, model, layout chữ nhật, simulation: xe chạy, giãn cách, nhập làn, đón khách, trọng lực, thoát, kẹt, thắng; lệnh chạm xe | Test luật chơi pass; một màn chạy trọn bằng test |
 | 3 | ⬜ Prototype Flame | Vẽ hình khối tạm, chạm xe, HUD tối thiểu, 1x / 2x | Chơi được trên máy thật, **tinh chỉnh tốc độ, nhịp đón, trọng lực** |
 | 4 | ⬜ Bộ sinh + solver | Rải cụm, chia làn, solver bằng simulation, bảng tham số, `tools/build_seeds.dart`, `seeds.json`, golden test, màn 1 vẽ tay | Sinh ổn định theo seed, golden test xanh |
 | 5 | ⬜ Gameplay đầy đủ | Booster, bảng kẹt / hồi sinh, màn thắng, lưu tiến độ, kho booster | Chơi liên tục nhiều màn |
@@ -582,10 +602,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 - ✅ Giai đoạn 0: chốt quy tắc (file này, `CLAUDE.md`, `README.md`, spec gốc
   `docs/bus_loop_spec.md`), đẩy thẳng lên `main`.
-
-**Đang làm (🟡)**
-
-- 🟡 Giai đoạn 1 (`chore/project-setup`): `flutter create` (Android,
+- ✅ Giai đoạn 1 (busloop#1, `chore/project-setup`): `flutter create` (Android,
   `com.chauvb.busloop`, tên "Pixel Bus Loop", khoá màn hình dọc), `.fvmrc`
   3.41.9, `pubspec` tối thiểu (`0.1.0`), lint, CI và workflow `Branch name`
   chép từ Akari, `tools/check_conventions.dart` (thêm `lib/game/` vào nhóm
@@ -595,9 +612,20 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   Store build / Crashlytics (giai đoạn 7), icon (giai đoạn 8). Chưa build thử
   APK (máy CI không cần Android SDK cho các bước kiểm tra).
 
+**Đang làm (🟡)**
+
+- 🟡 Giai đoạn 2 (`feat/engine-core`): `lib/engine/math` (fixed-point,
+  `Rng` SplitMix32 có giá trị chuẩn), `model` (màu, khách, cột có trọng lực,
+  xe, bến), `layout` (layout chữ nhật), `level` (`LevelSpec` + kiểm tra luật
+  8.1), `simulation` (`World`, `Traffic`, `Gravity`, `Boarding`, `Outcome`,
+  `SimConfig`, chạm làn). Test: từng luật ở mục 4, giãn cách không bao giờ
+  dưới `minGap`, một màn chạy tới thắng, kẹt đúng 90 tick, tất định (cùng
+  chuỗi chạm → cùng kết quả từng tick). Chưa có: booster (giai đoạn 5), layout
+  JSON và hình học để vẽ (giai đoạn 3).
+
 **Chưa làm (⬜)**
 
-- ⬜ Giai đoạn 2–9 theo bảng trên.
+- ⬜ Giai đoạn 3–9 theo bảng trên.
 
 ## 12. Nhật ký quyết định
 
@@ -621,6 +649,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-19 | **Xe rời vòng khi đầy hoặc khi hết khách cùng màu trên bàn**; xe trong bến của màu đã hết khách tự rời bến. Cần để booster Hốt Hàng Đáy không làm kẹt vĩnh viễn. Khi chơi bình thường luật này không bao giờ kích hoạt (tổng khách mỗi màu luôn bằng tổng chỗ). Chủ dự án chọn cách này thay vì cho khách bị hốt sang dãy ghế chờ, hoặc tính khách bị hốt như đã lên xe cùng màu |
 | 2026-12-19 | **Firebase Analytics + Remote Config từ ngày đầu** (Remote Config chỉ cho quảng cáo / giá / kinh tế) |
 | 2026-12-19 | Luật tất định kiểm bằng máy: `check_conventions` cấm `dart:math` (toàn bộ, không chỉ `Random`), `double` và phép chia `/` trong cả `lib/engine/`, thay vì chỉ ba thư mục `simulation/`, `generator/`, `solver/` (đơn giản hơn, layout cũng phải tất định) |
+| 2026-12-19 | **Lên xe là tức thì trong engine** (cú nhảy chỉ là hình vẽ), nên điều kiện thắng / kẹt không cần "khách đang nhảy". Xe đang trên đường nhập / chờ nhập mà cùng màu với khách sát lề thì chưa tính là kẹt. Các xe xét đón theo thứ tự chạm. Chạm làn là `World.tapLane`, thư mục `commands/` để dành cho booster |
 | 2026-12-19 | Booster: Hốt Hàng Đáy, +1 Xe Vòng, Xáo Làn; mỗi booster là một lệnh của engine. Cơ chế mở rộng: khách "?", khách đóng băng, xe sức chứa khác |
 
 ## 13. Còn cần chốt
