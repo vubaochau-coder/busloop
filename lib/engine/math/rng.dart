@@ -15,8 +15,8 @@ final class Rng {
   int nextUint32() {
     _state = (_state + 0x9E3779B9) & _mask;
     var z = _state;
-    z = _mul32(z ^ (z >>> 16), 0x85EBCA6B);
-    z = _mul32(z ^ (z >>> 13), 0xC2B2AE35);
+    z = mul32(z ^ (z >>> 16), 0x85EBCA6B);
+    z = mul32(z ^ (z >>> 13), 0xC2B2AE35);
     return (z ^ (z >>> 16)) & _mask;
   }
 
@@ -42,8 +42,9 @@ final class Rng {
     }
   }
 
-  /// `a * b` modulo 2^32 for 32-bit [a] and [b].
-  static int _mul32(int a, int b) {
+  /// `a * b` modulo 2^32 for 32-bit [a] and [b], exact on the VM and the
+  /// web. Also used to mix seeds and hash levels.
+  static int mul32(int a, int b) {
     final high = (a >>> 16) & 0xFFFF;
     final low = a & 0xFFFF;
     return (low * b + (((high * b) & 0xFFFF) << 16)) & _mask;

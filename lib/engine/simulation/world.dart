@@ -69,6 +69,22 @@ final class World {
     );
   }
 
+  /// An independent copy of the whole state, for the solver to try moves
+  /// without replaying the level from the start.
+  World copy() =>
+      World._(
+          config: config,
+          layout: layout,
+          columns: [for (final column in columns) column.copy()],
+          depot: depot.copy(),
+          maxLoopBuses: maxLoopBuses,
+          remaining: Map.of(remaining),
+        )
+        ..active.addAll([for (final bus in active) bus.copy()])
+        ..status = status
+        ..tick = tick
+        ..stuckTicks = stuckTicks;
+
   final SimConfig config;
   final Layout layout;
   final List<Column> columns;

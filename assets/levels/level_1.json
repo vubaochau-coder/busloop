@@ -1,0 +1,18 @@
+{
+  "columns": [
+    "rrrryyyypppp",
+    "rrrryyyypppp",
+    "rrrryyyypppp",
+    "rrrryyyypppp",
+    "rrbbyyggppoo",
+    "rrbbyyggppoo",
+    "bbbbggggoooo",
+    "bbbbggggoooo",
+    "bbbbggggoooo",
+    "bbbbggggoooo"
+  ],
+  "lanes": ["rg", "bp", "yo"],
+  "capacity": 20,
+  "maxLoopBuses": 5,
+  "visibleRows": 12
+}
