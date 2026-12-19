@@ -7,7 +7,7 @@
 >
 > Áp dụng cho mọi người và mọi công cụ AI làm việc trên repo này.
 
-Trạng thái: **giai đoạn 2 (lõi engine)**, đang làm. Việc nào xong /
+Trạng thái: **giai đoạn 3 (prototype Flame)**, đang làm. Việc nào xong /
 còn lại xem ngay ở [Backlog](#backlog) (mục 11), không cần đọc mã nguồn.
 
 Ký hiệu trạng thái dùng trong file: ✅ đã xong và đã merge vào `main` ·
@@ -583,8 +583,8 @@ khi giai đoạn trước đã merge và test pass.
 |---|---|---|---|
 | 0 | ✅ **Chốt quy tắc** | File này, `CLAUDE.md`, `README.md` | Chủ dự án duyệt, mục 13 có quyết định cho những gì giai đoạn 1–3 cần |
 | 1 | ✅ Khởi tạo dự án | `flutter create` (`com.chauvb.busloop`, Android, dọc), `.fvmrc`, `pubspec`, lint, CI, workflow `Branch name`, `check_conventions` (thêm luật tất định), `release_notes/`, script Play chép từ Akari | CI xanh trên project rỗng |
-| 2 | 🟡 Lõi engine | Fixed-point, RNG, model, layout chữ nhật, simulation: xe chạy, giãn cách, nhập làn, đón khách, trọng lực, thoát, kẹt, thắng; lệnh chạm xe | Test luật chơi pass; một màn chạy trọn bằng test |
-| 3 | ⬜ Prototype Flame | Vẽ hình khối tạm, chạm xe, HUD tối thiểu, 1x / 2x | Chơi được trên máy thật, **tinh chỉnh tốc độ, nhịp đón, trọng lực** |
+| 2 | ✅ Lõi engine | Fixed-point, RNG, model, layout chữ nhật, simulation: xe chạy, giãn cách, nhập làn, đón khách, trọng lực, thoát, kẹt, thắng; lệnh chạm xe | Test luật chơi pass; một màn chạy trọn bằng test |
+| 3 | 🟡 Prototype Flame | Vẽ hình khối tạm, chạm xe, HUD tối thiểu, 1x / 2x | Chơi được trên máy thật, **tinh chỉnh tốc độ, nhịp đón, trọng lực** |
 | 4 | ⬜ Bộ sinh + solver | Rải cụm, chia làn, solver bằng simulation, bảng tham số, `tools/build_seeds.dart`, `seeds.json`, golden test, màn 1 vẽ tay | Sinh ổn định theo seed, golden test xanh |
 | 5 | ⬜ Gameplay đầy đủ | Booster, bảng kẹt / hồi sinh, màn thắng, lưu tiến độ, kho booster | Chơi liên tục nhiều màn |
 | 6 | ⬜ Pixel art & âm thanh | Sprite 6 màu, hiệu ứng (khung hình), âm thanh, rung | Đủ "juice" như mục 5 của [spec gốc](bus_loop_spec.md) |
@@ -612,9 +612,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   Store build / Crashlytics (giai đoạn 7), icon (giai đoạn 8). Chưa build thử
   APK (máy CI không cần Android SDK cho các bước kiểm tra).
 
-**Đang làm (🟡)**
-
-- 🟡 Giai đoạn 2 (`feat/engine-core`): `lib/engine/math` (fixed-point,
+- ✅ Giai đoạn 2 (busloop#2, `feat/engine-core`): `lib/engine/math` (fixed-point,
   `Rng` SplitMix32 có giá trị chuẩn), `model` (màu, khách, cột có trọng lực,
   xe, bến), `layout` (layout chữ nhật), `level` (`LevelSpec` + kiểm tra luật
   8.1), `simulation` (`World`, `Traffic`, `Gravity`, `Boarding`, `Outcome`,
@@ -623,9 +621,24 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   chuỗi chạm → cùng kết quả từng tick). Chưa có: booster (giai đoạn 5), layout
   JSON và hình học để vẽ (giai đoạn 3).
 
+**Đang làm (🟡)**
+
+- 🟡 Giai đoạn 3 (`feat/flame-prototype`): thêm `flame`; `lib/game/`
+  (`ArenaGame` chạy engine 60 tick / giây, 2x = 2 tick; zoom theo bội số
+  nguyên 16 px; `ArenaComponent` vẽ và nhận chạm làn; `RectRoadGeometry`
+  đổi `s` sang toạ độ tile; painter cho đường, vùng khách (mờ dần hàng trên),
+  xe (số chỗ trống, viền trắng khi rời vòng), bến); màn chơi tạm
+  `PlayScreen` (HUD: tiến độ, badge `x/5` đỏ khi đầy, 1x / 2x, chơi lại, bảng
+  chỉnh tốc độ xe / trọng lực / nhịp đón; thẻ thắng / kẹt; chọn cỡ màn 120 /
+  240 / 360 khách và màn ngẫu nhiên mới); `PrototypeLevels` (màn ngẫu nhiên
+  tạm, cụm 2×2, **chưa kiểm có cách thắng**, giai đoạn 4 thay); font Nunito
+  đóng gói trong app. Bản web để chủ dự án chơi thử dựng riêng ngoài repo
+  (không commit thư mục `web/`). Còn lại: chủ dự án chơi thử, chốt thông số
+  vào `SimConfig`.
+
 **Chưa làm (⬜)**
 
-- ⬜ Giai đoạn 3–9 theo bảng trên.
+- ⬜ Giai đoạn 4–9 theo bảng trên.
 
 ## 12. Nhật ký quyết định
 
@@ -650,6 +663,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-19 | **Firebase Analytics + Remote Config từ ngày đầu** (Remote Config chỉ cho quảng cáo / giá / kinh tế) |
 | 2026-12-19 | Luật tất định kiểm bằng máy: `check_conventions` cấm `dart:math` (toàn bộ, không chỉ `Random`), `double` và phép chia `/` trong cả `lib/engine/`, thay vì chỉ ba thư mục `simulation/`, `generator/`, `solver/` (đơn giản hơn, layout cũng phải tất định) |
 | 2026-12-19 | **Lên xe là tức thì trong engine** (cú nhảy chỉ là hình vẽ), nên điều kiện thắng / kẹt không cần "khách đang nhảy". Xe đang trên đường nhập / chờ nhập mà cùng màu với khách sát lề thì chưa tính là kẹt. Các xe xét đón theo thứ tự chạm. Chạm làn là `World.tapLane`, thư mục `commands/` để dành cho booster |
+| 2026-12-19 | **Prototype vẽ cả bến xe trong Flame** (xe từ bến chạy thẳng lên đường nhập), không phải widget Flutter như mục 5; chốt lại vị trí và cách vẽ bến ở giai đoạn 5. **Font đóng gói trong app** (Nunito như Akari, chờ font pixel ở giai đoạn 6): game chơi không cần mạng nên không tải font từ Google |
 | 2026-12-19 | Booster: Hốt Hàng Đáy, +1 Xe Vòng, Xáo Làn; mỗi booster là một lệnh của engine. Cơ chế mở rộng: khách "?", khách đóng băng, xe sức chứa khác |
 
 ## 13. Còn cần chốt
