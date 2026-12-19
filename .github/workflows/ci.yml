@@ -1,0 +1,83 @@
+name: CI
+
+# Chạy cho push và pull request vào `main` (nhánh duy nhất, giống các game Pixel khác).
+# CI xanh trên push thì workflow Distribute đẩy bản thử nội bộ.
+#
+# Chỉ chạy khi thay đổi có thể ảnh hưởng tới format / analyze / test (danh sách
+# `paths` bên dưới). Thay đổi chỉ ở tài liệu, icon, cấu hình nền tảng... không
+# chạy CI để tiết kiệm phút GitHub Actions. Thêm thư mục code mới hoặc file mà
+# test đọc tới thì nhớ thêm vào cả hai danh sách.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'tools/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - 'l10n.yaml'
+      - '.fvmrc'
+      - 'release_notes/**'
+      - '.github/scripts/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'tools/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - 'l10n.yaml'
+      - '.fvmrc'
+      - 'release_notes/**'
+      - '.github/scripts/**'
+      - '.github/workflows/ci.yml'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    # Mặc định GitHub cho job chạy tới 6 tiếng; job bị treo sẽ ăn hết phút.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Release notes: one file per app language, each ≤ 500 characters.
+      - name: Check release notes
+        run: |
+          python3 -m unittest discover -s .github/scripts
+          python3 .github/scripts/play_upload.py --check-notes release_notes
+
+      # .fvmrc is the single source of truth for the Flutter version.
+      - name: Read Flutter version from .fvmrc
+        id: fvm
+        run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - name: Check pubspec.yaml pins the same Flutter version
+        run: |
+          pubspec=$(sed -n 's/^  flutter: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\}$/\1/p' pubspec.yaml)
+          if [ "$pubspec" != "${{ steps.fvm.outputs.version }}" ]; then
+            echo "pubspec.yaml environment.flutter ($pubspec) != .fvmrc (${{ steps.fvm.outputs.version }})"
+            exit 1
+          fi
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.version }}
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: dart format --output=none --set-exit-if-changed lib test tools
+      - run: flutter analyze
+      - run: dart run tools/check_conventions.dart
+      - run: flutter test

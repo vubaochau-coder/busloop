@@ -7,9 +7,34 @@ Flame, cùng họ với [Pixel Nonogram](https://github.com/vubaochau-coder/nono
 xe chạy vào vòng đường; xe chạy qua lề tự đón khách cùng màu, đầy 20 khách thì
 rời vòng. Đưa hết khách đi mà không để vòng kẹt xe.
 
-Trạng thái: **giai đoạn 0 – chốt quy tắc**, chưa có code. Lộ trình, luật chơi
+Trạng thái: **giai đoạn 1 – khởi tạo dự án** (project Flutter rỗng, CI). Lộ trình, luật chơi
 và mọi quyết định thiết kế nằm ở [`docs/roadmap.md`](docs/roadmap.md); việc đã
 xong / còn lại ở mục [Backlog](docs/roadmap.md#backlog). Quy tắc làm việc trên
 repo ở [`CLAUDE.md`](CLAUDE.md).
 
 Package: `com.chauvb.busloop` (Android trước, màn hình dọc).
+
+## Chạy game
+
+Phiên bản Flutter ghim ở `.fvmrc` (3.41.9).
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Kiểm tra
+
+```bash
+dart format --output=none --set-exit-if-changed lib test tools
+flutter analyze
+dart run tools/check_conventions.dart
+flutter test
+python3 .github/scripts/play_upload.py --check-notes release_notes
+```
+
+`tools/check_conventions.dart` kiểm tra các quy ước kiểm được bằng máy: file
+UI (`*_screen.dart`, `*_widget.dart`, `widgets/`, `lib/game/`) không quá 300
+dòng, mỗi file một class, `lib/engine/` không dùng Flutter / Flame và tất định
+(không `dart:math`, `double`, phép chia `/`), `tools/` chỉ dùng `lib/engine/`.
+CI chạy các bước trên cho push / pull request vào `main` khi có thay đổi code.
