@@ -8,6 +8,7 @@ import '../engine/simulation/world.dart' as sim;
 import 'arena_layout.dart';
 import 'painters/bus_painter.dart';
 import 'painters/depot_painter.dart';
+import 'painters/loop_badge_painter.dart';
 import 'painters/road_painter.dart';
 import 'painters/zone_painter.dart';
 import 'rect_road_geometry.dart';
@@ -45,6 +46,7 @@ class ArenaComponent extends PositionComponent with TapCallbacks {
     road.paint(canvas);
     const ZonePainter().paint(canvas, world);
     depot.paint(canvas, world);
+    LoopBadgePainter(arena).paint(canvas, world);
     buses.paintActive(canvas, world);
   }
 

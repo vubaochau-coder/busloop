@@ -13,14 +13,15 @@ final class RectLayoutBuilder {
   const RectLayoutBuilder({
     required this.columnCount,
     required this.visibleRows,
-    this.entryTiles = 6,
+    this.entryTiles = 4,
     this.exitTiles = 7,
   });
 
   final int columnCount;
   final int visibleRows;
 
-  /// Length of the entry road from the depot, in tiles.
+  /// Length of the entry road from the depot, in tiles: one bus waiting to
+  /// merge plus the corner, just enough to show where buses come from.
   final int entryTiles;
 
   /// Length of the exit road until a bus is off the screen, in tiles.

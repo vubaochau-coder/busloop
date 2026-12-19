@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../game/arena_game.dart';
-import 'loop_badge_widget.dart';
 
-/// Top bar: progress, loop places in use, 1x / 2x, restart and tuning
-/// (roadmap 5).
+/// Top bar: progress, 1x / 2x and restart (roadmap 5). The loop badge is
+/// drawn in the arena, above the depot. A long press on the progress bar
+/// opens the prototype's tuning sheet.
 class HudWidget extends StatelessWidget {
   const HudWidget({
     super.key,
@@ -27,9 +27,13 @@ class HudWidget extends StatelessWidget {
         valueListenable: game.revision,
         builder: (context, _, _) => Row(
           children: [
-            Expanded(child: _progress(context)),
+            Expanded(
+              child: GestureDetector(
+                onLongPress: onTuning,
+                child: _progress(context),
+              ),
+            ),
             const SizedBox(width: 12),
-            LoopBadgeWidget(level: game.level),
             TextButton(
               onPressed: () {
                 game.speed = game.speed == 1 ? 2 : 1;
@@ -38,7 +42,6 @@ class HudWidget extends StatelessWidget {
               child: Text('${game.speed}x'),
             ),
             IconButton(onPressed: onRestart, icon: const Icon(Icons.refresh)),
-            IconButton(onPressed: onTuning, icon: const Icon(Icons.tune)),
           ],
         ),
       ),

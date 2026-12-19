@@ -5,15 +5,14 @@ import '../../engine/level/level_spec.dart';
 import '../../engine/level/prototype_levels.dart';
 import '../../engine/simulation/game_status.dart';
 import '../../game/arena_game.dart';
-import 'level_preset.dart';
 import 'prototype_tuning.dart';
 import 'widgets/hud_widget.dart';
-import 'widgets/preset_bar_widget.dart';
 import 'widgets/result_widget.dart';
 import 'widgets/tuning_sheet_widget.dart';
 
-/// The prototype's only screen: HUD, the Flame arena and a bar to pick a
-/// level size (roadmap stage 3).
+/// The prototype's only screen: HUD and the Flame arena, with no
+/// prototype-only controls in sight (roadmap stage 3). A long press on the
+/// progress bar opens the tuning sheet.
 class PlayScreen extends StatefulWidget {
   const PlayScreen({super.key});
 
@@ -22,7 +21,9 @@ class PlayScreen extends StatefulWidget {
 }
 
 class _PlayScreenState extends State<PlayScreen> {
-  LevelPreset _preset = LevelPreset.medium;
+  static const _passengersPerColor = 40;
+  static const _laneCount = 4;
+
   int _seed = 1;
   PrototypeTuning _tuning = const PrototypeTuning();
   late final ArenaGame _game = ArenaGame(
@@ -31,8 +32,8 @@ class _PlayScreenState extends State<PlayScreen> {
   );
 
   LevelSpec _spec() => const PrototypeLevels().build(
-    passengersPerColor: _preset.perColor,
-    laneCount: _preset.lanes,
+    passengersPerColor: _passengersPerColor,
+    laneCount: _laneCount,
     seed: _seed,
   );
 
@@ -41,11 +42,6 @@ class _PlayScreenState extends State<PlayScreen> {
   void _newLevel() {
     _seed++;
     _restart();
-  }
-
-  void _pickPreset(LevelPreset preset) {
-    setState(() => _preset = preset);
-    _newLevel();
   }
 
   Future<void> _openTuning() async {
@@ -89,11 +85,6 @@ class _PlayScreenState extends State<PlayScreen> {
                   ),
                 ],
               ),
-            ),
-            PresetBarWidget(
-              selected: _preset,
-              onSelected: _pickPreset,
-              onNewLevel: _newLevel,
             ),
           ],
         ),

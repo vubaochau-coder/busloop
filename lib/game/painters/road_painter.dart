@@ -14,8 +14,8 @@ final class RoadPainter {
   static const _zone = Color(0xFF7C8494);
   static const _grid = Color(0xFF8B93A1);
   static const _lineColor = Color(0xB3FFFFFF);
-  static const _stop = Color(0xFFF2C14E);
-  static const _stopFloor = Color(0xFF3A3A34);
+  static const _stop = Color(0x80F2C14E);
+  static const _stopFloor = Color(0xFF34373C);
 
   void paint(Canvas canvas) {
     final layout = geometry.layout;
@@ -62,15 +62,15 @@ final class RoadPainter {
     }
   }
 
-  /// The bus stop: a yellow box on the bottom road, under the curb row,
-  /// with hatched ends, like a bus bay painted on a real street.
+  /// The bus stop: a faint yellow box on the bottom road, under the curb
+  /// row, with hatched ends, like a bus bay painted on a real street.
   static void _paintStop(Canvas canvas, double w, double h) {
     final box = Rect.fromLTWH(2, h + 2.15, w, 1.7);
     canvas.drawRect(box, Paint()..color = _stopFloor);
     final line = Paint()
       ..color = _stop
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.12;
+      ..strokeWidth = 0.08;
     canvas.drawRect(box, line);
     for (final left in [box.left, box.right - 0.8]) {
       canvas.save();

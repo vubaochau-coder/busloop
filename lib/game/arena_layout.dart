@@ -25,6 +25,10 @@ final class ArenaLayout {
   /// Top of the depot: just under the start of the entry road.
   double get depotTop => geometry.entryBottom + 0.5;
 
+  /// Center of the loop badge: between the loop and the depot.
+  Offset get badgeCenter =>
+      Offset(geometry.width / 2, (geometry.loopBottom + depotTop) / 2);
+
   /// Size that must fit on screen, in tiles.
   Size get minSize =>
       Size(geometry.width, depotTop + minVisibleBuses * busPitch);
