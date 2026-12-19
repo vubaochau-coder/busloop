@@ -641,7 +641,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   bỏ `+N`. Lần 2: badge `x/5` vẽ trong Arena ngay trên bến; đường nhập
   ngắn lại 4 tile (đủ một xe chờ nhập + khúc cua); ô đón khách mờ hơn; bỏ
   mọi điều khiển của bản thử khỏi màn hình (màn cố định 240 khách / 4 làn,
-  "chơi lại" và "màn tiếp" trên thẻ kết quả; bảng chỉnh thông số mở bằng
+  "chơi lại" và "màn mới" trên thẻ kết quả; bảng chỉnh thông số mở bằng
   nhấn giữ thanh tiến độ). Bản web để chủ dự án chơi thử dựng riêng ngoài repo
   (không commit thư mục `web/`). Còn lại: chủ dự án chơi thử, chốt thông số
   vào `SimConfig`.
