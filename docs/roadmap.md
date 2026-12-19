@@ -7,7 +7,8 @@
 >
 > Áp dụng cho mọi người và mọi công cụ AI làm việc trên repo này.
 
-Trạng thái: **giai đoạn 3 (prototype Flame)**, đang làm. Việc nào xong /
+Trạng thái: **giai đoạn 4 (bộ sinh màn + solver)**, đang làm; giai đoạn 3
+còn chờ chơi thử trên máy thật. Việc nào xong /
 còn lại xem ngay ở [Backlog](#backlog) (mục 11), không cần đọc mã nguồn.
 
 Ký hiệu trạng thái dùng trong file: ✅ đã xong và đã merge vào `main` ·
@@ -499,6 +500,14 @@ dọc 2 + 14 hàng nhìn thấy + 2.
 - Cụm là **khối chữ nhật rộng 2–4 cột**, ưu tiên nằm ngang: 4 = 4×1 hoặc 2×2,
   8 = 4×2, 12 = 4×3, 16 = 4×4. Không có cụm 1 cột (cụm dọc mảnh bị đón rải rác,
   mất cảm giác "hốt một khối").
+- Cách xếp (bộ sinh phiên bản 1): bàn chia thành **ô đôi 2 cột**; mỗi cụm đặt
+  lên ô đôi thấp nhất, rộng 4 cột nếu ô bên cạnh cao bằng (ưu tiên, 3/4 số
+  lần), không thì rộng 2 cột (2×2, 2×4, 2×6, 2×8; khi chỉ còn 2 cột thì ưu
+  tiên cụm 4 / 8 để không có cột cao mảnh). Vì vậy hai cột của một ô đôi luôn
+  giống nhau lúc bắt đầu. Trong vài cụm kế tiếp, chọn cụm khác màu với chỗ nó
+  đặt lên.
+- Số khách mỗi màu chia thành cụm ngẫu nhiên, tỉ lệ 4 : 8 : 12 : 16 =
+  1 : 3 : 3 : 2.
 - Các cụm cùng màu rải ở **nhiều cột và nhiều độ sâu**, xen kẽ màu khác, để xe
   phải chạy nhiều vòng mới đầy, thay vì đầy ngay trong một vòng.
 - Khi chơi, các cột bị đón không đều nên khối lệch dần; đó là điều tự nhiên.
@@ -509,6 +518,8 @@ dọc 2 + 14 hàng nhìn thấy + 2.
   nhiều lựa chọn = dễ; ít làn = thứ tự bị ép = khó.
 - Núm phụ: xe cùng màu nằm liền nhau (dễ) hay xen kẽ, xe cần dùng bị chôn sâu
   (khó).
+- Phiên bản 1: mỗi màu ít nhất 1 xe, tối đa 6; xe xáo ngẫu nhiên rồi chia
+  lần lượt vào các làn. Chưa dùng núm phụ.
 
 ### 8.4. Kiểm tra có ít nhất một cách thắng
 
@@ -518,6 +529,19 @@ dọc 2 + 14 hàng nhìn thấy + 2.
 - **Giới hạn bằng số bước**, không bằng thời gian (mục 3.4).
 - Booster và hồi sinh **không** tính vào cách thắng: màn phải thắng được khi
   không dùng gì.
+- Cách làm (`lib/engine/solver/`): tìm kiếm theo chiều sâu. Mỗi lúc được gửi
+  xe, solver chọn **chạm một làn** hoặc **chờ** tới khi vòng trống chỗ / màu
+  ở lề đổi (chờ tối đa 2 vòng xe chạy). Thử trước làn có nhiều khách cùng màu
+  gần lề (3 hàng đầu, càng gần càng nặng), trừ điểm nếu màu đó đã có xe ngoài
+  vòng; chờ được thử trước khi không làn nào có ích. Mỗi seed tối đa **400
+  nút** tìm kiếm, mỗi lần chơi tối đa 20 phút trong game; thử seed 0, 1, 2…
+  tối đa 60 seed. Màn nào chưa có seed thì tool thử lượt hai: 3000 nút, 200
+  seed (ví dụ màn 306). Solver không cần tìm cách chơi hay nhất, chỉ cần chứng minh
+  có một cách thắng (chuỗi chạm tìm được chơi lại trong engine đúng là thắng).
+- Thực tế (phiên bản 1, `SimConfig` hiện tại): 1000 màn mất khoảng 20 phút
+  trên máy 4 nhân; màn càng nhiều xe càng lâu. Màn solver tìm được dễ hơn màn
+  ngẫu nhiên trung bình một chút; số liệu chơi thật sẽ cho biết có cần thêm
+  núm độ khó không.
 
 ### 8.5. Seed, đóng băng màn và phiên bản bộ sinh
 
@@ -537,6 +561,15 @@ dọc 2 + 14 hàng nhìn thấy + 2.
 - Màn vẽ tay (màn 1, màn giới thiệu layout / cơ chế mới) là JSON trong
   `assets/levels/`, **ghi đè** màn sinh tự động ở đúng số màn đó.
 - Mọi sự kiện phân tích gửi kèm `levelNumber` và phiên bản bộ sinh.
+- Định dạng: `seeds.json` = `{"generatorVersion": 1, "seeds": [null, 0, 3,
+  …]}` (phần tử N−1 là seed của màn N, `null` là màn vẽ tay). Màn vẽ tay
+  `level_<N>.json`: cột và làn là chuỗi chữ cái theo màu `r b y g p o`, cột
+  tính từ lề ra, làn tính từ đầu bến. Mã băm: FNV-1a 32 bit trên toàn bộ nội
+  dung màn, lưu ở `test/golden/level_hashes.txt` (màn 1–1000).
+- **Trước khi phát hành lần đầu** được sửa bộ sinh và chạy lại
+  `tools/build_seeds.dart` thoải mái (chưa ai chơi). Mã băm chỉ phủ nội dung
+  màn, không phủ việc thắng được: **đổi `SimConfig` (tốc độ, nhịp đón…) thì
+  phải chạy lại tool** để kiểm lại mọi seed.
 
 ## 9. Độ khó & tiến trình
 
@@ -554,8 +587,8 @@ prototype và số liệu phân tích):
 |---|:-:|:-:|:-:|:-:|:-:|
 | 1 | 10 | 120 | 6 | 3 | 12, thấy hết |
 | 2–10 | 10 | 180–240 | 9–12 | 4 | 18–24 |
-| 11–30 | 10 | 240–360 | 12–18 | 4 → 3 | 24–36 |
-| 31+ | 10 | 300–480 | 15–24 | 3 | 30–48 |
+| 11–30 | 10 | 240–360 | 12–18 | 4 (tới màn 20) → 3 | 24–36 |
+| 31+ | 10 | 360–480 | 18–24 (+1 xe mỗi 12 màn) | 3 | 36–48 |
 
 - Mỗi lúc hiện 10–14 hàng gần lề.
 - Từ khoảng màn 20, cứ vài màn đổi layout hoặc mở một cơ chế mới để người chơi
@@ -586,7 +619,7 @@ khi giai đoạn trước đã merge và test pass.
 | 1 | ✅ Khởi tạo dự án | `flutter create` (`com.chauvb.busloop`, Android, dọc), `.fvmrc`, `pubspec`, lint, CI, workflow `Branch name`, `check_conventions` (thêm luật tất định), `release_notes/`, script Play chép từ Akari | CI xanh trên project rỗng |
 | 2 | ✅ Lõi engine | Fixed-point, RNG, model, layout chữ nhật, simulation: xe chạy, giãn cách, nhập làn, đón khách, trọng lực, thoát, kẹt, thắng; lệnh chạm xe | Test luật chơi pass; một màn chạy trọn bằng test |
 | 3 | 🟡 Prototype Flame | Vẽ hình khối tạm, chạm xe, HUD tối thiểu, 1x / 2x | Chơi được trên máy thật, **tinh chỉnh tốc độ, nhịp đón, trọng lực** |
-| 4 | ⬜ Bộ sinh + solver | Rải cụm, chia làn, solver bằng simulation, bảng tham số, `tools/build_seeds.dart`, `seeds.json`, golden test, màn 1 vẽ tay | Sinh ổn định theo seed, golden test xanh |
+| 4 | 🟡 Bộ sinh + solver | Rải cụm, chia làn, solver bằng simulation, bảng tham số, `tools/build_seeds.dart`, `seeds.json`, golden test, màn 1 vẽ tay | Sinh ổn định theo seed, golden test xanh |
 | 5 | ⬜ Gameplay đầy đủ | Booster, bảng kẹt / hồi sinh, màn thắng, lưu tiến độ, kho booster | Chơi liên tục nhiều màn |
 | 6 | ⬜ Pixel art & âm thanh | Sprite 6 màu, hiệu ứng (khung hình), âm thanh, rung | Đủ "juice" như mục 5 của [spec gốc](bus_loop_spec.md) |
 | 7 | ⬜ Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, Firebase App Distribution | Bản thử nội bộ có quảng cáo test |
@@ -622,9 +655,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   chuỗi chạm → cùng kết quả từng tick). Chưa có: booster (giai đoạn 5), layout
   JSON và hình học để vẽ (giai đoạn 3).
 
-**Đang làm (🟡)**
 
-- 🟡 Giai đoạn 3 (`feat/flame-prototype`): thêm `flame`; `lib/game/`
+- ✅ Giai đoạn 3, phần code (busloop#3 `feat/flame-prototype`, busloop#4
+  `feat/prototype-ui-feedback`): thêm `flame`; `lib/game/`
   (`ArenaGame` chạy engine 60 tick / giây, 2x = 2 tick; zoom theo bội số
   nguyên 16 px; `ArenaComponent` vẽ và nhận chạm làn; `RectRoadGeometry`
   đổi `s` sang toạ độ tile; painter cho đường, vùng khách (mờ dần hàng trên),
@@ -643,12 +676,32 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mọi điều khiển của bản thử khỏi màn hình (màn cố định 240 khách / 4 làn,
   "chơi lại" và "màn mới" trên thẻ kết quả; bảng chỉnh thông số mở bằng
   nhấn giữ thanh tiến độ). Bản web để chủ dự án chơi thử dựng riêng ngoài repo
-  (không commit thư mục `web/`). Còn lại: chủ dự án chơi thử, chốt thông số
-  vào `SimConfig`.
+  (không commit thư mục `web/`). `PrototypeLevels` đã bị giai đoạn 4 thay.
+
+**Đang làm (🟡)**
+
+- 🟡 Giai đoạn 4 (`feat/level-generator`): `lib/engine/generator/`
+  (`DifficultyTable`, `ClusterSplitter`, `ClusterPacker`, `LevelGenerator`
+  phiên bản 1, `SeedFinder`), `lib/engine/solver/` (`Solver` tìm kiếm có
+  giới hạn số nút, `SolverMoves`, `EveryOrderCheck` cho màn 1, `TapMove`),
+  `lib/engine/level/` (`LevelSpecCodec`, `LevelHash`, `SeedList`,
+  `LevelSource`), `World.copy()`. `tools/build_seeds.dart` (chạy song song
+  nhiều isolate) sinh `assets/levels/seeds.json` và
+  `test/golden/level_hashes.txt` cho màn 1–1000; màn 1 vẽ tay
+  `assets/levels/level_1.json` (thắng ở cả 90 thứ tự chạm). Golden test trong
+  CI. App chơi lần lượt màn 1, 2, 3… (chưa lưu tiến độ), HUD hiện "Màn N",
+  thắng thì "Màn tiếp", kẹt thì "Chơi lại". Màn quá danh sách seed: sinh +
+  solver trong isolate (`compute`). Đường nhập 4 tile làm xe lên vòng nhanh
+  hơn: seed đã kiểm với `SimConfig` hiện tại.
 
 **Chưa làm (⬜)**
 
-- ⬜ Giai đoạn 4–9 theo bảng trên.
+- ⬜ **Chơi thử trên máy thật, chốt `SimConfig`** (còn lại của giai đoạn 3,
+  chủ dự án hoãn): tốc độ xe, nhịp đón, trọng lực. Cách chơi thử: mở link
+  artifact bản web trên điện thoại, `flutter run --release` qua cáp USB, hoặc
+  thêm workflow build APK ký debug để tải từ GitHub Actions. Đổi `SimConfig`
+  xong thì chạy lại `tools/build_seeds.dart` (mục 8.5).
+- ⬜ Giai đoạn 5–9 theo bảng trên.
 
 ## 12. Nhật ký quyết định
 
@@ -676,6 +729,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-19 | **Prototype vẽ cả bến xe trong Flame** (xe từ bến chạy thẳng lên đường nhập), không phải widget Flutter như mục 5; chốt lại vị trí và cách vẽ bến ở giai đoạn 5. **Font đóng gói trong app** (Nunito như Akari, chờ font pixel ở giai đoạn 6): game chơi không cần mạng nên không tải font từ Google |
 | 2026-12-19 | Góp ý giao diện prototype: **bến không cho biết số xe còn lại** (xe xếp tới đáy màn hình, không `+N` / `Còn N`); **ô đón khách** sơn trên đường thay vạch lề nét đứt; xe vẽ ngắn hơn chiều dài 3 tile của engine (khoảng cách giữa xe trong engine giữ nguyên) |
 | 2026-12-19 | **Badge `x/5` đặt ngay trên bến** thay vì trên HUD (chỗ người chơi nhìn trước khi chạm). **Đường nhập 4 tile** (thay 6): chỉ cần đủ minh hoạ xe từ bến đi lên, một xe chờ nhập |
+| 2026-12-19 | Chủ dự án **hoãn chơi thử trên máy thật** (giai đoạn 3) để làm giai đoạn 4; ghi vào Backlog |
+| 2026-12-19 | Bộ sinh phiên bản 1: **cụm xếp theo ô đôi 2 cột** (cụm rộng 2 hoặc 4 cột, không có 3 cột) nên hai cột cạnh nhau giống nhau lúc bắt đầu; chấp nhận cho MVP, xem lại khi có số liệu. Màn 31+ bắt đầu từ 18 xe (không giảm về 15 như bảng cũ) để độ khó không tụt |
+| 2026-12-19 | Solver: tìm kiếm theo chiều sâu, chọn "chạm làn" hoặc "chờ", tối đa 400 nút mỗi seed; seed đầu tiên thắng được là seed của màn. Màn 1 kiểm mọi thứ tự chạm (chạm ngay khi vòng có chỗ). Tool chạy song song bằng isolate |
+| 2026-12-19 | Chưa phát hành nên được chạy lại `build_seeds` và cập nhật golden; đổi `SimConfig` thì bắt buộc chạy lại |
 | 2026-12-19 | Booster: Hốt Hàng Đáy, +1 Xe Vòng, Xáo Làn; mỗi booster là một lệnh của engine. Cơ chế mở rộng: khách "?", khách đóng băng, xe sức chứa khác |
 
 ## 13. Còn cần chốt

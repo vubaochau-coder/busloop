@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Card shown over the arena when the level is won or jammed.
+/// Card shown over the arena when the level is won (next level) or jammed
+/// (play again; boosters and revive come in stage 5).
 class ResultWidget extends StatelessWidget {
   const ResultWidget({
     super.key,
@@ -39,15 +40,16 @@ class ResultWidget extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    OutlinedButton(
-                      onPressed: onRestart,
-                      child: const Text('Chơi lại'),
-                    ),
-                    const SizedBox(width: 12),
-                    FilledButton(
-                      onPressed: onNext,
-                      child: const Text('Màn mới'),
-                    ),
+                    if (won)
+                      FilledButton(
+                        onPressed: onNext,
+                        child: const Text('Màn tiếp'),
+                      )
+                    else
+                      FilledButton(
+                        onPressed: onRestart,
+                        child: const Text('Chơi lại'),
+                      ),
                   ],
                 ),
               ],

@@ -23,4 +23,11 @@ final class Bus {
   int boardCooldown = 0;
 
   bool get isFull => passengerCount >= capacity;
+
+  /// An independent copy, for the solver to try moves.
+  Bus copy() => Bus(id: id, color: color, capacity: capacity)
+    ..state = state
+    ..passengerCount = passengerCount
+    ..s = s
+    ..boardCooldown = boardCooldown;
 }

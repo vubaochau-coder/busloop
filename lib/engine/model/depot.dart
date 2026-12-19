@@ -10,6 +10,11 @@ final class Depot {
 
   final List<List<Bus>> lanes;
 
+  /// An independent copy, for the solver to try moves.
+  Depot copy() => Depot([
+    for (final lane in lanes) [for (final bus in lane) bus.copy()],
+  ]);
+
   /// The front bus of [lane], or `null` when the lane is empty.
   Bus? front(int lane) => lanes[lane].isEmpty ? null : lanes[lane].first;
 

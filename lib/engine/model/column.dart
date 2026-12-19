@@ -21,6 +21,11 @@ final class Column {
   /// Current falling speed, in units per tick.
   int fallSpeed = 0;
 
+  /// An independent copy, for the solver to try moves.
+  Column copy() => Column(curbS: curbS, passengers: passengers)
+    ..fallOffset = fallOffset
+    ..fallSpeed = fallSpeed;
+
   bool get isEmpty => passengers.isEmpty;
 
   bool get isFalling => fallOffset > 0;
