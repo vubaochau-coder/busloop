@@ -680,7 +680,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 **Đang làm (🟡)**
 
-- 🟡 Giai đoạn 4 (`feat/level-generator`): `lib/engine/generator/`
+- 🟡 Giai đoạn 4 (busloop#5, `feat/level-generator`): `lib/engine/generator/`
   (`DifficultyTable`, `ClusterSplitter`, `ClusterPacker`, `LevelGenerator`
   phiên bản 1, `SeedFinder`), `lib/engine/solver/` (`Solver` tìm kiếm có
   giới hạn số nút, `SolverMoves`, `EveryOrderCheck` cho màn 1, `TapMove`),
