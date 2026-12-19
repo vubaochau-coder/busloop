@@ -1,0 +1,49 @@
+import 'dart:ui';
+
+import 'package:flame/components.dart';
+import 'package:flame/events.dart';
+
+import '../engine/simulation/world.dart' as sim;
+import 'arena_layout.dart';
+import 'painters/bus_painter.dart';
+import 'painters/depot_painter.dart';
+import 'painters/road_painter.dart';
+import 'painters/zone_painter.dart';
+import 'rect_road_geometry.dart';
+
+/// Draws one level in tile coordinates (the game scales it) and turns taps
+/// on the depot into lane taps.
+class ArenaComponent extends PositionComponent with TapCallbacks {
+  ArenaComponent({required this.world, required this.onLaneTap})
+    : geometry = RectRoadGeometry(world.layout) {
+    arena = ArenaLayout(geometry, world.depot.lanes.length);
+    road = RoadPainter(geometry);
+    buses = BusPainter(geometry);
+    depot = DepotPainter(arena, buses);
+    final tiles = arena.size;
+    size = Vector2(tiles.width, tiles.height);
+  }
+
+  final sim.World world;
+  final void Function(int lane) onLaneTap;
+  final RectRoadGeometry geometry;
+  late final ArenaLayout arena;
+  late final RoadPainter road;
+  late final BusPainter buses;
+  late final DepotPainter depot;
+
+  @override
+  void render(Canvas canvas) {
+    road.paint(canvas);
+    const ZonePainter().paint(canvas, world);
+    depot.paint(canvas, world);
+    buses.paintActive(canvas, world);
+  }
+
+  @override
+  void onTapDown(TapDownEvent event) {
+    final point = event.localPosition;
+    final lane = arena.laneAt(Offset(point.x, point.y));
+    if (lane != null) onLaneTap(lane);
+  }
+}

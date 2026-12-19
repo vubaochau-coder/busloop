@@ -2,8 +2,11 @@ import 'package:busloop/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('the app starts on the home screen', (tester) async {
+  testWidgets('the app opens the prototype play screen', (tester) async {
     await tester.pumpWidget(const BusLoopApp());
-    expect(find.text('Pixel Bus Loop'), findsOneWidget);
+    await tester.pump();
+    expect(find.text('0 / 240'), findsOneWidget);
+    expect(find.text('0/5'), findsOneWidget);
+    expect(find.text('1x'), findsOneWidget);
   });
 }
