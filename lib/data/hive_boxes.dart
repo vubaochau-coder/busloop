@@ -1,0 +1,15 @@
+/// Names of the Hive boxes (docs/roadmap.md 3.3).
+///
+/// Never rename a box once released: players would lose that data. Change
+/// the stored shape by migrating inside the box; bump the `_vN` suffix only
+/// when unavoidable, with code that moves the old data over.
+abstract final class HiveBoxes {
+  /// Speed 1x / 2x (sound, vibration and language come later).
+  static const settings = 'busloop_settings_v1';
+
+  /// Current level, levels won, jams and revives.
+  static const progress = 'busloop_progress_v1';
+
+  /// Coins and boosters.
+  static const inventory = 'busloop_inventory_v1';
+}

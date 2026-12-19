@@ -1,0 +1,54 @@
+import 'dart:io';
+
+import 'package:busloop/data/hive_boxes.dart';
+import 'package:busloop/data/hive_game_store.dart';
+import 'package:busloop/data/inventory.dart';
+import 'package:busloop/data/progress.dart';
+import 'package:busloop/engine/commands/booster_kind.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+
+void main() {
+  late Directory dir;
+
+  setUp(() async {
+    dir = await Directory.systemTemp.createTemp('busloop_hive');
+    Hive.init(dir.path);
+  });
+
+  tearDown(() async {
+    await Hive.deleteFromDisk();
+    await dir.delete(recursive: true);
+  });
+
+  test('a new player gets defaults', () async {
+    final store = await HiveGameStore.open();
+    expect(await store.progress(), const Progress());
+    expect(await store.inventory(), const Inventory());
+    expect(await store.speed(), 1);
+  });
+
+  test('saved values come back after reopening the boxes', () async {
+    final store = await HiveGameStore.open();
+    await store.saveProgress(const Progress(levelNumber: 12, levelsWon: 11));
+    const inventory = Inventory(
+      coins: 70,
+      boosters: {BoosterKind.shuffleLanes: 3},
+      gifted: {BoosterKind.clearCurb, BoosterKind.shuffleLanes},
+    );
+    await store.saveInventory(inventory);
+    await store.saveSpeed(2);
+    await Hive.close();
+    final again = await HiveGameStore.open();
+    expect((await again.progress()).levelNumber, 12);
+    expect(await again.inventory(), inventory);
+    expect(await again.speed(), 2);
+  });
+
+  test('an unreadable value counts as a new player', () async {
+    final box = await Hive.openBox<String>(HiveBoxes.progress);
+    await box.put(HiveGameStore.key, 'not json');
+    final store = await HiveGameStore.open();
+    expect(await store.progress(), const Progress());
+  });
+}

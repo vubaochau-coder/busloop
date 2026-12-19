@@ -1,56 +1,56 @@
 import 'package:flutter/material.dart';
 
 import '../../../game/arena_game.dart';
+import 'coin_label_widget.dart';
 
-/// Top bar: level number, progress, 1x / 2x and restart (roadmap 5). The loop badge is
-/// drawn in the arena, above the depot. A long press on the progress bar
-/// opens the prototype's tuning sheet.
+/// Top bar: level number, progress, coins, 1x / 2x and restart (roadmap 5).
+/// The loop badge is drawn in the arena, above the depot. A long press on
+/// the progress bar opens the prototype's tuning sheet.
 class HudWidget extends StatelessWidget {
   const HudWidget({
     super.key,
     required this.game,
     required this.levelNumber,
+    required this.coins,
+    required this.speed,
     required this.onRestart,
     required this.onTuning,
-    required this.onSpeedChanged,
+    required this.onSpeedToggle,
   });
 
   final ArenaGame game;
   final int levelNumber;
+  final int coins;
+  final int speed;
   final VoidCallback onRestart;
   final VoidCallback onTuning;
-  final VoidCallback onSpeedChanged;
+  final VoidCallback onSpeedToggle;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 4, 4),
-      child: ValueListenableBuilder(
-        valueListenable: game.revision,
-        builder: (context, _, _) => Row(
-          children: [
-            Text(
-              'Màn $levelNumber',
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: GestureDetector(
-                onLongPress: onTuning,
-                child: _progress(context),
+      child: Row(
+        children: [
+          Text(
+            'Màn $levelNumber',
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: GestureDetector(
+              onLongPress: onTuning,
+              child: ValueListenableBuilder(
+                valueListenable: game.revision,
+                builder: (context, _, _) => _progress(context),
               ),
             ),
-            const SizedBox(width: 12),
-            TextButton(
-              onPressed: () {
-                game.speed = game.speed == 1 ? 2 : 1;
-                onSpeedChanged();
-              },
-              child: Text('${game.speed}x'),
-            ),
-            IconButton(onPressed: onRestart, icon: const Icon(Icons.refresh)),
-          ],
-        ),
+          ),
+          const SizedBox(width: 12),
+          CoinLabelWidget(coins: coins),
+          TextButton(onPressed: onSpeedToggle, child: Text('${speed}x')),
+          IconButton(onPressed: onRestart, icon: const Icon(Icons.refresh)),
+        ],
       ),
     );
   }
