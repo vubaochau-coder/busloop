@@ -47,9 +47,8 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        // AdMob app ID (ad unit IDs: lib/ads/app_admob_ids.dart). Google's
-        // sample app ID until the Pixel Bus Loop AdMob app exists.
-        manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+        // AdMob app ID (ad unit IDs: lib/ads/app_admob_ids.dart).
+        manifestPlaceholders["admobAppId"] = "ca-app-pub-8391885617554349~3068320226"
     }
 
     signingConfigs {

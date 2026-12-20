@@ -701,7 +701,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 4 | ✅ Bộ sinh + solver (lối chơi cũ) | Rải cụm, solver bằng simulation, `seeds.json`, golden test | Thay bởi giai đoạn 9 (giữ cách làm seed + golden) |
 | 5 | ✅ Gameplay đầy đủ | Booster, kẹt / hồi sinh, thắng, lưu tiến độ, kho booster, xu | Giữ phần lưu trữ, kinh tế, `PlayCubit`; đổi lệnh booster ở giai đoạn 8 |
 | 6 | ✅ Pixel art & âm thanh | Sprite 6 màu, hiệu ứng, âm thanh, rung | Giữ âm thanh, bảng màu, ký hiệu, sprite khách; xe vẽ lại ở giai đoạn 10 |
-| 7 | 🟡 Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, App Distribution | Code xong, bản thử đã lên App Distribution; còn AdMob thật |
+| 7 | 🟡 Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, App Distribution | Code xong, bản thử đã lên App Distribution, đã có ID AdMob thật; còn sản phẩm IAP trên Play |
 | 8 | ✅ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
 | 9 | ✅ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
 | 10 | 🟡 **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
@@ -869,10 +869,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      [`setup_firebase.md`](setup_firebase.md).
   2. ✅ Biến và secret trên GitHub (Firebase, upload key). Lần `Distribute`
      đầu tiên xanh sau busloop#10 và busloop#11 (Kotlin 2.3).
-  3. ⬜ Tạo app AdMob, 2 đơn vị (`revive_double`: có thưởng, `level_complete`:
-     xen kẽ); gửi ID để thay ID mẫu trong `app_admob_ids.dart` và
-     `build.gradle.kts` **trước bản store đầu tiên**.
-  4. ⬜ Trên Play Console (cần app đã tạo và một bản đã tải lên): sản phẩm
+  3. ✅ App AdMob `ca-app-pub-8391885617554349~3068320226`, 2 đơn vị
+     (`revive_double`: có thưởng, `level_complete`: xen kẽ), đã thay ID mẫu
+     trong `app_admob_ids.dart` và `build.gradle.kts` (`chore/admob-ids`).
+     Bản release dùng ID thật, bản debug vẫn dùng ID mẫu.
+  4. ⬜ Trên AdMob: thông báo đồng ý GDPR, liên kết Firebase, kiểm tra máy
+     thử; khi app lên Play thì liên kết app với Play và thêm `app-ads.txt`.
+  5. ⬜ Trên Play Console (cần app đã tạo và một bản đã tải lên): sản phẩm
      `remove_ads` (một lần) và `booster_pack` (tiêu thụ được).
 - ⬜ Giai đoạn 11–12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
@@ -927,6 +930,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | Bỏ nút **1x / 2x** (theo lượt thì không cần). Bảng độ khó và số đo ban đầu lấy từ bản thử (mục 9) |
 | 2026-12-20 | Màn chơi mới (giai đoạn 10): **cảnh phát lại sự kiện** của engine theo thời gian (`LotScene`), engine không biết gì về hoạt cảnh; người chơi chạm tiếp được khi xe còn đang chạy. Thẻ thắng / kẹt chỉ hiện khi cảnh đã xong. Zoom làm tròn xuống bội số 16 px vật lý, trừ khi mất từ 1/3 kích thước trở lên (màn hình mật độ thấp) thì giữ kích thước thật; cảnh căn giữa theo chiều dọc. Chỗ đỗ vẽ dàn đều dưới vùng khách nên luôn nằm dưới cột neo. Cẩu Xe: bấm booster, chạm xe trong bãi, rồi mới trừ booster / xu. Booster cũ trong kho của bản thử bị bỏ (chưa phát hành). Phiên bản 0.2.0 |
 | 2026-12-20 | Bộ sinh bãi xe phiên bản 1 (giai đoạn 9): **màn 1 cũng sinh tự động** (seed đạt khi mọi thứ tự chạm đều thắng), không vẽ tay. Màn của lối chơi cũ giữ ở `assets/levels/legacy/` tới giai đoạn 10 để bản app hiện tại vẫn chạy. Số xe tăng đều trong từng nhóm của bảng mục 9; từ màn 21 số xe và tỷ lệ xe dài quay vòng. Mã băm tính trên kích thước bãi, số chỗ đỗ, seed, từng xe (id, vị trí, độ dài, hướng, màu) và từng cột khách |
+| 2026-12-20 | **ID AdMob thật** cho bản release (app `~3068320226`, đơn vị `revive_double`, `level_complete`); bản debug vẫn dùng ID mẫu. Máy thử phải đăng ký trong AdMob vì bản `Distribute` là bản release |
 
 ## 13. Còn cần chốt
 
