@@ -855,6 +855,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | **Project Firebase riêng** cho Bus Loop (chủ dự án chọn): ba game trước dùng chung `chess-app-chauvb` nhưng chỉ cho Crashlytics và App Distribution; Bus Loop dùng thêm Analytics và Remote Config, vốn gắn với cả project |
 | 2026-12-20 | Quảng cáo xen kẽ **từ màn 4, 2 màn thắng một lần, cách nhau ≥ 60 giây** (đề xuất ban đầu, chỉnh qua Remote Config). Gói `booster_pack` = 3 mỗi loại + 300 xu. Mở cửa hàng bằng nút xu trên HUD tới khi có màn hình chính (giai đoạn 8) |
 | 2026-12-20 | Bản thử dùng **ID AdMob mẫu của Google** tới khi có app AdMob; plugin Firebase chỉ bật khi có `google-services.json`, workflow `Distribute` bỏ qua khi chưa có biến `FIREBASE_APP_ID`, để mọi PR vẫn xanh trong lúc chờ cấu hình |
+| 2026-12-20 | **Kotlin Gradle plugin 2.3.21** (Akari, Tents, Nonogram vẫn 2.2.20): `firebase_analytics` kéo `play-services-measurement` 24.0.0 build bằng Kotlin 2.4, Kotlin 2.2 không đọc được metadata nên lần `Distribute` đầu tiên lỗi `compileReleaseKotlin` |
 | 2026-12-19 | Âm thanh **tự tổng hợp bằng numpy** như Akari (không dùng mẫu của bên thứ ba); tiếng đón khách lên dần 8 nốt ngũ cung khi khách lên liên tiếp. Nút âm thanh trên HUD; nút rung và font pixel cho HUD để giai đoạn 8 |
 
 ## 13. Còn cần chốt
