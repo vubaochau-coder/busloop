@@ -1,0 +1,41 @@
+import '../generator/difficulty_table.dart';
+import '../generator/generated_level.dart';
+import '../generator/level_generator.dart';
+import 'every_order_check.dart';
+import 'random_play.dart';
+
+/// Finds the first seed whose level is rated right for its number (roadmap
+/// 8.4, 9): random play wins within the range of the difficulty table, and
+/// level 1 wins in every tap order.
+final class SeedFinder {
+  const SeedFinder({
+    this.generator = const LevelGenerator(),
+    this.randomPlay = const RandomPlay(),
+    this.maxSeeds = 400,
+  });
+
+  final LevelGenerator generator;
+  final RandomPlay randomPlay;
+  final int maxSeeds;
+
+  /// The seed for [levelNumber], or null when none of the first [maxSeeds]
+  /// fits.
+  int? find(int levelNumber) {
+    for (var seed = 0; seed < maxSeeds; seed++) {
+      final generated = generator.generate(levelNumber, seed);
+      if (generated != null && fits(levelNumber, generated)) return seed;
+    }
+    return null;
+  }
+
+  /// Whether [generated] is rated right for [levelNumber].
+  bool fits(int levelNumber, GeneratedLevel generated) {
+    final params = DifficultyTable.paramsFor(levelNumber);
+    final wins = randomPlay.wins(generated.level, generated.level.seed);
+    final percent = wins * 100;
+    if (percent < params.minWinPercent * randomPlay.plays) return false;
+    if (percent > params.maxWinPercent * randomPlay.plays) return false;
+    if (levelNumber > 1) return true;
+    return const EveryOrderCheck().run(generated.level).losses == 0;
+  }
+}

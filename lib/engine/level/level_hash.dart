@@ -1,0 +1,45 @@
+import '../math/rng.dart';
+import 'level_spec.dart';
+
+/// A 32-bit fingerprint of a level (FNV-1a), for the golden test that keeps
+/// released levels from changing (roadmap 8.5).
+final class LevelHash {
+  const LevelHash();
+
+  static const int _offset = 0x811C9DC5;
+  static const int _prime = 0x01000193;
+
+  int of(LevelSpec level) {
+    var hash = _offset;
+    void add(int value) {
+      for (var shift = 0; shift < 32; shift += 8) {
+        hash = Rng.mul32(hash ^ ((value >>> shift) & 0xFF), _prime);
+      }
+    }
+
+    for (final value in [
+      level.width,
+      level.height,
+      level.bayCount,
+      level.seed,
+      level.buses.length,
+    ]) {
+      add(value);
+    }
+    for (final bus in level.buses) {
+      for (final value in [bus.id, bus.x, bus.y, bus.length]) {
+        add(value);
+      }
+      add(bus.heading.index);
+      add(bus.color.index);
+    }
+    add(level.columns.length);
+    for (final column in level.columns) {
+      add(column.length);
+      for (final color in column) {
+        add(color.index);
+      }
+    }
+    return hash;
+  }
+}
