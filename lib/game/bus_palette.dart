@@ -3,9 +3,9 @@ import 'dart:ui';
 import '../engine/model/bus_color.dart';
 
 /// The six colors of the pixel art (roadmap 6.3), lightness tuned so every
-/// pair stays apart under protan, deutan and tritan simulation; the shirt
-/// and roof symbols carry the rest. [fill] for shirts and bus
-/// bodies, [dark] for their shaded parts.
+/// pair stays apart under protan, deutan and tritan simulation: color alone
+/// tells buses and passengers apart. [fill] for shirts and bus bodies,
+/// [dark] for their shaded parts.
 extension BusPalette on BusColor {
   Color get fill => switch (this) {
     BusColor.red => const Color(0xFFE33C32),

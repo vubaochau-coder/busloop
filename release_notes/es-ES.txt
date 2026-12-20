@@ -1,4 +1,5 @@
 • La primera versión de Pixel Bus Loop.
 • Despeja el aparcamiento atascado: toca un autobús con el camino libre y irá a la parada.
 • Los pasajeros junto al bordillo suben a los autobuses de su color; los autobuses llenos se van.
+• Cada autobús muestra los pasajeros a bordo y sus asientos (p. ej. 3/4).
 • Potenciadores: Grúa, +1 plaza y Cambiar colores.
