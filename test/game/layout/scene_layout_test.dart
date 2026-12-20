@@ -14,13 +14,25 @@ SceneLayout _layout({double ratio = 3, double height = 640}) => SceneLayout.fit(
 );
 
 void main() {
-  test('tiles are whole steps of 16 screen pixels', () {
+  test('tiles are whole steps of 16 screen pixels unless that costs '
+      'more than a tenth of their size', () {
     for (final ratio in [2.0, 2.75, 3.0, 3.5]) {
-      final layout = _layout(ratio: ratio);
-      for (final size in [layout.tile, layout.zoneTile]) {
-        final steps = size * ratio / 16;
-        expect(steps, closeTo(steps.roundToDouble(), 1e-9), reason: '$ratio');
+      for (final height in [520.0, 640.0, 760.0]) {
+        final layout = _layout(ratio: ratio, height: height);
+        for (final size in [layout.tile, layout.zoneTile]) {
+          final steps = size * ratio / 16;
+          final whole = (steps - steps.roundToDouble()).abs() < 1e-9;
+          final costly = steps.floor() < steps * (1 - SceneLayout.maxSnapLoss);
+          expect(whole || costly, isTrue, reason: '$ratio $height');
+        }
       }
+    }
+  });
+
+  test('passengers are never drawn bigger than lot tiles', () {
+    for (final height in [520.0, 640.0, 900.0]) {
+      final layout = _layout(height: height);
+      expect(layout.zoneTile, lessThanOrEqualTo(layout.tile + 1e-9));
     }
   });
 
@@ -31,7 +43,7 @@ void main() {
       expect(layout.top, greaterThanOrEqualTo(0));
       expect(layout.curbY, lessThan(layout.stationTop + 0.001));
       expect(layout.lotTop, greaterThan(layout.roadTop));
-      expect(layout.lotBottom + layout.ring, lessThanOrEqualTo(height));
+      expect(layout.lotBottom + layout.ring, lessThanOrEqualTo(height + 1e-6));
       expect(layout.lotLeft - layout.ring, greaterThanOrEqualTo(0));
     }
   });

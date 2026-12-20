@@ -27,7 +27,7 @@ final class SceneLayout {
   }) {
     final usable = size.width - 2 * margin;
     var tile = usable / (lotWidth + 2 * ringTiles);
-    var zone = math.min(usable / columnCount, tile * 1.25);
+    var zone = math.min(usable / columnCount, tile);
     final tall = _height(tile, zone, lotHeight);
     if (tall > size.height) {
       final shrink = size.height / tall;
@@ -134,11 +134,15 @@ final class SceneLayout {
       tile * (stationTiles + roadTiles + ringTiles + lotHeight);
 
   /// Rounds [logical] down to whole steps of 16 physical pixels, so one
-  /// sprite pixel is a whole number of screen pixels. Low-density screens,
-  /// where a step would cost a third of the size or more, keep the exact
-  /// size.
+  /// sprite pixel is a whole number of screen pixels, unless that would
+  /// cost more than [maxSnapLoss] of the size: then the exact size is kept
+  /// (sprites stay sharp enough on dense screens; size matters more).
   static double _snap(double logical, double pixelRatio) {
     final steps = (logical * pixelRatio / 16).floor();
-    return steps >= 3 ? steps * 16 / pixelRatio : logical;
+    final snapped = steps * 16 / pixelRatio;
+    return snapped >= logical * (1 - maxSnapLoss) ? snapped : logical;
   }
+
+  /// Largest share of a tile given up to keep sprite pixels whole.
+  static const double maxSnapLoss = 0.1;
 }
