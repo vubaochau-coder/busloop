@@ -6,7 +6,7 @@ import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/premium.dart';
 import 'package:busloop/data/progress.dart';
 import 'package:busloop/data/settings.dart';
-import 'package:busloop/engine/commands/booster_kind.dart';
+import 'package:busloop/engine/legacy/commands/booster_kind.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 

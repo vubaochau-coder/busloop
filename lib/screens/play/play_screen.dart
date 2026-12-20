@@ -8,12 +8,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../ads/ad_service.dart';
 import '../../app_services.dart';
-import '../../engine/commands/booster_commands.dart';
-import '../../engine/commands/booster_kind.dart';
-import '../../engine/commands/revive_command.dart';
-import '../../engine/level/level_source.dart';
-import '../../engine/level/level_spec.dart';
-import '../../engine/simulation/game_status.dart';
+import '../../engine/legacy/commands/booster_commands.dart';
+import '../../engine/legacy/commands/booster_kind.dart';
+import '../../engine/legacy/commands/revive_command.dart';
+import '../../engine/legacy/level/level_source.dart';
+import '../../engine/legacy/level/level_spec.dart';
+import '../../engine/legacy/simulation/game_status.dart';
 import '../../game/arena_game.dart';
 import '../../premium/shop_state.dart';
 import 'level_assets.dart';

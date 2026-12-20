@@ -4,12 +4,12 @@ import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-import '../engine/level/level_spec.dart';
-import '../engine/model/bus_state.dart';
-import '../engine/simulation/game_status.dart';
-import '../engine/simulation/sim_config.dart';
-import '../engine/simulation/tap_result.dart';
-import '../engine/simulation/world.dart' as sim;
+import '../engine/legacy/level/level_spec.dart';
+import '../engine/legacy/model/bus_state.dart';
+import '../engine/legacy/simulation/game_status.dart';
+import '../engine/legacy/simulation/sim_config.dart';
+import '../engine/legacy/simulation/tap_result.dart';
+import '../engine/legacy/simulation/world.dart' as sim;
 import 'arena_component.dart';
 import 'arena_cue.dart';
 

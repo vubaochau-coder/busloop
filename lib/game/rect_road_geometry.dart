@@ -1,8 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import '../engine/layout/layout.dart';
-import '../engine/math/fixed_point.dart';
+import '../engine/legacy/layout/layout.dart';
+import '../engine/legacy/math/fixed_point.dart';
 import 'road_pose.dart';
 
 /// One piece of a road: a straight from `start` along unit `dir`, or a

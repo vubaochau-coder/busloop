@@ -1,5 +1,5 @@
-import '../../engine/math/fixed_point.dart';
-import '../../engine/simulation/sim_config.dart';
+import '../../engine/legacy/math/fixed_point.dart';
+import '../../engine/legacy/simulation/sim_config.dart';
 
 /// Values the prototype lets the tester change while playing (roadmap stage
 /// 3), in friendly units. Turned into a [SimConfig] for the engine.

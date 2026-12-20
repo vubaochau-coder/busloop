@@ -1,9 +1,9 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import '../../engine/model/bus_state.dart';
-import '../../engine/simulation/boarding_event.dart';
-import '../../engine/simulation/world.dart';
+import '../../engine/legacy/model/bus_state.dart';
+import '../../engine/legacy/simulation/boarding_event.dart';
+import '../../engine/legacy/simulation/world.dart';
 import '../painters/bus_painter.dart';
 import 'jump.dart';
 import 'puff.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 
-import '../../engine/simulation/world.dart';
+import '../../engine/legacy/simulation/world.dart';
 import '../arena_layout.dart';
 
 /// `3/5` with a small bus: buses taking a place on the loop, drawn just

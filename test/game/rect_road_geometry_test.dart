@@ -1,4 +1,4 @@
-import 'package:busloop/engine/layout/rect_layout_builder.dart';
+import 'package:busloop/engine/legacy/layout/rect_layout_builder.dart';
 import 'package:busloop/game/rect_road_geometry.dart';
 import 'package:flutter_test/flutter_test.dart';
 

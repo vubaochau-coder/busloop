@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../data/inventory.dart';
 import '../../data/settings.dart';
-import '../../engine/commands/booster_kind.dart';
+import '../../engine/legacy/commands/booster_kind.dart';
 
 /// Where the player is in a level.
 enum PlayPhase { loading, playing, won, jammed }

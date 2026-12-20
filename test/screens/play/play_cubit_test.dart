@@ -4,7 +4,7 @@ import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/memory_game_store.dart';
 import 'package:busloop/data/progress.dart';
 import 'package:busloop/data/settings.dart';
-import 'package:busloop/engine/commands/booster_kind.dart';
+import 'package:busloop/engine/legacy/commands/booster_kind.dart';
 import 'package:busloop/screens/play/play_cubit.dart';
 import 'package:busloop/screens/play/play_state.dart';
 import 'package:flutter_test/flutter_test.dart';

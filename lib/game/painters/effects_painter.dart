@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import '../../engine/simulation/world.dart';
+import '../../engine/legacy/simulation/world.dart';
 import '../effects/arena_effects.dart';
 import '../sprites/sprite_sheet.dart';
 import 'zone_painter.dart';
