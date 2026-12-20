@@ -11,12 +11,16 @@ import '../motion/easing.dart';
 import '../motion/pose.dart';
 import '../motion/route_planner.dart';
 import 'bus_phase.dart';
+import 'bus_poser.dart';
 import 'hop.dart';
 import 'scene_effects.dart';
+import 'traffic_guard.dart';
 import 'visual_bus.dart';
 
 /// What the screen shows of a level: the engine has already resolved every
-/// command, and the scene replays its events in time (roadmap 3.4, 4.8).
+/// command, and the scene plays its events out in time. A tapped bus starts
+/// off at once; it waits at the gate beside its bay only while another bus
+/// is still in the way (roadmap 3.4, 4.8).
 final class LotScene {
   LotScene({required Board board, required this.planner, this.onCue})
     : columns = [
@@ -30,6 +34,9 @@ final class LotScene {
   /// Seconds between two buses starting off, between two passengers.
   static const double launchGap = 0.26;
   static const double boardGap = 0.11;
+
+  /// Longest a tapped bus waits in the lot for the road to clear.
+  static const double maxHold = 0.6;
 
   /// Pause between the last passenger and a full bus leaving.
   static const double leaveDelay = 0.22;
@@ -55,6 +62,9 @@ final class LotScene {
   double _lastLaunch = -10;
   double _lastBoarding = -10;
 
+  TrafficGuard get _guard =>
+      TrafficGuard(tile: planner.layout.tile, ahead: _ahead);
+
   /// Passengers not seated yet, as shown.
   int get passengersLeft =>
       columns.fold(0, (sum, column) => sum + column.length) +
@@ -63,7 +73,7 @@ final class LotScene {
   /// Whether every event has played out: nothing moving, nobody jumping.
   bool get isSettled =>
       hops.isEmpty &&
-      buses.every((bus) => bus.phase == BusPhase.parked && bus.leaveAt == null);
+      buses.every((bus) => bus.phase == BusPhase.parked && !bus.full);
 
   /// Buses that left the lot in the engine but still stand there on screen.
   Iterable<VisualBus> get waiting =>
@@ -76,9 +86,12 @@ final class LotScene {
         case BusParked():
           _park(event.bus, event.bay, event.craned);
         case PassengerBoarded():
-          _board(event);
+          final bus = _active(event.busId)..pendingHops += 1;
+          hops.add(Hop(column: event.column, color: event.color, bus: bus));
         case BusLeft():
-          _leave(event.busId, event.combo);
+          _active(event.busId)
+            ..full = true
+            ..combo = event.combo;
         case BayAdded():
           _addBays(event.bayCount);
         case BusesRecolored():
@@ -90,49 +103,20 @@ final class LotScene {
   }
 
   void _park(Bus bus, int bay, bool craned) {
-    final track = planner.arrival(bus, bay, bayCount);
-    final seconds = craned
-        ? RoutePlanner.craneSeconds
-        : planner.driveSeconds(track);
-    var launch = math.max(clock, _lastLaunch + launchGap);
-    final before = _lastIn(bay)?.leaveEndAt;
-    if (before != null && launch + seconds < before + 0.05) {
-      launch = before + 0.05 - seconds;
-    }
+    final launch = math.max(clock, _lastLaunch + launchGap);
     _lastLaunch = launch;
+    final drive = planner.drive(bus, bay, bayCount);
     buses.add(
       VisualBus(
         bus: bus,
         bay: bay,
         from: planner.lotPose(bus),
-        track: track,
+        drive: drive,
+        driveSeconds: planner.driveSeconds(drive),
         craned: craned,
         launchAt: launch,
-        arriveAt: launch + seconds,
       ),
     );
-  }
-
-  void _board(PassengerBoarded event) {
-    final bus = _active(event.busId);
-    final start = math.max(
-      math.max(clock, _lastBoarding + boardGap),
-      bus.arriveAt,
-    );
-    _lastBoarding = start;
-    final hop = Hop(
-      column: event.column,
-      color: event.color,
-      bus: bus,
-      startAt: start,
-    );
-    hops.add(hop);
-    bus.lastLandingAt = hop.landAt;
-  }
-
-  void _leave(int busId, int combo) {
-    final bus = _active(busId)..combo = combo;
-    bus.leaveAt = math.max(bus.lastLandingAt, bus.arriveAt) + leaveDelay;
   }
 
   void _addBays(int count) {
@@ -146,63 +130,152 @@ final class LotScene {
 
   VisualBus _active(int busId) => buses.lastWhere((bus) => bus.bus.id == busId);
 
-  VisualBus? _lastIn(int bay) {
-    for (final bus in buses.reversed) {
-      if (bus.bay == bay) return bus;
-    }
-    return null;
-  }
-
   /// Where [bus] is drawn now.
-  Pose poseOf(VisualBus bus) {
-    final park = planner.parkPose(bus.bay, bayCount, bus.bus.length);
-    switch (bus.phase) {
-      case BusPhase.waiting:
-        return bus.from;
-      case BusPhase.arriving:
-        final k = (clock - bus.launchAt) / (bus.arriveAt - bus.launchAt);
-        if (bus.craned) return planner.cranePose(bus.from, park, k);
-        return bus.track.poseAt(bus.track.length * Easing.inOut(k));
-      case BusPhase.parked:
-        return Pose(park.center + Offset(bus.slide, 0), 0);
-      case BusPhase.leaving || BusPhase.gone:
-        final k = (clock - bus.leaveAt!) / RoutePlanner.leaveSeconds;
-        return planner.leavePose(bus.bay, bayCount, bus.bus.length, k);
-    }
+  Pose poseOf(VisualBus bus) => _poser.at(bus, bus.elapsed(clock));
+
+  BusPoser get _poser => BusPoser(planner, bayCount);
+
+  /// Where a bus turning in or driving off will be in [seconds].
+  Pose? _ahead(VisualBus bus, double seconds) {
+    final t = bus.elapsed(clock) + seconds;
+    final limit = switch (bus.phase) {
+      BusPhase.driving => bus.driveSeconds,
+      BusPhase.entering => RoutePlanner.enterSeconds,
+      BusPhase.leaving => RoutePlanner.leaveSeconds,
+      _ => 0.0,
+    };
+    return t < limit ? _poser.at(bus, t) : null;
   }
 
   void update(double dt) {
     clock += dt;
     for (final bus in buses) {
-      _advance(bus, dt);
+      bus.slide *= math.max(0, 1 - dt * 8);
+      _advance(bus);
     }
     buses.removeWhere((bus) => bus.phase == BusPhase.gone);
+    _startHops();
     for (final hop in hops) {
-      _hop(hop);
+      if (hop.started && hop.progressAt(clock) >= 1) _land(hop);
     }
-    hops.removeWhere((hop) => clock >= hop.landAt);
+    hops.removeWhere((hop) => hop.started && hop.progressAt(clock) >= 1);
     for (var c = 0; c < drops.length; c++) {
       drops[c] = math.max(0, drops[c] - dt * 8);
     }
     effects.update(dt, clock, planner.layout.tile * 30);
   }
 
-  void _advance(VisualBus bus, double dt) {
-    bus.slide *= math.max(0, 1 - dt * 8);
-    if (bus.phase == BusPhase.waiting && clock >= bus.launchAt) {
-      bus.phase = BusPhase.arriving;
+  void _advance(VisualBus bus) {
+    final t = bus.elapsed(clock);
+    final next = switch (bus.phase) {
+      BusPhase.waiting when clock >= bus.launchAt =>
+        bus.craned ? _liftIfClear(bus) : _driveIfClear(bus),
+      BusPhase.driving when t >= bus.driveSeconds => BusPhase.atGate,
+      BusPhase.atGate => _enterIfClear(bus),
+      BusPhase.entering when t >= RoutePlanner.enterSeconds => BusPhase.parked,
+      BusPhase.lifting when t >= RoutePlanner.craneSeconds => BusPhase.parked,
+      BusPhase.parked => _leaveIfReady(bus),
+      BusPhase.leaving when t >= RoutePlanner.leaveSeconds => BusPhase.gone,
+      _ => bus.phase,
+    };
+    if (next == bus.phase) return;
+    bus
+      ..phase = next
+      ..phaseAt = clock;
+    if (next == BusPhase.leaving) _announceFull(bus);
+    if (next == BusPhase.atGate) _advance(bus);
+  }
+
+  /// Starts [bus] off unless it would run into a bus already on the road;
+  /// it never waits more than [maxHold] seconds for that.
+  BusPhase _driveIfClear(VisualBus bus) {
+    if (clock - bus.launchAt >= maxHold) return BusPhase.driving;
+    Pose path(double t) {
+      final k = (t / bus.driveSeconds).clamp(0.0, 1.0);
+      return bus.drive.poseAt(bus.drive.length * Easing.inOut(k));
     }
-    if (bus.phase == BusPhase.arriving && clock >= bus.arriveAt) {
-      bus.phase = BusPhase.parked;
+
+    final clash = _guard.clashes(
+      bus,
+      path,
+      bus.driveSeconds,
+      buses,
+      watch: TrafficGuard.driving,
+    );
+    return clash ? BusPhase.waiting : BusPhase.driving;
+  }
+
+  BusPhase _liftIfClear(VisualBus bus) =>
+      _bayClear(bus) ? BusPhase.lifting : BusPhase.waiting;
+
+  BusPhase _enterIfClear(VisualBus bus) {
+    if (!_bayClear(bus)) return BusPhase.atGate;
+    final gate = bus.drive.poseAt(bus.drive.length).center;
+    final enter = planner.enter(gate, bus.bay, bayCount, bus.bus.length);
+    Pose path(double t) {
+      final k = (t / RoutePlanner.enterSeconds).clamp(0.0, 1.0);
+      return enter.poseAt(enter.length * Easing.inOut(k));
     }
-    final leaveAt = bus.leaveAt;
-    if (bus.phase == BusPhase.parked && leaveAt != null && clock >= leaveAt) {
-      bus.phase = BusPhase.leaving;
-      _announceFull(bus);
+
+    if (_guard.clashes(bus, path, RoutePlanner.enterSeconds, buses)) {
+      return BusPhase.atGate;
     }
-    if (bus.phase == BusPhase.leaving && clock >= bus.leaveEndAt!) {
-      bus.phase = BusPhase.gone;
+    bus.enter = enter;
+    return BusPhase.entering;
+  }
+
+  BusPhase _leaveIfReady(VisualBus bus) {
+    if (!bus.full || bus.pendingHops > 0) return BusPhase.parked;
+    final leaveAt = bus.leaveAt ??= clock + leaveDelay;
+    if (clock < leaveAt) return BusPhase.parked;
+    Pose path(double t) => planner.leavePose(
+      bus.bay,
+      bayCount,
+      bus.bus.length,
+      t / RoutePlanner.leaveSeconds,
+    );
+    final clash = _guard.clashes(bus, path, RoutePlanner.leaveSeconds, buses);
+    return clash ? BusPhase.parked : BusPhase.leaving;
+  }
+
+  /// Whether every bus sent earlier to [bus]'s bay has backed out of it.
+  bool _bayClear(VisualBus bus) {
+    for (final other in buses) {
+      if (identical(other, bus)) return true;
+      if (other.bay != bus.bay) continue;
+      if (other.phase != BusPhase.leaving) return false;
+      final k = other.elapsed(clock) / RoutePlanner.leaveSeconds;
+      if (k < RoutePlanner.backingShare) return false;
     }
+    return true;
+  }
+
+  /// Starts the next passenger of each column once their bus stands in its
+  /// bay, one passenger every [boardGap] seconds across the station.
+  void _startHops() {
+    final blocked = <int>{};
+    for (final hop in hops) {
+      if (hop.started || !blocked.add(hop.column)) continue;
+      if (hop.bus.phase != BusPhase.parked) continue;
+      if (clock < _lastBoarding + boardGap) return;
+      _lastBoarding = clock;
+      hop.startedAt = clock;
+      columns[hop.column].removeAt(0);
+      drops[hop.column] += 1;
+    }
+  }
+
+  void _land(Hop hop) {
+    hop.bus
+      ..seats += 1
+      ..pendingHops -= 1;
+    effects.burst(
+      poseOf(hop.bus).center,
+      const Color(0xFFFFF3D6),
+      3,
+      planner.layout.tile * 2,
+    );
+    onCue?.call(LotCue.board);
   }
 
   void _announceFull(VisualBus bus) {
@@ -218,23 +291,5 @@ final class LotScene {
       )
       ..burst(at, bus.bus.color.fill, 18, planner.layout.tile * 4);
     onCue?.call(LotCue.busFull);
-  }
-
-  void _hop(Hop hop) {
-    if (!hop.started && clock >= hop.startAt) {
-      hop.started = true;
-      columns[hop.column].removeAt(0);
-      drops[hop.column] += 1;
-    }
-    if (clock >= hop.landAt) {
-      hop.bus.seats++;
-      effects.burst(
-        poseOf(hop.bus).center,
-        const Color(0xFFFFF3D6),
-        3,
-        planner.layout.tile * 2,
-      );
-      onCue?.call(LotCue.board);
-    }
   }
 }

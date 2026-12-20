@@ -1,4 +1,5 @@
 • Phiên bản đầu tiên của Pixel Bus Loop.
 • Giải cứu bãi xe kẹt: chạm xe có đường trống phía trước, xe chạy ra trạm đón.
 • Khách đứng sát lề lên xe cùng màu, xe đầy thì chạy đi.
+• Mỗi xe hiện số khách đã lên và số chỗ (ví dụ 3/4).
 • Booster: Cẩu Xe, +1 Chỗ Đỗ và Xáo Màu.

@@ -9,7 +9,3 @@ const spriteGlass = Color(0xFFCFE8F5);
 const spriteWhite = Color(0xFFFFFFFF);
 const spriteHeadlight = Color(0xFFFFF3B0);
 const spriteTailLight = Color(0xFFFF6A5C);
-
-/// Seats on bus roofs: empty in the dark body color, taken in cream with
-/// the passenger's hair.
-const spriteSeat = Color(0xFFFFF3D6);

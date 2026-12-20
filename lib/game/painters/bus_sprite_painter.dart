@@ -2,13 +2,11 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import '../../engine/model/bus_color.dart';
-import '../bus_palette.dart';
 import '../motion/pose.dart';
 import '../sprites/bus_pixels.dart';
-import '../sprites/sprite_colors.dart';
 import '../sprites/sprite_sheet.dart';
 
-/// Draws a bus at a pose, with its seats and its symbol, which stays
+/// Draws a bus at a pose, with "seats/capacity" on its roof, which stays
 /// upright whichever way the bus turns (roadmap 6.2).
 final class BusSpritePainter {
   const BusSpritePainter(this.tile);
@@ -47,40 +45,20 @@ final class BusSpritePainter {
       body.topLeft,
       SpriteSheet.paintFor(),
     );
-    _seats(canvas, body.topLeft, color, length, seats);
     canvas.restore();
-    _symbol(canvas, pose, color, long, pixel);
+    _label(canvas, pose, length, long, pixel, seats);
   }
 
-  void _seats(
-    Canvas canvas,
-    Offset origin,
-    BusColor color,
-    int length,
-    int seats,
-  ) {
-    final paint = Paint();
-    for (var seat = 0; seat < 2 * length; seat++) {
-      final (left, top) = busSeatRect(length, seat);
-      final at = origin + Offset(left.toDouble(), top.toDouble());
-      final taken = seat < seats;
-      paint.color = taken ? spriteSeat : color.dark;
-      canvas.drawRect(at & const Size(4, 5), paint);
-      if (!taken) continue;
-      paint.color = spriteHair;
-      canvas.drawRect((at + const Offset(1, 1)) & const Size(2, 2), paint);
-    }
-  }
-
-  void _symbol(
+  void _label(
     Canvas canvas,
     Pose pose,
-    BusColor color,
+    int length,
     double long,
     double pixel,
+    int seats,
   ) {
-    final (sx, sy) = busSymbolCenter;
-    final local = Offset(sx - busPixelWidth / 2, sy - long / 2) * pixel;
+    final (lx, ly) = busLabelCenter(length);
+    final local = Offset(lx - busPixelWidth / 2, ly - long / 2) * pixel;
     final cos = math.cos(pose.angle);
     final sin = math.sin(pose.angle);
     final turned = Offset(
@@ -88,13 +66,14 @@ final class BusSpritePainter {
       local.dx * sin + local.dy * cos,
     );
     final center = pose.center + turned;
+    final image = SpriteSheet.instance.seatLabel(seats, 2 * length);
     canvas
       ..save()
       ..translate(center.dx, center.dy)
       ..scale(pixel)
       ..drawImage(
-        SpriteSheet.instance.symbols[color]!,
-        const Offset(-2.5, -2.5),
+        image,
+        Offset(-(image.width ~/ 2).toDouble(), -3),
         SpriteSheet.paintFor(),
       )
       ..restore();

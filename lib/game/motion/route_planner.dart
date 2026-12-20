@@ -8,7 +8,10 @@ import 'easing.dart';
 import 'path_track.dart';
 import 'pose.dart';
 
-/// The ways buses move between the lot and the station (roadmap 4.8).
+/// The ways buses move between the lot and the station (roadmap 4.8). Buses
+/// drive in on the half of the road near the lot, wait at the gate beside
+/// their bay until it is clear and turn in; full buses back out onto the
+/// half near the station and drive off to the right.
 final class RoutePlanner {
   const RoutePlanner(this.layout);
 
@@ -17,12 +20,18 @@ final class RoutePlanner {
   /// Seconds a bus takes to back out of its bay and drive off screen.
   static const double leaveSeconds = 1.3;
 
+  /// Share of [leaveSeconds] spent backing out of the bay.
+  static const double backingShare = 0.45;
+
   /// Seconds the crane takes to carry a bus to the station.
   static const double craneSeconds = 1.0;
 
+  /// Seconds from the gate into the bay.
+  static const double enterSeconds = 0.55;
+
   /// Seconds to drive [track]: a short start, then about 11 tiles a second.
   double driveSeconds(PathTrack track) =>
-      0.45 + track.length / (layout.tile * 11.5);
+      0.35 + track.length / (layout.tile * 11.5);
 
   /// The bus standing in the lot.
   Pose lotPose(Bus bus) {
@@ -37,48 +46,61 @@ final class RoutePlanner {
   Pose parkPose(int bay, int bayCount, int length) =>
       Pose(layout.parkCenter(bay, bayCount, length), 0);
 
-  /// From the lot, forwards out to the ring road, along it to the road
-  /// under the station, then up into [bay].
-  PathTrack arrival(Bus bus, int bay, int bayCount) {
+  /// From the lot, forwards out to the ring road, up to the near half of
+  /// the road and along it to the gate beside [bay].
+  PathTrack drive(Bus bus, int bay, int bayCount) {
     final start = lotPose(bus).center;
-    final park = parkPose(bay, bayCount, bus.length).center;
-    final road = layout.roadCenterY;
+    final near = layout.roadInY;
     final left = layout.lotLeft - layout.ring / 2;
     final right = layout.lotLeft + _lotWidth + layout.ring / 2;
     final bottom = layout.lotBottom + layout.ring / 2;
     final points = <Offset>[start];
     switch (bus.heading) {
       case Heading.up:
-        points.add(Offset(start.dx, road));
+        points.add(Offset(start.dx, near));
       case Heading.right:
-        points.addAll([Offset(right, start.dy), Offset(right, road)]);
+        points.addAll([Offset(right, start.dy), Offset(right, near)]);
       case Heading.left:
-        points.addAll([Offset(left, start.dy), Offset(left, road)]);
+        points.addAll([Offset(left, start.dy), Offset(left, near)]);
       case Heading.down:
         final side = start.dx < layout.lotLeft + _lotWidth / 2 ? left : right;
         points.addAll([
           Offset(start.dx, bottom),
           Offset(side, bottom),
-          Offset(side, road),
+          Offset(side, near),
         ]);
     }
-    points.addAll([Offset(park.dx, road), park]);
+    final joined = points.last.dx;
+    final bayX = layout.bayX(bay, bayCount);
+    final side = joined > bayX ? 1 : -1;
+    points.add(Offset(bayX + side * layout.tile * 1.4, near));
     return PathTrack.through(points, layout.tile * 1.1);
   }
 
-  /// [k] of the way (0 to 1) out of [bay]: backs out turning right onto
-  /// the road, then speeds off the right of the screen.
+  /// From the gate at [from] (where [drive] ended), round the corner and
+  /// up into [bay].
+  PathTrack enter(Offset from, int bay, int bayCount, int length) {
+    final park = layout.parkCenter(bay, bayCount, length);
+    return PathTrack.through([
+      from,
+      Offset(park.dx, layout.roadInY),
+      park,
+    ], layout.tile * 0.9);
+  }
+
+  /// [k] of the way (0 to 1) out of [bay]: backs out onto the half of the
+  /// road near the station turning right, then speeds off the right of the screen.
   Pose leavePose(int bay, int bayCount, int length, double k) {
     final park = layout.parkCenter(bay, bayCount, length);
-    final turn = Offset(park.dx - layout.tile * 1.2, layout.roadCenterY);
-    if (k < 0.45) {
-      final t = Easing.inOut(k / 0.45);
+    final turn = Offset(park.dx - layout.tile * 1.1, layout.roadOutY);
+    if (k < backingShare) {
+      final t = Easing.inOut(k / backingShare);
       final u = 1 - t;
       final x = (u * u + 2 * u * t) * park.dx + t * t * turn.dx;
       final y = u * u * park.dy + (2 * u * t + t * t) * turn.dy;
       return Pose(Offset(x, y), t * math.pi / 2);
     }
-    final t = (k - 0.45) / 0.55;
+    final t = (k - backingShare) / (1 - backingShare);
     final end = layout.size.width + layout.tile * 3;
     return Pose(
       Offset(turn.dx + (end - turn.dx) * t * t, turn.dy),

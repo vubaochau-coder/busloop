@@ -48,8 +48,11 @@ class LotComponent extends PositionComponent
     final passengers = PassengerPainter(layout)..paintColumns(canvas, scene);
     for (final phase in [
       BusPhase.parked,
-      BusPhase.arriving,
+      BusPhase.atGate,
+      BusPhase.driving,
+      BusPhase.entering,
       BusPhase.leaving,
+      BusPhase.lifting,
     ]) {
       for (final bus in scene.buses.where((bus) => bus.phase == phase)) {
         final seats = phase == BusPhase.leaving ? bus.bus.capacity : bus.seats;

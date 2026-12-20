@@ -54,6 +54,10 @@ final class SceneLayout {
   /// Width of the ring road, in lot tiles.
   static const double ringTiles = 1.2;
 
+  /// Width of the road under the station, in lot tiles: buses drive in
+  /// on the lower half and drive off on the upper half.
+  static const double roadTiles = 2;
+
   /// Rows of passengers shown in full; one more is drawn faded.
   static const int visibleRows = 6;
 
@@ -86,9 +90,16 @@ final class SceneLayout {
   double get stationTop => curbY + zoneTile * 0.2;
   double get stationBottom => stationTop + stationTiles * tile;
   double get roadTop => stationBottom;
-  double get roadCenterY => roadTop + ring / 2;
+  double get roadHeight => roadTiles * tile;
+  double get roadCenterY => roadTop + roadHeight / 2;
+
+  /// Middle of the half of the road buses drive in on (near the lot).
+  double get roadInY => roadTop + roadHeight * 0.75;
+
+  /// Middle of the half of the road full buses drive off on.
+  double get roadOutY => roadTop + roadHeight * 0.25;
   double get lotLeft => (size.width - lotWidth * tile) / 2;
-  double get lotTop => roadTop + ring;
+  double get lotTop => roadTop + roadHeight;
   double get lotBottom => lotTop + lotHeight * tile;
 
   /// Center of column [column] across.
@@ -120,7 +131,7 @@ final class SceneLayout {
 
   static double _height(double tile, double zone, int lotHeight) =>
       (SceneLayout.visibleRows + 1.1) * zone +
-      tile * (stationTiles + 2 * ringTiles + lotHeight);
+      tile * (stationTiles + roadTiles + ringTiles + lotHeight);
 
   /// Rounds [logical] down to whole steps of 16 physical pixels, so one
   /// sprite pixel is a whole number of screen pixels. Low-density screens,

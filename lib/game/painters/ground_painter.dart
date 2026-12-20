@@ -70,7 +70,7 @@ final class GroundPainter {
     final right = l.lotLeft + l.lotWidth * l.tile;
     final bottom = l.lotBottom + ring;
     canvas
-      ..drawRect(Rect.fromLTWH(0, l.roadTop, l.size.width, ring), paint)
+      ..drawRect(Rect.fromLTWH(0, l.roadTop, l.size.width, l.roadHeight), paint)
       ..drawRect(Rect.fromLTRB(left, l.roadTop, left + ring, bottom), paint)
       ..drawRect(Rect.fromLTRB(right, l.roadTop, right + ring, bottom), paint)
       ..drawRect(Rect.fromLTRB(left, l.lotBottom, right + ring, bottom), paint);

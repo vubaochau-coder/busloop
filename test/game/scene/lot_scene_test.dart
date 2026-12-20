@@ -46,6 +46,29 @@ List<List<Object>> _engineColumns(Board board) => [
     [for (final passenger in column.passengers) passenger.color],
 ];
 
+/// Taps the reference solution until a bus is sent to a bay that a bus
+/// before it still holds on screen.
+void _playUntilReuse(Board board, LotScene scene) {
+  final generated = const LevelGenerator().generate(6, 0)!;
+  for (final busId in generated.solution) {
+    scene.play((board.tapBus(busId) as TapAccepted).events);
+    if (_reuseWatch(scene)) return;
+    _run(scene, 0.05);
+  }
+  fail('no bay reused');
+}
+
+/// Whether the last bus shares its bay with a bus still standing in it.
+bool _reuseWatch(LotScene scene) {
+  final last = scene.buses.last;
+  return scene.buses.any(
+    (bus) =>
+        !identical(bus, last) &&
+        bus.bay == last.bay &&
+        bus.phase != BusPhase.leaving,
+  );
+}
+
 void main() {
   final generated = const LevelGenerator().generate(6, 0)!;
 
@@ -97,19 +120,28 @@ void main() {
     }
   });
 
-  test('buses start off one after the other', () {
+  test('a tapped bus starts off at once, the next one a moment later', () {
     final board = Board.fromLevel(generated.level);
     final scene = _scene(board);
     for (final busId in generated.solution.take(2)) {
       scene.play((board.tapBus(busId) as TapAccepted).events);
     }
     final [first, second, ...] = scene.buses;
-    expect(
-      second.launchAt - first.launchAt,
-      greaterThanOrEqualTo(LotScene.launchGap - 1e-9),
-    );
-    expect(second.phase, BusPhase.waiting);
+    expect(first.launchAt, 0);
+    expect(second.launchAt, closeTo(LotScene.launchGap, 1e-9));
     expect(scene.waiting, hasLength(2));
+    _run(scene, LotScene.launchGap + 0.05);
+    expect(first.phase, BusPhase.driving);
+    expect(second.phase, BusPhase.driving);
+  });
+
+  test('a bus sent to a busy bay starts off at once and waits at the gate', () {
+    final board = Board.fromLevel(generated.level);
+    final scene = _scene(board);
+    _playUntilReuse(board, scene);
+    final reused = scene.buses.last;
+    _run(scene, LotScene.launchGap + 0.05);
+    expect(reused.phase, anyOf(BusPhase.driving, BusPhase.atGate));
   });
 
   test('passengers jump one at a time, only onto parked buses', () {
@@ -118,26 +150,63 @@ void main() {
     for (final busId in generated.solution) {
       scene.play((board.tapBus(busId) as TapAccepted).events);
     }
-    final starts = [for (final hop in scene.hops) hop.startAt];
+    final starts = <double>[];
+    for (var i = 0; i < 60 * 60 && !scene.isSettled; i++) {
+      final before = {for (final hop in scene.hops) hop: hop.started};
+      scene.update(1 / 60);
+      for (final hop in scene.hops.where((hop) => hop.started)) {
+        if (before[hop] ?? false) continue;
+        starts.add(hop.startedAt!);
+        expect(hop.bus.phase, BusPhase.parked);
+      }
+    }
+    expect(starts, hasLength(generated.level.passengerCount));
     for (var i = 1; i < starts.length; i++) {
       expect(starts[i] - starts[i - 1], greaterThanOrEqualTo(0.11 - 1e-9));
     }
-    for (final hop in scene.hops) {
-      expect(hop.startAt, greaterThanOrEqualTo(hop.bus.arriveAt));
-    }
   });
 
-  test('a bus parks only after the bus before it in that bay has left', () {
+  test('a bus turns into its bay only once the bus before has backed out', () {
     final board = Board.fromLevel(generated.level);
     final scene = _scene(board);
     for (final busId in generated.solution) {
       scene.play((board.tapBus(busId) as TapAccepted).events);
     }
-    final byBay = <int, List<double>>{};
-    for (final bus in scene.buses) {
-      final previous = byBay[bus.bay];
-      if (previous != null) expect(bus.arriveAt, greaterThan(previous.last));
-      byBay.putIfAbsent(bus.bay, () => []).add(bus.leaveEndAt ?? 1e9);
+    for (var i = 0; i < 60 * 60 && !scene.isSettled; i++) {
+      scene.update(1 / 60);
+      for (final bay in {for (final bus in scene.buses) bus.bay}) {
+        final inBay = scene.buses.where(
+          (bus) =>
+              bus.bay == bay &&
+              (bus.phase == BusPhase.entering ||
+                  bus.phase == BusPhase.parked ||
+                  bus.phase == BusPhase.lifting),
+        );
+        expect(inBay.length, lessThanOrEqualTo(1), reason: 'bay $bay');
+      }
+    }
+    expect(scene.isSettled, isTrue);
+  });
+
+  test('buses turning in or driving off keep clear of each other', () {
+    final board = Board.fromLevel(generated.level);
+    final scene = _scene(board);
+    for (final busId in generated.solution) {
+      scene.play((board.tapBus(busId) as TapAccepted).events);
+    }
+    final tile = scene.planner.layout.tile;
+    const moving = {BusPhase.entering, BusPhase.leaving};
+    for (var i = 0; i < 60 * 60 && !scene.isSettled; i++) {
+      scene.update(1 / 60);
+      final active = scene.buses.where((bus) => moving.contains(bus.phase));
+      for (final a in active) {
+        for (final b in active) {
+          if (identical(a, b)) continue;
+          final gap =
+              (scene.poseOf(a).center - scene.poseOf(b).center).distance;
+          expect(gap, greaterThan(tile * 1.2));
+        }
+      }
     }
   });
 
