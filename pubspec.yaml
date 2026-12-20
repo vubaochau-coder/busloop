@@ -35,6 +35,7 @@ flutter:
 
   assets:
     - assets/levels/
+    - assets/levels/legacy/
     - assets/sounds/
 
   fonts:

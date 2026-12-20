@@ -256,8 +256,10 @@ lib/
     rules/              Board (trạng thái màn + tapBus), BlockerFinder, Boarding,
                         Outcome; mỗi luật một class
     commands/           Booster và hồi sinh (mục 4.7)
-    generator/          Xếp xe vào bãi, tô màu, sinh lời giải mẫu, dựng cột khách
-    difficulty/         Bảng tham số theo số màn, chấm độ khó bằng chơi ngẫu nhiên
+    generator/          Bảng tham số theo số màn, xếp xe vào bãi, tô màu, sinh lời
+                        giải mẫu, dựng cột khách, LevelGenerator (phiên bản)
+    difficulty/         Chơi lại lời giải mẫu, chấm độ khó bằng chơi ngẫu nhiên,
+                        kiểm mọi thứ tự (màn 1), SeedFinder
   game/                 Flame: BoardGame, component bãi xe, trạm, vùng khách, xe chạy
     sprites/            Bản đồ pixel (khách, xe 1×2 / 1×3, ký hiệu) + nướng thành ảnh
     motion/             Đường xe chạy (bãi → đường vòng → chỗ đỗ, lùi ra, chạy đi), easing
@@ -275,8 +277,9 @@ docs/
 ```
 
 Engine của lối chơi cũ nằm ở `lib/engine/legacy/` (test ở
-`test/engine/legacy/`) từ giai đoạn 8; xoá cùng painter vòng / bến trong
-`game/` ở giai đoạn 10, khi màn chơi mới thay hẳn.
+`test/engine/legacy/`) từ giai đoạn 8, màn của nó ở `assets/levels/legacy/`
+và `test/golden/legacy_level_hashes.txt` từ giai đoạn 9; xoá cùng painter
+vòng / bến trong `game/` ở giai đoạn 10, khi màn chơi mới thay hẳn.
 
 ### 3.3. Hive box
 
@@ -575,6 +578,11 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
 - **Màn 1**: thử **mọi thứ tự chạm** hợp lệ (7 xe, vài nghìn thứ tự), thứ tự
   nào cũng phải thắng.
 - Thực tế bản thử: sinh một màn 34 xe mất khoảng 20–300 ms trên trình duyệt.
+  Bản Dart (giai đoạn 9): sinh một màn 5–30 ms, tìm seed đạt (gồm 300 lượt
+  chơi bừa) 5–65 ms; `build_seeds` cho 1000 màn khoảng 20 giây.
+- Mỗi seed thử tối đa 400 lần xếp bãi (`LevelGenerator.maxAttempts`); seed
+  không ra màn nào thì bỏ qua. `SeedFinder` thử seed 0, 1, 2… tối đa 400
+  seed.
 
 ### 8.5. Seed, đóng băng màn và phiên bản bộ sinh
 
@@ -597,7 +605,8 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
 - Mọi sự kiện phân tích gửi kèm `levelNumber` và phiên bản bộ sinh.
 - Định dạng: `seeds.json` = `{"generatorVersion": 1, "seeds": [0, 3, …]}`
   (phần tử N−1 là seed của màn N, `null` là màn vẽ tay). Màn vẽ tay
-  `level_<N>.json`: danh sách xe `{x, y, length, heading, color}`, cột khách
+  `level_<N>.json`: `width`, `height`, `bayCount`, `seed`, danh sách xe
+  `{x, y, length, heading, color}` (id là thứ tự trong danh sách), cột khách
   là chuỗi chữ cái theo màu `r b y g p o` tính từ lề ra. Mã băm: FNV-1a 32
   bit trên toàn bộ nội dung màn, lưu ở `test/golden/level_hashes.txt`.
 - **Trước khi phát hành lần đầu** được sửa bộ sinh và chạy lại
@@ -620,6 +629,14 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
 | 6–10 | 9 × 9 | 16–22 | 4 | 5 | 3 | 25% | ≥ 50% | 10 | 50–85% |
 | 11–20 | 10 × 10 | 24–30 | 5 | 5 | 3 | 25% | ≥ 55% | 10 | 30–65% |
 | 21+ | 11 × 11 | 30–36 | 6 | 5 | 3 | 25–30% | ≥ 60% | 12 | 15–45% |
+
+- Số xe tăng đều trong mỗi nhóm (`DifficultyTable`): màn 2–5 là 10, 11, 12,
+  14; màn 6–10 là 16, 17, 19, 20, 22; màn 11–20 từ 24 lên 30; từ màn 21 số xe
+  quay vòng 30 → 36 và tỷ lệ xe dài 3 quay vòng 25 → 30% để hai màn liền nhau
+  khác nhau.
+- Số đo 1000 màn trong `seeds.json` (phiên bản 1, tỷ lệ thắng khi chơi bừa,
+  thấp nhất / trung vị / cao nhất): màn 1: 100%; 2–5: 94 / 100 / 100%;
+  6–10: 69 / 78 / 84%; 11–20: 30 / 47 / 63%; 21–1000: 15 / 25 / 45%.
 
 - Hiện 6 hàng khách gần lề ở mọi màn.
 - Số đo bản thử (300 lượt chơi bừa): màn mẫu 1 / 2 / 3 / 4 / 5 thắng 100% /
@@ -685,7 +702,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 6 | ✅ Pixel art & âm thanh | Sprite 6 màu, hiệu ứng, âm thanh, rung | Giữ âm thanh, bảng màu, ký hiệu, sprite khách; xe vẽ lại ở giai đoạn 10 |
 | 7 | 🟡 Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, App Distribution | Code xong, bản thử đã lên App Distribution; còn AdMob thật |
 | 8 | ✅ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
-| 9 | ⬜ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
+| 9 | ✅ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
 | 10 | ⬜ **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
 | 11 | ⬜ Hoàn thiện | 15 ngôn ngữ, màn hình chính, cài đặt (rung), font pixel, icon, splash, trang store | Sẵn sàng close testing |
 | 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
@@ -790,6 +807,17 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   khi bằng, cột tụt), xe đầy rời đi, combo, kẹt, thắng, từng booster, hồi
   sinh, tất định, một màn chơi trọn. App vẫn chạy engine cũ.
 
+- ✅ Giai đoạn 9 (busloop#14, `feat/lot-generator`): `generator/`
+  (`GeneratorParams`, `DifficultyTable`, `LotBuilder` (xếp xe, bãi gỡ được,
+  tỷ lệ xe bị chắn), `ReferenceSolution`, `ColumnBuilder`, `LevelGenerator`
+  phiên bản 1), `difficulty/` (`SolutionCheck`, `RandomPlay`,
+  `EveryOrderCheck`, `SeedFinder`), `level/` (`SeedList`, `LevelSpecCodec`
+  cho màn vẽ tay, `LevelHash`, `LevelSource`). `tools/build_seeds.dart` viết
+  lại: `assets/levels/seeds.json` và `test/golden/level_hashes.txt` mới cho
+  1000 màn. Màn của lối chơi cũ chuyển sang `assets/levels/legacy/` (app vẫn
+  đọc ở đó tới giai đoạn 10). Test: bảng tham số, xếp bãi, lời giải mẫu, cột
+  khách, tất định, chơi bừa, mọi thứ tự màn 1, golden 1000 màn.
+
 **Đang làm (🟡)**
 
 - 🟡 Giai đoạn 7 (busloop#8, `feat/monetization-data`): `lib/ads/` chép từ
@@ -809,9 +837,6 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 - ⛔ ~~Chơi thử lối chơi cũ trên máy thật, chốt `SimConfig`~~: bỏ, vì đổi
   lối chơi (2026-12-20).
-- ⬜ **Giai đoạn 9 – bộ sinh bãi xe** (`lib/engine/generator`, `difficulty`,
-  `tools/build_seeds.dart`): mục 8 và bảng mục 9; màn 1 kiểm mọi thứ tự;
-  `seeds.json`, `level_hashes.txt` mới; xoá bộ sinh / solver cũ.
 - ⬜ **Giai đoạn 10 – màn chơi mới** (`lib/game`, `lib/screens/play`):
   - Sprite xe 1 × 2 / 1 × 3 (ghế trên nóc, ký hiệu thẳng đứng), khách giữ
     sprite cũ.
@@ -820,7 +845,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   - Nối lại `PlayCubit`, thanh booster (Cẩu Xe cần chọn xe), thẻ mở khoá /
     thắng / kẹt, hồi sinh bằng quảng cáo / xu, analytics (`taps`, `seconds`
     đo bằng thời gian thật), quảng cáo xen kẽ.
-  - Xoá `engine/layout`, `engine/simulation`, `engine/solver`, painter cũ,
+  - App đọc màn mới (`level/LevelSource`, `assets/levels/seeds.json`).
+  - Xoá `lib/engine/legacy/`, `test/engine/legacy/`, `assets/levels/legacy/`,
+    `test/golden/legacy_level_hashes.txt`, painter cũ,
     `SimConfig`, nút 1x / 2x và trường `speed` không dùng trong `Settings`
     (giữ đọc được dữ liệu cũ).
   - Nâng phiên bản **minor** (đổi lối chơi) và viết lại ghi chú phát hành.
@@ -890,12 +917,12 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | **Booster mới**: Cẩu Xe (màn 3), +1 Chỗ Đỗ (màn 5, mỗi màn 1 lần), Xáo Màu (màn 7, chỉ đổi màu giữa xe cùng độ dài). **Hồi sinh = thêm 1 chỗ đỗ** (quảng cáo lần đầu, sau đó 150 xu). Kinh tế xu, giá, quà mở khoá giữ nguyên. Chủ dự án duyệt khi merge busloop#12 |
 | 2026-12-20 | **Engine cũ chuyển vào `lib/engine/legacy/`** (và `test/engine/legacy/`) để engine bãi xe dùng đúng tên trong roadmap (`Bus`, `Column`, `LevelSpec`…) trong khi app vẫn chạy engine cũ tới giai đoạn 10. Dùng chung `Rng`, `BusColor`, `Passenger`, `PassengerKind`. Xe ở trạm là `ParkedBus` (xe + số khách + thứ tự tới), chỗ đỗ là chỉ số trong `Station` |
 | 2026-12-20 | Bỏ nút **1x / 2x** (theo lượt thì không cần). Bảng độ khó và số đo ban đầu lấy từ bản thử (mục 9) |
+| 2026-12-20 | Bộ sinh bãi xe phiên bản 1 (giai đoạn 9): **màn 1 cũng sinh tự động** (seed đạt khi mọi thứ tự chạm đều thắng), không vẽ tay. Màn của lối chơi cũ giữ ở `assets/levels/legacy/` tới giai đoạn 10 để bản app hiện tại vẫn chạy. Số xe tăng đều trong từng nhóm của bảng mục 9; từ màn 21 số xe và tỷ lệ xe dài quay vòng. Mã băm tính trên kích thước bãi, số chỗ đỗ, seed, từng xe (id, vị trí, độ dài, hướng, màu) và từng cột khách |
 
 ## 13. Còn cần chốt
 
 | Mục | Cần trước giai đoạn | Ghi chú |
 |---|---|---|
-| Bộ booster và hồi sinh mới (mục 4.6–4.7) | 8 | Đề xuất trong file này; chủ dự án duyệt hoặc đổi |
 | Có giữ tên **Pixel Bus Loop** không | 11 | Package `com.chauvb.busloop` giữ nguyên; tên hiển thị đổi được tới trước bản store đầu tiên (gợi ý: Pixel Bus Jam, Pixel Bus Out). Tránh tên gần các game bus đang có trên store |
 | Tốc độ hoạt cảnh xe, nhịp khách lên xe | 10 | Giá trị mục 4.8 lấy từ bản thử; chốt khi chơi trên máy thật |
 | Màn khó định kỳ: có không, bao lâu một lần | 9 | |

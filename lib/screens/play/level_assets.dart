@@ -9,19 +9,19 @@ import '../../engine/legacy/level/seed_list.dart';
 final class LevelAssets {
   const LevelAssets();
 
-  /// Level numbers drawn by hand, each in `assets/levels/level_<N>.json`.
+  /// Level numbers drawn by hand, each in `assets/levels/legacy/level_<N>.json`.
   static const List<int> handmade = [1];
 
   Future<LevelSource> load(AssetBundle bundle) async {
     final seeds = SeedList.decode(
-      await bundle.loadString('assets/levels/seeds.json'),
+      await bundle.loadString('assets/levels/legacy/seeds.json'),
     );
     return LevelSource(
       seeds: seeds,
       handmade: {
         for (final n in handmade)
           n: const LevelSpecCodec().decode(
-            await bundle.loadString('assets/levels/level_$n.json'),
+            await bundle.loadString('assets/levels/legacy/level_$n.json'),
           ),
       },
     );

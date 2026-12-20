@@ -12,10 +12,10 @@ import 'package:test/test.dart';
 /// Checks the packaged levels: level 1, the seeds and the golden hashes.
 void main() {
   final levelOne = const LevelSpecCodec().decode(
-    File('assets/levels/level_1.json').readAsStringSync(),
+    File('assets/levels/legacy/level_1.json').readAsStringSync(),
   );
   final seeds = SeedList.decode(
-    File('assets/levels/seeds.json').readAsStringSync(),
+    File('assets/levels/legacy/seeds.json').readAsStringSync(),
   );
   final source = LevelSource(seeds: seeds, handmade: {1: levelOne});
 
@@ -29,9 +29,9 @@ void main() {
   });
 
   test('levels keep their golden hash: released levels never change', () {
-    final lines = File('test/golden/level_hashes.txt').readAsLinesSync().where(
-      (line) => line.isNotEmpty && !line.startsWith('#'),
-    );
+    final lines = File('test/golden/legacy_level_hashes.txt')
+        .readAsLinesSync()
+        .where((line) => line.isNotEmpty && !line.startsWith('#'));
     expect(lines.length, seeds.seeds.length);
     for (final line in lines) {
       final [number, hash] = line.split(' ');
