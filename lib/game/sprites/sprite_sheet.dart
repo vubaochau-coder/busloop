@@ -3,7 +3,6 @@ import 'dart:ui';
 import '../../engine/model/bus_color.dart';
 import '../bus_palette.dart';
 import 'bus_pixels.dart';
-import 'label_pixels.dart';
 import 'passenger_pixels.dart';
 import 'pixel_baker.dart';
 import 'sprite_colors.dart';
@@ -21,17 +20,6 @@ final class SpriteSheet {
 
   /// Bus bodies by color, then length (2 or 3).
   final Map<BusColor, Map<int, Image>> buses;
-
-  final Map<(int, int), Image> _labels = {};
-
-  /// "seats/capacity" for bus roofs, baked on first use.
-  Image seatLabel(int seats, int capacity) => _labels.putIfAbsent(
-    (seats, capacity),
-    () => bakePixels(seatLabelPixels(seats, capacity), {
-      'w': spriteWhite,
-      'k': spriteOutline,
-    }),
-  );
 
   /// A paint for drawing sprites at [opacity], without smoothing.
   static Paint paintFor([double opacity = 1]) => Paint()

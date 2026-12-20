@@ -5,6 +5,7 @@ import '../../engine/model/bus_color.dart';
 import '../motion/pose.dart';
 import '../sprites/bus_pixels.dart';
 import '../sprites/sprite_sheet.dart';
+import 'seat_label_painter.dart';
 
 /// Draws a bus at a pose, with "seats/capacity" on its roof, which stays
 /// upright whichever way the bus turns (roadmap 6.2).
@@ -66,16 +67,6 @@ final class BusSpritePainter {
       local.dx * sin + local.dy * cos,
     );
     final center = pose.center + turned;
-    final image = SpriteSheet.instance.seatLabel(seats, 2 * length);
-    canvas
-      ..save()
-      ..translate(center.dx, center.dy)
-      ..scale(pixel)
-      ..drawImage(
-        image,
-        Offset(-(image.width ~/ 2).toDouble(), -3),
-        SpriteSheet.paintFor(),
-      )
-      ..restore();
+    SeatLabelPainter.paint(canvas, center, seats, 2 * length, tile * 7.5 / 16);
   }
 }

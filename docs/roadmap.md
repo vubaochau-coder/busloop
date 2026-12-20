@@ -267,7 +267,7 @@ lib/
     scene/              LotScene: phát lại sự kiện theo thời gian (xe, khách nhảy,
                         cột tụt), hiệu ứng (rung, nháy đỏ, chữ ĐẦY / COMBO, hạt)
     painters/           Vẽ nền, khách, xe, hiệu ứng (chỉ vẽ)
-    sprites/            Bản đồ pixel (khách, xe 1×2 / 1×3, chữ số nhãn) + nướng thành ảnh
+    sprites/            Bản đồ pixel (khách, xe 1×2 / 1×3) + nướng thành ảnh
   screens/              home, play (HUD + GameWidget + booster), win, jam, settings
   ads/ premium/ data/ analytics/ remote/ firebase/ l10n/
 assets/
@@ -519,9 +519,9 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
 - **Xe nhìn từ trên xuống, rộng 14 px**: **đầu xe** bo tròn, hai đèn vàng,
   kính lái lớn màu kính có vệt sáng, gương chiếu hậu chìa ra hai bên;
   **đuôi xe** vuông, mảng màu tối, hai đèn đỏ ở góc. Thân có viền tối hai
-  bên. Trên nóc ghi **`số khách / sức chứa`** (ví dụ `3/4`) bằng chữ số
-  pixel 3 × 5 và dấu `/` 2 × 5, chữ trắng bóng tối lệch 1 px (vừa 10 px
-  giữa hai thành xe), **luôn thẳng đứng** dù xe quay hướng nào.
+  bên. Trên nóc ghi **`số khách / sức chứa`** (ví dụ `3/4`) bằng Nunito
+  ExtraBold cao khoảng nửa tile, chữ trắng viền tối (chữ số pixel khó đọc
+  khi nhỏ), **luôn thẳng đứng** dù xe quay hướng nào.
 - **Sprite là bản đồ pixel trong code** (`lib/game/sprites/`, mỗi chữ cái một
   màu), nướng thành ảnh một lần khi mở game, vẽ không làm mịn
   (`FilterQuality.none`). Dùng lại khách, bảng màu của giai đoạn 6;
@@ -852,7 +852,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   bãi), đường ngang hai nửa (xe tới / xe đi), xe chờ ở cổng cạnh chỗ đỗ,
   `TrafficGuard` chặn xe rẽ vào / lùi ra cắt ngang nhau, khách nhảy theo
   thứ tự từng cột khi xe đã đỗ. Bỏ ký hiệu màu; nóc xe ghi `số khách /
-  sức chứa` bằng chữ số pixel; vẽ lại xe cho rõ đầu / đuôi. Phiên bản
+  sức chứa` bằng Nunito viền tối; vẽ lại xe cho rõ đầu / đuôi. Phiên bản
   0.2.1, ghi chú phát hành 15 ngôn ngữ.
 
 - 🟡 Giai đoạn 7 (busloop#8, `feat/monetization-data`): `lib/ads/` chép từ
@@ -943,7 +943,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | Bỏ nút **1x / 2x** (theo lượt thì không cần). Bảng độ khó và số đo ban đầu lấy từ bản thử (mục 9) |
 | 2026-12-20 | Màn chơi mới (giai đoạn 10): **cảnh phát lại sự kiện** của engine theo thời gian (`LotScene`), engine không biết gì về hoạt cảnh; người chơi chạm tiếp được khi xe còn đang chạy. Thẻ thắng / kẹt chỉ hiện khi cảnh đã xong. Zoom làm tròn xuống bội số 16 px vật lý, trừ khi mất từ 1/3 kích thước trở lên (màn hình mật độ thấp) thì giữ kích thước thật; cảnh căn giữa theo chiều dọc. Chỗ đỗ vẽ dàn đều dưới vùng khách nên luôn nằm dưới cột neo. Cẩu Xe: bấm booster, chạm xe trong bãi, rồi mới trừ booster / xu. Booster cũ trong kho của bản thử bị bỏ (chưa phát hành). Phiên bản 0.2.0 |
 | 2026-12-20 | Bộ sinh bãi xe phiên bản 1 (giai đoạn 9): **màn 1 cũng sinh tự động** (seed đạt khi mọi thứ tự chạm đều thắng), không vẽ tay. Màn của lối chơi cũ giữ ở `assets/levels/legacy/` tới giai đoạn 10 để bản app hiện tại vẫn chạy. Số xe tăng đều trong từng nhóm của bảng mục 9; từ màn 21 số xe và tỷ lệ xe dài quay vòng. Mã băm tính trên kích thước bãi, số chỗ đỗ, seed, từng xe (id, vị trí, độ dài, hướng, màu) và từng cột khách |
-| 2026-12-20 | Theo góp ý chơi thử 0.2.0: **bỏ ký hiệu màu** trên khách và xe, chỉ phân biệt bằng màu (người mù màu khó hơn, chấp nhận); nóc xe ghi `số khách / sức chứa` bằng chữ số pixel thay ghế. **Xe chạy ngay khi chạm**, chờ ở cổng cạnh chỗ đỗ nếu chỗ còn xe cũ; đường ngang rộng 2 tile, xe tới / xe đi mỗi bên một nửa, xe rẽ vào và xe lùi ra không cắt ngang nhau. Xe vẽ lại: đầu tròn, kính lớn, gương; đuôi vuông, tối, đèn đỏ. Phiên bản 0.2.1 |
+| 2026-12-20 | Theo góp ý chơi thử 0.2.0: **bỏ ký hiệu màu** trên khách và xe, chỉ phân biệt bằng màu (người mù màu khó hơn, chấp nhận); nóc xe ghi `số khách / sức chứa` bằng Nunito ExtraBold viền tối thay ghế (thử chữ số pixel 3 × 5 trước, khó đọc khi nhỏ). **Xe chạy ngay khi chạm**, chờ ở cổng cạnh chỗ đỗ nếu chỗ còn xe cũ; đường ngang rộng 2 tile, xe tới / xe đi mỗi bên một nửa, xe rẽ vào và xe lùi ra không cắt ngang nhau. Xe vẽ lại: đầu tròn, kính lớn, gương; đuôi vuông, tối, đèn đỏ. Phiên bản 0.2.1 |
 
 ## 13. Còn cần chốt
 

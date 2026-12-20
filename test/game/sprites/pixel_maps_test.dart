@@ -1,7 +1,6 @@
 import 'package:busloop/engine/model/bus_color.dart';
 import 'package:busloop/game/sprites/bus_pixels.dart';
 import 'package:busloop/game/sprites/passenger_pixels.dart';
-import 'package:busloop/game/sprites/label_pixels.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void expectSize(List<String> rows, int width, int height) {
@@ -45,33 +44,10 @@ void main() {
   test('the seat count sits on plain roof, between glass and back', () {
     for (final length in [2, 3]) {
       final rows = busPixels(length);
-      final (cx, cy) = busLabelCenter(length);
-      final label = seatLabelPixels(2 * length, 2 * length);
-      final left = cx.round() - label.first.length ~/ 2;
-      final top = (cy - 3).round();
-      for (var y = 0; y < label.length; y++) {
-        for (var x = 0; x < label[y].length; x++) {
-          final under = rows[top + y][left + x];
-          if (label[y][x] == 'w') {
-            expect('cd'.contains(under), isTrue, reason: '$x,$y');
-          }
-          if (label[y][x] == 'k') expect(under, isNot('.'));
-        }
+      final (_, cy) = busLabelCenter(length);
+      for (var y = (cy - 4).floor(); y <= (cy + 4).ceil(); y++) {
+        expect(rows[y].substring(3, 11), 'cccccccc', reason: 'row $y');
       }
     }
-  });
-
-  test('seat labels read "n/cap" in 3×5 glyphs with a shadow', () {
-    expect(digitPixels, hasLength(10));
-    for (final glyph in digitPixels) {
-      expectSize(glyph, 3, 5);
-    }
-    expectSize(slashPixels, 2, 5);
-    expect({for (final digit in digitPixels) digit.join()}, hasLength(10));
-    final label = seatLabelPixels(3, 6);
-    expectSize(label, 11, 6);
-    expectLetters(label, '.wk');
-    expect(label[0].substring(0, 3), 'www');
-    expect(label.last[0], '.');
   });
 }
