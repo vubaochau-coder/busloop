@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/l10n_ext.dart';
 
 /// Shown while the Crane booster waits for the player to pick a bus.
 class PickBannerWidget extends StatelessWidget {
@@ -25,14 +26,17 @@ class PickBannerWidget extends StatelessWidget {
                   color: Colors.black87,
                 ),
                 const SizedBox(width: 8),
-                const Text(
-                  'Chạm một xe trong bãi để cẩu',
-                  style: TextStyle(
+                Text(
+                  context.l10n.pickBusToCrane,
+                  style: const TextStyle(
                     color: Colors.black87,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                TextButton(onPressed: onCancel, child: const Text('Huỷ')),
+                TextButton(
+                  onPressed: onCancel,
+                  child: Text(context.l10n.cancel),
+                ),
               ],
             ),
           ),

@@ -1,23 +1,20 @@
 import 'package:flutter/material.dart';
 
 import '../../engine/commands/booster_kind.dart';
+import '../../l10n/app_localizations.dart';
 
-/// Names, icons and help of the boosters (Vietnamese until stage 11 brings
-/// the 15 languages).
+/// Names, icons and help of the boosters, in the language of [l10n].
 extension BoosterLabels on BoosterKind {
-  String get title => switch (this) {
-    BoosterKind.crane => 'Cẩu xe',
-    BoosterKind.extraBay => '+1 chỗ đỗ',
-    BoosterKind.recolor => 'Xáo màu',
+  String titleIn(AppLocalizations l10n) => switch (this) {
+    BoosterKind.crane => l10n.boosterCrane,
+    BoosterKind.extraBay => l10n.boosterExtraBay,
+    BoosterKind.recolor => l10n.boosterRecolor,
   };
 
-  String get help => switch (this) {
-    BoosterKind.crane =>
-      'Chọn một xe bất kỳ trong bãi, cẩu thẳng ra trạm. Cần một chỗ đỗ trống.',
-    BoosterKind.extraBay =>
-      'Trạm có thêm 1 chỗ đỗ tới hết màn. Mỗi màn dùng được 1 lần.',
-    BoosterKind.recolor =>
-      'Đổi màu các xe trong bãi với nhau (chỉ giữa xe cùng độ dài).',
+  String helpIn(AppLocalizations l10n) => switch (this) {
+    BoosterKind.crane => l10n.boosterCraneHelp,
+    BoosterKind.extraBay => l10n.boosterExtraBayHelp,
+    BoosterKind.recolor => l10n.boosterRecolorHelp,
   };
 
   IconData get icon => switch (this) {

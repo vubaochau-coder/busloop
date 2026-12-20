@@ -23,6 +23,8 @@ import 'widgets/hud_widget.dart';
 import 'widgets/pick_banner_widget.dart';
 import 'widgets/play_overlay_widget.dart';
 import 'widgets/shop_sheet_widget.dart';
+import '../../core/l10n_ext.dart';
+import '../../game/lot_texts.dart';
 
 /// The play screen (roadmap 5): HUD, the Flame scene, the booster bar and
 /// the cards for unlocks, wins and jams. Levels follow the saved progress.
@@ -53,6 +55,7 @@ class _PlayScreenState extends State<PlayScreen> {
     feedback: _feedback,
     analytics: _services.analytics,
     tell: _tell,
+    l10n: () => context.l10n,
     onPicking: (picking) => setState(() => _picking = picking),
   );
   final Stopwatch _clock = Stopwatch();
@@ -153,7 +156,7 @@ class _PlayScreenState extends State<PlayScreen> {
   bool _adReady(AdPlacement placement) {
     final ads = _services.ads;
     if (!ads.isEnabled || ads.isReady(placement)) return true;
-    _tell('Quảng cáo chưa sẵn sàng, thử lại sau ít phút.');
+    _tell(context.l10n.adNotReady);
     return false;
   }
 
@@ -226,7 +229,13 @@ class _PlayScreenState extends State<PlayScreen> {
   }
 
   Widget _playing(BuildContext context, LotGame game, PlayState state) {
+    final l10n = context.l10n;
     game
+      ..texts = LotTexts(
+        full: l10n.gameFull,
+        stationFull: l10n.gameStationFull,
+        combo: l10n.gameCombo,
+      )
       ..devicePixelRatio = MediaQuery.devicePixelRatioOf(context)
       ..paused = state.unlocked != null;
     final economy = _cubit.economy;

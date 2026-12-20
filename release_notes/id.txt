@@ -3,3 +3,4 @@
 • Penumpang di tepi jalan naik ke bus yang warnanya sama; bus yang penuh langsung berangkat.
 • Setiap bus menampilkan jumlah penumpang dan kursinya (mis. 3/4).
 • Booster: Derek, +1 Tempat Parkir, dan Acak Warna.
+• Main dalam 15 bahasa; game mengikuti bahasa ponselmu.

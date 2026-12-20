@@ -3,3 +3,4 @@
 • Les passagers au bord du trottoir montent dans les bus de leur couleur ; les bus pleins s'en vont.
 • Chaque bus affiche les passagers à bord et ses places (ex. 3/4).
 • Bonus : Grue, +1 place et Changer les couleurs.
+• Jouez en 15 langues ; le jeu suit la langue de votre téléphone.

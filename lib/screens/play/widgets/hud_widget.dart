@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../game/lot_game.dart';
 import 'coin_label_widget.dart';
+import '../../../core/l10n_ext.dart';
 
 /// Top bar: level number, passengers left, coins, sound and restart
 /// (roadmap 5).
@@ -39,7 +40,7 @@ class HudWidget extends StatelessWidget {
         style: const TextStyle(color: _ink),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 8, 4, 4),
-          child: _row(),
+          child: _row(context),
         ),
       ),
     );
@@ -47,11 +48,11 @@ class HudWidget extends StatelessWidget {
 
   static const _ink = Color(0xFFF4EFE2);
 
-  Widget _row() {
+  Widget _row(BuildContext context) {
     return Row(
       children: [
         Text(
-          'Màn $levelNumber',
+          context.l10n.hudLevel(levelNumber),
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
         ),
         const SizedBox(width: 12),
@@ -73,13 +74,13 @@ class HudWidget extends StatelessWidget {
         IconButton(
           onPressed: onSoundToggle,
           visualDensity: VisualDensity.compact,
-          tooltip: sound ? 'Tắt âm thanh' : 'Bật âm thanh',
+          tooltip: sound ? context.l10n.hudSoundOff : context.l10n.hudSoundOn,
           icon: Icon(sound ? Icons.volume_up : Icons.volume_off),
         ),
         IconButton(
           onPressed: onRestart,
           visualDensity: VisualDensity.compact,
-          tooltip: 'Chơi lại',
+          tooltip: context.l10n.hudRestart,
           icon: const Icon(Icons.refresh),
         ),
       ],
@@ -101,7 +102,7 @@ class HudWidget extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         Text(
-          'Khách còn $left / $total',
+          context.l10n.hudPassengersLeft(left, total),
           style: const TextStyle(fontSize: 12, color: _ink),
         ),
       ],

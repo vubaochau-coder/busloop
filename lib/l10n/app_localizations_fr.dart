@@ -1,0 +1,177 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class AppLocalizationsFr extends AppLocalizations {
+  AppLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return 'Niveau $level';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return 'Passagers : $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => 'Couper le son';
+
+  @override
+  String get hudSoundOn => 'Activer le son';
+
+  @override
+  String get hudRestart => 'Recommencer';
+
+  @override
+  String get boosterCrane => 'Grue';
+
+  @override
+  String get boosterExtraBay => '+1 place';
+
+  @override
+  String get boosterRecolor => 'Changer les couleurs';
+
+  @override
+  String get boosterCraneHelp =>
+      'Choisissez n\'importe quel bus du parking et soulevez-le jusqu\'à l\'arrêt. Il faut une place libre.';
+
+  @override
+  String get boosterExtraBayHelp =>
+      'L\'arrêt a 1 place de plus jusqu\'à la fin du niveau. Une fois par niveau.';
+
+  @override
+  String get boosterRecolorHelp =>
+      'Échange les couleurs des bus du parking (seulement entre bus de même longueur).';
+
+  @override
+  String get boosterNeedFreeBay =>
+      'Il faut une place libre pour utiliser la grue.';
+
+  @override
+  String get boosterExtraBayUsed =>
+      '+1 place ne s\'utilise qu\'une fois par niveau.';
+
+  @override
+  String get boosterStationMax => 'L\'arrêt a déjà toutes ses places.';
+
+  @override
+  String get boosterNeedTwoBuses => 'Il faut au moins 2 bus dans le parking.';
+
+  @override
+  String get notEnoughCoins => 'Pas assez de pièces.';
+
+  @override
+  String get adNotReady =>
+      'La pub n\'est pas encore prête. Réessayez dans quelques minutes.';
+
+  @override
+  String get pickBusToCrane => 'Touchez un bus du parking pour le soulever';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get shopTitle => 'Boutique';
+
+  @override
+  String get shopNotAvailableHere =>
+      'La boutique n\'est pas disponible sur cet appareil.';
+
+  @override
+  String get shopBoosterPack => 'Pack de bonus';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return '$boosters de chaque bonus + $coins pièces';
+  }
+
+  @override
+  String get shopRemoveAds => 'Supprimer les pubs';
+
+  @override
+  String get shopRemoveAdsDetail => 'Plus de pubs entre les niveaux';
+
+  @override
+  String get shopOwned => 'Acheté';
+
+  @override
+  String get shopAdPrivacy => 'Confidentialité des pubs';
+
+  @override
+  String get shopThanks => 'Merci pour votre soutien !';
+
+  @override
+  String get shopPending =>
+      'Paiement en attente. Vous le recevrez une fois terminé.';
+
+  @override
+  String get shopFailed => 'L\'achat n\'a pas abouti. Réessayez plus tard.';
+
+  @override
+  String get shopNotReady => 'La boutique n\'est pas encore prête.';
+
+  @override
+  String get winTitle => 'Gagné !';
+
+  @override
+  String get winSubtitle => 'Tous les passagers sont en route.';
+
+  @override
+  String get winDoubleCoins => 'Doubler les pièces';
+
+  @override
+  String get winNext => 'Niveau suivant';
+
+  @override
+  String get jamTitle => 'Embouteillage !';
+
+  @override
+  String get jamBody =>
+      'L\'arrêt est plein et aucun bus ne peut prendre les passagers au bord du trottoir.\nRevivre : l\'arrêt a 1 place de plus.';
+
+  @override
+  String jamStationMax(int bays) {
+    return 'L\'arrêt a déjà $bays places.';
+  }
+
+  @override
+  String get jamRevive => 'Revivre';
+
+  @override
+  String get jamOrUseBooster => 'ou utilisez un bonus ci-dessous';
+
+  @override
+  String get jamRestart => 'Rejouer';
+
+  @override
+  String unlockTitle(String name) {
+    return 'Nouveau bonus : $name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return '$count utilisations offertes.';
+  }
+
+  @override
+  String get unlockPlay => 'Jouer';
+
+  @override
+  String get gameFull => 'PLEIN !';
+
+  @override
+  String gameCombo(int count) {
+    return 'COMBO x$count !';
+  }
+
+  @override
+  String get gameStationFull => 'Arrêt plein !';
+}

@@ -10,7 +10,10 @@ void main() {
   ) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(
-        BusLoopApp(services: AppServices(store: MemoryGameStore())),
+        BusLoopApp(
+          services: AppServices(store: MemoryGameStore()),
+          locale: const Locale('vi'),
+        ),
       );
       for (var i = 0; i < 50 && find.text('Màn 1').evaluate().isEmpty; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 100));
