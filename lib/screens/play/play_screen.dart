@@ -1,66 +1,61 @@
+import 'dart:async';
+
 import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../ads/rewarded_ads.dart';
-import '../../audio/app_haptics.dart';
-import '../../audio/game_sound.dart';
-import '../../audio/game_sound_engine.dart';
-import '../../audio/sound_player.dart';
-import '../../data/game_store.dart';
+import '../../ads/ad_service.dart';
+import '../../app_services.dart';
 import '../../engine/commands/booster_commands.dart';
 import '../../engine/commands/booster_kind.dart';
 import '../../engine/commands/revive_command.dart';
 import '../../engine/level/level_source.dart';
 import '../../engine/level/level_spec.dart';
 import '../../engine/simulation/game_status.dart';
-import '../../game/arena_cue.dart';
 import '../../game/arena_game.dart';
+import '../../premium/shop_state.dart';
 import 'level_assets.dart';
 import 'play_cubit.dart';
+import 'play_feedback.dart';
 import 'play_state.dart';
 import 'prototype_tuning.dart';
 import 'widgets/booster_bar_widget.dart';
 import 'widgets/hud_widget.dart';
 import 'widgets/play_overlay_widget.dart';
+import 'widgets/shop_sheet_widget.dart';
 import 'widgets/tuning_sheet_widget.dart';
 
 /// The play screen (roadmap 5): HUD, the Flame arena, the booster bar and
 /// the cards for unlocks, wins and jams. Levels follow the saved progress.
-/// A long press on the progress bar opens the prototype's tuning sheet.
+/// Tapping the coins opens the shop; a long press on the progress bar opens
+/// the prototype's tuning sheet.
 class PlayScreen extends StatefulWidget {
-  const PlayScreen({
-    super.key,
-    required this.store,
-    required this.ads,
-    this.sound,
-  });
+  const PlayScreen({super.key, required this.services});
 
-  final GameStore store;
-  final RewardedAds ads;
-
-  /// Plays the sounds; `null` is silent.
-  final GameSoundEngine? sound;
+  final AppServices services;
 
   @override
   State<PlayScreen> createState() => _PlayScreenState();
 }
 
 class _PlayScreenState extends State<PlayScreen> {
-  late final PlayCubit _cubit = PlayCubit(store: widget.store, ads: widget.ads);
+  AppServices get _services => widget.services;
+  late final PlayCubit _cubit = PlayCubit(
+    store: _services.store,
+    ads: _services.ads,
+    economy: _services.economy,
+  );
+  late final PlayFeedback _feedback = PlayFeedback(
+    settings: () => _cubit.state.settings,
+    engine: _services.sound,
+  );
+  StreamSubscription<ShopState>? _shopSub;
   LevelSource? _source;
   ArenaGame? _game;
   LevelSpec? _spec;
   PrototypeTuning _tuning = const PrototypeTuning();
-  late final SoundPlayer _sounds = SoundPlayer(
-    isEnabled: () => _cubit.state.settings.sound,
-    engine: widget.sound,
-  );
-  late final AppHaptics _haptics = AppHaptics(
-    isEnabled: () => _cubit.state.settings.haptics,
-  );
 
   @override
   void initState() {
@@ -70,6 +65,7 @@ class _PlayScreenState extends State<PlayScreen> {
 
   @override
   void dispose() {
+    _shopSub?.cancel();
     _cubit.close();
     super.dispose();
   }
@@ -77,7 +73,21 @@ class _PlayScreenState extends State<PlayScreen> {
   Future<void> _load() async {
     _source = await const LevelAssets().load(rootBundle);
     await _cubit.load();
+    final shop = _services.shop;
+    if (shop != null) {
+      _shopSub = shop.stream.listen(_claimPacks);
+      await _claimPacks(shop.state);
+    }
     await _openLevel(_cubit.state.levelNumber);
+  }
+
+  /// Adds booster packs paid for in the shop to the inventory.
+  Future<void> _claimPacks(ShopState shop) async {
+    final packs = shop.premium.unclaimedPacks;
+    if (packs == 0) return;
+    await _cubit.grantPacks(packs);
+    await _services.shop?.claimPacks(packs);
+    _feedback.coins();
   }
 
   /// Builds [levelNumber] off the UI thread (past the seed list the solver
@@ -89,67 +99,73 @@ class _PlayScreenState extends State<PlayScreen> {
       _spec = spec;
       final game = _game;
       if (game == null) {
-        _game = ArenaGame(spec: spec, config: _tuning.toConfig(), onCue: _onCue)
-          ..revision.addListener(_onTick);
+        _game = ArenaGame(
+          spec: spec,
+          config: _tuning.toConfig(),
+          onCue: _feedback.cue,
+        )..revision.addListener(_onTick);
       } else {
         game.start(spec, _tuning.toConfig());
       }
       _game!.speed = _cubit.state.speed;
     });
+    _services.analytics.levelStart(levelNumber);
   }
 
   /// Tells the cubit when the engine says the level is won or jammed.
   void _onTick() {
-    final status = _game!.level.status;
+    final game = _game!;
+    final status = game.level.status;
     if (_cubit.state.phase != PlayPhase.playing) return;
+    final levelNumber = _cubit.state.levelNumber;
+    final ticks = game.level.tick;
     if (status == GameStatus.won) {
-      _sounds.play(GameSound.win);
-      _haptics.heavy();
+      _feedback.won();
+      _services.analytics.levelWin(levelNumber, ticks: ticks, taps: game.taps);
       _cubit.won();
     }
     if (status == GameStatus.jammed) {
-      _sounds.play(GameSound.jam);
-      _haptics.heavy();
+      _feedback.jammed();
+      _services.analytics.jam(levelNumber, ticks: ticks, taps: game.taps);
       _cubit.jammed();
     }
   }
 
-  /// Sounds and vibrations of the arena.
-  void _onCue(ArenaCue cue) {
-    switch (cue) {
-      case ArenaCue.tap:
-        _sounds.play(GameSound.tap);
-        _haptics.tap();
-      case ArenaCue.refused:
-        _sounds.play(GameSound.refused);
-        _haptics.knock();
-      case ArenaCue.board:
-        _sounds.board();
-      case ArenaCue.busFull:
-        _sounds.play(GameSound.full);
-        _haptics.tap();
-    }
+  /// False, with a notice, when the rewarded ad of [placement] is not
+  /// loaded yet.
+  bool _adReady(AdPlacement placement) {
+    final ads = _services.ads;
+    if (!ads.isEnabled || ads.isReady(placement)) return true;
+    _tell('Quảng cáo chưa sẵn sàng, thử lại sau ít phút.');
+    return false;
   }
 
   Future<void> _doubleCoins() async {
-    if (await _cubit.doubleCoins()) _sounds.play(GameSound.coin);
+    if (!_adReady(AdPlacement.doubleCoins)) return;
+    if (await _cubit.doubleCoins()) _feedback.coins();
   }
 
   void _restart() {
     _cubit.restart();
     _game?.start(_spec!, _tuning.toConfig());
+    _services.analytics.levelStart(_cubit.state.levelNumber);
   }
 
+  /// After a win: maybe an interstitial, then the next level.
   Future<void> _next() async {
+    await _services.ads.onLevelCompleteExit(_cubit.state.levelNumber);
     await _cubit.nextLevel();
     await _openLevel(_cubit.state.levelNumber);
   }
 
   Future<void> _revive({required bool byAd}) async {
+    if (byAd && !_adReady(AdPlacement.revive)) return;
     final paid = byAd
         ? await _cubit.reviveWithAd()
         : await _cubit.reviveWithCoins();
-    if (paid) const ReviveCommand().apply(_game!.level);
+    if (!paid) return;
+    const ReviveCommand().apply(_game!.level);
+    _services.analytics.revive(_cubit.state.levelNumber, byAd: byAd);
   }
 
   Future<void> _useBooster(BoosterKind kind) async {
@@ -163,7 +179,8 @@ class _PlayScreenState extends State<PlayScreen> {
       return;
     }
     const BoosterCommands().apply(world, kind);
-    _sounds.play(GameSound.booster);
+    _feedback.booster();
+    _services.analytics.boosterUse(_cubit.state.levelNumber, kind);
     _game!.revision.value++;
   }
 
@@ -173,6 +190,19 @@ class _PlayScreenState extends State<PlayScreen> {
       ..showSnackBar(
         SnackBar(content: Text(text), duration: const Duration(seconds: 2)),
       );
+  }
+
+  void _openShop() {
+    final shop = _services.shop;
+    if (shop == null) return;
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (_) => ShopSheetWidget(
+        shop: shop,
+        ads: _services.ads,
+        economy: _services.economy,
+      ),
+    );
   }
 
   Future<void> _openTuning() async {
@@ -215,6 +245,7 @@ class _PlayScreenState extends State<PlayScreen> {
           speed: state.speed,
           sound: state.settings.sound,
           onSoundToggle: _cubit.toggleSound,
+          onShop: _openShop,
           onRestart: _restart,
           onTuning: _openTuning,
           onSpeedToggle: () {

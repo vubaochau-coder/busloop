@@ -1,0 +1,33 @@
+import 'ads/ad_service.dart';
+import 'ads/no_ad_service.dart';
+import 'analytics/game_analytics.dart';
+import 'analytics/no_analytics_sink.dart';
+import 'audio/game_sound_engine.dart';
+import 'data/game_store.dart';
+import 'economy/economy_config.dart';
+import 'premium/shop_cubit.dart';
+
+/// Everything the screens need from outside the game, built in `main()`.
+/// Tests pass only what they use; the rest is "none" (no ads, no shop, no
+/// analytics, no sound, default economy).
+class AppServices {
+  AppServices({
+    required this.store,
+    AdService? ads,
+    this.shop,
+    this.analytics = const GameAnalytics(NoAnalyticsSink()),
+    this.economy = const EconomyConfig(),
+    this.sound,
+  }) : ads = ads ?? NoAdService();
+
+  final GameStore store;
+  final AdService ads;
+
+  /// The Play Store products; `null` when there is no store (tests).
+  final ShopCubit? shop;
+  final GameAnalytics analytics;
+  final EconomyConfig economy;
+
+  /// Plays the sounds; `null` is silent.
+  final GameSoundEngine? sound;
+}

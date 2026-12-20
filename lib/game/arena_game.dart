@@ -25,6 +25,9 @@ class ArenaGame extends FlameGame {
   /// Called for every sound or vibration moment.
   void Function(ArenaCue cue)? onCue;
 
+  /// Taps that sent a bus since the level started (for analytics).
+  int taps = 0;
+
   /// Buses already announced as full.
   final Set<int> _full = {};
 
@@ -66,6 +69,7 @@ class ArenaGame extends FlameGame {
     _arena?.removeFromParent();
     _pending = 0;
     _full.clear();
+    taps = 0;
     level.recordBoardings = true;
     final arena = ArenaComponent(world: level, onLaneTap: _tap);
     _arena = arena;
@@ -77,6 +81,7 @@ class ArenaGame extends FlameGame {
   void _tap(int lane) {
     final result = level.tapLane(lane);
     if (result == TapResult.accepted) {
+      taps++;
       onCue?.call(ArenaCue.tap);
     } else if (result != TapResult.notPlaying) {
       lastRefusal.value = result;

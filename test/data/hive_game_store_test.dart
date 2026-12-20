@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:busloop/data/hive_boxes.dart';
 import 'package:busloop/data/hive_game_store.dart';
 import 'package:busloop/data/inventory.dart';
+import 'package:busloop/data/premium.dart';
 import 'package:busloop/data/progress.dart';
 import 'package:busloop/data/settings.dart';
 import 'package:busloop/engine/commands/booster_kind.dart';
@@ -27,6 +28,7 @@ void main() {
     expect(await store.progress(), const Progress());
     expect(await store.inventory(), const Inventory());
     expect(await store.settings(), const Settings());
+    expect(await store.premium(), const Premium());
   });
 
   test('saved values come back after reopening the boxes', () async {
@@ -39,10 +41,12 @@ void main() {
     );
     await store.saveInventory(inventory);
     await store.saveSettings(const Settings(speed: 2, sound: false));
+    await store.savePremium(const Premium(adsRemoved: true));
     await Hive.close();
     final again = await HiveGameStore.open();
     expect((await again.progress()).levelNumber, 12);
     expect(await again.inventory(), inventory);
+    expect((await again.premium()).adsRemoved, isTrue);
     expect(await again.settings(), const Settings(speed: 2, sound: false));
   });
 

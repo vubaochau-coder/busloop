@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../ads/rewarded_ads.dart';
-import '../../ads/rewarded_placement.dart';
+import '../../ads/ad_service.dart';
+import '../../ads/rewarded_gate.dart';
 import '../../data/game_store.dart';
 import '../../data/inventory.dart';
 import '../../data/progress.dart';
@@ -21,7 +21,7 @@ class PlayCubit extends Cubit<PlayState> {
   }) : super(const PlayState());
 
   final GameStore store;
-  final RewardedAds ads;
+  final AdService ads;
   final EconomyConfig economy;
 
   Progress _progress = const Progress();
@@ -66,7 +66,7 @@ class PlayCubit extends Cubit<PlayState> {
   /// Watches an ad to multiply the last win's coins, once.
   Future<bool> doubleCoins() async {
     if (state.phase != PlayPhase.won || state.coinsDoubled) return false;
-    if (!await ads.show(RewardedPlacement.doubleCoins)) return false;
+    if (!await watchRewardedAd(ads, AdPlacement.doubleCoins)) return false;
     final extra = state.winCoins * (economy.winAdMultiplier - 1);
     await _saveInventory(
       state.inventory.copyWith(coins: state.inventory.coins + extra),
@@ -86,7 +86,7 @@ class PlayCubit extends Cubit<PlayState> {
   /// First revive of the level: an ad. True when the board may be revived.
   Future<bool> reviveWithAd() async {
     if (state.phase != PlayPhase.jammed || state.adReviveUsed) return false;
-    if (!await ads.show(RewardedPlacement.revive)) return false;
+    if (!await watchRewardedAd(ads, AdPlacement.revive)) return false;
     await _revived();
     emit(state.copyWith(phase: PlayPhase.playing, adReviveUsed: true));
     return true;
@@ -124,6 +124,17 @@ class PlayCubit extends Cubit<PlayState> {
     }
     emit(state.copyWith(phase: PlayPhase.playing));
     return true;
+  }
+
+  /// Adds [count] bought booster packs: boosters of every kind and coins.
+  Future<void> grantPacks(int count) async {
+    var inventory = state.inventory.copyWith(
+      coins: state.inventory.coins + economy.packCoins * count,
+    );
+    for (final kind in BoosterKind.values) {
+      inventory = inventory.withBooster(kind, economy.packBoosters * count);
+    }
+    await _saveInventory(inventory);
   }
 
   /// After a win: the next level.

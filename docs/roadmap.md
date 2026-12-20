@@ -7,7 +7,7 @@
 >
 > Áp dụng cho mọi người và mọi công cụ AI làm việc trên repo này.
 
-Trạng thái: **giai đoạn 6 (pixel art & âm thanh)**, đang làm; giai đoạn 3 còn
+Trạng thái: **giai đoạn 7 (kiếm tiền & dữ liệu)**, đang làm; giai đoạn 3 còn
 chờ chơi thử trên máy thật. Việc nào xong /
 còn lại xem ngay ở [Backlog](#backlog) (mục 11), không cần đọc mã nguồn.
 
@@ -205,10 +205,10 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 | Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ⬜ |
 | Giao diện ngoài Arena | HUD, bến xe, thanh booster, menu là widget Flutter; font pixel cho số và tiêu đề | ⬜ |
 | Âm thanh, rung | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`), haptic | ✅ |
-| Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ⬜ |
-| Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ⬜ |
-| Báo cáo sự cố | `firebase_core` + `firebase_crashlytics` | ⬜ |
-| **Phân tích & cấu hình từ xa** | **`firebase_analytics` + `firebase_remote_config` ngay từ đầu** (mới so với Akari), xem mục 10 | ⬜ |
+| Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ✅ |
+| Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ✅ |
+| Báo cáo sự cố | `firebase_core` + `firebase_crashlytics` | ✅ |
+| **Phân tích & cấu hình từ xa** | **`firebase_analytics` + `firebase_remote_config` ngay từ đầu** (mới so với Akari), xem mục 10 | ✅ |
 | Lint | `flutter_lints` | ⬜ |
 
 ### 3.2. Cấu trúc thư mục (dự kiến)
@@ -234,7 +234,7 @@ lib/
     sprites/            Bản đồ pixel (khách, xe, ký hiệu, chữ số) + nướng thành ảnh
     effects/            Khách nhảy, xe nén, khói, badge lắc (chỉ vẽ)
   screens/              home, play (HUD + GameWidget + booster), win, jam, settings
-  ads/ premium/ data/ analytics/ l10n/
+  ads/ premium/ data/ analytics/ remote/ firebase/ l10n/
 assets/
   layouts/              Mẫu bản đồ JSON vẽ tay
   levels/               seeds.json (seed đã kiểm của từng màn) + màn vẽ tay
@@ -258,7 +258,7 @@ trường `"v"`.
 | `busloop_settings_v1` | Âm thanh, rung, ngôn ngữ, tốc độ 1x / 2x đã chọn |
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
 | `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá |
-| `busloop_premium_v1` | Gói không quảng cáo |
+| `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho |
 | `busloop_cosmetics_v1` | Skin xe đã mở và đang dùng (chừa sẵn, làm sau) |
 
 Mỗi box lưu **một** chuỗi JSON dưới khoá `data` (ví dụ `{"v":1,"levelNumber":12,
@@ -637,17 +637,37 @@ prototype và số liệu phân tích):
   mỗi booster **100 xu** khi hết; hồi sinh sau lần đầu **150 xu**. Booster
   **mở dần**: Hốt Hàng Đáy từ màn 3, +1 Xe Vòng từ màn 5, Xáo Làn từ màn 7;
   mở ra **tặng 2** cái (người chơi vượt qua mốc mà chưa nhận thì nhận bù).
-- Trước giai đoạn 7, bản build chưa có quảng cáo: nút quảng cáo cho thưởng
-  ngay (như bản không quảng cáo của Akari).
-- **Quảng cáo xen kẽ**: sau một số màn thắng, **không hiện ở 3 màn đầu**; tần
-  suất đặt qua Remote Config.
-- **IAP**: gói không quảng cáo, gói booster. Skin xe pixel là hướng mở rộng
-  (chừa sẵn box `busloop_cosmetics_v1`).
+- Bản không có quảng cáo (web, iOS chưa làm) cho thưởng ngay. Quảng cáo
+  có thưởng chưa tải xong thì báo "Quảng cáo chưa sẵn sàng", không cho
+  thưởng.
+- **Quảng cáo xen kẽ** khi bấm "Màn tiếp" ở thẻ thắng: **không hiện sau màn
+  1–3**, từ màn 4 thì **cứ 2 màn thắng một lần**, cách nhau **ít nhất 60
+  giây** (tính từ lúc mở app với lần đầu). Quảng cáo có thưởng không tính.
+  Cả ba con số đặt qua Remote Config. Gói không quảng cáo tắt quảng cáo xen
+  kẽ, giữ quảng cáo có thưởng (người chơi tự chọn xem).
+- **IAP** (Google Play, mở từ nút xu trên HUD): `remove_ads` (một lần, bỏ
+  quảng cáo xen kẽ; khôi phục khi cài lại, thu hồi khi hoàn tiền) và
+  `booster_pack` (mua nhiều lần: 3 mỗi loại booster + 300 xu). Gói booster đã
+  trả tiền được ghi vào `busloop_premium_v1` trước, rồi mới cộng vào kho, để
+  không mất khi app tắt giữa chừng. Skin xe pixel là hướng mở rộng (chừa sẵn
+  box `busloop_cosmetics_v1`).
 - **Firebase Analytics ngay từ đầu**: `level_start`, `level_win`, `jam`,
-  `revive`, `booster_use`, `ad_shown`, kèm `levelNumber`, phiên bản bộ sinh,
-  thời gian, số lần chạm.
+  `revive` (`paid_with` ad / coins), `booster_use`, `ad_shown` (theo vị trí),
+  `ad_impression` (doanh thu từng lượt hiển thị); sự kiện màn kèm
+  `level_number`, `generator_version`, `seconds` (thời gian trong engine) và
+  `taps`.
 - **Remote Config chỉ cho quảng cáo, giá và kinh tế**, không cho bảng độ khó
-  (mục 8.5).
+  (mục 8.5) và không cho màn mở booster. Khoá: `win_coins`,
+  `win_ad_multiplier`, `booster_price`, `revive_price`, `unlock_gift`,
+  `pack_boosters`, `pack_coins`, `interstitial_first_level`,
+  `interstitial_every_wins`, `interstitial_min_seconds`; mặc định đóng gói
+  trong app lấy từ `EconomyConfig` / `InterstitialPolicyConfig`. Giá trị tải
+  về áp dụng từ lần mở app sau (giá không đổi giữa chừng).
+- **Project Firebase riêng** cho Pixel Bus Loop (không dùng chung
+  `chess-app-chauvb` với ba game trước): Analytics và Remote Config gắn với
+  cả project, dùng chung sẽ lẫn số liệu và tham số, và không chuyển app sang
+  project khác được. Chưa có `android/app/google-services.json` thì app vẫn
+  chạy, chỉ không có Firebase.
 
 ## 11. Lộ trình
 
@@ -662,8 +682,8 @@ khi giai đoạn trước đã merge và test pass.
 | 3 | 🟡 Prototype Flame | Vẽ hình khối tạm, chạm xe, HUD tối thiểu, 1x / 2x | Chơi được trên máy thật, **tinh chỉnh tốc độ, nhịp đón, trọng lực** |
 | 4 | ✅ Bộ sinh + solver | Rải cụm, chia làn, solver bằng simulation, bảng tham số, `tools/build_seeds.dart`, `seeds.json`, golden test, màn 1 vẽ tay | Sinh ổn định theo seed, golden test xanh |
 | 5 | ✅ Gameplay đầy đủ | Booster, bảng kẹt / hồi sinh, màn thắng, lưu tiến độ, kho booster | Chơi liên tục nhiều màn |
-| 6 | 🟡 Pixel art & âm thanh | Sprite 6 màu, hiệu ứng (khung hình), âm thanh, rung | Đủ "juice" như mục 5 của [spec gốc](bus_loop_spec.md) |
-| 7 | ⬜ Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, Firebase App Distribution | Bản thử nội bộ có quảng cáo test |
+| 6 | ✅ Pixel art & âm thanh | Sprite 6 màu, hiệu ứng (khung hình), âm thanh, rung | Đủ "juice" như mục 5 của [spec gốc](bus_loop_spec.md) |
+| 7 | 🟡 Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, Firebase App Distribution | Bản thử nội bộ có quảng cáo test |
 | 8 | ⬜ Hoàn thiện | 15 ngôn ngữ, cài đặt, icon, splash, trang store | Sẵn sàng close testing |
 | 9 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
 | 10+ | ⬜ Mở rộng | Layout mới, khách "?", đóng băng, skin xe… | Theo số liệu phân tích |
@@ -742,9 +762,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   khoá / thắng / kẹt; tiếp tục đúng màn khi mở lại app. Test: từng booster và
   hồi sinh, cubit, Hive.
 
-**Đang làm (🟡)**
-
-- 🟡 Giai đoạn 6 (busloop#7, `feat/pixel-art`): sprite pixel (`lib/game/sprites/`:
+- ✅ Giai đoạn 6 (busloop#7, `feat/pixel-art`): sprite pixel (`lib/game/sprites/`:
   khách, xe, khung xe bị nén, chữ số; bảng màu và ký hiệu mục 6.3), hiệu ứng
   (`lib/game/effects/`: khách nhảy lên xe, xe nén khi đón, khách sát lề nhún
   1 px, khói khi xe rời đi, badge `x/5` lắc khi chạm bị từ chối; engine ghi
@@ -756,6 +774,21 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   thanh trên HUD. Test: bản đồ pixel, sự kiện đón khách, combo âm thanh,
   `Settings`.
 
+**Đang làm (🟡)**
+
+- 🟡 Giai đoạn 7 (busloop#8, `feat/monetization-data`): `lib/ads/` chép từ
+  Akari (`AdManager`, AdMob, UMP consent; vị trí `revive`, `double_coins`,
+  `level_complete`; `InterstitialPolicy` theo số màn thắng + thời gian),
+  `lib/premium/` (`PlayBillingGateway` thêm mua nhiều lần, `ShopCubit`:
+  `remove_ads`, `booster_pack`), thẻ cửa hàng (chạm nút xu), `lib/firebase/`
+  (khởi động + Crashlytics, không lỗi khi thiếu `google-services.json`),
+  `lib/analytics/` (sự kiện mục 10, `ad_impression`), `lib/remote/` (Remote
+  Config ghi đè kinh tế và tần suất quảng cáo), `AppServices`. Android: ký
+  bằng upload key, R8, plugin Firebase chỉ bật khi có `google-services.json`,
+  App ID AdMob mẫu. Workflow `Distribute` (App Distribution, bỏ qua khi chưa
+  đặt biến `FIREBASE_APP_ID`). Test: tần suất quảng cáo, cổng quảng cáo có
+  thưởng, cửa hàng, Remote Config, Analytics, gói booster.
+
 **Chưa làm (⬜)**
 
 - ⬜ **Chơi thử trên máy thật, chốt `SimConfig`** (còn lại của giai đoạn 3,
@@ -765,7 +798,22 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   xong thì chạy lại `tools/build_seeds.dart` (mục 8.5).
 - ⬜ Nút bật / tắt rung (đã lưu trong `Settings`, bật sẵn): đưa vào màn cài
   đặt ở giai đoạn 8, cùng font pixel cho HUD và các thẻ.
-- ⬜ Giai đoạn 7–9 theo bảng trên.
+- ⬜ **Việc của chủ dự án để bản thử chạy thật** (giai đoạn 7):
+  1. Tạo project Firebase riêng, thêm app Android `com.chauvb.busloop`, bật
+     Crashlytics, Analytics, Remote Config, App Distribution; tải
+     `android/app/google-services.json` (gửi để commit).
+  2. Trên GitHub: biến `FIREBASE_PROJECT_ID`, `FIREBASE_APP_ID`,
+     `FIREBASE_TESTERS` hoặc `FIREBASE_TESTER_GROUPS`; secret
+     `FIREBASE_SERVICE_ACCOUNT_JSON` (quyền App Distribution Admin +
+     Crashlytics Admin), `ANDROID_KEYSTORE_BASE64`,
+     `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`
+     (upload key riêng của Bus Loop).
+  3. Tạo app AdMob, 2 đơn vị (`revive_double`: có thưởng, `level_complete`:
+     xen kẽ); gửi ID để thay ID mẫu trong `app_admob_ids.dart` và
+     `build.gradle.kts` **trước bản store đầu tiên**.
+  4. Trên Play Console (cần app đã tạo và một bản đã tải lên): sản phẩm
+     `remove_ads` (một lần) và `booster_pack` (tiêu thụ được).
+- ⬜ Giai đoạn 8–9 theo bảng trên. Workflow `Store build` chép ở giai đoạn 9.
 
 ## 12. Nhật ký quyết định
 
@@ -802,6 +850,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-19 | Booster: Hốt Hàng Đáy, +1 Xe Vòng, Xáo Làn; mỗi booster là một lệnh của engine. Cơ chế mở rộng: khách "?", khách đóng băng, xe sức chứa khác |
 | 2026-12-19 | **Chi tiết hình mỗi màu là ký hiệu** (♥ ◆ ★ ✚ ☾ ▲) trên áo khách và nóc xe, không dùng mũ / tóc (chủ dự án chọn phương án B). Giữ bảng màu ảnh mẫu, chỉ chỉnh độ sáng đỏ, xanh dương, tím, cam để qua kiểm tra mù màu |
 | 2026-12-19 | Hiệu ứng chỉ là hình vẽ, không đổi luật: engine ghi sự kiện đón khách khi được bật (solver không bật). Xe nén là **một khung sprite riêng** (rộng hơn 2 px, ngắn hơn 2 px), không co giãn ảnh. Số ghế trống vẽ bằng chữ số pixel thay chữ Nunito |
+| 2026-12-20 | **Project Firebase riêng** cho Bus Loop (chủ dự án chọn): ba game trước dùng chung `chess-app-chauvb` nhưng chỉ cho Crashlytics và App Distribution; Bus Loop dùng thêm Analytics và Remote Config, vốn gắn với cả project |
+| 2026-12-20 | Quảng cáo xen kẽ **từ màn 4, 2 màn thắng một lần, cách nhau ≥ 60 giây** (đề xuất ban đầu, chỉnh qua Remote Config). Gói `booster_pack` = 3 mỗi loại + 300 xu. Mở cửa hàng bằng nút xu trên HUD tới khi có màn hình chính (giai đoạn 8) |
+| 2026-12-20 | Bản thử dùng **ID AdMob mẫu của Google** tới khi có app AdMob; plugin Firebase chỉ bật khi có `google-services.json`, workflow `Distribute` bỏ qua khi chưa có biến `FIREBASE_APP_ID`, để mọi PR vẫn xanh trong lúc chờ cấu hình |
 | 2026-12-19 | Âm thanh **tự tổng hợp bằng numpy** như Akari (không dùng mẫu của bên thứ ba); tiếng đón khách lên dần 8 nốt ngũ cung khi khách lên liên tiếp. Nút âm thanh trên HUD; nút rung và font pixel cho HUD để giai đoạn 8 |
 
 ## 13. Còn cần chốt
@@ -810,6 +861,4 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 |---|---|---|
 | Tốc độ xe, gia tốc trọng lực, nhịp đón chính xác | 3 | Chốt bằng prototype; giá trị trong file này là mục tiêu ban đầu |
 | Màn Boss: có không, bao lâu một lần | 4 | |
-| Tần suất quảng cáo xen kẽ ban đầu | 7 | Các game cũ dùng ≥ 5 phút giữa hai lần |
 | Phụ đề tên app trên store, kiểm tra nhãn hiệu | 9 | Tránh tên gần các game bus đang có trên store |
-| Dùng chung project Firebase `chess-app-chauvb` hay tạo mới | 7 | |

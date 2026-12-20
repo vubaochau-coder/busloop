@@ -1,5 +1,6 @@
 import 'game_store.dart';
 import 'inventory.dart';
+import 'premium.dart';
 import 'progress.dart';
 import 'settings.dart';
 
@@ -9,11 +10,13 @@ final class MemoryGameStore implements GameStore {
     this.savedProgress = const Progress(),
     this.savedInventory = const Inventory(),
     this.savedSettings = const Settings(),
+    this.savedPremium = const Premium(),
   });
 
   Progress savedProgress;
   Inventory savedInventory;
   Settings savedSettings;
+  Premium savedPremium;
 
   @override
   Future<Progress> progress() async => savedProgress;
@@ -35,4 +38,10 @@ final class MemoryGameStore implements GameStore {
   @override
   Future<void> saveSettings(Settings settings) async =>
       savedSettings = settings;
+
+  @override
+  Future<Premium> premium() async => savedPremium;
+
+  @override
+  Future<void> savePremium(Premium premium) async => savedPremium = premium;
 }
