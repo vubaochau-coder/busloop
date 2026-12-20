@@ -274,9 +274,9 @@ test/
 docs/
 ```
 
-Các thư mục của lối chơi cũ (`engine/layout`, `engine/simulation`,
-`engine/solver`, painter vòng / bến trong `game/`) xoá ở giai đoạn 10, khi
-màn chơi mới thay hẳn.
+Engine của lối chơi cũ nằm ở `lib/engine/legacy/` (test ở
+`test/engine/legacy/`) từ giai đoạn 8; xoá cùng painter vòng / bến trong
+`game/` ở giai đoạn 10, khi màn chơi mới thay hẳn.
 
 ### 3.3. Hive box
 
@@ -684,7 +684,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 5 | ✅ Gameplay đầy đủ | Booster, kẹt / hồi sinh, thắng, lưu tiến độ, kho booster, xu | Giữ phần lưu trữ, kinh tế, `PlayCubit`; đổi lệnh booster ở giai đoạn 8 |
 | 6 | ✅ Pixel art & âm thanh | Sprite 6 màu, hiệu ứng, âm thanh, rung | Giữ âm thanh, bảng màu, ký hiệu, sprite khách; xe vẽ lại ở giai đoạn 10 |
 | 7 | 🟡 Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, App Distribution | Code xong, bản thử đã lên App Distribution; còn AdMob thật |
-| 8 | ⬜ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
+| 8 | ✅ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
 | 9 | ⬜ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
 | 10 | ⬜ **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
 | 11 | ⬜ Hoàn thiện | 15 ngôn ngữ, màn hình chính, cài đặt (rung), font pixel, icon, splash, trang store | Sẵn sàng close testing |
@@ -777,6 +777,19 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   thanh trên HUD. Test: bản đồ pixel, sự kiện đón khách, combo âm thanh,
   `Settings`.
 
+- ✅ Giai đoạn 8 (busloop#13, `feat/lot-engine`): engine cũ chuyển vào
+  `lib/engine/legacy/`. Engine bãi xe: `model/` (`Heading`, `Bus`, `Lot` với
+  `blockerOf` / `freeBuses`, `Column`, `ParkedBus`, `Station` với cột neo và
+  tối đa 7 chỗ), `level/LevelSpec` (kiểm luật 4.1), `rules/` (`Board.tapBus`
+  / `sendToStation` / `addBay` / `copy`, `Boarding`, `Outcome`,
+  `BoardStatus`, sự kiện `BusParked`, `PassengerBoarded`, `BusLeft` (combo),
+  `BayAdded`, `BusesRecolored`, kết quả chạm `TapBlocked`, `TapStationFull`,
+  `TapAccepted`), `commands/` (`CraneCommand`, `ExtraBayCommand`,
+  `ReviveCommand`, `RecolorCommand`, `BoosterKind`). Test: xe chắn đầu tiên,
+  trạm đầy, chỗ đỗ trái nhất, đón khách (xe tới trước, cột gần cột neo, trái
+  khi bằng, cột tụt), xe đầy rời đi, combo, kẹt, thắng, từng booster, hồi
+  sinh, tất định, một màn chơi trọn. App vẫn chạy engine cũ.
+
 **Đang làm (🟡)**
 
 - 🟡 Giai đoạn 7 (busloop#8, `feat/monetization-data`): `lib/ads/` chép từ
@@ -796,11 +809,6 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 - ⛔ ~~Chơi thử lối chơi cũ trên máy thật, chốt `SimConfig`~~: bỏ, vì đổi
   lối chơi (2026-12-20).
-- ⬜ **Giai đoạn 8 – engine bãi xe** (`lib/engine/model`, `rules`,
-  `commands`): luật mục 4.1–4.7. Test bắt buộc: xe bị chắn (đúng xe chắn đầu
-  tiên), trạm đầy, xe vào chỗ đỗ trống nhỏ nhất, đón khách (xe tới sớm ưu
-  tiên, cột gần cột neo, cột tụt), xe đầy rời đi, combo nhiều xe, kẹt, thắng,
-  hồi sinh, từng booster, tất định (cùng chuỗi chạm → cùng sự kiện).
 - ⬜ **Giai đoạn 9 – bộ sinh bãi xe** (`lib/engine/generator`, `difficulty`,
   `tools/build_seeds.dart`): mục 8 và bảng mục 9; màn 1 kiểm mọi thứ tự;
   `seeds.json`, `level_hashes.txt` mới; xoá bộ sinh / solver cũ.
@@ -879,7 +887,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | **Đón khách**: xe tới trạm sớm nhất được ưu tiên, lấy ở cột cùng màu gần **cột neo** của chỗ đỗ nhất (trái trước khi bằng nhau). Ưu tiên theo thứ tự tới để kết quả không phụ thuộc hoạt cảnh. Kẹt kiểm tra ngay, không chờ |
 | 2026-12-20 | **Xe dài 2 hoặc 3 tile, sức chứa 4 hoặc 6** (gấp đôi độ dài, ghế vẽ trên nóc xe). **Số màu tăng dần 2 → 6** theo màn (bỏ luật "mọi màn đủ 6 màu"). **5 chỗ đỗ** (màn 1: 4), tối đa 7 |
 | 2026-12-20 | **Bộ sinh mới**: xếp xe ngẫu nhiên, loại bãi không gỡ được, sinh lời giải mẫu với tối đa `conc` xe ở trạm, dựng cột khách theo thứ tự lên xe của lời giải mẫu; kiểm tra bằng cách chơi lại lời giải mẫu trong engine (không cần solver tìm kiếm); **chấm độ khó bằng tỷ lệ thắng khi chạm bừa** (300 lượt). Bộ sinh bắt đầu lại từ phiên bản 1 |
-| 2026-12-20 | **Booster mới**: Cẩu Xe (màn 3), +1 Chỗ Đỗ (màn 5, mỗi màn 1 lần), Xáo Màu (màn 7, chỉ đổi màu giữa xe cùng độ dài). **Hồi sinh = thêm 1 chỗ đỗ** (quảng cáo lần đầu, sau đó 150 xu). Kinh tế xu, giá, quà mở khoá giữ nguyên. Đề xuất của Claude, chờ chủ dự án duyệt qua PR này |
+| 2026-12-20 | **Booster mới**: Cẩu Xe (màn 3), +1 Chỗ Đỗ (màn 5, mỗi màn 1 lần), Xáo Màu (màn 7, chỉ đổi màu giữa xe cùng độ dài). **Hồi sinh = thêm 1 chỗ đỗ** (quảng cáo lần đầu, sau đó 150 xu). Kinh tế xu, giá, quà mở khoá giữ nguyên. Chủ dự án duyệt khi merge busloop#12 |
+| 2026-12-20 | **Engine cũ chuyển vào `lib/engine/legacy/`** (và `test/engine/legacy/`) để engine bãi xe dùng đúng tên trong roadmap (`Bus`, `Column`, `LevelSpec`…) trong khi app vẫn chạy engine cũ tới giai đoạn 10. Dùng chung `Rng`, `BusColor`, `Passenger`, `PassengerKind`. Xe ở trạm là `ParkedBus` (xe + số khách + thứ tự tới), chỗ đỗ là chỉ số trong `Station` |
 | 2026-12-20 | Bỏ nút **1x / 2x** (theo lượt thì không cần). Bảng độ khó và số đo ban đầu lấy từ bản thử (mục 9) |
 
 ## 13. Còn cần chốt

@@ -1,0 +1,14 @@
+import '../model/bus.dart';
+import '../model/bus_color.dart';
+
+part 'bus_parked.dart';
+part 'passenger_boarded.dart';
+part 'bus_left.dart';
+part 'bay_added.dart';
+part 'buses_recolored.dart';
+
+/// Something that happened during a command, in order, for `lib/game/` to
+/// replay as animation (roadmap 3.4).
+sealed class BoardEvent {
+  const BoardEvent();
+}
