@@ -1,6 +1,7 @@
 import '../model/bus.dart';
 import '../model/bus_state.dart';
 import '../model/column.dart';
+import 'boarding_event.dart';
 import 'world.dart';
 
 /// Passengers at the curb board buses driving past (roadmap 4.4).
@@ -23,6 +24,11 @@ final class Boarding {
       bus.passengerCount++;
       world.remaining[bus.color] = world.remaining[bus.color]! - 1;
       bus.boardCooldown = world.config.boardIntervalTicks;
+      if (world.recordBoardings) {
+        world.boardings.add(
+          BoardingEvent(busId: bus.id, column: world.columns.indexOf(column)),
+        );
+      }
     }
   }
 

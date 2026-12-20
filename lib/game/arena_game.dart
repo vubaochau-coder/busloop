@@ -5,20 +5,28 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 import '../engine/level/level_spec.dart';
+import '../engine/model/bus_state.dart';
 import '../engine/simulation/game_status.dart';
 import '../engine/simulation/sim_config.dart';
 import '../engine/simulation/tap_result.dart';
 import '../engine/simulation/world.dart' as sim;
 import 'arena_component.dart';
+import 'arena_cue.dart';
 
 /// The Flame game: runs the engine at 60 ticks per second (twice as fast at
 /// 2x) and draws it, zoomed to whole multiples of 16 px per tile (roadmap
 /// 6.2). All rules live in the engine.
 class ArenaGame extends FlameGame {
-  ArenaGame({required LevelSpec spec, required SimConfig config})
+  ArenaGame({required LevelSpec spec, required SimConfig config, this.onCue})
     : level = sim.World.fromSpec(spec, config: config) {
     totalPassengers = level.remainingPassengers;
   }
+
+  /// Called for every sound or vibration moment.
+  void Function(ArenaCue cue)? onCue;
+
+  /// Buses already announced as full.
+  final Set<int> _full = {};
 
   /// The level being played (engine state).
   sim.World level;
@@ -57,6 +65,8 @@ class ArenaGame extends FlameGame {
   void _attach({bool notify = true}) {
     _arena?.removeFromParent();
     _pending = 0;
+    _full.clear();
+    level.recordBoardings = true;
     final arena = ArenaComponent(world: level, onLaneTap: _tap);
     _arena = arena;
     add(arena);
@@ -66,8 +76,29 @@ class ArenaGame extends FlameGame {
 
   void _tap(int lane) {
     final result = level.tapLane(lane);
-    if (result != TapResult.accepted) lastRefusal.value = result;
+    if (result == TapResult.accepted) {
+      onCue?.call(ArenaCue.tap);
+    } else if (result != TapResult.notPlaying) {
+      lastRefusal.value = result;
+      _arena?.effects.shakeBadge();
+      onCue?.call(ArenaCue.refused);
+    }
     revision.value++;
+  }
+
+  /// Hands the boardings of the last ticks to the effects and the screen,
+  /// and announces buses that just got full.
+  void _drainEvents() {
+    final effects = _arena?.effects;
+    for (final event in level.boardings) {
+      effects?.board(level, event);
+      onCue?.call(ArenaCue.board);
+    }
+    level.boardings.clear();
+    for (final bus in level.active) {
+      if (bus.state != BusState.leaving || !_full.add(bus.id)) continue;
+      onCue?.call(ArenaCue.busFull);
+    }
   }
 
   @override
@@ -82,7 +113,9 @@ class ArenaGame extends FlameGame {
       _pending -= tickSeconds;
       stepped = true;
     }
-    if (stepped) revision.value++;
+    if (!stepped) return;
+    _drainEvents();
+    revision.value++;
   }
 
   @override

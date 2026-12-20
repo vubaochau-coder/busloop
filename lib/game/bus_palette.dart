@@ -2,15 +2,26 @@ import 'dart:ui';
 
 import '../engine/model/bus_color.dart';
 
-/// Placeholder colors for the prototype; the pixel-art palette comes in
-/// stage 6 (roadmap 6.3).
+/// The six colors of the pixel art (roadmap 6.3), lightness tuned so every
+/// pair stays apart under protan, deutan and tritan simulation; the shirt
+/// and roof symbols carry the rest. [fill] for shirts and bus
+/// bodies, [dark] for their shaded parts.
 extension BusPalette on BusColor {
-  Color get paint => switch (this) {
-    BusColor.red => const Color(0xFFE53935),
-    BusColor.blue => const Color(0xFF1E88E5),
-    BusColor.yellow => const Color(0xFFFDD835),
-    BusColor.green => const Color(0xFF43A047),
-    BusColor.purple => const Color(0xFF8E24AA),
-    BusColor.orange => const Color(0xFFFB8C00),
+  Color get fill => switch (this) {
+    BusColor.red => const Color(0xFFE33C32),
+    BusColor.blue => const Color(0xFF548EE7),
+    BusColor.yellow => const Color(0xFFF6C531),
+    BusColor.green => const Color(0xFF3BAA50),
+    BusColor.purple => const Color(0xFF8630CB),
+    BusColor.orange => const Color(0xFFE0760D),
+  };
+
+  Color get dark => switch (this) {
+    BusColor.red => const Color(0xFFA02822),
+    BusColor.blue => const Color(0xFF2758B0),
+    BusColor.yellow => const Color(0xFFB88A12),
+    BusColor.green => const Color(0xFF22702F),
+    BusColor.purple => const Color(0xFF532383),
+    BusColor.orange => const Color(0xFF984C0C),
   };
 }

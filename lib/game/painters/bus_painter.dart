@@ -6,28 +6,55 @@ import '../../engine/math/fixed_point.dart';
 import '../../engine/model/bus.dart';
 import '../../engine/model/bus_state.dart';
 import '../../engine/simulation/world.dart';
-import '../bus_palette.dart';
 import '../rect_road_geometry.dart';
 import '../road_pose.dart';
+import '../sprites/bus_pixels.dart';
+import '../sprites/sprite_colors.dart';
+import '../sprites/sprite_sheet.dart';
 
 /// Draws buses: on the entry road, the loop or the exit road, and in the
-/// depot. The number on a bus counts its free seats.
+/// depot. The pixel number on a bus counts its free seats.
 final class BusPainter {
   BusPainter(this.geometry);
 
   final RectRoadGeometry geometry;
 
-  void paintActive(Canvas canvas, World world) {
-    final length = world.config.busLength;
+  /// Tiles per sprite pixel: 16 pixels per tile, like the passengers.
+  static const pixel = 1 / 16;
+  static const _width = busPixelWidth * pixel;
+  static const _length = busPixelLength * pixel;
+  static const _squashWidth = busSquashPixelWidth * pixel;
+  static const _squashLength = busSquashPixelLength * pixel;
+
+  /// The free-seat plate sits this far behind the bus center, clear of the
+  /// roof symbol.
+  static const _plateBack = 9 * pixel;
+
+  /// Draws the buses on the roads; [squashOf] gives each bus's squash, 0 to
+  /// 1, right after a passenger boards.
+  void paintActive(
+    Canvas canvas,
+    World world,
+    double Function(int busId) squashOf,
+  ) {
     for (final bus in world.active) {
       final front = _pose(bus, bus.s);
-      final middle = _pose(bus, bus.s - length ~/ 2);
-      final rear = _pose(bus, bus.s - length);
+      final middle = _pose(bus, bus.s - world.config.busLength ~/ 2);
+      final rear = _pose(bus, bus.s - world.config.busLength);
       if (front == null || middle == null || rear == null) continue;
       final axis = front.position - rear.position;
-      paintBus(canvas, bus, middle.position, math.atan2(axis.dy, axis.dx));
+      final angle = math.atan2(axis.dy, axis.dx);
+      paintBus(canvas, bus, middle.position, angle, squashOf(bus.id));
     }
   }
+
+  /// Where the middle of [bus] is drawn, or `null` off the roads.
+  Offset? centerOf(World world, Bus bus) =>
+      _pose(bus, bus.s - world.config.busLength ~/ 2)?.position;
+
+  /// Where the back of [bus] is drawn, or `null` off the roads.
+  Offset? rearOf(World world, Bus bus) =>
+      _pose(bus, bus.s - world.config.busLength)?.position;
 
   /// Where the point [s] units along the bus's current road is drawn; points
   /// before the start of the entry or exit road continue backwards (the
@@ -51,56 +78,68 @@ final class BusPainter {
   }
 
   /// A bus centered on [center] (a point of the road's centerline), heading
-  /// [angle]. Drawn smaller than the 2-tile road and its 3-tile length on
-  /// the engine side, so it stays on the road in corners.
-  void paintBus(Canvas canvas, Bus bus, Offset center, double angle) {
+  /// [angle]. Drawn narrower than the 2-tile road and shorter than its
+  /// 3-tile length on the engine side, so it stays on the road in corners.
+  void paintBus(
+    Canvas canvas,
+    Bus bus,
+    Offset center,
+    double angle, [
+    double squash = 0,
+  ]) {
     canvas.save();
     canvas.translate(center.dx, center.dy);
-    canvas.rotate(angle);
-    final body = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(-1.15, -0.55, 2.3, 1.1),
-      const Radius.circular(0.25),
+    // The sprite's front is at the top; heading 0 points right.
+    canvas.rotate(angle + math.pi / 2);
+    final squashed = squash > 0.4;
+    final body = Rect.fromCenter(
+      center: Offset.zero,
+      width: squashed ? _squashWidth : _width,
+      height: squashed ? _squashLength : _length,
     );
-    canvas.drawRRect(body, Paint()..color = bus.color.paint);
-    canvas.drawRRect(
+    if (bus.state == BusState.leaving) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(body.inflate(0.12), const Radius.circular(0.3)),
+        Paint()..color = spriteWhite,
+      );
+    }
+    final sheet = SpriteSheet.instance;
+    final image = (squashed ? sheet.squashedBuses : sheet.buses)[bus.color]!;
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
       body,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = bus.state == BusState.leaving ? 0.22 : 0.1
-        ..color = bus.state == BusState.leaving
-            ? const Color(0xFFFFFFFF)
-            : const Color(0x99000000),
-    );
-    canvas.drawRect(
-      const Rect.fromLTWH(0.78, -0.4, 0.2, 0.8),
-      Paint()..color = const Color(0xCCFFFFFF),
+      SpriteSheet.paintFor(),
     );
     canvas.restore();
-    _label(canvas, center, '${bus.capacity - bus.passengerCount}');
+    final back = Offset.fromDirection(angle, -_plateBack);
+    _plate(canvas, center + back, bus.capacity - bus.passengerCount);
   }
 
-  static const _labelScale = 0.062;
-
-  static void _label(Canvas canvas, Offset center, String text) {
-    final painter = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: const TextStyle(
-          fontFamily: 'Nunito',
-          fontSize: 10,
-          fontWeight: FontWeight.w800,
-          color: Color(0xFFFFFFFF),
-          shadows: [Shadow(color: Color(0xAA000000), blurRadius: 1.5)],
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    // Laid out at a normal size and scaled down: text metrics at a font
-    // size under one unit are rounded and push the label off center.
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.scale(_labelScale);
-    painter.paint(canvas, Offset(-painter.width / 2, -painter.height / 2));
-    canvas.restore();
+  /// The free seats in white pixel digits at twice their size on a dark
+  /// plate, upright whatever the heading.
+  static void _plate(Canvas canvas, Offset center, int seats) {
+    final text = '$seats';
+    const digitWidth = 6 * pixel;
+    const gap = 2 * pixel;
+    final width = text.length * digitWidth + (text.length - 1) * gap;
+    final plate = Rect.fromCenter(
+      center: center,
+      width: width + 4 * pixel,
+      height: 14 * pixel,
+    );
+    canvas.drawRect(plate, Paint()..color = const Color(0xD91E2128));
+    final sheet = SpriteSheet.instance;
+    var left = plate.left + 2 * pixel;
+    for (final unit in text.codeUnits) {
+      final digit = sheet.digits[unit - 0x30];
+      canvas.drawImageRect(
+        digit,
+        const Rect.fromLTWH(0, 0, 3, 5),
+        Rect.fromLTWH(left, plate.top + 2 * pixel, digitWidth, 10 * pixel),
+        SpriteSheet.paintFor(),
+      );
+      left += digitWidth + gap;
+    }
   }
 }

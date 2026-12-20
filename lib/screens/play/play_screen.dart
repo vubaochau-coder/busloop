@@ -5,6 +5,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../ads/rewarded_ads.dart';
+import '../../audio/app_haptics.dart';
+import '../../audio/game_sound.dart';
+import '../../audio/game_sound_engine.dart';
+import '../../audio/sound_player.dart';
 import '../../data/game_store.dart';
 import '../../engine/commands/booster_commands.dart';
 import '../../engine/commands/booster_kind.dart';
@@ -12,6 +16,7 @@ import '../../engine/commands/revive_command.dart';
 import '../../engine/level/level_source.dart';
 import '../../engine/level/level_spec.dart';
 import '../../engine/simulation/game_status.dart';
+import '../../game/arena_cue.dart';
 import '../../game/arena_game.dart';
 import 'level_assets.dart';
 import 'play_cubit.dart';
@@ -26,10 +31,18 @@ import 'widgets/tuning_sheet_widget.dart';
 /// the cards for unlocks, wins and jams. Levels follow the saved progress.
 /// A long press on the progress bar opens the prototype's tuning sheet.
 class PlayScreen extends StatefulWidget {
-  const PlayScreen({super.key, required this.store, required this.ads});
+  const PlayScreen({
+    super.key,
+    required this.store,
+    required this.ads,
+    this.sound,
+  });
 
   final GameStore store;
   final RewardedAds ads;
+
+  /// Plays the sounds; `null` is silent.
+  final GameSoundEngine? sound;
 
   @override
   State<PlayScreen> createState() => _PlayScreenState();
@@ -41,6 +54,13 @@ class _PlayScreenState extends State<PlayScreen> {
   ArenaGame? _game;
   LevelSpec? _spec;
   PrototypeTuning _tuning = const PrototypeTuning();
+  late final SoundPlayer _sounds = SoundPlayer(
+    isEnabled: () => _cubit.state.settings.sound,
+    engine: widget.sound,
+  );
+  late final AppHaptics _haptics = AppHaptics(
+    isEnabled: () => _cubit.state.settings.haptics,
+  );
 
   @override
   void initState() {
@@ -69,7 +89,7 @@ class _PlayScreenState extends State<PlayScreen> {
       _spec = spec;
       final game = _game;
       if (game == null) {
-        _game = ArenaGame(spec: spec, config: _tuning.toConfig())
+        _game = ArenaGame(spec: spec, config: _tuning.toConfig(), onCue: _onCue)
           ..revision.addListener(_onTick);
       } else {
         game.start(spec, _tuning.toConfig());
@@ -82,8 +102,37 @@ class _PlayScreenState extends State<PlayScreen> {
   void _onTick() {
     final status = _game!.level.status;
     if (_cubit.state.phase != PlayPhase.playing) return;
-    if (status == GameStatus.won) _cubit.won();
-    if (status == GameStatus.jammed) _cubit.jammed();
+    if (status == GameStatus.won) {
+      _sounds.play(GameSound.win);
+      _haptics.heavy();
+      _cubit.won();
+    }
+    if (status == GameStatus.jammed) {
+      _sounds.play(GameSound.jam);
+      _haptics.heavy();
+      _cubit.jammed();
+    }
+  }
+
+  /// Sounds and vibrations of the arena.
+  void _onCue(ArenaCue cue) {
+    switch (cue) {
+      case ArenaCue.tap:
+        _sounds.play(GameSound.tap);
+        _haptics.tap();
+      case ArenaCue.refused:
+        _sounds.play(GameSound.refused);
+        _haptics.knock();
+      case ArenaCue.board:
+        _sounds.board();
+      case ArenaCue.busFull:
+        _sounds.play(GameSound.full);
+        _haptics.tap();
+    }
+  }
+
+  Future<void> _doubleCoins() async {
+    if (await _cubit.doubleCoins()) _sounds.play(GameSound.coin);
   }
 
   void _restart() {
@@ -114,6 +163,7 @@ class _PlayScreenState extends State<PlayScreen> {
       return;
     }
     const BoosterCommands().apply(world, kind);
+    _sounds.play(GameSound.booster);
     _game!.revision.value++;
   }
 
@@ -163,6 +213,8 @@ class _PlayScreenState extends State<PlayScreen> {
           levelNumber: state.levelNumber,
           coins: state.inventory.coins,
           speed: state.speed,
+          sound: state.settings.sound,
+          onSoundToggle: _cubit.toggleSound,
           onRestart: _restart,
           onTuning: _openTuning,
           onSpeedToggle: () {
@@ -178,6 +230,7 @@ class _PlayScreenState extends State<PlayScreen> {
                 state: state,
                 cubit: _cubit,
                 onNext: _next,
+                onDouble: _doubleCoins,
                 onRevive: _revive,
                 onRestart: _restart,
               ),

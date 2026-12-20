@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../game/arena_game.dart';
 import 'coin_label_widget.dart';
 
-/// Top bar: level number, progress, coins, 1x / 2x and restart (roadmap 5).
+/// Top bar: level number, progress, coins, 1x / 2x, sound and restart
+/// (roadmap 5).
 /// The loop badge is drawn in the arena, above the depot. A long press on
 /// the progress bar opens the prototype's tuning sheet.
 class HudWidget extends StatelessWidget {
@@ -13,6 +14,8 @@ class HudWidget extends StatelessWidget {
     required this.levelNumber,
     required this.coins,
     required this.speed,
+    required this.sound,
+    required this.onSoundToggle,
     required this.onRestart,
     required this.onTuning,
     required this.onSpeedToggle,
@@ -22,6 +25,8 @@ class HudWidget extends StatelessWidget {
   final int levelNumber;
   final int coins;
   final int speed;
+  final bool sound;
+  final VoidCallback onSoundToggle;
   final VoidCallback onRestart;
   final VoidCallback onTuning;
   final VoidCallback onSpeedToggle;
@@ -49,7 +54,17 @@ class HudWidget extends StatelessWidget {
           const SizedBox(width: 12),
           CoinLabelWidget(coins: coins),
           TextButton(onPressed: onSpeedToggle, child: Text('${speed}x')),
-          IconButton(onPressed: onRestart, icon: const Icon(Icons.refresh)),
+          IconButton(
+            onPressed: onSoundToggle,
+            visualDensity: VisualDensity.compact,
+            tooltip: sound ? 'Tắt âm thanh' : 'Bật âm thanh',
+            icon: Icon(sound ? Icons.volume_up : Icons.volume_off),
+          ),
+          IconButton(
+            onPressed: onRestart,
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.refresh),
+          ),
         ],
       ),
     );

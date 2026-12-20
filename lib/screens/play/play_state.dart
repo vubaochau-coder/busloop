@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../data/inventory.dart';
+import '../../data/settings.dart';
 import '../../engine/commands/booster_kind.dart';
 
 /// Where the player is in a level.
@@ -12,7 +13,7 @@ final class PlayState extends Equatable {
     this.phase = PlayPhase.loading,
     this.levelNumber = 1,
     this.inventory = const Inventory(),
-    this.speed = 1,
+    this.settings = const Settings(),
     this.adReviveUsed = false,
     this.winCoins = 0,
     this.coinsDoubled = false,
@@ -26,8 +27,11 @@ final class PlayState extends Equatable {
   final int levelNumber;
   final Inventory inventory;
 
+  /// Speed, sound and vibration.
+  final Settings settings;
+
   /// 1 or 2 (roadmap 4.8).
-  final int speed;
+  int get speed => settings.speed;
 
   /// Whether this level's revive by ad was used (later ones cost coins).
   final bool adReviveUsed;
@@ -45,7 +49,7 @@ final class PlayState extends Equatable {
     PlayPhase? phase,
     int? levelNumber,
     Inventory? inventory,
-    int? speed,
+    Settings? settings,
     bool? adReviveUsed,
     int? winCoins,
     bool? coinsDoubled,
@@ -54,7 +58,7 @@ final class PlayState extends Equatable {
     phase: phase ?? this.phase,
     levelNumber: levelNumber ?? this.levelNumber,
     inventory: inventory ?? this.inventory,
-    speed: speed ?? this.speed,
+    settings: settings ?? this.settings,
     adReviveUsed: adReviveUsed ?? this.adReviveUsed,
     winCoins: winCoins ?? this.winCoins,
     coinsDoubled: coinsDoubled ?? this.coinsDoubled,
@@ -66,7 +70,7 @@ final class PlayState extends Equatable {
     phase,
     levelNumber,
     inventory,
-    speed,
+    settings,
     adReviveUsed,
     winCoins,
     coinsDoubled,

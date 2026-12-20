@@ -7,7 +7,7 @@
 >
 > Áp dụng cho mọi người và mọi công cụ AI làm việc trên repo này.
 
-Trạng thái: **giai đoạn 5 (gameplay đầy đủ)**, đang làm; giai đoạn 3 còn
+Trạng thái: **giai đoạn 6 (pixel art & âm thanh)**, đang làm; giai đoạn 3 còn
 chờ chơi thử trên máy thật. Việc nào xong /
 còn lại xem ngay ở [Backlog](#backlog) (mục 11), không cần đọc mã nguồn.
 
@@ -204,7 +204,7 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 | Lưu trữ | `hive_flutter`, chia box theo nhóm dữ liệu (mục 3.3), giá trị là chuỗi JSON có `"v"` | ✅ |
 | Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ⬜ |
 | Giao diện ngoài Arena | HUD, bến xe, thanh booster, menu là widget Flutter; font pixel cho số và tiêu đề | ⬜ |
-| Âm thanh, rung | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`), haptic | ⬜ |
+| Âm thanh, rung | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`), haptic | ✅ |
 | Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ⬜ |
 | Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ⬜ |
 | Báo cáo sự cố | `firebase_core` + `firebase_crashlytics` | ⬜ |
@@ -216,7 +216,8 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 ```
 lib/
   main.dart
-  core/                 theme, màu, âm thanh, rung, l10n_ext
+  core/                 theme, màu, l10n_ext
+  audio/                Âm thanh (audioplayers), SoundPlayer (combo), rung
   engine/               ★ Lõi game – Dart thuần, KHÔNG import Flutter / Flame
     math/               Số fixed-point, bộ sinh số ngẫu nhiên tự viết (mục 3.4)
     model/              BusColor, Passenger, Column, Bus, BusState, Depot
@@ -230,6 +231,8 @@ lib/
     solver/             Tìm một thứ tự chạm thắng bằng chính simulation
     progression/        Bảng tham số độ khó theo số màn, phiên bản bộ sinh
   game/                 Flame: ArenaGame, component vẽ đường, xe, khách, hiệu ứng
+    sprites/            Bản đồ pixel (khách, xe, ký hiệu, chữ số) + nướng thành ảnh
+    effects/            Khách nhảy, xe nén, khói, badge lắc (chỉ vẽ)
   screens/              home, play (HUD + GameWidget + booster), win, jam, settings
   ads/ premium/ data/ analytics/ l10n/
 assets/
@@ -472,8 +475,28 @@ dọc 2 + 14 hàng nhìn thấy + 2.
   Lý do chọn 6: vòng chứa tối đa 5 xe, nên với 6 màu luôn thiếu một chỗ và
   quyết định "thả xe màu nào vào vòng" mới có ý nghĩa (với ≤ 5 màu người chơi
   giữ mỗi màu một xe là không bao giờ kẹt).
-- Mỗi màu có **một chi tiết hình riêng** trên khách và xe (mũ / tóc / ký hiệu)
-  để người mù màu vẫn phân biệt được. Bảng màu chốt khi vẽ sprite.
+- Mỗi màu có **một ký hiệu riêng** (5 × 5 px, trắng) **trên áo khách và trên
+  nóc xe** (gấp đôi, 10 × 10 px) để người mù màu vẫn phân biệt được:
+
+  | Màu | Thân | Phần tối | Ký hiệu |
+  |---|---|---|---|
+  | Đỏ | `#E33C32` | `#A02822` | ♥ tim |
+  | Xanh dương | `#548EE7` | `#2758B0` | ◆ thoi |
+  | Vàng | `#F6C531` | `#B88A12` | ★ sao |
+  | Xanh lá | `#3BAA50` | `#22702F` | ✚ chữ thập |
+  | Tím | `#8630CB` | `#532383` | ☾ trăng |
+  | Cam | `#E0760D` | `#984C0C` | ▲ tam giác |
+
+  Màu chung: viền `#1E2128`, da `#F2C9A0`, tóc `#5A3A22`, kính `#CFE8F5`.
+  Bảng màu đã kiểm bằng mô phỏng mù màu đỏ, lục, lam (Machado 2009, khoảng
+  cách CIELAB): cặp gần nhau nhất từ ΔE 7 (xanh dương / tím, mù màu lục)
+  lên ΔE ≥ 17 sau khi chỉnh độ sáng 4 màu; phần còn lại do ký hiệu gánh.
+- **Sprite là bản đồ pixel trong code** (`lib/game/sprites/`, mỗi chữ cái một
+  màu), nướng thành ảnh một lần khi mở game, vẽ không làm mịn
+  (`FilterQuality.none`). Khách 16 × 16 px (1 tile). Xe nhìn từ trên xuống,
+  20 × 36 px, đầu xe có kính và đèn, đuôi tối; số ghế trống là chữ số pixel
+  3 × 5 (vẽ gấp đôi) trên biển tối ở nửa sau xe, luôn thẳng đứng dù xe quay
+  hướng nào.
 - **Vị trí vẽ bám lưới pixel ảo**. Squash & stretch, nhún nảy, khách nhảy lên
   xe làm bằng **khung hình sprite**, không co giãn ảnh (co giãn làm vỡ pixel).
 
@@ -638,8 +661,8 @@ khi giai đoạn trước đã merge và test pass.
 | 2 | ✅ Lõi engine | Fixed-point, RNG, model, layout chữ nhật, simulation: xe chạy, giãn cách, nhập làn, đón khách, trọng lực, thoát, kẹt, thắng; lệnh chạm xe | Test luật chơi pass; một màn chạy trọn bằng test |
 | 3 | 🟡 Prototype Flame | Vẽ hình khối tạm, chạm xe, HUD tối thiểu, 1x / 2x | Chơi được trên máy thật, **tinh chỉnh tốc độ, nhịp đón, trọng lực** |
 | 4 | ✅ Bộ sinh + solver | Rải cụm, chia làn, solver bằng simulation, bảng tham số, `tools/build_seeds.dart`, `seeds.json`, golden test, màn 1 vẽ tay | Sinh ổn định theo seed, golden test xanh |
-| 5 | 🟡 Gameplay đầy đủ | Booster, bảng kẹt / hồi sinh, màn thắng, lưu tiến độ, kho booster | Chơi liên tục nhiều màn |
-| 6 | ⬜ Pixel art & âm thanh | Sprite 6 màu, hiệu ứng (khung hình), âm thanh, rung | Đủ "juice" như mục 5 của [spec gốc](bus_loop_spec.md) |
+| 5 | ✅ Gameplay đầy đủ | Booster, bảng kẹt / hồi sinh, màn thắng, lưu tiến độ, kho booster | Chơi liên tục nhiều màn |
+| 6 | 🟡 Pixel art & âm thanh | Sprite 6 màu, hiệu ứng (khung hình), âm thanh, rung | Đủ "juice" như mục 5 của [spec gốc](bus_loop_spec.md) |
 | 7 | ⬜ Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, Firebase App Distribution | Bản thử nội bộ có quảng cáo test |
 | 8 | ⬜ Hoàn thiện | 15 ngôn ngữ, cài đặt, icon, splash, trang store | Sẵn sàng close testing |
 | 9 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
@@ -710,9 +733,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   solver trong isolate (`compute`). Đường nhập 4 tile làm xe lên vòng nhanh
   hơn: seed đã kiểm với `SimConfig` hiện tại.
 
-**Đang làm (🟡)**
-
-- 🟡 Giai đoạn 5 (busloop#6, `feat/gameplay-loop`): `lib/engine/commands/` (Hốt Hàng
+- ✅ Giai đoạn 5 (busloop#6, `feat/gameplay-loop`): `lib/engine/commands/` (Hốt Hàng
   Đáy, +1 Xe Vòng, Xáo Làn, hồi sinh, `BoosterCommands`; `World` thêm
   `seed`, `shuffleCount`, `extraLoopPlaces`; `LevelSpec.seed`), lưu trữ Hive
   (`GameStore`, 3 box), `EconomyConfig`, `RewardedAds` + `NoRewardedAds`
@@ -721,6 +742,20 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   khoá / thắng / kẹt; tiếp tục đúng màn khi mở lại app. Test: từng booster và
   hồi sinh, cubit, Hive.
 
+**Đang làm (🟡)**
+
+- 🟡 Giai đoạn 6 (busloop#7, `feat/pixel-art`): sprite pixel (`lib/game/sprites/`:
+  khách, xe, khung xe bị nén, chữ số; bảng màu và ký hiệu mục 6.3), hiệu ứng
+  (`lib/game/effects/`: khách nhảy lên xe, xe nén khi đón, khách sát lề nhún
+  1 px, khói khi xe rời đi, badge `x/5` lắc khi chạm bị từ chối; engine ghi
+  `BoardingEvent` khi bật `World.recordBoardings`), âm thanh tổng hợp bằng
+  `tools/generate_sounds.py` (`assets/sounds/`: chạm, bị từ chối, đón khách 8
+  cao độ theo combo, xe đầy, kẹt, thắng, booster, xu), `lib/audio/`
+  (`AudioPlayersSoundEngine` chép từ Akari, `SoundPlayer`, `AppHaptics`),
+  `Settings` (tốc độ, âm thanh, rung) trong `busloop_settings_v1`, nút âm
+  thanh trên HUD. Test: bản đồ pixel, sự kiện đón khách, combo âm thanh,
+  `Settings`.
+
 **Chưa làm (⬜)**
 
 - ⬜ **Chơi thử trên máy thật, chốt `SimConfig`** (còn lại của giai đoạn 3,
@@ -728,7 +763,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   artifact bản web trên điện thoại, `flutter run --release` qua cáp USB, hoặc
   thêm workflow build APK ký debug để tải từ GitHub Actions. Đổi `SimConfig`
   xong thì chạy lại `tools/build_seeds.dart` (mục 8.5).
-- ⬜ Giai đoạn 6–9 theo bảng trên.
+- ⬜ Nút bật / tắt rung (đã lưu trong `Settings`, bật sẵn): đưa vào màn cài
+  đặt ở giai đoạn 8, cùng font pixel cho HUD và các thẻ.
+- ⬜ Giai đoạn 7–9 theo bảng trên.
 
 ## 12. Nhật ký quyết định
 
@@ -763,13 +800,15 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-19 | **Hồi sinh = Hốt Hàng Đáy miễn phí**; lần đầu mỗi màn xem quảng cáo, sau đó 150 xu, không giới hạn. **Kinh tế có xu**: thắng +10 (quảng cáo nhân đôi), booster 100 xu, mở dần ở màn 3 / 5 / 7, tặng 2. Chủ dự án chọn theo đề xuất |
 | 2026-12-19 | +1 Xe Vòng **mỗi màn 1 lần**; Hốt Hàng Đáy và +1 Xe Vòng gỡ được kẹt, Xáo Làn thì không. Lưu trữ qua một `GameStore` cho cả 3 box |
 | 2026-12-19 | Booster: Hốt Hàng Đáy, +1 Xe Vòng, Xáo Làn; mỗi booster là một lệnh của engine. Cơ chế mở rộng: khách "?", khách đóng băng, xe sức chứa khác |
+| 2026-12-19 | **Chi tiết hình mỗi màu là ký hiệu** (♥ ◆ ★ ✚ ☾ ▲) trên áo khách và nóc xe, không dùng mũ / tóc (chủ dự án chọn phương án B). Giữ bảng màu ảnh mẫu, chỉ chỉnh độ sáng đỏ, xanh dương, tím, cam để qua kiểm tra mù màu |
+| 2026-12-19 | Hiệu ứng chỉ là hình vẽ, không đổi luật: engine ghi sự kiện đón khách khi được bật (solver không bật). Xe nén là **một khung sprite riêng** (rộng hơn 2 px, ngắn hơn 2 px), không co giãn ảnh. Số ghế trống vẽ bằng chữ số pixel thay chữ Nunito |
+| 2026-12-19 | Âm thanh **tự tổng hợp bằng numpy** như Akari (không dùng mẫu của bên thứ ba); tiếng đón khách lên dần 8 nốt ngũ cung khi khách lên liên tiếp. Nút âm thanh trên HUD; nút rung và font pixel cho HUD để giai đoạn 8 |
 
 ## 13. Còn cần chốt
 
 | Mục | Cần trước giai đoạn | Ghi chú |
 |---|---|---|
 | Tốc độ xe, gia tốc trọng lực, nhịp đón chính xác | 3 | Chốt bằng prototype; giá trị trong file này là mục tiêu ban đầu |
-| Bảng 6 màu và chi tiết hình của từng màu | 6 | Kiểm tra với bộ lọc mù màu |
 | Màn Boss: có không, bao lâu một lần | 4 | |
 | Tần suất quảng cáo xen kẽ ban đầu | 7 | Các game cũ dùng ≥ 5 phút giữa hai lần |
 | Phụ đề tên app trên store, kiểm tra nhãn hiệu | 9 | Tránh tên gần các game bus đang có trên store |

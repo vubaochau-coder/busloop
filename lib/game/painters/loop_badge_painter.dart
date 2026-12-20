@@ -18,9 +18,10 @@ final class LoopBadgePainter {
   static const _full = Color(0xFFE53935);
   static const _white = Color(0xFFFFFFFF);
 
-  void paint(Canvas canvas, World world) {
+  /// Draws the badge moved [shake] tiles sideways (a refused tap).
+  void paint(Canvas canvas, World world, [double shake = 0]) {
     final full = world.loopOccupancy >= world.maxLoopBuses;
-    final center = arena.badgeCenter;
+    final center = arena.badgeCenter + Offset(shake, 0);
     final box = Rect.fromCenter(center: center, width: _width, height: _height);
     canvas.drawRRect(
       RRect.fromRectAndRadius(box, const Radius.circular(0.45)),
