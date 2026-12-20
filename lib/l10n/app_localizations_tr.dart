@@ -1,0 +1,175 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Turkish (`tr`).
+class AppLocalizationsTr extends AppLocalizations {
+  AppLocalizationsTr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return 'Bölüm $level';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return 'Kalan yolcu: $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => 'Sesi kapat';
+
+  @override
+  String get hudSoundOn => 'Sesi aç';
+
+  @override
+  String get hudRestart => 'Yeniden başla';
+
+  @override
+  String get boosterCrane => 'Vinç';
+
+  @override
+  String get boosterExtraBay => '+1 Park Yeri';
+
+  @override
+  String get boosterRecolor => 'Renk Karıştır';
+
+  @override
+  String get boosterCraneHelp =>
+      'Otoparktan herhangi bir otobüsü seç ve doğrudan durağa taşı. Boş bir park yeri gerekir.';
+
+  @override
+  String get boosterExtraBayHelp =>
+      'Durağa bölüm sonuna kadar 1 park yeri eklenir. Bölüm başına bir kez.';
+
+  @override
+  String get boosterRecolorHelp =>
+      'Otoparktaki otobüslerin renklerini değiştirir (yalnızca aynı uzunluktaki otobüsler arasında).';
+
+  @override
+  String get boosterNeedFreeBay => 'Vinç için boş bir park yeri gerekir.';
+
+  @override
+  String get boosterExtraBayUsed =>
+      '+1 Park Yeri her bölümde yalnızca bir kez kullanılır.';
+
+  @override
+  String get boosterStationMax => 'Durakta zaten tüm park yerleri var.';
+
+  @override
+  String get boosterNeedTwoBuses => 'Otoparkta en az 2 otobüs olmalı.';
+
+  @override
+  String get notEnoughCoins => 'Yeterli altın yok.';
+
+  @override
+  String get adNotReady =>
+      'Reklam henüz hazır değil. Birkaç dakika sonra tekrar dene.';
+
+  @override
+  String get pickBusToCrane => 'Kaldırmak için otoparktaki bir otobüse dokun';
+
+  @override
+  String get cancel => 'İptal';
+
+  @override
+  String get shopTitle => 'Mağaza';
+
+  @override
+  String get shopNotAvailableHere => 'Mağaza bu cihazda kullanılamıyor.';
+
+  @override
+  String get shopBoosterPack => 'Güçlendirici paketi';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return 'Her güçlendiriciden $boosters + $coins altın';
+  }
+
+  @override
+  String get shopRemoveAds => 'Reklamları kaldır';
+
+  @override
+  String get shopRemoveAdsDetail => 'Bölümler arasında reklam yok';
+
+  @override
+  String get shopOwned => 'Satın alındı';
+
+  @override
+  String get shopAdPrivacy => 'Reklam gizliliği';
+
+  @override
+  String get shopThanks => 'Desteğin için teşekkürler!';
+
+  @override
+  String get shopPending =>
+      'Ödeme bekleniyor. Tamamlanınca otomatik alacaksın.';
+
+  @override
+  String get shopFailed => 'Satın alma tamamlanmadı. Daha sonra tekrar dene.';
+
+  @override
+  String get shopNotReady => 'Mağaza henüz hazır değil.';
+
+  @override
+  String get winTitle => 'Kazandın!';
+
+  @override
+  String get winSubtitle => 'Tüm yolcular yola çıktı.';
+
+  @override
+  String get winDoubleCoins => 'Altını ikiye katla';
+
+  @override
+  String get winNext => 'Sonraki bölüm';
+
+  @override
+  String get jamTitle => 'Trafik sıkışıklığı!';
+
+  @override
+  String get jamBody =>
+      'Durak dolu ve oradaki hiçbir otobüs kaldırımdaki yolcuları alamıyor.\nCanlan: durağa 1 park yeri eklenir.';
+
+  @override
+  String jamStationMax(int bays) {
+    return 'Durakta zaten $bays park yeri var.';
+  }
+
+  @override
+  String get jamRevive => 'Canlan';
+
+  @override
+  String get jamOrUseBooster => 'ya da aşağıdan bir güçlendirici kullan';
+
+  @override
+  String get jamRestart => 'Tekrar oyna';
+
+  @override
+  String unlockTitle(String name) {
+    return 'Yeni güçlendirici: $name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return 'Hediye: $count ücretsiz kullanım.';
+  }
+
+  @override
+  String get unlockPlay => 'Oyna';
+
+  @override
+  String get gameFull => 'DOLU!';
+
+  @override
+  String gameCombo(int count) {
+    return 'KOMBO x$count!';
+  }
+
+  @override
+  String get gameStationFull => 'Durak dolu!';
+}

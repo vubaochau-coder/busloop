@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// A card centered over the arena, the arena dimmed behind it.
+/// A card centered over the arena, the arena dimmed behind it. The card
+/// scrolls when its text is too long for a small arena.
 class CardOverlayWidget extends StatelessWidget {
   const CardOverlayWidget({super.key, required this.children});
 
@@ -11,7 +12,7 @@ class CardOverlayWidget extends StatelessWidget {
     return ColoredBox(
       color: Colors.black38,
       child: Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Card(
             child: Padding(

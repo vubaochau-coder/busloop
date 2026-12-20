@@ -1,0 +1,171 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Thai (`th`).
+class AppLocalizationsTh extends AppLocalizations {
+  AppLocalizationsTh([String locale = 'th']) : super(locale);
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return 'ด่าน $level';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return 'ผู้โดยสารเหลือ $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => 'ปิดเสียง';
+
+  @override
+  String get hudSoundOn => 'เปิดเสียง';
+
+  @override
+  String get hudRestart => 'เริ่มใหม่';
+
+  @override
+  String get boosterCrane => 'เครน';
+
+  @override
+  String get boosterExtraBay => '+1 ช่องจอด';
+
+  @override
+  String get boosterRecolor => 'สลับสี';
+
+  @override
+  String get boosterCraneHelp =>
+      'เลือกรถบัสคันใดก็ได้ในลานจอด แล้วยกไปที่ป้ายได้ทันที ต้องมีช่องจอดว่าง';
+
+  @override
+  String get boosterExtraBayHelp =>
+      'ป้ายมีช่องจอดเพิ่ม 1 ช่องจนจบด่าน ใช้ได้ด่านละครั้ง';
+
+  @override
+  String get boosterRecolorHelp => 'สลับสีรถบัสในลานจอด (เฉพาะรถที่ยาวเท่ากัน)';
+
+  @override
+  String get boosterNeedFreeBay => 'ต้องมีช่องจอดว่างจึงจะใช้เครนได้';
+
+  @override
+  String get boosterExtraBayUsed => '+1 ช่องจอด ใช้ได้ด่านละครั้งเท่านั้น';
+
+  @override
+  String get boosterStationMax => 'ป้ายมีช่องจอดครบแล้ว';
+
+  @override
+  String get boosterNeedTwoBuses => 'ต้องมีรถบัสในลานจอดอย่างน้อย 2 คัน';
+
+  @override
+  String get notEnoughCoins => 'เหรียญไม่พอ';
+
+  @override
+  String get adNotReady => 'โฆษณายังไม่พร้อม ลองใหม่อีกครั้งในไม่กี่นาที';
+
+  @override
+  String get pickBusToCrane => 'แตะรถบัสในลานจอดเพื่อยก';
+
+  @override
+  String get cancel => 'ยกเลิก';
+
+  @override
+  String get shopTitle => 'ร้านค้า';
+
+  @override
+  String get shopNotAvailableHere => 'ร้านค้าใช้ไม่ได้บนอุปกรณ์นี้';
+
+  @override
+  String get shopBoosterPack => 'แพ็กบูสเตอร์';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return 'บูสเตอร์ละ $boosters + $coins เหรียญ';
+  }
+
+  @override
+  String get shopRemoveAds => 'ลบโฆษณา';
+
+  @override
+  String get shopRemoveAdsDetail => 'ไม่มีโฆษณาระหว่างด่านอีกต่อไป';
+
+  @override
+  String get shopOwned => 'ซื้อแล้ว';
+
+  @override
+  String get shopAdPrivacy => 'ความเป็นส่วนตัวของโฆษณา';
+
+  @override
+  String get shopThanks => 'ขอบคุณที่สนับสนุน!';
+
+  @override
+  String get shopPending => 'รอการชำระเงิน จะได้รับเมื่อเสร็จสิ้น';
+
+  @override
+  String get shopFailed => 'การซื้อไม่สำเร็จ ลองใหม่ภายหลัง';
+
+  @override
+  String get shopNotReady => 'ร้านค้ายังไม่พร้อม';
+
+  @override
+  String get winTitle => 'ชนะ!';
+
+  @override
+  String get winSubtitle => 'ผู้โดยสารทุกคนออกเดินทางแล้ว';
+
+  @override
+  String get winDoubleCoins => 'เหรียญสองเท่า';
+
+  @override
+  String get winNext => 'ด่านถัดไป';
+
+  @override
+  String get jamTitle => 'รถติด!';
+
+  @override
+  String get jamBody =>
+      'ป้ายเต็มและไม่มีรถบัสคันไหนรับผู้โดยสารริมขอบทางได้\nชุบชีวิต: ป้ายได้ช่องจอดเพิ่ม 1 ช่อง';
+
+  @override
+  String jamStationMax(int bays) {
+    return 'ป้ายมีช่องจอด $bays ช่องแล้ว';
+  }
+
+  @override
+  String get jamRevive => 'ชุบชีวิต';
+
+  @override
+  String get jamOrUseBooster => 'หรือใช้บูสเตอร์ด้านล่าง';
+
+  @override
+  String get jamRestart => 'เล่นอีกครั้ง';
+
+  @override
+  String unlockTitle(String name) {
+    return 'บูสเตอร์ใหม่: $name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return 'รับฟรี $count ครั้ง';
+  }
+
+  @override
+  String get unlockPlay => 'เล่น';
+
+  @override
+  String get gameFull => 'เต็ม!';
+
+  @override
+  String gameCombo(int count) {
+    return 'คอมโบ x$count!';
+  }
+
+  @override
+  String get gameStationFull => 'ป้ายเต็ม!';
+}

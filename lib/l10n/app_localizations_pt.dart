@@ -1,0 +1,179 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Portuguese (`pt`).
+class AppLocalizationsPt extends AppLocalizations {
+  AppLocalizationsPt([String locale = 'pt']) : super(locale);
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return 'Nível $level';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return 'Passageiros: $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => 'Desativar som';
+
+  @override
+  String get hudSoundOn => 'Ativar som';
+
+  @override
+  String get hudRestart => 'Recomeçar';
+
+  @override
+  String get boosterCrane => 'Guindaste';
+
+  @override
+  String get boosterExtraBay => '+1 vaga';
+
+  @override
+  String get boosterRecolor => 'Trocar cores';
+
+  @override
+  String get boosterCraneHelp =>
+      'Escolha qualquer ônibus do estacionamento e leve-o direto para a parada. Precisa de uma vaga livre.';
+
+  @override
+  String get boosterExtraBayHelp =>
+      'A parada ganha 1 vaga a mais até o fim do nível. Uma vez por nível.';
+
+  @override
+  String get boosterRecolorHelp =>
+      'Troca as cores dos ônibus do estacionamento (só entre ônibus do mesmo tamanho).';
+
+  @override
+  String get boosterNeedFreeBay =>
+      'Você precisa de uma vaga livre para usar o guindaste.';
+
+  @override
+  String get boosterExtraBayUsed =>
+      '+1 vaga só pode ser usado uma vez por nível.';
+
+  @override
+  String get boosterStationMax => 'A parada já tem todas as vagas.';
+
+  @override
+  String get boosterNeedTwoBuses =>
+      'Você precisa de pelo menos 2 ônibus no estacionamento.';
+
+  @override
+  String get notEnoughCoins => 'Moedas insuficientes.';
+
+  @override
+  String get adNotReady =>
+      'O anúncio ainda não está pronto. Tente de novo em alguns minutos.';
+
+  @override
+  String get pickBusToCrane =>
+      'Toque em um ônibus do estacionamento para levantá-lo';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get shopTitle => 'Loja';
+
+  @override
+  String get shopNotAvailableHere =>
+      'A loja não está disponível neste aparelho.';
+
+  @override
+  String get shopBoosterPack => 'Pacote de reforços';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return '$boosters de cada reforço + $coins moedas';
+  }
+
+  @override
+  String get shopRemoveAds => 'Remover anúncios';
+
+  @override
+  String get shopRemoveAdsDetail => 'Sem anúncios entre os níveis';
+
+  @override
+  String get shopOwned => 'Comprado';
+
+  @override
+  String get shopAdPrivacy => 'Privacidade de anúncios';
+
+  @override
+  String get shopThanks => 'Obrigado pelo apoio!';
+
+  @override
+  String get shopPending =>
+      'Pagamento pendente. Você receberá quando for concluído.';
+
+  @override
+  String get shopFailed => 'A compra não foi concluída. Tente mais tarde.';
+
+  @override
+  String get shopNotReady => 'A loja ainda não está pronta.';
+
+  @override
+  String get winTitle => 'Você venceu!';
+
+  @override
+  String get winSubtitle => 'Todos os passageiros estão a caminho.';
+
+  @override
+  String get winDoubleCoins => 'Dobrar moedas';
+
+  @override
+  String get winNext => 'Próximo nível';
+
+  @override
+  String get jamTitle => 'Engarrafamento!';
+
+  @override
+  String get jamBody =>
+      'A parada está cheia e nenhum ônibus nela pode levar os passageiros da calçada.\nReviver: a parada ganha 1 vaga a mais.';
+
+  @override
+  String jamStationMax(int bays) {
+    return 'A parada já tem $bays vagas.';
+  }
+
+  @override
+  String get jamRevive => 'Reviver';
+
+  @override
+  String get jamOrUseBooster => 'ou use um reforço abaixo';
+
+  @override
+  String get jamRestart => 'Jogar de novo';
+
+  @override
+  String unlockTitle(String name) {
+    return 'Novo reforço: $name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return 'Ganhe $count usos grátis.';
+  }
+
+  @override
+  String get unlockPlay => 'Jogar';
+
+  @override
+  String get gameFull => 'CHEIO!';
+
+  @override
+  String gameCombo(int count) {
+    return 'COMBO x$count!';
+  }
+
+  @override
+  String get gameStationFull => 'Parada cheia!';
+}

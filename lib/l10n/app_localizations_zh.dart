@@ -1,0 +1,331 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return '第 $level 关';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return '剩余乘客 $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => '关闭声音';
+
+  @override
+  String get hudSoundOn => '开启声音';
+
+  @override
+  String get hudRestart => '重来';
+
+  @override
+  String get boosterCrane => '吊车';
+
+  @override
+  String get boosterExtraBay => '+1 车位';
+
+  @override
+  String get boosterRecolor => '换色';
+
+  @override
+  String get boosterCraneHelp => '选择停车场里的任意一辆巴士，直接吊到车站。需要一个空车位。';
+
+  @override
+  String get boosterExtraBayHelp => '车站多 1 个车位，直到本关结束。每关一次。';
+
+  @override
+  String get boosterRecolorHelp => '交换停车场里巴士的颜色（只在长度相同的巴士之间）。';
+
+  @override
+  String get boosterNeedFreeBay => '需要一个空车位才能使用吊车。';
+
+  @override
+  String get boosterExtraBayUsed => '+1 车位每关只能用一次。';
+
+  @override
+  String get boosterStationMax => '车站的车位已满额。';
+
+  @override
+  String get boosterNeedTwoBuses => '停车场里至少要有 2 辆巴士。';
+
+  @override
+  String get notEnoughCoins => '金币不足。';
+
+  @override
+  String get adNotReady => '广告还没准备好，请几分钟后再试。';
+
+  @override
+  String get pickBusToCrane => '点击停车场里的巴士将它吊起';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get shopTitle => '商店';
+
+  @override
+  String get shopNotAvailableHere => '此设备无法使用商店。';
+
+  @override
+  String get shopBoosterPack => '道具包';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return '每种道具 $boosters 个 + $coins 金币';
+  }
+
+  @override
+  String get shopRemoveAds => '去除广告';
+
+  @override
+  String get shopRemoveAdsDetail => '关卡之间不再有广告';
+
+  @override
+  String get shopOwned => '已购买';
+
+  @override
+  String get shopAdPrivacy => '广告隐私';
+
+  @override
+  String get shopThanks => '感谢你的支持！';
+
+  @override
+  String get shopPending => '付款处理中，完成后会自动到账。';
+
+  @override
+  String get shopFailed => '购买未成功，请稍后再试。';
+
+  @override
+  String get shopNotReady => '商店还没准备好。';
+
+  @override
+  String get winTitle => '过关！';
+
+  @override
+  String get winSubtitle => '乘客都已出发。';
+
+  @override
+  String get winDoubleCoins => '金币翻倍';
+
+  @override
+  String get winNext => '下一关';
+
+  @override
+  String get jamTitle => '堵车了！';
+
+  @override
+  String get jamBody => '车站已满，没有巴士能接走路边的乘客。\n复活：车站多 1 个车位。';
+
+  @override
+  String jamStationMax(int bays) {
+    return '车站已有 $bays 个车位。';
+  }
+
+  @override
+  String get jamRevive => '复活';
+
+  @override
+  String get jamOrUseBooster => '或使用下方的道具';
+
+  @override
+  String get jamRestart => '再玩一次';
+
+  @override
+  String unlockTitle(String name) {
+    return '新道具：$name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return '赠送 $count 次免费使用。';
+  }
+
+  @override
+  String get unlockPlay => '开始';
+
+  @override
+  String get gameFull => '满员！';
+
+  @override
+  String gameCombo(int count) {
+    return '连击 x$count！';
+  }
+
+  @override
+  String get gameStationFull => '车站满了！';
+}
+
+/// The translations for Chinese, using the Han script (`zh_Hant`).
+class AppLocalizationsZhHant extends AppLocalizationsZh {
+  AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return '第 $level 關';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return '剩餘乘客 $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => '關閉聲音';
+
+  @override
+  String get hudSoundOn => '開啟聲音';
+
+  @override
+  String get hudRestart => '重來';
+
+  @override
+  String get boosterCrane => '吊車';
+
+  @override
+  String get boosterExtraBay => '+1 車位';
+
+  @override
+  String get boosterRecolor => '換色';
+
+  @override
+  String get boosterCraneHelp => '選擇停車場裡的任意一輛巴士，直接吊到車站。需要一個空車位。';
+
+  @override
+  String get boosterExtraBayHelp => '車站多 1 個車位，直到本關結束。每關一次。';
+
+  @override
+  String get boosterRecolorHelp => '交換停車場裡巴士的顏色（只在長度相同的巴士之間）。';
+
+  @override
+  String get boosterNeedFreeBay => '需要一個空車位才能使用吊車。';
+
+  @override
+  String get boosterExtraBayUsed => '+1 車位每關只能用一次。';
+
+  @override
+  String get boosterStationMax => '車站的車位已滿額。';
+
+  @override
+  String get boosterNeedTwoBuses => '停車場裡至少要有 2 輛巴士。';
+
+  @override
+  String get notEnoughCoins => '金幣不足。';
+
+  @override
+  String get adNotReady => '廣告還沒準備好，請幾分鐘後再試。';
+
+  @override
+  String get pickBusToCrane => '點擊停車場裡的巴士將它吊起';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get shopTitle => '商店';
+
+  @override
+  String get shopNotAvailableHere => '此裝置無法使用商店。';
+
+  @override
+  String get shopBoosterPack => '道具包';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return '每種道具 $boosters 個 + $coins 金幣';
+  }
+
+  @override
+  String get shopRemoveAds => '移除廣告';
+
+  @override
+  String get shopRemoveAdsDetail => '關卡之間不再有廣告';
+
+  @override
+  String get shopOwned => '已購買';
+
+  @override
+  String get shopAdPrivacy => '廣告隱私';
+
+  @override
+  String get shopThanks => '感謝你的支持！';
+
+  @override
+  String get shopPending => '付款處理中，完成後會自動到帳。';
+
+  @override
+  String get shopFailed => '購買未成功，請稍後再試。';
+
+  @override
+  String get shopNotReady => '商店還沒準備好。';
+
+  @override
+  String get winTitle => '過關！';
+
+  @override
+  String get winSubtitle => '乘客都已出發。';
+
+  @override
+  String get winDoubleCoins => '金幣翻倍';
+
+  @override
+  String get winNext => '下一關';
+
+  @override
+  String get jamTitle => '塞車了！';
+
+  @override
+  String get jamBody => '車站已滿，沒有巴士能接走路邊的乘客。\n復活：車站多 1 個車位。';
+
+  @override
+  String jamStationMax(int bays) {
+    return '車站已有 $bays 個車位。';
+  }
+
+  @override
+  String get jamRevive => '復活';
+
+  @override
+  String get jamOrUseBooster => '或使用下方的道具';
+
+  @override
+  String get jamRestart => '再玩一次';
+
+  @override
+  String unlockTitle(String name) {
+    return '新道具：$name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return '贈送 $count 次免費使用。';
+  }
+
+  @override
+  String get unlockPlay => '開始';
+
+  @override
+  String get gameFull => '滿員！';
+
+  @override
+  String gameCombo(int count) {
+    return '連擊 x$count！';
+  }
+
+  @override
+  String get gameStationFull => '車站滿了！';
+}

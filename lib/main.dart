@@ -24,6 +24,10 @@ import 'remote/default_remote_values.dart';
 import 'remote/firebase_remote_values.dart';
 import 'remote/remote_economy.dart';
 import 'screens/play/play_screen.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'core/app_locale.dart';
+import 'core/l10n_ext.dart';
+import 'l10n/app_localizations.dart';
 
 /// Ads, the Play Store and Firebase run on Android only (web has none).
 bool get _isAndroid =>
@@ -83,15 +87,27 @@ AdService _adService(
 
 /// Root widget of Pixel Bus Loop.
 class BusLoopApp extends StatelessWidget {
-  const BusLoopApp({super.key, required this.services});
+  const BusLoopApp({super.key, required this.services, this.locale});
 
   final AppServices services;
+
+  /// The UI language; the device's when null.
+  final Locale? locale;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Pixel Bus Loop',
+      onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
+      locale: locale,
+      localeListResolutionCallback: resolveAppLocale,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: ThemeData(
         colorSchemeSeed: const Color(0xFFF2A900),
         fontFamily: 'Nunito',

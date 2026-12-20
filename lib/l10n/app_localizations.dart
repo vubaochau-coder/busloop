@@ -1,0 +1,497 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_de.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_th.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fr'),
+    Locale('id'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
+    Locale('pt'),
+    Locale('ru'),
+    Locale('th'),
+    Locale('tr'),
+    Locale('vi'),
+    Locale('zh'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+  ];
+
+  /// App name; not translated
+  ///
+  /// In en, this message translates to:
+  /// **'Pixel Bus Loop'**
+  String get appTitle;
+
+  /// Level number in the top bar and on locked boosters
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String hudLevel(int level);
+
+  /// Passengers not seated yet, of all passengers of the level
+  ///
+  /// In en, this message translates to:
+  /// **'Passengers left {left} / {total}'**
+  String hudPassengersLeft(int left, int total);
+
+  /// No description provided for @hudSoundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute sound'**
+  String get hudSoundOff;
+
+  /// No description provided for @hudSoundOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn sound on'**
+  String get hudSoundOn;
+
+  /// No description provided for @hudRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get hudRestart;
+
+  /// Booster: lifts any bus from the parking lot to the station
+  ///
+  /// In en, this message translates to:
+  /// **'Crane'**
+  String get boosterCrane;
+
+  /// Booster: one more parking bay at the station for the level
+  ///
+  /// In en, this message translates to:
+  /// **'+1 Bay'**
+  String get boosterExtraBay;
+
+  /// Booster: shuffles the colors of the buses in the lot
+  ///
+  /// In en, this message translates to:
+  /// **'Recolor'**
+  String get boosterRecolor;
+
+  /// No description provided for @boosterCraneHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any bus in the lot and lift it straight to the station. Needs a free bay.'**
+  String get boosterCraneHelp;
+
+  /// No description provided for @boosterExtraBayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The station gets 1 more bay until the end of the level. Once per level.'**
+  String get boosterExtraBayHelp;
+
+  /// No description provided for @boosterRecolorHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps the colors of the buses in the lot (only between buses of the same length).'**
+  String get boosterRecolorHelp;
+
+  /// No description provided for @boosterNeedFreeBay.
+  ///
+  /// In en, this message translates to:
+  /// **'You need a free bay to use the crane.'**
+  String get boosterNeedFreeBay;
+
+  /// No description provided for @boosterExtraBayUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 Bay can only be used once per level.'**
+  String get boosterExtraBayUsed;
+
+  /// No description provided for @boosterStationMax.
+  ///
+  /// In en, this message translates to:
+  /// **'The station already has every bay.'**
+  String get boosterStationMax;
+
+  /// No description provided for @boosterNeedTwoBuses.
+  ///
+  /// In en, this message translates to:
+  /// **'You need at least 2 buses in the lot.'**
+  String get boosterNeedTwoBuses;
+
+  /// No description provided for @notEnoughCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough coins.'**
+  String get notEnoughCoins;
+
+  /// No description provided for @adNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The ad isn\'t ready yet. Try again in a few minutes.'**
+  String get adNotReady;
+
+  /// No description provided for @pickBusToCrane.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a bus in the lot to lift it'**
+  String get pickBusToCrane;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @shopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get shopTitle;
+
+  /// No description provided for @shopNotAvailableHere.
+  ///
+  /// In en, this message translates to:
+  /// **'The shop isn\'t available on this device.'**
+  String get shopNotAvailableHere;
+
+  /// No description provided for @shopBoosterPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Booster pack'**
+  String get shopBoosterPack;
+
+  /// No description provided for @shopBoosterPackDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{boosters} of each booster + {coins} coins'**
+  String shopBoosterPackDetail(int boosters, int coins);
+
+  /// No description provided for @shopRemoveAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove ads'**
+  String get shopRemoveAds;
+
+  /// No description provided for @shopRemoveAdsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'No more ads between levels'**
+  String get shopRemoveAdsDetail;
+
+  /// No description provided for @shopOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get shopOwned;
+
+  /// No description provided for @shopAdPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy'**
+  String get shopAdPrivacy;
+
+  /// No description provided for @shopThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your support!'**
+  String get shopThanks;
+
+  /// No description provided for @shopPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment pending. You\'ll get it once it\'s done.'**
+  String get shopPending;
+
+  /// No description provided for @shopFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase didn\'t go through. Try again later.'**
+  String get shopFailed;
+
+  /// No description provided for @shopNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The shop isn\'t ready yet.'**
+  String get shopNotReady;
+
+  /// No description provided for @winTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You win!'**
+  String get winTitle;
+
+  /// No description provided for @winSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every passenger is on their way.'**
+  String get winSubtitle;
+
+  /// No description provided for @winDoubleCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Double coins'**
+  String get winDoubleCoins;
+
+  /// No description provided for @winNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next level'**
+  String get winNext;
+
+  /// No description provided for @jamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic jam!'**
+  String get jamTitle;
+
+  /// No description provided for @jamBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The station is full and no bus there can take the passengers at the curb.\nRevive: the station gets 1 more bay.'**
+  String get jamBody;
+
+  /// No description provided for @jamStationMax.
+  ///
+  /// In en, this message translates to:
+  /// **'The station already has {bays} bays.'**
+  String jamStationMax(int bays);
+
+  /// No description provided for @jamRevive.
+  ///
+  /// In en, this message translates to:
+  /// **'Revive'**
+  String get jamRevive;
+
+  /// No description provided for @jamOrUseBooster.
+  ///
+  /// In en, this message translates to:
+  /// **'or use a booster below'**
+  String get jamOrUseBooster;
+
+  /// No description provided for @jamRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get jamRestart;
+
+  /// No description provided for @unlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New booster: {name}'**
+  String unlockTitle(String name);
+
+  /// Free uses given with a newly unlocked booster (2 or more)
+  ///
+  /// In en, this message translates to:
+  /// **'A gift of {count} free uses.'**
+  String unlockGift(int count);
+
+  /// No description provided for @unlockPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get unlockPlay;
+
+  /// Short shout over a bus that just filled up; keep it very short
+  ///
+  /// In en, this message translates to:
+  /// **'FULL!'**
+  String get gameFull;
+
+  /// Shout when several buses fill up from one tap
+  ///
+  /// In en, this message translates to:
+  /// **'COMBO x{count}!'**
+  String gameCombo(int count);
+
+  /// Shout when a tapped bus cannot go: every bay is taken
+  ///
+  /// In en, this message translates to:
+  /// **'Station full!'**
+  String get gameStationFull;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>[
+    'de',
+    'en',
+    'es',
+    'fr',
+    'id',
+    'it',
+    'ja',
+    'ko',
+    'pt',
+    'ru',
+    'th',
+    'tr',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+script codes are specified.
+  switch (locale.languageCode) {
+    case 'zh':
+      {
+        switch (locale.scriptCode) {
+          case 'Hant':
+            return AppLocalizationsZhHant();
+        }
+        break;
+      }
+  }
+
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'de':
+      return AppLocalizationsDe();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'th':
+      return AppLocalizationsTh();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

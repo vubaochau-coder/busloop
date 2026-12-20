@@ -1,0 +1,172 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Vietnamese (`vi`).
+class AppLocalizationsVi extends AppLocalizations {
+  AppLocalizationsVi([String locale = 'vi']) : super(locale);
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return 'Màn $level';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return 'Khách còn $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => 'Tắt âm thanh';
+
+  @override
+  String get hudSoundOn => 'Bật âm thanh';
+
+  @override
+  String get hudRestart => 'Chơi lại';
+
+  @override
+  String get boosterCrane => 'Cẩu Xe';
+
+  @override
+  String get boosterExtraBay => '+1 Chỗ Đỗ';
+
+  @override
+  String get boosterRecolor => 'Xáo Màu';
+
+  @override
+  String get boosterCraneHelp =>
+      'Chọn một xe bất kỳ trong bãi, cẩu thẳng ra trạm. Cần một chỗ đỗ trống.';
+
+  @override
+  String get boosterExtraBayHelp =>
+      'Trạm có thêm 1 chỗ đỗ tới hết màn. Mỗi màn dùng được 1 lần.';
+
+  @override
+  String get boosterRecolorHelp =>
+      'Đổi màu các xe trong bãi với nhau (chỉ giữa xe cùng độ dài).';
+
+  @override
+  String get boosterNeedFreeBay => 'Cần một chỗ đỗ trống để cẩu xe.';
+
+  @override
+  String get boosterExtraBayUsed => 'Mỗi màn chỉ dùng +1 Chỗ Đỗ một lần.';
+
+  @override
+  String get boosterStationMax => 'Trạm đã đủ chỗ đỗ.';
+
+  @override
+  String get boosterNeedTwoBuses => 'Cần ít nhất 2 xe trong bãi.';
+
+  @override
+  String get notEnoughCoins => 'Không đủ xu.';
+
+  @override
+  String get adNotReady => 'Quảng cáo chưa sẵn sàng, thử lại sau ít phút.';
+
+  @override
+  String get pickBusToCrane => 'Chạm một xe trong bãi để cẩu';
+
+  @override
+  String get cancel => 'Huỷ';
+
+  @override
+  String get shopTitle => 'Cửa hàng';
+
+  @override
+  String get shopNotAvailableHere => 'Cửa hàng chưa sẵn sàng trên máy này.';
+
+  @override
+  String get shopBoosterPack => 'Gói booster';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return '$boosters mỗi loại booster + $coins xu';
+  }
+
+  @override
+  String get shopRemoveAds => 'Bỏ quảng cáo';
+
+  @override
+  String get shopRemoveAdsDetail => 'Không còn quảng cáo xen giữa các màn';
+
+  @override
+  String get shopOwned => 'Đã mua';
+
+  @override
+  String get shopAdPrivacy => 'Quyền riêng tư quảng cáo';
+
+  @override
+  String get shopThanks => 'Cảm ơn bạn đã ủng hộ!';
+
+  @override
+  String get shopPending => 'Đang chờ thanh toán, xong sẽ tự nhận.';
+
+  @override
+  String get shopFailed => 'Mua chưa thành công, thử lại sau.';
+
+  @override
+  String get shopNotReady => 'Cửa hàng chưa sẵn sàng.';
+
+  @override
+  String get winTitle => 'Thắng!';
+
+  @override
+  String get winSubtitle => 'Đã đưa hết khách đi.';
+
+  @override
+  String get winDoubleCoins => 'Nhân đôi xu';
+
+  @override
+  String get winNext => 'Màn tiếp';
+
+  @override
+  String get jamTitle => 'Kẹt xe!';
+
+  @override
+  String get jamBody =>
+      'Trạm đầy, không xe nào đón được khách đang đứng sát lề.\nHồi sinh: trạm có thêm 1 chỗ đỗ.';
+
+  @override
+  String jamStationMax(int bays) {
+    return 'Trạm đã đủ $bays chỗ đỗ.';
+  }
+
+  @override
+  String get jamRevive => 'Hồi sinh';
+
+  @override
+  String get jamOrUseBooster => 'hoặc dùng booster bên dưới';
+
+  @override
+  String get jamRestart => 'Chơi lại';
+
+  @override
+  String unlockTitle(String name) {
+    return 'Booster mới: $name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return 'Tặng bạn $count lượt dùng.';
+  }
+
+  @override
+  String get unlockPlay => 'Chơi';
+
+  @override
+  String get gameFull => 'ĐẦY!';
+
+  @override
+  String gameCombo(int count) {
+    return 'COMBO x$count!';
+  }
+
+  @override
+  String get gameStationFull => 'Trạm đầy!';
+}

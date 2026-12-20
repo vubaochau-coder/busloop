@@ -232,7 +232,7 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 | Vẽ màn chơi và hoạt cảnh | **`flame`**. Chỉ dùng phần vẽ (component, sprite, camera). **Không dùng** physics của Flame / `forge2d`. Đường xe chạy, khách nhảy chỉ là hoạt cảnh tính trong `lib/game/` | ✅ (vẽ lối chơi cũ, làm lại ở giai đoạn 10) |
 | State app (menu, HUD, tiến độ) | `flutter_bloc`, `equatable` | ✅ |
 | Lưu trữ | `hive_flutter`, chia box theo nhóm dữ liệu (mục 3.3), giá trị là chuỗi JSON có `"v"` | ✅ |
-| Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ⬜ |
+| Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ✅ (giai đoạn 11a) |
 | Giao diện ngoài màn chơi | HUD, thanh booster, menu là widget Flutter; font pixel cho số và tiêu đề | ⬜ |
 | Âm thanh, rung | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`), haptic | ✅ |
 | Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ✅ |
@@ -717,7 +717,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 8 | ✅ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
 | 9 | ✅ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
 | 10 | 🟡 **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
-| 11 | ⬜ Hoàn thiện | 15 ngôn ngữ, màn hình chính, cài đặt (rung), font pixel, icon, splash, trang store | Sẵn sàng close testing |
+| 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung), font pixel, icon, splash, trang store | Sẵn sàng close testing |
 | 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
 | 13+ | ⬜ Mở rộng | Ô bê tông, khách / xe "?", xe dài 4, skin xe… | Theo số liệu phân tích |
 
@@ -897,7 +897,18 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      thử; khi app lên Play thì liên kết app với Play và thêm `app-ads.txt`.
   5. ⬜ Trên Play Console (cần app đã tạo và một bản đã tải lên): sản phẩm
      `remove_ads` (một lần) và `booster_pack` (tiêu thụ được).
-- ⬜ Giai đoạn 11–12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
+- Giai đoạn 11, chia 4 PR nhỏ, mỗi PR merge và `Distribute` riêng:
+  1. 🟡 11a (`feat/l10n`): 15 ngôn ngữ bằng `gen-l10n` (`lib/l10n/`), mọi chữ
+     trên HUD, thanh booster, thẻ, cửa hàng và chữ bay trong màn chơi
+     (`LotTexts`); ngôn ngữ theo máy (`resolveAppLocale`, zh TW/HK/MO dùng
+     chữ phồn thể); test mọi ngôn ngữ cùng khoá, có ghi chú phát hành, và
+     không tràn chữ ở 360 × 640. Thẻ cuộn được khi bãi thấp. Phiên bản 0.3.0.
+  2. ⬜ 11b: màn hình chính (tên game, cảnh bãi xe pixel nhỏ, nút lớn
+     "Chơi · Màn N", hàng nút Cửa hàng, Cài đặt) và cài đặt (âm thanh, rung,
+     chọn ngôn ngữ, quyền riêng tư quảng cáo).
+  3. ⬜ 11c: font pixel có dấu tiếng Việt cho tiêu đề lớn, icon, splash.
+  4. ⬜ 11d: nội dung trang store 15 ngôn ngữ.
+- ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định
 
@@ -952,6 +963,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | Bộ sinh bãi xe phiên bản 1 (giai đoạn 9): **màn 1 cũng sinh tự động** (seed đạt khi mọi thứ tự chạm đều thắng), không vẽ tay. Màn của lối chơi cũ giữ ở `assets/levels/legacy/` tới giai đoạn 10 để bản app hiện tại vẫn chạy. Số xe tăng đều trong từng nhóm của bảng mục 9; từ màn 21 số xe và tỷ lệ xe dài quay vòng. Mã băm tính trên kích thước bãi, số chỗ đỗ, seed, từng xe (id, vị trí, độ dài, hướng, màu) và từng cột khách |
 | 2026-12-20 | Theo góp ý chơi thử 0.2.0: **bỏ ký hiệu màu** trên khách và xe, chỉ phân biệt bằng màu (người mù màu khó hơn, chấp nhận); nóc xe ghi `số khách / sức chứa` bằng Nunito ExtraBold viền tối thay ghế (thử chữ số pixel 3 × 5 trước, khó đọc khi nhỏ). **Xe chạy ngay khi chạm**, chờ ở cổng cạnh chỗ đỗ nếu chỗ còn xe cũ; đường ngang rộng 2 tile, xe tới / xe đi mỗi bên một nửa, xe rẽ vào và xe lùi ra không cắt ngang nhau. Xe vẽ lại: đầu tròn, kính lớn, gương; đuôi vuông, tối, đèn đỏ. Xe to hơn: ô khách ≤ ô bãi (trước đây được to hơn 25%), zoom chỉ làm tròn xuống bội số 16 px khi mất ≤ 10% (trước đây mất tới ~1/3). Phiên bản 0.2.1 |
 | 2026-12-20 | **ID AdMob thật** cho bản release (app `~3068320226`, đơn vị `revive_double`, `level_complete`); bản debug vẫn dùng ID mẫu. Máy thử phải đăng ký trong AdMob vì bản `Distribute` là bản release |
+| 2026-12-20 | Giai đoạn 11 **chia 4 PR nhỏ** (11a 15 ngôn ngữ, 11b màn hình chính + cài đặt, 11c font + icon + splash, 11d trang store), mỗi PR `Distribute` riêng. **Font pixel chỉ cho tiêu đề lớn** (tên game, "Thắng!", "Kẹt!"; phải có dấu tiếng Việt; JA/KO/ZH/TH giữ Nunito / font hệ thống), chữ còn lại Nunito. **Màn hình chính gọn**, vào chơi nhanh. Ngôn ngữ mặc định theo máy, chọn tay ở 11b |
 
 ## 13. Còn cần chốt
 

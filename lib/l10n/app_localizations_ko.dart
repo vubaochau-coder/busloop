@@ -1,0 +1,169 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Korean (`ko`).
+class AppLocalizationsKo extends AppLocalizations {
+  AppLocalizationsKo([String locale = 'ko']) : super(locale);
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return '레벨 $level';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return '남은 승객 $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => '소리 끄기';
+
+  @override
+  String get hudSoundOn => '소리 켜기';
+
+  @override
+  String get hudRestart => '다시 시작';
+
+  @override
+  String get boosterCrane => '크레인';
+
+  @override
+  String get boosterExtraBay => '주차칸 +1';
+
+  @override
+  String get boosterRecolor => '색 섞기';
+
+  @override
+  String get boosterCraneHelp => '주차장의 아무 버스나 골라 정류장으로 바로 옮깁니다. 빈 주차칸이 필요합니다.';
+
+  @override
+  String get boosterExtraBayHelp => '레벨이 끝날 때까지 정류장에 주차칸이 1개 늘어납니다. 레벨당 1번.';
+
+  @override
+  String get boosterRecolorHelp => '주차장 버스들의 색을 서로 바꿉니다(길이가 같은 버스끼리만).';
+
+  @override
+  String get boosterNeedFreeBay => '크레인을 쓰려면 빈 주차칸이 필요합니다.';
+
+  @override
+  String get boosterExtraBayUsed => '주차칸 +1은 레벨당 한 번만 쓸 수 있습니다.';
+
+  @override
+  String get boosterStationMax => '정류장 주차칸이 이미 최대입니다.';
+
+  @override
+  String get boosterNeedTwoBuses => '주차장에 버스가 2대 이상 있어야 합니다.';
+
+  @override
+  String get notEnoughCoins => '코인이 부족합니다.';
+
+  @override
+  String get adNotReady => '광고가 아직 준비되지 않았습니다. 몇 분 뒤 다시 시도하세요.';
+
+  @override
+  String get pickBusToCrane => '옮길 버스를 주차장에서 탭하세요';
+
+  @override
+  String get cancel => '취소';
+
+  @override
+  String get shopTitle => '상점';
+
+  @override
+  String get shopNotAvailableHere => '이 기기에서는 상점을 이용할 수 없습니다.';
+
+  @override
+  String get shopBoosterPack => '부스터 팩';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return '부스터별 $boosters개 + $coins 코인';
+  }
+
+  @override
+  String get shopRemoveAds => '광고 제거';
+
+  @override
+  String get shopRemoveAdsDetail => '레벨 사이 광고가 더 이상 나오지 않습니다';
+
+  @override
+  String get shopOwned => '구매함';
+
+  @override
+  String get shopAdPrivacy => '광고 개인정보';
+
+  @override
+  String get shopThanks => '응원해 주셔서 감사합니다!';
+
+  @override
+  String get shopPending => '결제 대기 중입니다. 완료되면 자동으로 받습니다.';
+
+  @override
+  String get shopFailed => '구매하지 못했습니다. 나중에 다시 시도하세요.';
+
+  @override
+  String get shopNotReady => '상점이 아직 준비되지 않았습니다.';
+
+  @override
+  String get winTitle => '클리어!';
+
+  @override
+  String get winSubtitle => '승객이 모두 출발했습니다.';
+
+  @override
+  String get winDoubleCoins => '코인 2배';
+
+  @override
+  String get winNext => '다음 레벨';
+
+  @override
+  String get jamTitle => '교통 체증!';
+
+  @override
+  String get jamBody =>
+      '정류장이 꽉 차서 연석의 승객을 태울 수 있는 버스가 없습니다.\n부활: 정류장에 주차칸이 1개 늘어납니다.';
+
+  @override
+  String jamStationMax(int bays) {
+    return '정류장 주차칸이 이미 $bays개입니다.';
+  }
+
+  @override
+  String get jamRevive => '부활';
+
+  @override
+  String get jamOrUseBooster => '또는 아래 부스터 사용';
+
+  @override
+  String get jamRestart => '다시 하기';
+
+  @override
+  String unlockTitle(String name) {
+    return '새 부스터: $name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return '$count회 무료 사용을 드려요.';
+  }
+
+  @override
+  String get unlockPlay => '플레이';
+
+  @override
+  String get gameFull => '만원!';
+
+  @override
+  String gameCombo(int count) {
+    return '콤보 x$count!';
+  }
+
+  @override
+  String get gameStationFull => '정류장 만차!';
+}

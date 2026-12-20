@@ -13,6 +13,7 @@ import 'lot_component.dart';
 import 'lot_cue.dart';
 import 'motion/route_planner.dart';
 import 'scene/lot_scene.dart';
+import 'lot_texts.dart';
 
 /// The Flame game of one level (roadmap 4, 5): taps go to the engine, which
 /// resolves them at once; the scene replays the events in time. No rule
@@ -51,6 +52,15 @@ class LotGame extends FlameGame {
 
   bool _settled = true;
   int _shownPassengers = -1;
+
+  /// Words drawn over the game, in the player's language.
+  LotTexts get texts => _texts;
+  set texts(LotTexts value) {
+    _texts = value;
+    scene.texts = value;
+  }
+
+  LotTexts _texts = LotTexts.english;
 
   bool get isPicking => onPick != null;
 
@@ -110,7 +120,7 @@ class LotGame extends FlameGame {
         scene.effects
           ..stationAlarmAt = scene.clock
           ..say(
-            'Trạm đầy!',
+            texts.stationFull,
             Offset(l.size.width / 2, (l.stationTop + l.stationBottom) / 2),
             scene.clock,
             color: const Color(0xFFFF8A7A),
@@ -170,5 +180,5 @@ class LotGame extends FlameGame {
           ),
     ),
     onCue: (cue) => onCue?.call(cue),
-  );
+  )..texts = _texts;
 }

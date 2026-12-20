@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-/// A word that rises and fades: "ĐẦY!", "COMBO x2", "Trạm đầy!".
+/// A word that rises and fades: "FULL!", "COMBO x2!", "Station full!".
 final class FloatingText {
   FloatingText({
     required this.text,

@@ -16,6 +16,7 @@ import 'hop.dart';
 import 'scene_effects.dart';
 import 'traffic_guard.dart';
 import 'visual_bus.dart';
+import '../lot_texts.dart';
 
 /// What the screen shows of a level: the engine has already resolved every
 /// command, and the scene plays its events out in time. A tapped bus starts
@@ -43,6 +44,9 @@ final class LotScene {
 
   RoutePlanner planner;
   void Function(LotCue cue)? onCue;
+
+  /// Words drawn over the game.
+  LotTexts texts = LotTexts.english;
 
   /// Passenger colors per column as shown, from the curb out.
   final List<List<BusColor>> columns;
@@ -283,7 +287,7 @@ final class LotScene {
     final combo = bus.combo > 1;
     effects
       ..say(
-        combo ? 'COMBO x${bus.combo}!' : 'ĐẦY!',
+        combo ? texts.combo(bus.combo) : texts.full,
         at,
         clock,
         color: combo ? const Color(0xFFFFE36B) : const Color(0xFFFFFFFF),

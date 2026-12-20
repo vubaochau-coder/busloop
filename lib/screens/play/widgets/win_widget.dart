@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'card_overlay_widget.dart';
 import 'coin_label_widget.dart';
+import '../../../core/l10n_ext.dart';
 
 /// Shown when the level is won: coins earned, doubling by ad, next level.
 class WinWidget extends StatelessWidget {
@@ -22,9 +23,12 @@ class WinWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return CardOverlayWidget(
       children: [
-        Text('Thắng!', style: Theme.of(context).textTheme.headlineMedium),
+        Text(
+          context.l10n.winTitle,
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
         const SizedBox(height: 8),
-        const Text('Đã đưa hết khách đi.'),
+        Text(context.l10n.winSubtitle),
         const SizedBox(height: 12),
         CoinLabelWidget(coins: coins, size: 24),
         const SizedBox(height: 16),
@@ -32,11 +36,11 @@ class WinWidget extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: onDouble,
             icon: const Icon(Icons.ondemand_video),
-            label: const Text('Nhân đôi xu'),
+            label: Text(context.l10n.winDoubleCoins),
           ),
           const SizedBox(height: 8),
         ],
-        FilledButton(onPressed: onNext, child: const Text('Màn tiếp')),
+        FilledButton(onPressed: onNext, child: Text(context.l10n.winNext)),
       ],
     );
   }

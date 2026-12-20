@@ -6,6 +6,7 @@ import '../../../economy/economy_config.dart';
 import '../../../premium/purchase_outcome.dart';
 import '../../../premium/shop_cubit.dart';
 import '../../../premium/shop_state.dart';
+import '../../../core/l10n_ext.dart';
 
 /// The shop (roadmap 10): the booster pack, the "no ads" pack and, where
 /// consent rules apply, the ad privacy choices.
@@ -23,6 +24,7 @@ class ShopSheetWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -32,25 +34,28 @@ class ShopSheetWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Cửa hàng', style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                l10n.shopTitle,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               const SizedBox(height: 8),
-              if (!state.available)
-                const Text('Cửa hàng chưa sẵn sàng trên máy này.'),
+              if (!state.available) Text(l10n.shopNotAvailableHere),
               _offer(
                 context,
                 state,
-                title: 'Gói booster',
-                detail:
-                    '${economy.packBoosters} mỗi loại booster '
-                    '+ ${economy.packCoins} xu',
+                title: l10n.shopBoosterPack,
+                detail: l10n.shopBoosterPackDetail(
+                  economy.packBoosters,
+                  economy.packCoins,
+                ),
                 price: state.boosterPackPrice,
                 productId: ShopCubit.boosterPackId,
               ),
               _offer(
                 context,
                 state,
-                title: 'Bỏ quảng cáo',
-                detail: 'Không còn quảng cáo xen giữa các màn',
+                title: l10n.shopRemoveAds,
+                detail: l10n.shopRemoveAdsDetail,
                 price: state.premium.adsRemoved ? null : state.removeAdsPrice,
                 productId: ShopCubit.removeAdsId,
                 owned: state.premium.adsRemoved,
@@ -77,7 +82,7 @@ class ShopSheetWidget extends StatelessWidget {
       title: Text(title),
       subtitle: Text(detail),
       trailing: owned
-          ? const Text('Đã mua')
+          ? Text(context.l10n.shopOwned)
           : FilledButton(
               onPressed: price == null || state.busy
                   ? null
@@ -93,7 +98,7 @@ class ShopSheetWidget extends StatelessWidget {
       builder: (context, required, _) => required
           ? TextButton(
               onPressed: ads.showPrivacyOptions,
-              child: const Text('Quyền riêng tư quảng cáo'),
+              child: Text(context.l10n.shopAdPrivacy),
             )
           : const SizedBox.shrink(),
     );
@@ -101,13 +106,14 @@ class ShopSheetWidget extends StatelessWidget {
 
   Future<void> _buy(BuildContext context, String productId) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     final outcome = await shop.buy(productId);
     final text = switch (outcome) {
-      PurchaseOutcome.purchased => 'Cảm ơn bạn đã ủng hộ!',
-      PurchaseOutcome.pending => 'Đang chờ thanh toán, xong sẽ tự nhận.',
+      PurchaseOutcome.purchased => l10n.shopThanks,
+      PurchaseOutcome.pending => l10n.shopPending,
       PurchaseOutcome.cancelled => null,
-      PurchaseOutcome.failed => 'Mua chưa thành công, thử lại sau.',
-      PurchaseOutcome.unavailable => 'Cửa hàng chưa sẵn sàng.',
+      PurchaseOutcome.failed => l10n.shopFailed,
+      PurchaseOutcome.unavailable => l10n.shopNotReady,
     };
     if (text != null) messenger.showSnackBar(SnackBar(content: Text(text)));
   }

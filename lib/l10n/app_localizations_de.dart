@@ -1,0 +1,179 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for German (`de`).
+class AppLocalizationsDe extends AppLocalizations {
+  AppLocalizationsDe([String locale = 'de']) : super(locale);
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return 'Fahrgäste übrig: $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => 'Ton aus';
+
+  @override
+  String get hudSoundOn => 'Ton an';
+
+  @override
+  String get hudRestart => 'Neu starten';
+
+  @override
+  String get boosterCrane => 'Kran';
+
+  @override
+  String get boosterExtraBay => '+1 Stellplatz';
+
+  @override
+  String get boosterRecolor => 'Farben tauschen';
+
+  @override
+  String get boosterCraneHelp =>
+      'Wähle einen beliebigen Bus auf dem Parkplatz und hebe ihn direkt zur Haltestelle. Braucht einen freien Stellplatz.';
+
+  @override
+  String get boosterExtraBayHelp =>
+      'Die Haltestelle hat bis zum Ende des Levels 1 Stellplatz mehr. Einmal pro Level.';
+
+  @override
+  String get boosterRecolorHelp =>
+      'Tauscht die Farben der Busse auf dem Parkplatz (nur zwischen gleich langen Bussen).';
+
+  @override
+  String get boosterNeedFreeBay =>
+      'Für den Kran brauchst du einen freien Stellplatz.';
+
+  @override
+  String get boosterExtraBayUsed => '+1 Stellplatz geht nur einmal pro Level.';
+
+  @override
+  String get boosterStationMax => 'Die Haltestelle hat schon alle Stellplätze.';
+
+  @override
+  String get boosterNeedTwoBuses =>
+      'Es müssen mindestens 2 Busse auf dem Parkplatz stehen.';
+
+  @override
+  String get notEnoughCoins => 'Nicht genug Münzen.';
+
+  @override
+  String get adNotReady =>
+      'Die Werbung ist noch nicht bereit. Versuch es in ein paar Minuten.';
+
+  @override
+  String get pickBusToCrane =>
+      'Tippe auf einen Bus auf dem Parkplatz, um ihn anzuheben';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get shopTitle => 'Shop';
+
+  @override
+  String get shopNotAvailableHere =>
+      'Der Shop ist auf diesem Gerät nicht verfügbar.';
+
+  @override
+  String get shopBoosterPack => 'Booster-Paket';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return '$boosters von jedem Booster + $coins Münzen';
+  }
+
+  @override
+  String get shopRemoveAds => 'Werbung entfernen';
+
+  @override
+  String get shopRemoveAdsDetail => 'Keine Werbung mehr zwischen den Levels';
+
+  @override
+  String get shopOwned => 'Gekauft';
+
+  @override
+  String get shopAdPrivacy => 'Werbe-Datenschutz';
+
+  @override
+  String get shopThanks => 'Danke für deine Unterstützung!';
+
+  @override
+  String get shopPending =>
+      'Zahlung ausstehend. Du bekommst es, sobald sie abgeschlossen ist.';
+
+  @override
+  String get shopFailed =>
+      'Der Kauf hat nicht geklappt. Versuch es später erneut.';
+
+  @override
+  String get shopNotReady => 'Der Shop ist noch nicht bereit.';
+
+  @override
+  String get winTitle => 'Gewonnen!';
+
+  @override
+  String get winSubtitle => 'Alle Fahrgäste sind unterwegs.';
+
+  @override
+  String get winDoubleCoins => 'Münzen verdoppeln';
+
+  @override
+  String get winNext => 'Nächstes Level';
+
+  @override
+  String get jamTitle => 'Stau!';
+
+  @override
+  String get jamBody =>
+      'Die Haltestelle ist voll und kein Bus dort kann die Fahrgäste am Bordstein mitnehmen.\nWiederbeleben: Die Haltestelle bekommt 1 Stellplatz mehr.';
+
+  @override
+  String jamStationMax(int bays) {
+    return 'Die Haltestelle hat schon $bays Stellplätze.';
+  }
+
+  @override
+  String get jamRevive => 'Wiederbeleben';
+
+  @override
+  String get jamOrUseBooster => 'oder nutze unten einen Booster';
+
+  @override
+  String get jamRestart => 'Nochmal spielen';
+
+  @override
+  String unlockTitle(String name) {
+    return 'Neuer Booster: $name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return 'Geschenk: $count Gratis-Einsätze.';
+  }
+
+  @override
+  String get unlockPlay => 'Spielen';
+
+  @override
+  String get gameFull => 'VOLL!';
+
+  @override
+  String gameCombo(int count) {
+    return 'KOMBO x$count!';
+  }
+
+  @override
+  String get gameStationFull => 'Haltestelle voll!';
+}

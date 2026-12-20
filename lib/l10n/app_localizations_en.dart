@@ -1,0 +1,174 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return 'Passengers left $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => 'Mute sound';
+
+  @override
+  String get hudSoundOn => 'Turn sound on';
+
+  @override
+  String get hudRestart => 'Restart';
+
+  @override
+  String get boosterCrane => 'Crane';
+
+  @override
+  String get boosterExtraBay => '+1 Bay';
+
+  @override
+  String get boosterRecolor => 'Recolor';
+
+  @override
+  String get boosterCraneHelp =>
+      'Pick any bus in the lot and lift it straight to the station. Needs a free bay.';
+
+  @override
+  String get boosterExtraBayHelp =>
+      'The station gets 1 more bay until the end of the level. Once per level.';
+
+  @override
+  String get boosterRecolorHelp =>
+      'Swaps the colors of the buses in the lot (only between buses of the same length).';
+
+  @override
+  String get boosterNeedFreeBay => 'You need a free bay to use the crane.';
+
+  @override
+  String get boosterExtraBayUsed => '+1 Bay can only be used once per level.';
+
+  @override
+  String get boosterStationMax => 'The station already has every bay.';
+
+  @override
+  String get boosterNeedTwoBuses => 'You need at least 2 buses in the lot.';
+
+  @override
+  String get notEnoughCoins => 'Not enough coins.';
+
+  @override
+  String get adNotReady =>
+      'The ad isn\'t ready yet. Try again in a few minutes.';
+
+  @override
+  String get pickBusToCrane => 'Tap a bus in the lot to lift it';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get shopTitle => 'Shop';
+
+  @override
+  String get shopNotAvailableHere =>
+      'The shop isn\'t available on this device.';
+
+  @override
+  String get shopBoosterPack => 'Booster pack';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return '$boosters of each booster + $coins coins';
+  }
+
+  @override
+  String get shopRemoveAds => 'Remove ads';
+
+  @override
+  String get shopRemoveAdsDetail => 'No more ads between levels';
+
+  @override
+  String get shopOwned => 'Owned';
+
+  @override
+  String get shopAdPrivacy => 'Ad privacy';
+
+  @override
+  String get shopThanks => 'Thank you for your support!';
+
+  @override
+  String get shopPending => 'Payment pending. You\'ll get it once it\'s done.';
+
+  @override
+  String get shopFailed => 'The purchase didn\'t go through. Try again later.';
+
+  @override
+  String get shopNotReady => 'The shop isn\'t ready yet.';
+
+  @override
+  String get winTitle => 'You win!';
+
+  @override
+  String get winSubtitle => 'Every passenger is on their way.';
+
+  @override
+  String get winDoubleCoins => 'Double coins';
+
+  @override
+  String get winNext => 'Next level';
+
+  @override
+  String get jamTitle => 'Traffic jam!';
+
+  @override
+  String get jamBody =>
+      'The station is full and no bus there can take the passengers at the curb.\nRevive: the station gets 1 more bay.';
+
+  @override
+  String jamStationMax(int bays) {
+    return 'The station already has $bays bays.';
+  }
+
+  @override
+  String get jamRevive => 'Revive';
+
+  @override
+  String get jamOrUseBooster => 'or use a booster below';
+
+  @override
+  String get jamRestart => 'Play again';
+
+  @override
+  String unlockTitle(String name) {
+    return 'New booster: $name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return 'A gift of $count free uses.';
+  }
+
+  @override
+  String get unlockPlay => 'Play';
+
+  @override
+  String get gameFull => 'FULL!';
+
+  @override
+  String gameCombo(int count) {
+    return 'COMBO x$count!';
+  }
+
+  @override
+  String get gameStationFull => 'Station full!';
+}

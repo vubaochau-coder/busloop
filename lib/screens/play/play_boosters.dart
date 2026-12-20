@@ -8,6 +8,7 @@ import '../../engine/rules/tap_result.dart';
 import '../../game/lot_game.dart';
 import 'play_cubit.dart';
 import 'play_feedback.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Uses the boosters of the bar (roadmap 4.7): checks the engine command
 /// can apply, has the cubit take the booster or its price, then plays the
@@ -19,6 +20,7 @@ final class PlayBoosters {
     required this.feedback,
     required this.analytics,
     required this.tell,
+    required this.l10n,
     required this.onPicking,
   });
 
@@ -30,6 +32,9 @@ final class PlayBoosters {
   /// Shows a short notice.
   final void Function(String text) tell;
 
+  /// The texts of the current language.
+  final AppLocalizations Function() l10n;
+
   /// Called when Crane starts or stops waiting for a bus.
   final void Function(bool picking) onPicking;
 
@@ -40,19 +45,18 @@ final class PlayBoosters {
       return;
     }
     final board = game.board;
+    final l10n = this.l10n();
     final reason = switch (kind) {
       BoosterKind.crane when !CraneCommand.canApply(board) =>
-        'Cần một chỗ đỗ trống để cẩu xe.',
+        l10n.boosterNeedFreeBay,
       BoosterKind.extraBay when !ExtraBayCommand.canApply(board) =>
-        board.extraBayUsed
-            ? 'Mỗi màn chỉ dùng +1 chỗ đỗ một lần.'
-            : 'Trạm đã đủ chỗ đỗ.',
+        board.extraBayUsed ? l10n.boosterExtraBayUsed : l10n.boosterStationMax,
       BoosterKind.recolor when !RecolorCommand.canApply(board) =>
-        'Cần ít nhất 2 xe trong bãi.',
+        l10n.boosterNeedTwoBuses,
       _ => null,
     };
     if (reason != null) return tell(reason);
-    if (!cubit.canPayFor(kind)) return tell('Không đủ xu.');
+    if (!cubit.canPayFor(kind)) return tell(l10n.notEnoughCoins);
     if (kind == BoosterKind.crane) {
       game.onPick = _crane;
       onPicking(true);

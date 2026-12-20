@@ -1,0 +1,175 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Indonesian (`id`).
+class AppLocalizationsId extends AppLocalizations {
+  AppLocalizationsId([String locale = 'id']) : super(locale);
+
+  @override
+  String get appTitle => 'Pixel Bus Loop';
+
+  @override
+  String hudLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String hudPassengersLeft(int left, int total) {
+    return 'Sisa penumpang $left / $total';
+  }
+
+  @override
+  String get hudSoundOff => 'Matikan suara';
+
+  @override
+  String get hudSoundOn => 'Nyalakan suara';
+
+  @override
+  String get hudRestart => 'Ulangi';
+
+  @override
+  String get boosterCrane => 'Derek';
+
+  @override
+  String get boosterExtraBay => '+1 Tempat Parkir';
+
+  @override
+  String get boosterRecolor => 'Acak Warna';
+
+  @override
+  String get boosterCraneHelp =>
+      'Pilih bus mana saja di parkiran dan angkat langsung ke halte. Butuh satu tempat parkir kosong.';
+
+  @override
+  String get boosterExtraBayHelp =>
+      'Halte mendapat 1 tempat parkir tambahan sampai level selesai. Sekali per level.';
+
+  @override
+  String get boosterRecolorHelp =>
+      'Menukar warna bus di parkiran (hanya antar bus yang panjangnya sama).';
+
+  @override
+  String get boosterNeedFreeBay =>
+      'Butuh satu tempat parkir kosong untuk memakai derek.';
+
+  @override
+  String get boosterExtraBayUsed =>
+      '+1 Tempat Parkir hanya bisa dipakai sekali per level.';
+
+  @override
+  String get boosterStationMax => 'Halte sudah punya semua tempat parkir.';
+
+  @override
+  String get boosterNeedTwoBuses => 'Butuh minimal 2 bus di parkiran.';
+
+  @override
+  String get notEnoughCoins => 'Koin tidak cukup.';
+
+  @override
+  String get adNotReady => 'Iklan belum siap. Coba lagi dalam beberapa menit.';
+
+  @override
+  String get pickBusToCrane => 'Ketuk bus di parkiran untuk mengangkatnya';
+
+  @override
+  String get cancel => 'Batal';
+
+  @override
+  String get shopTitle => 'Toko';
+
+  @override
+  String get shopNotAvailableHere => 'Toko tidak tersedia di perangkat ini.';
+
+  @override
+  String get shopBoosterPack => 'Paket booster';
+
+  @override
+  String shopBoosterPackDetail(int boosters, int coins) {
+    return '$boosters tiap booster + $coins koin';
+  }
+
+  @override
+  String get shopRemoveAds => 'Hapus iklan';
+
+  @override
+  String get shopRemoveAdsDetail => 'Tidak ada lagi iklan di antara level';
+
+  @override
+  String get shopOwned => 'Sudah dibeli';
+
+  @override
+  String get shopAdPrivacy => 'Privasi iklan';
+
+  @override
+  String get shopThanks => 'Terima kasih atas dukunganmu!';
+
+  @override
+  String get shopPending =>
+      'Pembayaran tertunda. Kamu akan menerimanya setelah selesai.';
+
+  @override
+  String get shopFailed => 'Pembelian belum berhasil. Coba lagi nanti.';
+
+  @override
+  String get shopNotReady => 'Toko belum siap.';
+
+  @override
+  String get winTitle => 'Menang!';
+
+  @override
+  String get winSubtitle => 'Semua penumpang sudah berangkat.';
+
+  @override
+  String get winDoubleCoins => 'Gandakan koin';
+
+  @override
+  String get winNext => 'Level berikutnya';
+
+  @override
+  String get jamTitle => 'Macet!';
+
+  @override
+  String get jamBody =>
+      'Halte penuh dan tidak ada bus di sana yang bisa mengangkut penumpang di tepi jalan.\nHidupkan lagi: halte mendapat 1 tempat parkir tambahan.';
+
+  @override
+  String jamStationMax(int bays) {
+    return 'Halte sudah punya $bays tempat parkir.';
+  }
+
+  @override
+  String get jamRevive => 'Hidupkan lagi';
+
+  @override
+  String get jamOrUseBooster => 'atau pakai booster di bawah';
+
+  @override
+  String get jamRestart => 'Main lagi';
+
+  @override
+  String unlockTitle(String name) {
+    return 'Booster baru: $name';
+  }
+
+  @override
+  String unlockGift(int count) {
+    return 'Hadiah $count kali pakai gratis.';
+  }
+
+  @override
+  String get unlockPlay => 'Main';
+
+  @override
+  String get gameFull => 'PENUH!';
+
+  @override
+  String gameCombo(int count) {
+    return 'KOMBO x$count!';
+  }
+
+  @override
+  String get gameStationFull => 'Halte penuh!';
+}
