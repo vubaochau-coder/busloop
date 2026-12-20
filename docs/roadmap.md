@@ -1,21 +1,27 @@
 # Pixel Bus Loop – Kim chỉ nam phát triển
 
 > Tài liệu gốc của dự án. Mọi quyết định về quy trình, kiến trúc, luật chơi,
-> bản đồ, bộ sinh màn chơi, độ khó và lộ trình đều ghi ở đây trước khi code.
+> bố cục, bộ sinh màn chơi, độ khó và lộ trình đều ghi ở đây trước khi code.
 > Muốn đổi một quyết định thì sửa file này trước (và ghi vào
 > [Nhật ký quyết định](#12-nhật-ký-quyết-định)), rồi mới sửa code.
 >
 > Áp dụng cho mọi người và mọi công cụ AI làm việc trên repo này.
 
-Trạng thái: **giai đoạn 7 (kiếm tiền & dữ liệu)**, đang làm; giai đoạn 3 còn
-chờ chơi thử trên máy thật. Việc nào xong /
+Trạng thái: **đổi lối chơi sang "bãi xe kẹt"** (2026-12-20). Lối chơi
+cũ (xe chạy vòng quanh vùng khách) đã làm tới giai đoạn 7 nhưng chơi thử
+không hấp dẫn. Phần dùng lại được: kiếm tiền, Firebase, lưu trữ, âm thanh,
+sprite. Engine và phần vẽ màn chơi làm lại ở giai đoạn 8–10. Việc nào xong /
 còn lại xem ngay ở [Backlog](#backlog) (mục 11), không cần đọc mã nguồn.
 
 Ký hiệu trạng thái dùng trong file: ✅ đã xong và đã merge vào `main` ·
 🟡 làm một phần / chưa kiểm trên máy thật · ⬜ chưa làm · ⛔ quyết định không làm.
 
-Nguồn gốc: bản spec "Bus Loop 2D" của chủ dự án ([`bus_loop_spec.md`](bus_loop_spec.md)), cộng các quyết định chốt
-khi thảo luận ngày 2026-12-19 (xem [Nhật ký quyết định](#12-nhật-ký-quyết-định)).
+Nguồn gốc:
+- Lối chơi cũ: spec "Bus Loop 2D" của chủ dự án
+  ([`bus_loop_spec.md`](bus_loop_spec.md)), nay **chỉ còn giá trị lịch sử**.
+- Lối chơi mới: chốt sau khi chủ dự án chơi bản thử web "Bãi xe kẹt" và
+  góp ý hai lượt (2026-12-20). Mã bản thử không nằm trong repo.
+
 Chỗ nào file này khác spec thì **file này đúng**.
 
 ---
@@ -23,31 +29,50 @@ Chỗ nào file này khác spec thì **file này đúng**.
 ## 1. Mục tiêu
 
 - Tên app: **Pixel Bus Loop** (cùng họ với Pixel Nonogram, Pixel Akari,
-  Pixel Tents). Phụ đề trên store chốt sau (mục 13).
+  Pixel Tents). Lối chơi mới không còn "vòng" nên có thể đổi tên hiển thị
+  (mục 13). Phụ đề trên store chốt sau.
 - Package / bundle ID: **`com.chauvb.busloop`**. **Không đổi được** sau khi
-  lên store.
-- Thể loại: **hyper casual / hybrid casual puzzle**. Đây là game đầu tiên của
-  họ Pixel không phải giải đố logic theo lượt: xe chạy thời gian thực.
+  lên store, kể cả khi đổi tên hiển thị.
+- Thể loại: **hyper casual / hybrid casual puzzle**, giải đố **theo lượt**:
+  chạm một xe là một nước đi. Xe chạy, khách nhảy lên xe chỉ là hoạt cảnh,
+  luật không phụ thuộc thời gian.
 - Nền tảng: **Android trước**, chỉ màn hình dọc. iOS và web để sau (engine
   Dart thuần không chặn việc này).
 - **Chơi được khi không có mạng**: màn chơi dựng lại trên máy từ seed, tiến
   độ lưu trên máy, không cần tài khoản.
 
+### Tóm tắt lối chơi
+
+Trên cùng là **vùng khách** gồm nhiều cột khách nhiều màu. Ở giữa màn hình
+là **trạm đón** có vài **chỗ đỗ**. Phía dưới là **bãi xe**, nơi các xe buýt
+đậu chen nhau, mỗi xe quay đầu một hướng. Chạm một xe: nếu đường trước mũi
+xe tới mép bãi còn trống thì xe chạy ra trạm và đỗ vào một chỗ trống. Bị chắn
+thì xe đứng yên. Khách sát lề cùng màu lên xe đó, xe đầy thì rời trạm và trả
+lại chỗ. Thắng khi chở hết khách. Thua (**kẹt**) khi mọi chỗ đỗ đều có xe mà
+không xe nào đón được khách đang đứng sát lề.
+
 ### Triết lý thiết kế (kim chỉ nam cho mọi quyết định sau này)
 
-1. **Thư giãn ngắn hạn, ít thao tác.** Một chạm cho nhiều giây thỏa mãn: một
-   xe chở 20 khách, cả màn chỉ cần vài chục lần chạm. Ít thao tác là **mục
-   tiêu**, không phải nhược điểm cần sửa.
-2. **Luật đơn giản, nhìn là hiểu.** Mọi luật phải đúng như vật lý người chơi
-   thấy trên màn hình (xe nào chạy qua trước thì đón trước). Không thêm luật
-   ngầm cần giải thích (ví dụ "ưu tiên xe vào trước").
-3. **Không rề rà.** Màn 1 để làm quen, bấm bừa cũng thắng. Từ màn 2 vào thẳng
-   luồng chơi chính, không có chuỗi màn khởi động dài.
-4. **Đọc bàn trong 1 giây.** Chỉ hàng đáy (lề đường) đón được khách; cột tự
-   tụt xuống theo trọng lực.
-5. **Kẹt là một phần của game.** Người chơi có thể kẹt và gỡ bằng booster hoặc
-   xem quảng cáo, nhưng **mỗi màn luôn có ít nhất một cách thắng** (mục 8).
-6. **Pixel art** đồng bộ họ Pixel (mục 6).
+Rút ra từ lần chơi thử lối chơi cũ: người chơi không thấy tác động của quyết
+định, phải ngồi chờ, thắng mà không biết vì sao.
+
+1. **Mỗi lần chạm là một nước đi, kết quả thấy ngay.** Xe bị chắn thì phản
+   hồi trong khoảng 0,1 giây (rung, xe chắn nháy đỏ). Xe đi được thì rời bãi
+   ngay; người chơi chạm tiếp được mà không cần chờ xe trước tới trạm.
+2. **Thông tin quan trọng luôn nhìn thấy.** Thấy toàn bộ bãi xe, thấy xe nào
+   chắn xe nào, thấy các hàng khách gần lề. Người chơi lên kế hoạch được.
+3. **Theo lượt, không đếm giờ.** Không ai thua vì tay chậm. Thua chỉ vì chọn
+   sai thứ tự.
+4. **Luật đơn giản, nhìn là hiểu.** Xe chỉ chạy thẳng theo mũi xe. Chỉ khách
+   sát lề lên xe được. Xe đầy thì đi.
+5. **Thua phải biết vì sao.** Trạm sắp đầy thì có cảnh báo (viền cam, đỏ).
+   Thẻ kẹt nói rõ nguyên nhân. Có hồi sinh và booster để gỡ.
+6. **Thắng phải đã.** Xe đầy rời trạm kèm hiệu ứng, nhiều xe đầy liên tiếp
+   thì có combo. Bàn trống dần thấy rõ.
+7. **Không rề rà.** Màn 1 bấm bừa cũng thắng, từ màn 2 vào thẳng luồng chơi.
+   Một màn khoảng 1–3 phút.
+8. **Mỗi màn luôn có ít nhất một cách thắng** khi không dùng booster (mục 8).
+9. **Pixel art** đồng bộ họ Pixel (mục 6).
 
 ## 2. Quy trình, Git & quy ước code
 
@@ -71,7 +96,7 @@ Chỗ nào file này khác spec thì **file này đúng**.
 ### Commit & tài liệu
 - Commit message ngắn gọn theo Conventional Commits, **tiếng Anh**. Loại:
   `feat`, `fix`, `refactor`, `docs`, `chore`, `test`, `ci`, `perf`; có thể
-  kèm phạm vi: `feat(engine): …`, `fix(traffic): …`.
+  kèm phạm vi: `feat(engine): …`, `fix(boarding): …`.
 - Tài liệu (`README.md`, `docs/`) viết **tiếng Việt**.
 - Code, tên biến, comment trong code: tiếng Anh.
 
@@ -137,9 +162,9 @@ Chép nguyên mục "Số phiên bản" của Akari:
 - Toàn bộ `lib/engine/` (model, mô phỏng, solver, generator) **cấm**
   `import 'package:flutter/...'`, `package:flame/...` và `dart:ui`, và không
   import file nào trong `lib/` nằm ngoài `engine/`.
-- `lib/game/` (Flame) **chỉ đọc** trạng thái engine để vẽ và chuyển thao tác
-  của người chơi thành lệnh cho engine. Không có luật chơi nào nằm trong
-  `lib/game/`.
+- `lib/game/` (Flame) **chỉ đọc** trạng thái và sự kiện của engine để vẽ /
+  phát hoạt cảnh, và chuyển thao tác của người chơi thành lệnh cho engine.
+  Không có luật chơi nào nằm trong `lib/game/`.
 - `tools/` chỉ import `lib/engine/`, chạy bằng `dart run`. Test engine chạy
   được bằng `dart test test/engine`.
 
@@ -158,34 +183,39 @@ Chép nguyên mục "Số phiên bản" của Akari:
 | Ô lưới (đơn vị kích thước) | `tile` | `cell`, `square` |
 | Xe bus | `bus` | `car`, `vehicle`, `van` |
 | Sức chứa xe | `capacity` | `seats`, `size` |
+| Độ dài xe (2 hoặc 3 tile) | `length` | `size`, `span` |
+| Hướng đầu xe | `heading` (enum `Heading`) | `direction`, `facing`, `orientation` |
+| Bãi xe | `lot` | `parking`, `garage`, `grid`, `board` |
+| Xe chắn đường | `blocker` | `obstacle`, `blocking` |
+| Trạm đón | `station` | `stop`, `depot` |
+| Chỗ đỗ ở trạm | `bay` | `slot`, `spot` |
+| Cột neo của chỗ đỗ | `anchorColumn` | `nearColumn`, `target` |
+| Thứ tự xe tới trạm | `arrival` | `order`, `index` |
 | Khách | `passenger` | `customer`, `rider`, `person`, `people` |
 | Màu khách / xe | `color` (enum `BusColor`) | `type`, `kind` (dành cho loại khách) |
-| Loại khách (thường, "?", đóng băng…) | `passenger.kind` | `type`, `variant` |
+| Loại khách (thường, "?"…) | `passenger.kind` | `type`, `variant` |
 | Cột khách | `column` | `stack`, `queue`, `pile` |
 | Vùng khách đứng (nhóm cột) | `zone` | `area`, `plaza`, `square` |
-| Ô lề / hàng đáy, nơi khách lên xe | `curb` | `bottom`, `front`, `edge` |
-| Đường | `road` | `path`, `track`, `street` |
-| Đoạn đường | `segment` | `edge`, `piece` |
-| Đoạn đường có đón khách | `pickup segment` (`PickupSegment`) | `stop`, `station` |
-| Vòng chạy của xe | `loop` | `ring`, `circuit` |
-| Điểm nhập làn | `entry` | `ramp`, `spawn` |
-| Lối thoát | `exit` | `out`, `despawn` |
-| Bến chờ | `depot` | `garage`, `parking`, `station` |
-| Làn chờ trong bến | `lane` | `queue`, `row`, `track` |
-| Cụm khách cùng màu | `cluster` | `block`, `group`, `chunk` |
-| Kẹt xe (thua) | `jam` | `deadlock`, `stuck`, `lose` |
+| Ô lề, nơi khách lên xe | `curb` | `bottom`, `front`, `edge` |
+| Đường xe chạy (chỉ hình vẽ) | `road` | `path`, `track`, `street` |
+| Lời giải mẫu của bộ sinh | `solution` | `answer`, `path` |
+| Kẹt (thua) | `jam` | `deadlock`, `stuck`, `lose` |
 | Công cụ hỗ trợ | `booster` | `powerup`, `item`, `tool` |
 | Hồi sinh sau khi kẹt | `revive` | `continue`, `rescue` |
-| Mẫu bản đồ (đường + vùng + bến) | `layout` | `map` (trùng kiểu `Map` của Dart), `template` |
+| Bố cục màn (bãi, cột, chỗ đỗ) | `layout` | `map` (trùng kiểu `Map` của Dart), `template` |
 | Màn chơi (dữ liệu đã dựng) | `level` | `stage`, `puzzle` |
 | Số thứ tự màn | `levelNumber` | `index`, `stage` |
-| Nhịp mô phỏng | `tick` | `frame`, `step` |
 | Độ khó | `difficulty` | |
 | Seed sinh màn | `seed` | |
 
+Từ của lối chơi cũ (`loop`, `entry`, `exit`, `depot`, `lane`, `segment`,
+`cluster`, `tick`) chỉ còn trong code sẽ xoá ở giai đoạn 10; code mới không
+dùng.
+
 **5. Kiểm tra chất lượng bắt buộc (quality gates)**
-- Mọi luật chơi (đón khách, trọng lực, giãn cách xe, nhập làn, thoát, kẹt,
-  thắng) và **từng booster** bắt buộc có unit test.
+- Mọi luật chơi (xe bị chắn, trạm đầy, vào chỗ đỗ, đón khách theo cột neo,
+  trọng lực cột, xe đầy rời đi, kẹt, thắng) và **từng booster** bắt buộc có
+  unit test.
 - Golden test bộ sinh màn (mục 8.5).
 - Trước khi push: `dart format` không đổi gì, `flutter analyze` sạch
   (**0 issue**), `tools/check_conventions.dart` pass, `flutter test` pass,
@@ -199,19 +229,19 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 
 | Việc | Thư viện / cách làm | Trạng thái |
 |---|---|---|
-| Vòng lặp game, vẽ Arena và bến xe | **`flame`**. Chỉ dùng phần vẽ (component, sprite, camera). **Không dùng** physics của Flame / `forge2d`: mọi chuyển động do engine tự tính | ✅ |
+| Vẽ màn chơi và hoạt cảnh | **`flame`**. Chỉ dùng phần vẽ (component, sprite, camera). **Không dùng** physics của Flame / `forge2d`. Đường xe chạy, khách nhảy chỉ là hoạt cảnh tính trong `lib/game/` | ✅ (vẽ lối chơi cũ, làm lại ở giai đoạn 10) |
 | State app (menu, HUD, tiến độ) | `flutter_bloc`, `equatable` | ✅ |
 | Lưu trữ | `hive_flutter`, chia box theo nhóm dữ liệu (mục 3.3), giá trị là chuỗi JSON có `"v"` | ✅ |
 | Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ⬜ |
-| Giao diện ngoài Arena | HUD, bến xe, thanh booster, menu là widget Flutter; font pixel cho số và tiêu đề | ⬜ |
+| Giao diện ngoài màn chơi | HUD, thanh booster, menu là widget Flutter; font pixel cho số và tiêu đề | ⬜ |
 | Âm thanh, rung | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`), haptic | ✅ |
 | Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ✅ |
 | Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ✅ |
 | Báo cáo sự cố | `firebase_core` + `firebase_crashlytics` | ✅ |
 | **Phân tích & cấu hình từ xa** | **`firebase_analytics` + `firebase_remote_config` ngay từ đầu** (mới so với Akari), xem mục 10 | ✅ |
-| Lint | `flutter_lints` | ⬜ |
+| Lint | `flutter_lints` | ✅ |
 
-### 3.2. Cấu trúc thư mục (dự kiến)
+### 3.2. Cấu trúc thư mục (sau giai đoạn 10)
 
 ```
 lib/
@@ -219,32 +249,34 @@ lib/
   core/                 theme, màu, l10n_ext
   audio/                Âm thanh (audioplayers), SoundPlayer (combo), rung
   engine/               ★ Lõi game – Dart thuần, KHÔNG import Flutter / Flame
-    math/               Số fixed-point, bộ sinh số ngẫu nhiên tự viết (mục 3.4)
-    model/              BusColor, Passenger, Column, Bus, BusState, Depot
-    layout/             Layout (vòng, điểm nhập, lối thoát, vị trí ô lề),
-                        RectLayoutBuilder; sau này: mạng đường nhiều đoạn, đọc JSON
-    level/              LevelSpec: khách từng cột, xe từng làn, kiểm tra luật 8.1
-    simulation/         World (trạng thái + chạm làn + step), mỗi hệ một class:
-                        Traffic, Gravity, Boarding, Outcome; SimConfig
-    commands/           Booster, revive (giai đoạn 5); chạm làn là World.tapLane
-    generator/          Rải cụm, chia xe vào làn, dựng Level từ (levelNumber, seed)
-    solver/             Tìm một thứ tự chạm thắng bằng chính simulation
-    progression/        Bảng tham số độ khó theo số màn, phiên bản bộ sinh
-  game/                 Flame: ArenaGame, component vẽ đường, xe, khách, hiệu ứng
-    sprites/            Bản đồ pixel (khách, xe, ký hiệu, chữ số) + nướng thành ảnh
-    effects/            Khách nhảy, xe nén, khói, badge lắc (chỉ vẽ)
+    math/               Bộ sinh số ngẫu nhiên tự viết (mục 3.4)
+    model/              BusColor, Heading, Bus, Lot, Column, Zone, Bay, Station
+    level/              LevelSpec (bãi, cột khách, số chỗ đỗ, cột neo), mã hoá JSON,
+                        mã băm, danh sách seed, nguồn màn
+    rules/              Board (trạng thái màn + tapBus), BlockerFinder, Boarding,
+                        Outcome; mỗi luật một class
+    commands/           Booster và hồi sinh (mục 4.7)
+    generator/          Xếp xe vào bãi, tô màu, sinh lời giải mẫu, dựng cột khách
+    difficulty/         Bảng tham số theo số màn, chấm độ khó bằng chơi ngẫu nhiên
+  game/                 Flame: BoardGame, component bãi xe, trạm, vùng khách, xe chạy
+    sprites/            Bản đồ pixel (khách, xe 1×2 / 1×3, ký hiệu) + nướng thành ảnh
+    motion/             Đường xe chạy (bãi → đường vòng → chỗ đỗ, lùi ra, chạy đi), easing
+    effects/            Khách nhảy, xe rung khi bị chắn, nháy đỏ, khói, combo (chỉ vẽ)
   screens/              home, play (HUD + GameWidget + booster), win, jam, settings
   ads/ premium/ data/ analytics/ remote/ firebase/ l10n/
 assets/
-  layouts/              Mẫu bản đồ JSON vẽ tay
   levels/               seeds.json (seed đã kiểm của từng màn) + màn vẽ tay
   sprites/ sounds/ fonts/
 tools/
-  build_seeds.dart      Sinh + kiểm tra màn, ghi assets/levels/seeds.json
+  build_seeds.dart      Sinh + kiểm tra + chấm độ khó, ghi assets/levels/seeds.json
   check_conventions.dart
 test/
 docs/
 ```
+
+Các thư mục của lối chơi cũ (`engine/layout`, `engine/simulation`,
+`engine/solver`, painter vòng / bến trong `game/`) xoá ở giai đoạn 10, khi
+màn chơi mới thay hẳn.
 
 ### 3.3. Hive box
 
@@ -255,7 +287,7 @@ trường `"v"`.
 
 | Box | Nội dung (dự kiến) |
 |---|---|
-| `busloop_settings_v1` | Âm thanh, rung, ngôn ngữ, tốc độ 1x / 2x đã chọn |
+| `busloop_settings_v1` | Âm thanh, rung, ngôn ngữ (trường tốc độ 1x / 2x của lối chơi cũ bỏ ở giai đoạn 10, vẫn đọc được dữ liệu cũ) |
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
 | `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá |
 | `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho |
@@ -269,214 +301,197 @@ test), gọn hơn Akari (mỗi box một store) vì dữ liệu còn ít.
 ### 3.4. Tất định (bắt buộc)
 
 Cùng một `(levelNumber, phiên bản bộ sinh)` phải ra **đúng một màn giống hệt
-nhau trên mọi máy**, và cùng một chuỗi lệnh phải ra cùng một kết quả. Điều
-này cần cho phân tích dữ liệu (mọi người chơi cùng một màn N), cho solver
-(kiểm tra trên máy dev đúng với game thật) và cho test.
+nhau trên mọi máy**, và cùng một chuỗi chạm phải ra cùng một kết quả. Điều
+này cần cho phân tích dữ liệu (mọi người chơi cùng một màn N), cho kiểm tra
+cách thắng trên máy dev đúng với game thật, và cho test.
 
 1. **Bộ sinh số ngẫu nhiên tự viết** trong `lib/engine/math/` (SplitMix32
-   hoặc PCG32, chỉ phép tính số nguyên 32-bit có mặt nạ, chạy đúng cả trên
-   Dart VM lẫn web). **Cấm import `dart:math`** trong toàn bộ `lib/engine/`
-   (cả `Random` lẫn `sin`, `sqrt`…); hàm toán cần dùng tự viết bằng số
-   nguyên trong `lib/engine/math/`.
-2. **Mô phỏng dùng số nguyên (fixed-point)**: vị trí và vận tốc tính bằng
-   đơn vị con của tile (1 tile = 4096 đơn vị). **Cấm `double` và phép chia
-   `/`** (ra `double`; dùng `~/`) trong toàn bộ `lib/engine/`. Đường cong (góc
-   đường, đường Bézier nhập làn) tính bằng thuật toán số nguyên khi dựng
-   layout.
-3. **Nhịp cố định 60 tick / giây.** Flame gọi engine theo thời gian thật nhưng
-   engine chỉ tiến theo từng tick nguyên; **tốc độ 2x = 2 tick mỗi tick thời
-   gian thật**, không đổi luật.
-4. **Mọi giới hạn tính bằng số tick / số bước, không bằng thời gian** (máy chậm
-   và máy nhanh phải ra cùng kết quả).
-5. **Duyệt dữ liệu theo thứ tự cố định**: `List`, hoặc `Map` giữ thứ tự chèn;
+   hiện có, chỉ phép tính số nguyên 32-bit có mặt nạ, chạy đúng cả trên Dart
+   VM lẫn web). **Cấm import `dart:math`** trong toàn bộ `lib/engine/`.
+2. **Engine chỉ dùng số nguyên**: vị trí xe là toạ độ tile, cột neo của chỗ
+   đỗ là số cột. **Cấm `double` và phép chia `/`** (dùng `~/`) trong toàn bộ
+   `lib/engine/`.
+3. **Engine không có thời gian.** Mỗi lần chạm xe là một lệnh; engine xử lý
+   xong toàn bộ hệ quả (xe ra trạm, khách lên xe, xe đầy rời đi, kẹt / thắng)
+   ngay trong lệnh đó và trả về **danh sách sự kiện** theo đúng thứ tự xảy
+   ra. `lib/game/` phát lại các sự kiện thành hoạt cảnh. Hoạt cảnh nhanh hay
+   chậm không đổi kết quả.
+4. **Duyệt dữ liệu theo thứ tự cố định**: `List`, hoặc `Map` giữ thứ tự chèn;
    không duyệt `Set` / `HashMap` khi kết quả phụ thuộc thứ tự.
-6. **Màn đã phát hành thì đóng băng**: xem mục 8.5.
+5. **Màn đã phát hành thì đóng băng**: xem mục 8.5.
 
 `tools/check_conventions.dart` chặn `dart:math`, `double`, `.toDouble()` và
 `/` trong `lib/engine/` (bỏ qua comment và chuỗi). Test trong `test/` không bị
-giới hạn.
+giới hạn. Phần hoạt cảnh trong `lib/game/` được dùng `double`.
 
 ## 4. Luật chơi
 
 ### 4.1. Thành phần
 
-- **Vùng khách (`zone`)**: hình chữ nhật gồm nhiều **cột (`column`)** rộng 1
-  tile. Mỗi cột có một **ô lề (`curb`)** nằm sát một **đoạn đường đón khách
-  (`pickup segment`)**. Khách trong cột xếp thành hàng dọc, khách sát lề là
-  khách duy nhất lên xe được. Trọng lực kéo khách **về phía lề** (layout
-  chữ nhật: lề ở dưới, khách tụt xuống).
-- **Mạng đường (`road`)**: đồ thị các đoạn đường một chiều, gồm **vòng
-  (`loop`)**, **điểm nhập (`entry`)** từ bến và **lối thoát (`exit`)**.
-- **Bến (`depot`)**: 2–4 **làn (`lane`)**, mỗi làn là hàng xe nối đuôi. Chỉ xe
-  đầu làn chạm được; xe sau tự tiến lên.
-- **Xe (`bus`)**: một màu, **sức chứa 20** (`capacity`, mặc định 20).
+- **Bãi xe (`lot`)**: lưới `w × h` tile (lớn nhất 11 × 11). Mỗi ô trống hoặc
+  thuộc đúng một xe.
+- **Xe (`bus`)**: nằm thẳng hàng theo trục ngang hoặc dọc, dài **2 hoặc 3
+  tile** (`length`), một màu, **sức chứa = 2 × độ dài** (`capacity` 4 hoặc 6).
+  **Hướng đầu xe (`heading`)**: lên / phải / xuống / trái, luôn dọc theo trục
+  của xe. Hình vẽ cho thấy hướng bằng kính lái và đèn pha.
+- **Vùng khách (`zone`)**: `C` **cột (`column`)** rộng 1 tile, lớn nhất 12
+  cột. Mỗi cột có **ô lề (`curb`)** ở đáy, nhìn ra trạm. Khách trong cột xếp
+  dọc, **chỉ khách ở ô lề lên xe được**. Khách rời lề thì cả cột tụt xuống
+  một bậc (trọng lực).
+- **Trạm đón (`station`)**: nằm giữa vùng khách và bãi xe, có `B` **chỗ đỗ
+  (`bay`)** xếp ngang ở giữa (mặc định 5, màn 1 là 4, tối đa 7 khi dùng
+  booster / hồi sinh). Mỗi chỗ đỗ có một **cột neo** (`anchorColumn`): cột
+  khách gần chỗ đỗ đó nhất, tính sẵn trong `LevelSpec`.
 - **Khách (`passenger`)**: một màu, `kind` mặc định là khách thường.
-- **6 màu cố định cho mọi màn** (mục 6.3).
+- **6 màu cố định** (mục 6.2). Màn đầu dùng ít màu, tăng dần tới đủ 6 (mục 9).
+- **Luật số lượng**: tổng khách mỗi màu **bằng** tổng sức chứa các xe màu đó.
 
-### 4.2. Vòng đời xe
+### 4.2. Chạm xe
 
-```
-WaitingInDepot ──chạm──▶ MovingToEntry ──tới điểm nhập──▶ Merging ──có khe──▶ Looping
-Looping ──đầy, hoặc hết khách cùng màu──▶ Leaving ──rẽ vào lối thoát──▶ Exiting ──ra khỏi màn──▶ (xoá)
-```
+Chỉ xe trong bãi chạm được. Khi người chơi chạm một xe:
 
-- **Chạm xe đầu làn**: chỉ được khi số xe **đang chiếm vòng** nhỏ hơn
-  `maxLoopBuses` (mặc định **5**). Xe chiếm vòng tính **từ lúc được chạm** cho
-  tới lúc rẽ vào lối thoát (gồm `MovingToEntry`, `Merging`, `Looping`,
-  `Leaving`). Vòng đã đầy thì chạm không có tác dụng, kèm tiếng còi trầm và
-  badge `5/5` rung.
-- **Tới điểm nhập**: xe chạy theo đường cong tính sẵn từ bến lên điểm nhập.
-  Nếu có xe trên vòng nằm trong khoảng `[-minGap, +minGap]` quanh điểm nhập,
-  xe mới dừng chờ rồi nhập ngay khi có khe.
-- **Rời vòng**: xe chuyển sang `Leaving` khi **đầy** hoặc khi **không còn
-  khách nào cùng màu trên bàn** (kể cả khách ở sâu trong cột). Gặp nhánh lối
-  thoát đầu tiên thì rẽ ra, **trả lại 1 chỗ trên vòng ngay lúc rẽ**.
-  Luật "hết khách cùng màu thì về" giữ cho game không bao giờ bị kẹt vì một xe
-  không thể đầy (ví dụ sau booster Hốt Hàng Đáy), và người chơi thấy tự nhiên.
-- Xe trong bến có màu **không còn khách nào** thì tự rời bến (có hiệu ứng),
-  không bắt người chơi chạm.
-- Xe đầy: hiệu ứng "đầy xe", tăng tốc 1,25x.
+1. **Bị chắn**: đi từ ô trước mũi xe theo hướng đầu xe tới mép bãi, gặp ô có
+   xe khác thì xe đó là **xe chắn (`blocker`)** đầu tiên. Xe không đi; hoạt
+   cảnh xe rung về phía trước, xe chắn nháy đỏ. Không tính là một nước đi.
+2. **Trạm đầy**: không chỗ đỗ nào trống. Xe không đi; trạm nháy đỏ kèm chữ
+   "Trạm đầy". Không tính là một nước đi.
+3. **Đi được**: xe rời bãi ngay (ô của nó trống ngay cho các xe khác), đỗ vào
+   **chỗ đỗ trống có số nhỏ nhất** (trái sang phải), nhận **số thứ tự tới
+   trạm (`arrival`)** tăng dần. Sau đó engine chạy đón khách (4.3) và kiểm
+   tra kết quả (4.4).
 
-### 4.3. Giao thông (chống đè xe)
+Xe chỉ chạy thẳng theo hướng đầu xe, không lùi, không rẽ trong bãi. Mọi
+ô bên ngoài bãi là đường; ra khỏi bãi rồi thì xe luôn tới được trạm.
 
-- Mọi xe trên đường có toạ độ `s` dọc theo đoạn đường đang đi.
-- **`minGap` = 1,35 × chiều dài xe** (chiều dài xe 3 tile, mục 6.1). Trước mỗi
-  tick, nếu khoảng cách tới xe phía trước nhỏ hơn `minGap` thì xe giảm tốc về
-  tốc độ xe trước (giữ đúng `minGap`, không bao giờ đè).
-- **Không có luật ưu tiên** giữa các xe: xe nào chạy qua cột trước thì đón
-  trước.
+### 4.3. Đón khách
 
-### 4.4. Đón khách
+- Lặp cho tới khi không còn ai lên được: trong các xe đang ở trạm còn ghế
+  trống, chọn **xe tới trạm sớm nhất** đang có khách cùng màu ở ô lề của ít
+  nhất một cột. Xe đó đón **một** khách ở **cột gần cột neo của nó nhất**
+  (bằng nhau thì cột bên trái). Cột đó tụt xuống một bậc.
+- Xe **đầy** thì rời trạm ngay, chỗ đỗ trống ngay.
+- Vì xe tới trước được ưu tiên, kết quả không phụ thuộc hoạt cảnh: xe tới
+  sau chỉ lấy khách mà các xe tới trước không lấy được.
+- Một lần chạm có thể làm nhiều xe đầy liên tiếp: hoạt cảnh tính **combo**.
 
-- Xe ở trạng thái `Looping`, đang ở trên một `pickup segment`, còn chỗ, và
-  **thân xe (3 tile) phủ ô lề** của một cột có khách sát lề cùng màu, không
-  đang rơi → khách đó lên xe.
-- **Nhịp đón**: mỗi xe đón tối đa 1 khách mỗi **5 tick** (≈ 83 ms ở 1x).
-  Nhiều cột thoả điều kiện thì chọn cột **gần đầu xe nhất**.
-- **Xe không dừng** để đón; chỉ giảm tốc khi bị xe trước chặn.
-- Khách lên xe là **của xe đó ngay lập tức** (không có hai xe tranh một khách).
-  Trong engine việc lên xe là **tức thì**; cú nhảy từ lề vào xe chỉ là hình
-  vẽ, không ảnh hưởng luật.
-- Cùng một tick, các xe được xét theo **thứ tự chạm** (xe chạm trước xét
-  trước).
+### 4.4. Thắng / kẹt
 
-### 4.4a. Toạ độ và thứ tự trong một tick
+- **Thắng**: không còn khách nào. Khi đó mọi xe đã đầy và rời đi, bãi trống
+  (do luật số lượng).
+- **Kẹt (`jam`)**: sau khi đón khách xong, **mọi chỗ đỗ đều có xe** và
+  **không xe nào ở trạm cùng màu với khách ở ô lề nào**. Kiểm tra ngay, không
+  có thời gian chờ.
+- Còn chỗ đỗ trống thì không bao giờ kẹt: luôn có ít nhất một xe trong bãi
+  đi được (mục 8.1).
+- Kẹt thì hiện thẻ: hồi sinh, dùng booster ở thanh dưới, hoặc chơi lại. Thẻ
+  nói rõ: "Trạm đầy, không xe nào đón được khách đang đứng sát lề".
 
-- Vị trí xe là `s` = khoảng cách **đầu xe** dọc theo đường đang đi (đường
-  nhập, vòng, đường thoát), tính bằng đơn vị fixed-point. Trên vòng `s` tăng
-  theo chiều chạy và quay về 0 ở `perimeter`.
-- Layout chữ nhật: `s = 0` là đầu trái cạnh đáy, cũng là **điểm nhập**; lối
-  thoát ở đầu phải cạnh đáy. Thân xe phủ `[s − 3 tile, s]`; ô lề nằm dưới thân
-  xe thì đón được.
-- Thứ tự một tick (`World.step`): **xe chạy** (đường thoát → vòng, giữ
-  `minGap` theo vị trí đầu tick → tối đa 1 xe nhập làn → đường nhập, xe sau
-  không vượt xe trước) → **trọng lực** → **đón khách** → **kết quả** (xe đầy /
-  hết khách cùng màu chuyển sang rời vòng, bến cho xe thừa về, thắng, đếm
-  kẹt).
+### 4.5. Cảnh báo
 
-### 4.5. Trọng lực cột
+- Trạm còn **1 chỗ trống**: viền trạm màu cam.
+- Trạm **đầy** (dù chưa kẹt): viền trạm nháy đỏ.
+- Mục đích: người chơi thấy nguy hiểm tới gần trước khi thua (triết lý 5).
 
-- Khi khách sát lề rời cột, cả cột phía trên rơi 1 bậc về phía lề với gia tốc
-  cố định (mục tiêu ≈ 40 tile/s², tinh chỉnh ở prototype) và nảy nhẹ khi chạm.
-- Khách đang rơi chưa lên xe được; chạm lề xong thì xe đang phủ ô lề (hoặc xe
-  sau) đón được ngay.
+### 4.6. Hồi sinh
 
-### 4.6. Thắng / kẹt
-
-- **Thắng**: không còn khách nào trên bàn (lên xe là tức thì, mục 4.4).
-- **Kẹt (`jam`)**, khi đồng thời:
-  - số xe chiếm vòng bằng `maxLoopBuses`,
-  - không cột nào đang rơi,
-  - không xe nào đang chiếm vòng (kể cả xe đang trên đường nhập / chờ nhập)
-    cùng màu với bất kỳ khách sát lề nào,
-  - không xe nào đang `Leaving` / `Exiting` (sắp trả chỗ),
-  - và tình trạng đó kéo dài **90 tick** (1,5 giây ở 1x).
-- Kẹt thì hiện bảng: hồi sinh, dùng booster ở thanh dưới, hoặc chơi lại.
-- **Hồi sinh = một lần Hốt Hàng Đáy miễn phí** (khách sát lề rời bàn, cột tụt
-  xuống, màu mới lộ ra). Có thể kẹt lại; khi đó được hồi sinh tiếp. Lần hồi
-  sinh **đầu tiên của mỗi lượt chơi màn là xem quảng cáo**, các lần sau trả
-  **150 xu**, không giới hạn. Chơi lại màn thì được lại lượt quảng cáo.
-- Booster Hốt Hàng Đáy và +1 Xe Vòng dùng được cả khi đang kẹt và gỡ kẹt
-  luôn; Xáo Làn thì không (vòng vẫn đầy).
+- **Hồi sinh = thêm 1 chỗ đỗ** cho tới hết màn (như booster +1 Chỗ Đỗ), gỡ
+  kẹt ngay vì có chỗ cho xe tiếp theo. Tối đa 7 chỗ đỗ; đã 7 chỗ mà vẫn kẹt
+  thì chỉ còn chơi lại (Cẩu Xe cần chỗ đỗ trống, Xáo Màu không đổi xe ở
+  trạm).
+- Lần hồi sinh **đầu tiên của mỗi lượt chơi màn là xem quảng cáo**, các lần
+  sau trả **150 xu**. Chơi lại màn thì được lại lượt quảng cáo.
 
 ### 4.7. Booster
 
 Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái engine, tất
-định, có unit test. Thêm booster mới = thêm một lệnh.
+định, trả về sự kiện như lệnh chạm, có unit test.
 
-| Booster | Tác dụng |
-|---|---|
-| 🚐 **Hốt Hàng Đáy** | Toàn bộ khách sát lề rời bàn (một xe nhỏ đến chở đi), các cột tụt xuống. Các xe cùng màu tự xử lý nhờ luật "hết khách cùng màu thì về" |
-| 🛣️ **+1 Xe Vòng** | `maxLoopBuses` + 1 cho tới hết màn (5 → 6: vừa đủ cho 6 màu, nên rất mạnh). **Mỗi màn 1 lần** |
-| 🔀 **Xáo Làn** | Xáo các xe trong bến, mỗi làn giữ nguyên số xe. Dùng bộ sinh số của màn với seed `(seed màn, số lần đã xáo)` nên vẫn tất định |
+| Booster | Tác dụng | Mở ở màn |
+|---|---|---|
+| 🏗️ **Cẩu Xe** | Chọn một xe bất kỳ trong bãi, cẩu thẳng ra trạm, bỏ qua xe chắn. Cần một chỗ đỗ trống | 3 |
+| 🅿️ **+1 Chỗ Đỗ** | Thêm một chỗ đỗ cho tới hết màn. **Mỗi màn 1 lần**. Gỡ được kẹt | 5 |
+| 🔀 **Xáo Màu** | Đổi màu các xe **trong bãi** với nhau, chỉ giữa các xe cùng độ dài (để tổng sức chứa mỗi màu không đổi). Dùng bộ sinh số của màn với seed `(seed màn, số lần đã xáo)` nên vẫn tất định | 7 |
 
-Kinh tế booster và hồi sinh: mục 10.
+- Booster dùng được cả khi đang kẹt. Khi kẹt, Cẩu Xe không dùng được (không
+  còn chỗ đỗ); +1 Chỗ Đỗ thì gỡ kẹt ngay.
+- Xáo Màu có thể làm màn không còn cách thắng; người chơi vẫn còn hồi sinh
+  và các booster khác. Chấp nhận, như booster ở các game cùng thể loại.
+- Kinh tế booster và hồi sinh: mục 10.
 
-### 4.8. Tốc độ 1x / 2x
+### 4.8. Hoạt cảnh (chỉ là hình, không đổi luật)
 
-Nút gạt trên HUD, nhớ lựa chọn. 2x = engine chạy 2 tick mỗi tick thời gian
-thật: xe, trọng lực, nhịp đón đều nhanh gấp đôi, **luật không đổi**.
+- **Xe rời bãi**: tăng tốc theo hướng đầu xe ra **đường vòng quanh bãi** (đường
+  ở hai bên, dưới đáy, và đường ngang giữa bãi với trạm), chạy theo đường,
+  **vào cua mượt**, rồi **phanh dần** và đỗ vào chỗ đỗ, mũi xe hướng về vùng
+  khách. Thời gian khoảng 0,8–2 giây tuỳ quãng đường (bản thử:
+  `0,45 s + quãng đường / 300 px/s`, tăng tốc và phanh dạng ease-in-out).
+- **Nhiều xe cùng chạy**: người chơi chạm liên tiếp được, các xe xuất phát
+  cách nhau ít nhất 0,26 giây để không đè nhau trên đường. Xe đã rời bãi
+  trong engine nhưng chưa xuất phát vẫn vẽ ở chỗ cũ.
+- **Khách lên xe**: nhảy theo đường vòng cung từ ô lề vào xe (0,3 giây),
+  khách lên lần lượt cách nhau khoảng 0,11 giây; ghế trên nóc xe sáng dần.
+  Khách chỉ bắt đầu nhảy khi xe đã đỗ xong.
+- **Xe đầy**: chữ "ĐẦY!" (hoặc "COMBO xN"), lùi ra khỏi chỗ đỗ, quay đầu sang
+  phải rồi tăng tốc chạy khỏi màn hình (khoảng 1,3 giây). Chỗ đỗ trống trong
+  engine ngay, nhưng xe mới vào chỗ đó chờ xe cũ đi khỏi rồi mới đỗ.
+- **Cột tụt xuống** khi khách ở lề rời đi.
+- Thẻ kết quả (thắng / kẹt) chỉ hiện khi mọi hoạt cảnh đã xong.
+- Không còn nút **1x / 2x**: lối chơi theo lượt không cần.
 
 ### 4.9. Cơ chế mở rộng (sau MVP, mở khóa dần theo màn)
 
-Engine chừa sẵn `passenger.kind` và `bus.capacity` để thêm mà không đổi
-kiến trúc:
+Engine chừa sẵn `passenger.kind`, `bus.length` và ô đặc biệt trong bãi:
 
-- **Khách "?"**: chưa thấy màu cho tới khi xuống sát lề.
-- **Khách đóng băng**: chặn cột cho tới khi có xe cùng màu chạy qua N lần (chi
-  tiết chốt khi làm).
-- **Xe sức chứa khác** (10, 20, 40…): luật sinh màn đã viết dạng tổng quát
-  (mục 8.1).
-- **Layout mới**: vòng số 8, tháp, nhiều vùng khách, nhiều lề đón, nhiều lối
-  vào / ra (mục 7).
-- Làn bị khoá, xe "?" trong bến…
+- **Ô bê tông / cột trụ** trong bãi: chắn đường vĩnh viễn, tạo hình bãi
+  không phải hình chữ nhật.
+- **Khách "?"**: chưa thấy màu cho tới khi xuống ô lề.
+- **Xe "?"**: chưa thấy màu cho tới khi đường trước mũi xe trống.
+- **Xe dài 4** (8 chỗ); **xe khoá** cần một xe khác rời bãi mới mở.
+- **Trạm hai phía** hoặc nhiều vùng khách (bố cục mới, mục 7).
 
 ## 5. Bố cục màn hình (dọc)
 
-| Vùng | Chiều cao | Nội dung |
-|---|---|---|
-| HUD | ~10% | Số màn, thanh tiến độ `0–100%` kèm `142 / 360`, nút `1x`/`2x`, âm thanh, chơi lại |
-| Arena | ~62% (giãn theo máy) | Layout (đường + vùng khách). Vùng khách có **mặt nạ cắt**, chỉ hiện các hàng gần lề, mép xa lề **mờ dần** để biết còn nhiều khách phía sau. Đoạn đường dưới hàng lề sơn **ô đón khách** (khung vàng, hai đầu kẻ sọc, như vịnh đón xe buýt ngoài đường) để thấy rõ chỗ xe đón. Nền vùng khách xám có lưới, đường xám đậm, khách có viền tối cho dễ phân biệt màu |
-| Badge vòng | 1 dòng | `3/5 🚌` (đỏ + rung khi đầy) đặt **ngay trên bến**, giữa vòng và làn chờ: chỗ người chơi nhìn trước khi chạm |
-| Bến xe | phần còn lại | 2–4 làn, xe chờ xếp dọc kéo dài tới đáy màn hình (phần dưới bị cắt), **không hiện số xe còn lại** |
-| Thanh booster | ~8% | 3 booster: số đang có (`x2`), hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N` |
-| Thẻ trên Arena | — | Mở khoá booster (kèm quà), thắng (xu + "Nhân đôi xu" bằng quảng cáo + "Màn tiếp"), kẹt (hồi sinh, gợi ý dùng booster, "Chơi lại"). Thẻ chỉ che Arena, không che thanh booster |
+Từ trên xuống, giống bản thử:
 
-Máy dài hơn 9:16 thì phần thừa nới cho Arena và bến xe, không kéo giãn hình.
+| Vùng | Chiều cao (gần đúng) | Nội dung |
+|---|---|---|
+| HUD | ~8% | Số màn, `Khách còn 136 / 152`, xu, âm thanh, chơi lại |
+| Vùng khách | ~22% | `C` cột, hiện **6 hàng gần lề**, hàng thứ 7 vẽ mờ để biết phía sau còn khách. Vạch lề màu be ở đáy |
+| Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
+| Đường ngang | ~4% | Đường hai làn có vạch giữa, nối trạm với đường vòng quanh bãi |
+| Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng quanh ba phía còn lại |
+| Thanh booster | ~8% | 3 booster: số đang có (`x2`), hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N` |
+| Thẻ trên màn chơi | — | Mở khoá booster (kèm quà), thắng (xu + "Nhân đôi xu" bằng quảng cáo + "Màn tiếp"), kẹt (hồi sinh, gợi ý booster, "Chơi lại"). Thẻ không che thanh booster |
+
+Máy dài hơn 9:16 thì phần thừa nới cho bãi xe, không kéo giãn hình. Bãi
+11 × 11 trên máy rộng 360 dp: ô khoảng 28 dp, đủ để chạm chính xác (chạm
+trúng ô nào thì là xe chiếm ô đó).
 
 ## 6. Kích thước & đồ họa pixel
 
 ### 6.1. Lưới tile
 
-**Đơn vị là tile, 1 tile = 1 khách = 16 × 16 px trong sprite.**
+**Đơn vị là tile, 1 tile = 16 × 16 px trong sprite.**
 
 | Thành phần | Kích thước |
 |---|---|
+| Khách | 1 tile (vẽ 10 × 16 px giữa ô: tóc, mặt, áo màu, chân) |
 | Cột khách | Rộng 1 tile |
-| Đường | Rộng **2 tile**, chỉ chạy theo trục ngang / dọc; góc là cung tròn cố định, bán kính ngoài 2 tile. MVP không có đường chéo |
-| Xe bus | **2 × 3 tile** (rộng × dài) |
-| Làn trong bến | Rộng 2 tile, tối đa 4 làn |
-| **Khung layout tối đa** | **14 × 18 tile** (rộng × cao) |
+| Xe trong bãi | **1 × 2 hoặc 1 × 3 tile** (rộng × dài), vẽ chừa 1 px mỗi bên |
+| Chỗ đỗ ở trạm | Rộng khoảng 1,6 tile, sâu 3 tile (vừa xe dài 3) |
+| Đường quanh bãi | Rộng khoảng 1,2 tile (chỉ để vẽ, engine không có đường) |
+| Bãi lớn nhất | 11 × 11 tile; vùng khách lớn nhất 12 cột |
 
-Ví dụ layout chữ nhật lớn nhất: ngang 2 (đường) + 10 cột khách + 2 (đường),
-dọc 2 + 14 hàng nhìn thấy + 2.
+Vùng khách và bãi xe **zoom riêng**, mỗi phần theo bội số nguyên lớn nhất
+vừa khung của nó, để pixel luôn sắc nét. Xe đang chạy trên đường được xoay
+mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng trục.
 
-### 6.2. Zoom
+### 6.2. Màu & hình
 
-- **Chỉ phóng to theo bội số nguyên** để pixel luôn sắc nét: hệ số zoom = số
-  nguyên lớn nhất mà layout vẫn vừa khung Arena. Phần dư thành lề.
-- Ví dụ layout 14 tile: màn 1080 px → ×4, 720 px → ×3, 1440 px → ×6. Layout
-  nhỏ ở màn dễ tự zoom lên ×5, ×6.
-- HUD, bến xe, thanh booster là widget Flutter, không zoom theo layout.
-
-### 6.3. Màu & hình
-
-- **6 màu khách / xe, cố định, mọi màn đều có đủ 6 màu.** Không thêm màu thứ 7.
-  Lý do chọn 6: vòng chứa tối đa 5 xe, nên với 6 màu luôn thiếu một chỗ và
-  quyết định "thả xe màu nào vào vòng" mới có ý nghĩa (với ≤ 5 màu người chơi
-  giữ mỗi màu một xe là không bao giờ kẹt).
+- **6 màu khách / xe, cố định.** Không thêm màu thứ 7.
 - Mỗi màu có **một ký hiệu riêng** (5 × 5 px, trắng) **trên áo khách và trên
-  nóc xe** (gấp đôi, 10 × 10 px) để người mù màu vẫn phân biệt được:
+  nóc xe** để người mù màu vẫn phân biệt được. Ký hiệu trên xe **luôn thẳng
+  đứng** dù xe quay hướng nào:
 
   | Màu | Thân | Phần tối | Ký hiệu |
   |---|---|---|---|
@@ -489,153 +504,137 @@ dọc 2 + 14 hàng nhìn thấy + 2.
 
   Màu chung: viền `#1E2128`, da `#F2C9A0`, tóc `#5A3A22`, kính `#CFE8F5`.
   Bảng màu đã kiểm bằng mô phỏng mù màu đỏ, lục, lam (Machado 2009, khoảng
-  cách CIELAB): cặp gần nhau nhất từ ΔE 7 (xanh dương / tím, mù màu lục)
-  lên ΔE ≥ 17 sau khi chỉnh độ sáng 4 màu; phần còn lại do ký hiệu gánh.
+  cách CIELAB): cặp gần nhau nhất ΔE ≥ 17; phần còn lại do ký hiệu gánh.
+- **Xe nhìn từ trên xuống**: kính lái và hai đèn vàng ở mũi xe (cho biết
+  hướng), hai đèn đỏ ở đuôi, ký hiệu màu sau kính lái, **ghế trên nóc** xếp
+  hai cột (4 hoặc 6 ghế): ghế trống màu tối, ghế có khách màu sáng. Người
+  chơi thấy sức chứa và số khách đã lên mà không cần chữ số.
 - **Sprite là bản đồ pixel trong code** (`lib/game/sprites/`, mỗi chữ cái một
   màu), nướng thành ảnh một lần khi mở game, vẽ không làm mịn
-  (`FilterQuality.none`). Khách 16 × 16 px (1 tile). Xe nhìn từ trên xuống,
-  20 × 36 px, đầu xe có kính và đèn, đuôi tối; số ghế trống là chữ số pixel
-  3 × 5 (vẽ gấp đôi) trên biển tối ở nửa sau xe, luôn thẳng đứng dù xe quay
-  hướng nào.
-- **Vị trí vẽ bám lưới pixel ảo**. Squash & stretch, nhún nảy, khách nhảy lên
-  xe làm bằng **khung hình sprite**, không co giãn ảnh (co giãn làm vỡ pixel).
+  (`FilterQuality.none`). Dùng lại khách, ký hiệu, bảng màu của giai đoạn 6;
+  xe vẽ lại theo cỡ 1 × 2 và 1 × 3.
+- **Nền**: vùng khách màu cỏ `#3D6B4F` có sọc cột mờ, vạch lề be `#C9B98F`;
+  trạm xám `#4A4F57` vạch vàng `#F2C94C`; đường `#30343B` vạch giữa be; bãi
+  `#3A3F47` vạch ô trắng mờ.
 
-## 7. Layout (mẫu bản đồ)
+## 7. Bố cục màn (layout)
 
-- Layout là **dữ liệu JSON vẽ tay** trong `assets/layouts/`, không viết cứng
-  trong code. Gồm:
-  - **Mạng đường**: danh sách đoạn (thẳng / góc), nối thành đồ thị; đánh dấu
-    vòng, điểm nhập từ bến, các nhánh lối thoát.
-  - **Vùng khách**: hình chữ nhật trên lưới tile, hướng trọng lực, đoạn đường
-    đón tương ứng.
-  - **Bến**: số làn tối đa của layout.
-- **Luật bắt buộc cho mọi layout**: nằm trên lưới tile, vừa khung 14 × 18,
-  đường rộng 2 tile, mỗi cột có đúng một ô lề sát một đoạn đón, vòng phải đủ
-  dài cho `maxLoopBuses + 1` xe với giãn cách `minGap`. Tool kiểm tra các luật
-  này khi đọc layout.
-- **MVP**: một layout chữ nhật (vòng ngược chiều kim đồng hồ quanh một vùng
-  khách, cạnh đáy chạy trái → phải là đoạn đón, điểm nhập góc dưới-trái, lối
-  thoát góc dưới-phải), vài biến thể số cột (6, 8, 10).
-- **Sau MVP**: vòng số 8, tháp, nhiều vùng khách, nhiều đoạn đón, nhiều lối
-  vào / ra.
+- Layout của một màn gồm: kích thước bãi `w × h`, số cột khách `C`, số hàng
+  khách hiện `R`, số chỗ đỗ `B` và **cột neo** của từng chỗ đỗ.
+- **MVP**: một kiểu bố cục duy nhất (vùng khách trên, trạm giữa, bãi chữ nhật
+  dưới). Layout **tính từ tham số độ khó** (mục 9), không cần file JSON vẽ tay.
+- **Cột neo** (số nguyên, engine không dùng số thực): chỗ đỗ dàn đều theo
+  chiều ngang, chỗ đỗ `i` (đánh số từ 0) neo vào cột `(C × (2i + 1)) ~/ (2B)`.
+  Ví dụ `C = 12, B = 5`: cột 1, 3, 6, 8, 10. Hình vẽ đặt tâm chỗ đỗ thẳng
+  dưới cột neo. Khi booster / hồi sinh thêm chỗ đỗ, `B` tăng và cột neo của
+  mọi chỗ đỗ tính lại (xe đang đỗ trượt sang vị trí mới trong hoạt cảnh).
+- **Sau MVP**: bãi có ô bê tông (hình bãi tự do), trạm hai phía, nhiều vùng
+  khách. Khi đó layout thành dữ liệu JSON trong `assets/layouts/`.
 
 ## 8. Bộ sinh màn chơi
 
-### 8.1. Luật số lượng
+### 8.1. Xếp xe vào bãi
 
-- Mọi cụm có kích thước **4, 8, 12 hoặc 16**.
-- **Tổng khách mỗi màu = tổng sức chứa các xe màu đó.** Với xe 20 chỗ (MVP),
-  khách mỗi màu là **bội của 20**. Số khách mỗi màu không cần bằng nhau
-  (ví dụ 240 = 20+40+40+40+40+60).
-- Mọi màn có **đủ 6 màu**.
+- Đặt ngẫu nhiên từng xe (độ dài 3 với xác suất `l3`, còn lại 2; nằm ngang
+  hay dọc 50/50; hướng đầu xe ngẫu nhiên dọc trục) vào ô còn trống, tối đa
+  6000 lần thử, tới khi đủ `n` xe. Không đủ thì thử lại từ đầu.
+- **Bãi phải gỡ được**: lặp "bỏ mọi xe đang có đường ra" cho tới khi bãi
+  trống. Còn xe mà không xe nào ra được (ví dụ hai xe chĩa mũi vào nhau) thì
+  loại. Rút xe chỉ mở thêm đường, nên bãi gỡ được thì **lúc nào cũng còn ít
+  nhất một xe đi được**.
+- **Tỷ lệ xe bị chắn lúc đầu** ≥ `minBlocked` (núm độ khó): ít xe đi được
+  ngay thì người chơi phải gỡ nhiều tầng.
 
-### 8.2. Rải cụm
+### 8.2. Tô màu
 
-- Cụm là **khối chữ nhật rộng 2–4 cột**, ưu tiên nằm ngang: 4 = 4×1 hoặc 2×2,
-  8 = 4×2, 12 = 4×3, 16 = 4×4. Không có cụm 1 cột (cụm dọc mảnh bị đón rải rác,
-  mất cảm giác "hốt một khối").
-- Cách xếp (bộ sinh phiên bản 1): bàn chia thành **ô đôi 2 cột**; mỗi cụm đặt
-  lên ô đôi thấp nhất, rộng 4 cột nếu ô bên cạnh cao bằng (ưu tiên, 3/4 số
-  lần), không thì rộng 2 cột (2×2, 2×4, 2×6, 2×8; khi chỉ còn 2 cột thì ưu
-  tiên cụm 4 / 8 để không có cột cao mảnh). Vì vậy hai cột của một ô đôi luôn
-  giống nhau lúc bắt đầu. Trong vài cụm kế tiếp, chọn cụm khác màu với chỗ nó
-  đặt lên.
-- Số khách mỗi màu chia thành cụm ngẫu nhiên, tỉ lệ 4 : 8 : 12 : 16 =
-  1 : 3 : 3 : 2.
-- Các cụm cùng màu rải ở **nhiều cột và nhiều độ sâu**, xen kẽ màu khác, để xe
-  phải chạy nhiều vòng mới đầy, thay vì đầy ngay trong một vòng.
-- Khi chơi, các cột bị đón không đều nên khối lệch dần; đó là điều tự nhiên.
+- `n` xe chia đều cho `k` màu (xe thứ `i` nhận màu `i mod k`), rồi xáo ngẫu
+  nhiên. Số khách mỗi màu = tổng sức chứa xe màu đó.
 
-### 8.3. Chia xe vào làn
+### 8.3. Sinh lời giải mẫu và cột khách
 
-- Số làn và cách xếp xe trong làn là **núm chỉnh độ khó chính**: nhiều làn =
-  nhiều lựa chọn = dễ; ít làn = thứ tự bị ép = khó.
-- Núm phụ: xe cùng màu nằm liền nhau (dễ) hay xen kẽ, xe cần dùng bị chôn sâu
-  (khó).
-- Phiên bản 1: mỗi màu ít nhất 1 xe, tối đa 6; xe xáo ngẫu nhiên rồi chia
-  lần lượt vào các làn. Chưa dùng núm phụ.
+- **Lời giải mẫu (`solution`)**: mô phỏng một người chơi chơi thắng. Trạm giữ
+  tối đa `conc` xe (núm độ khó, nhỏ hơn số chỗ đỗ `B`): còn chỗ thì lấy ngẫu
+  nhiên một xe đang đi được trong bãi; trạm đủ `conc` xe thì cho một khách
+  lên một xe ngẫu nhiên trong trạm (xe tới sớm nhất cùng màu nhận), xe đầy
+  thì rời trạm. Ghi lại thứ tự lấy xe và **thứ tự khách lên xe**.
+- **Cột khách**: lần lượt theo thứ tự khách lên xe, đặt mỗi khách lên đỉnh một
+  cột ngẫu nhiên trong các cột đang thấp (cao không quá cột thấp nhất + 1).
+  Như vậy trong mỗi cột, khách gần lề hơn luôn lên xe sớm hơn trong lời giải
+  mẫu, nên khách cần lên luôn đã ở ô lề đúng lúc.
+- `B − conc` chỗ đỗ còn lại là **chỗ dư** cho xe chắn đường và cho sai lầm.
 
 ### 8.4. Kiểm tra có ít nhất một cách thắng
 
-- **Solver chính là engine của game**: chạy simulation, thử các thứ tự chạm
-  (tìm kiếm có cắt tỉa) cho tới khi thắng. Seed không tìm ra cách thắng thì
-  thử seed kế tiếp.
-- **Giới hạn bằng số bước**, không bằng thời gian (mục 3.4).
-- Booster và hồi sinh **không** tính vào cách thắng: màn phải thắng được khi
-  không dùng gì.
-- Cách làm (`lib/engine/solver/`): tìm kiếm theo chiều sâu. Mỗi lúc được gửi
-  xe, solver chọn **chạm một làn** hoặc **chờ** tới khi vòng trống chỗ / màu
-  ở lề đổi (chờ tối đa 2 vòng xe chạy). Thử trước làn có nhiều khách cùng màu
-  gần lề (3 hàng đầu, càng gần càng nặng), trừ điểm nếu màu đó đã có xe ngoài
-  vòng; chờ được thử trước khi không làn nào có ích. Mỗi seed tối đa **400
-  nút** tìm kiếm, mỗi lần chơi tối đa 20 phút trong game; thử seed 0, 1, 2…
-  tối đa 60 seed. Màn nào chưa có seed thì tool thử lượt hai: 3000 nút, 200
-  seed (ví dụ màn 306). Solver không cần tìm cách chơi hay nhất, chỉ cần chứng minh
-  có một cách thắng (chuỗi chạm tìm được chơi lại trong engine đúng là thắng).
-- Thực tế (phiên bản 1, `SimConfig` hiện tại): 1000 màn mất khoảng 20 phút
-  trên máy 4 nhân; màn càng nhiều xe càng lâu. Màn solver tìm được dễ hơn màn
-  ngẫu nhiên trung bình một chút; số liệu chơi thật sẽ cho biết có cần thêm
-  núm độ khó không.
+- **Chơi lại lời giải mẫu bằng chính engine** (luật 4.2–4.4, gồm luật cột
+  neo): phải thắng. Không thắng (vì luật đón khách của engine khác cách mô
+  phỏng ở 8.3) thì loại seed. Không cần tìm kiếm như solver cũ.
+- Booster và hồi sinh **không** tính vào cách thắng.
+- **Chấm độ khó bằng chơi ngẫu nhiên**: chạy 300 lượt chạm ngẫu nhiên (mỗi lượt
+  chọn đều một xe đang đi được) với bộ sinh số cố định; tỷ lệ thắng phải nằm
+  trong khoảng mục tiêu của màn (mục 9), không thì thử seed kế tiếp.
+- **Màn 1**: thử **mọi thứ tự chạm** hợp lệ (7 xe, vài nghìn thứ tự), thứ tự
+  nào cũng phải thắng.
+- Thực tế bản thử: sinh một màn 34 xe mất khoảng 20–300 ms trên trình duyệt.
 
 ### 8.5. Seed, đóng băng màn và phiên bản bộ sinh
 
 - **Màn N dựng lại từ `(N, phiên bản bộ sinh, seed)`.** Tool
   `tools/build_seeds.dart` chạy trên máy dev: sinh, kiểm tra (8.4), chấm độ
   khó, rồi lưu **seed đã đạt** của từng màn vào `assets/levels/seeds.json`
-  (mỗi màn một con số). Trong app, dựng màn từ seed **không cần chạy solver**:
-  không phải chờ, chắc chắn có cách thắng.
-- Màn vượt quá danh sách seed: sinh trên máy, có solver giới hạn số bước, chuẩn
-  bị sẵn trong isolate khi người chơi đang chơi màn trước. Vì mô phỏng tất định
+  (mỗi màn một con số). Trong app, dựng màn từ seed không cần kiểm lại.
+- Màn vượt quá danh sách seed: sinh và kiểm ngay trên máy (vài trăm ms),
+  chuẩn bị sẵn trong isolate khi người chơi đang chơi màn trước. Vì tất định
   nên mọi máy vẫn ra cùng màn.
 - **Màn đã phát hành thì đóng băng.** Bộ sinh có số phiên bản; muốn cải tiến
   thì phiên bản mới chỉ áp dụng từ màn K trở đi, code phiên bản cũ giữ nguyên.
   **Bảng tham số độ khó đóng gói trong app, không đặt qua Remote Config.**
 - **Golden test**: CI so mã băm của màn 1–1000 với file đã lưu; đổi nhầm màn
   là CI đỏ.
-- Màn vẽ tay (màn 1, màn giới thiệu layout / cơ chế mới) là JSON trong
-  `assets/levels/`, **ghi đè** màn sinh tự động ở đúng số màn đó.
+- Bộ sinh bãi xe bắt đầu lại từ **phiên bản 1** (bộ sinh của lối chơi cũ chưa
+  phát hành nên xoá hẳn, không cần giữ).
+- Màn vẽ tay (màn giới thiệu cơ chế mới) là JSON trong `assets/levels/`,
+  **ghi đè** màn sinh tự động ở đúng số màn đó.
 - Mọi sự kiện phân tích gửi kèm `levelNumber` và phiên bản bộ sinh.
-- Định dạng: `seeds.json` = `{"generatorVersion": 1, "seeds": [null, 0, 3,
-  …]}` (phần tử N−1 là seed của màn N, `null` là màn vẽ tay). Màn vẽ tay
-  `level_<N>.json`: cột và làn là chuỗi chữ cái theo màu `r b y g p o`, cột
-  tính từ lề ra, làn tính từ đầu bến. Mã băm: FNV-1a 32 bit trên toàn bộ nội
-  dung màn, lưu ở `test/golden/level_hashes.txt` (màn 1–1000).
+- Định dạng: `seeds.json` = `{"generatorVersion": 1, "seeds": [0, 3, …]}`
+  (phần tử N−1 là seed của màn N, `null` là màn vẽ tay). Màn vẽ tay
+  `level_<N>.json`: danh sách xe `{x, y, length, heading, color}`, cột khách
+  là chuỗi chữ cái theo màu `r b y g p o` tính từ lề ra. Mã băm: FNV-1a 32
+  bit trên toàn bộ nội dung màn, lưu ở `test/golden/level_hashes.txt`.
 - **Trước khi phát hành lần đầu** được sửa bộ sinh và chạy lại
-  `tools/build_seeds.dart` thoải mái (chưa ai chơi). Mã băm chỉ phủ nội dung
-  màn, không phủ việc thắng được: **đổi `SimConfig` (tốc độ, nhịp đón…) thì
-  phải chạy lại tool** để kiểm lại mọi seed.
+  `tools/build_seeds.dart` thoải mái (chưa ai chơi). Đổi luật đón khách hoặc
+  cách tính cột neo thì **bắt buộc chạy lại tool** để kiểm lại mọi seed.
 
 ## 9. Độ khó & tiến trình
 
 - Không có lựa chọn mức độ khó: **một chuỗi màn duy nhất**, độ khó tăng dần
-  đơn giản theo bảng tham số, không làm đường cong răng cưa phức tạp.
-- **Màn 1 vẽ tay, bấm bừa cũng thắng**: 6 màu × 20 = 120 khách, 6 xe, 10 cột ×
-  12 hàng, **thấy toàn bộ bàn**. Vì chỉ có 6 xe, tool thử **mọi thứ tự chạm**
-  và xác nhận thứ tự nào cũng thắng. Không cần luật riêng cho màn 1.
-- **Từ màn 2 vào thẳng luồng chơi.**
+  theo bảng tham số. Từ khoảng màn 30, cứ vài màn mở một cơ chế mới (mục 4.9)
+  để người chơi không chán.
+- **Màn 1 bấm bừa cũng thắng** (mục 8.4). **Từ màn 2 vào thẳng luồng chơi.**
 
-Bảng tham số ban đầu (6 màu, xe 20 chỗ, 5 chỗ trên vòng; tinh chỉnh bằng
-prototype và số liệu phân tích):
+Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số liệu chơi thật):
 
-| Màn | Cột | Tổng khách | Xe | Làn | Độ sâu (hàng) |
-|---|:-:|:-:|:-:|:-:|:-:|
-| 1 | 10 | 120 | 6 | 3 | 12, thấy hết |
-| 2–10 | 10 | 180–240 | 9–12 | 4 | 18–24 |
-| 11–30 | 10 | 240–360 | 12–18 | 4 (tới màn 20) → 3 | 24–36 |
-| 31+ | 10 | 360–480 | 18–24 (+1 xe mỗi 12 màn) | 3 | 36–48 |
+| Màn | Bãi | Xe | Màu | Chỗ đỗ `B` | `conc` | Xe dài 3 | Bị chắn lúc đầu | Cột khách | Thắng khi chơi bừa |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 6 × 6 | 7 | 2 | 4 | 2 | 15% | ≥ 30% | 6 | 100% |
+| 2–5 | 7 × 8 | 10–14 | 3 | 5 | 2 | 20% | ≥ 40% | 8 | ≥ 80% |
+| 6–10 | 9 × 9 | 16–22 | 4 | 5 | 3 | 25% | ≥ 50% | 10 | 50–85% |
+| 11–20 | 10 × 10 | 24–30 | 5 | 5 | 3 | 25% | ≥ 55% | 10 | 30–65% |
+| 21+ | 11 × 11 | 30–36 | 6 | 5 | 3 | 25–30% | ≥ 60% | 12 | 15–45% |
 
-- Mỗi lúc hiện 10–14 hàng gần lề.
-- Từ khoảng màn 20, cứ vài màn đổi layout hoặc mở một cơ chế mới để người chơi
-  không chán.
-- Có thể có màn Boss (lớn hơn, nhiều xe hơn) định kỳ; chốt sau.
+- Hiện 6 hàng khách gần lề ở mọi màn.
+- Số đo bản thử (300 lượt chơi bừa): màn mẫu 1 / 2 / 3 / 4 / 5 thắng 100% /
+  98% / 72% / 35% / 21%.
+- Có thể có **màn khó** định kỳ (ví dụ mỗi 10 màn, khoảng thắng khi chơi bừa
+  thấp hơn); chốt sau (mục 13).
 
 ## 10. Kiếm tiền & dữ liệu
 
-- **Quảng cáo có thưởng**: hồi sinh lần đầu mỗi màn, nhân đôi xu khi thắng.
+- **Quảng cáo có thưởng**: hồi sinh lần đầu mỗi màn (thêm 1 chỗ đỗ, mục 4.6),
+  nhân đôi xu khi thắng.
 - **Kinh tế (giai đoạn 5, mặc định trong `EconomyConfig`, Remote Config ghi
   đè được ở giai đoạn 7)**: thắng màn **+10 xu** (xem quảng cáo nhân đôi);
   mỗi booster **100 xu** khi hết; hồi sinh sau lần đầu **150 xu**. Booster
-  **mở dần**: Hốt Hàng Đáy từ màn 3, +1 Xe Vòng từ màn 5, Xáo Làn từ màn 7;
+  **mở dần**: Cẩu Xe từ màn 3, +1 Chỗ Đỗ từ màn 5, Xáo Màu từ màn 7 (mục 4.7);
   mở ra **tặng 2** cái (người chơi vượt qua mốc mà chưa nhận thì nhận bù).
 - Bản không có quảng cáo (web, iOS chưa làm) cho thưởng ngay. Quảng cáo
   có thưởng chưa tải xong thì báo "Quảng cáo chưa sẵn sàng", không cho
@@ -654,8 +653,8 @@ prototype và số liệu phân tích):
 - **Firebase Analytics ngay từ đầu**: `level_start`, `level_win`, `jam`,
   `revive` (`paid_with` ad / coins), `booster_use`, `ad_shown` (theo vị trí),
   `ad_impression` (doanh thu từng lượt hiển thị); sự kiện màn kèm
-  `level_number`, `generator_version`, `seconds` (thời gian trong engine) và
-  `taps`.
+  `level_number`, `generator_version`, `seconds` (thời gian thật trên màn,
+  engine không có thời gian) và `taps` (số lần chạm xe đi được).
 - **Remote Config chỉ cho quảng cáo, giá và kinh tế**, không cho bảng độ khó
   (mục 8.5) và không cho màn mở booster. Khoá: `win_coins`,
   `win_ad_multiplier`, `booster_price`, `revive_price`, `unlock_gift`,
@@ -672,21 +671,25 @@ prototype và số liệu phân tích):
 ## 11. Lộ trình
 
 Mỗi giai đoạn là một hoặc vài pull request vào `main`. Chỉ sang giai đoạn sau
-khi giai đoạn trước đã merge và test pass.
+khi giai đoạn trước đã merge và test pass. Giai đoạn 2–6 làm cho lối chơi cũ;
+phần nào còn dùng được ghi rõ trong Backlog.
 
 | # | Giai đoạn | Nội dung | Xong khi |
 |---|---|---|---|
-| 0 | ✅ **Chốt quy tắc** | File này, `CLAUDE.md`, `README.md` | Chủ dự án duyệt, mục 13 có quyết định cho những gì giai đoạn 1–3 cần |
-| 1 | ✅ Khởi tạo dự án | `flutter create` (`com.chauvb.busloop`, Android, dọc), `.fvmrc`, `pubspec`, lint, CI, workflow `Branch name`, `check_conventions` (thêm luật tất định), `release_notes/`, script Play chép từ Akari | CI xanh trên project rỗng |
-| 2 | ✅ Lõi engine | Fixed-point, RNG, model, layout chữ nhật, simulation: xe chạy, giãn cách, nhập làn, đón khách, trọng lực, thoát, kẹt, thắng; lệnh chạm xe | Test luật chơi pass; một màn chạy trọn bằng test |
-| 3 | 🟡 Prototype Flame | Vẽ hình khối tạm, chạm xe, HUD tối thiểu, 1x / 2x | Chơi được trên máy thật, **tinh chỉnh tốc độ, nhịp đón, trọng lực** |
-| 4 | ✅ Bộ sinh + solver | Rải cụm, chia làn, solver bằng simulation, bảng tham số, `tools/build_seeds.dart`, `seeds.json`, golden test, màn 1 vẽ tay | Sinh ổn định theo seed, golden test xanh |
-| 5 | ✅ Gameplay đầy đủ | Booster, bảng kẹt / hồi sinh, màn thắng, lưu tiến độ, kho booster | Chơi liên tục nhiều màn |
-| 6 | ✅ Pixel art & âm thanh | Sprite 6 màu, hiệu ứng (khung hình), âm thanh, rung | Đủ "juice" như mục 5 của [spec gốc](bus_loop_spec.md) |
-| 7 | 🟡 Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, Firebase App Distribution | Bản thử nội bộ có quảng cáo test |
-| 8 | ⬜ Hoàn thiện | 15 ngôn ngữ, cài đặt, icon, splash, trang store | Sẵn sàng close testing |
-| 9 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
-| 10+ | ⬜ Mở rộng | Layout mới, khách "?", đóng băng, skin xe… | Theo số liệu phân tích |
+| 0 | ✅ **Chốt quy tắc** | File này, `CLAUDE.md`, `README.md` | Chủ dự án duyệt |
+| 1 | ✅ Khởi tạo dự án | `flutter create`, `.fvmrc`, `pubspec`, lint, CI, `Branch name`, `check_conventions`, `release_notes/`, script Play | CI xanh trên project rỗng |
+| 2 | ✅ Lõi engine (lối chơi cũ) | Vòng xe, giãn cách, nhập làn, đón khách khi chạy qua | Thay bởi giai đoạn 8 |
+| 3 | ⛔ Prototype Flame (lối chơi cũ) | Phần code đã xong; phần chơi thử trên máy thật bỏ vì đổi lối chơi | — |
+| 4 | ✅ Bộ sinh + solver (lối chơi cũ) | Rải cụm, solver bằng simulation, `seeds.json`, golden test | Thay bởi giai đoạn 9 (giữ cách làm seed + golden) |
+| 5 | ✅ Gameplay đầy đủ | Booster, kẹt / hồi sinh, thắng, lưu tiến độ, kho booster, xu | Giữ phần lưu trữ, kinh tế, `PlayCubit`; đổi lệnh booster ở giai đoạn 8 |
+| 6 | ✅ Pixel art & âm thanh | Sprite 6 màu, hiệu ứng, âm thanh, rung | Giữ âm thanh, bảng màu, ký hiệu, sprite khách; xe vẽ lại ở giai đoạn 10 |
+| 7 | 🟡 Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, App Distribution | Code xong, bản thử đã lên App Distribution; còn AdMob thật |
+| 8 | ⬜ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
+| 9 | ⬜ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
+| 10 | ⬜ **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
+| 11 | ⬜ Hoàn thiện | 15 ngôn ngữ, màn hình chính, cài đặt (rung), font pixel, icon, splash, trang store | Sẵn sàng close testing |
+| 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
+| 13+ | ⬜ Mở rộng | Ô bê tông, khách / xe "?", xe dài 4, skin xe… | Theo số liệu phân tích |
 
 ### Backlog
 
@@ -791,31 +794,44 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 **Chưa làm (⬜)**
 
-- ⬜ **Chơi thử trên máy thật, chốt `SimConfig`** (còn lại của giai đoạn 3,
-  chủ dự án hoãn): tốc độ xe, nhịp đón, trọng lực. Cách chơi thử: mở link
-  artifact bản web trên điện thoại, `flutter run --release` qua cáp USB, hoặc
-  thêm workflow build APK ký debug để tải từ GitHub Actions. Đổi `SimConfig`
-  xong thì chạy lại `tools/build_seeds.dart` (mục 8.5).
+- ⛔ ~~Chơi thử lối chơi cũ trên máy thật, chốt `SimConfig`~~: bỏ, vì đổi
+  lối chơi (2026-12-20).
+- ⬜ **Giai đoạn 8 – engine bãi xe** (`lib/engine/model`, `rules`,
+  `commands`): luật mục 4.1–4.7. Test bắt buộc: xe bị chắn (đúng xe chắn đầu
+  tiên), trạm đầy, xe vào chỗ đỗ trống nhỏ nhất, đón khách (xe tới sớm ưu
+  tiên, cột gần cột neo, cột tụt), xe đầy rời đi, combo nhiều xe, kẹt, thắng,
+  hồi sinh, từng booster, tất định (cùng chuỗi chạm → cùng sự kiện).
+- ⬜ **Giai đoạn 9 – bộ sinh bãi xe** (`lib/engine/generator`, `difficulty`,
+  `tools/build_seeds.dart`): mục 8 và bảng mục 9; màn 1 kiểm mọi thứ tự;
+  `seeds.json`, `level_hashes.txt` mới; xoá bộ sinh / solver cũ.
+- ⬜ **Giai đoạn 10 – màn chơi mới** (`lib/game`, `lib/screens/play`):
+  - Sprite xe 1 × 2 / 1 × 3 (ghế trên nóc, ký hiệu thẳng đứng), khách giữ
+    sprite cũ.
+  - `motion/`: đường xe chạy có bo cua, ease-in-out, xe xuất phát cách nhau,
+    lùi ra quay đầu chạy đi; khách nhảy; cột tụt; rung, nháy đỏ.
+  - Nối lại `PlayCubit`, thanh booster (Cẩu Xe cần chọn xe), thẻ mở khoá /
+    thắng / kẹt, hồi sinh bằng quảng cáo / xu, analytics (`taps`, `seconds`
+    đo bằng thời gian thật), quảng cáo xen kẽ.
+  - Xoá `engine/layout`, `engine/simulation`, `engine/solver`, painter cũ,
+    `SimConfig`, nút 1x / 2x và trường `speed` không dùng trong `Settings`
+    (giữ đọc được dữ liệu cũ).
+  - Nâng phiên bản **minor** (đổi lối chơi) và viết lại ghi chú phát hành.
 - ⬜ Nút bật / tắt rung (đã lưu trong `Settings`, bật sẵn): đưa vào màn cài
-  đặt ở giai đoạn 8, cùng font pixel cho HUD và các thẻ.
+  đặt ở giai đoạn 11, cùng font pixel cho HUD và các thẻ.
 - ⬜ **Việc của chủ dự án để bản thử chạy thật** (giai đoạn 7):
-  1. 🟡 Project Firebase `pixel-bus-loop` đã tạo, app Android
-     `com.chauvb.busloop` (App ID `1:218520639666:android:5733cbace0abf4e8c8d1ab`),
-     `android/app/google-services.json` đã commit. Còn bật Crashlytics,
-     Remote Config, App Distribution (nhóm tester). Hướng dẫn từng bước:
+  1. ✅ Project Firebase `pixel-bus-loop`, app Android `com.chauvb.busloop`
+     (App ID `1:218520639666:android:5733cbace0abf4e8c8d1ab`),
+     `android/app/google-services.json` (busloop#9), Crashlytics, Remote
+     Config, App Distribution (nhóm `internal-testers`). Hướng dẫn:
      [`setup_firebase.md`](setup_firebase.md).
-  2. Trên GitHub: biến `FIREBASE_PROJECT_ID`, `FIREBASE_APP_ID`,
-     `FIREBASE_TESTERS` hoặc `FIREBASE_TESTER_GROUPS`; secret
-     `FIREBASE_SERVICE_ACCOUNT_JSON` (quyền App Distribution Admin +
-     Crashlytics Admin), `ANDROID_KEYSTORE_BASE64`,
-     `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`
-     (upload key riêng của Bus Loop).
-  3. Tạo app AdMob, 2 đơn vị (`revive_double`: có thưởng, `level_complete`:
+  2. ✅ Biến và secret trên GitHub (Firebase, upload key). Lần `Distribute`
+     đầu tiên xanh sau busloop#10 và busloop#11 (Kotlin 2.3).
+  3. ⬜ Tạo app AdMob, 2 đơn vị (`revive_double`: có thưởng, `level_complete`:
      xen kẽ); gửi ID để thay ID mẫu trong `app_admob_ids.dart` và
      `build.gradle.kts` **trước bản store đầu tiên**.
-  4. Trên Play Console (cần app đã tạo và một bản đã tải lên): sản phẩm
+  4. ⬜ Trên Play Console (cần app đã tạo và một bản đã tải lên): sản phẩm
      `remove_ads` (một lần) và `booster_pack` (tiêu thụ được).
-- ⬜ Giai đoạn 8–9 theo bảng trên. Workflow `Store build` chép ở giai đoạn 9.
+- ⬜ Giai đoạn 11–12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định
 
@@ -857,11 +873,21 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | Bản thử dùng **ID AdMob mẫu của Google** tới khi có app AdMob; plugin Firebase chỉ bật khi có `google-services.json`, workflow `Distribute` bỏ qua khi chưa có biến `FIREBASE_APP_ID`, để mọi PR vẫn xanh trong lúc chờ cấu hình |
 | 2026-12-20 | **Kotlin Gradle plugin 2.3.21** (Akari, Tents, Nonogram vẫn 2.2.20): `firebase_analytics` kéo `play-services-measurement` 24.0.0 build bằng Kotlin 2.4, Kotlin 2.2 không đọc được metadata nên lần `Distribute` đầu tiên lỗi `compileReleaseKotlin`. Kotlin 2.3 cũng báo lỗi cú pháp cũ `kotlinOptions { jvmTarget }`, nên `android/app/build.gradle.kts` chuyển sang `kotlin { compilerOptions }` |
 | 2026-12-19 | Âm thanh **tự tổng hợp bằng numpy** như Akari (không dùng mẫu của bên thứ ba); tiếng đón khách lên dần 8 nốt ngũ cung khi khách lên liên tiếp. Nút âm thanh trên HUD; nút rung và font pixel cho HUD để giai đoạn 8 |
+| 2026-12-20 | **Đổi lối chơi sang "bãi xe kẹt"** (chủ dự án chọn sau khi chơi thử bản Distribute đầu tiên): lối chơi vòng xe không hấp dẫn vì người chơi không thấy tác động của quyết định, phần lớn đường vòng chỉ là xe chạy chờ, thắng mà không biết vì sao. Lối chơi mới: chạm xe trong bãi có đường trống ra trạm, khách sát lề cùng màu lên xe, trạm có ít chỗ đỗ. Chọn qua hai bản thử web; thay toàn bộ mục 1, 4–9. Các quyết định cũ về vòng, bến, làn, giãn cách xe, xe 20 chỗ, cụm khách, 60 tick / giây, 1x / 2x, khung nhìn của vòng, solver tìm kiếm, booster Hốt Hàng Đáy / +1 Xe Vòng / Xáo Làn **hết hiệu lực** |
+| 2026-12-20 | Góp ý bản thử lần 1 (chủ dự án): xe nhỏ hơn để bãi chứa nhiều xe (bãi tới 11 × 11, 34 xe); **vùng khách là các cột như lối chơi cũ** (chỉ khách sát lề lên xe, cột tụt), thay hàng khách đơn; **trạm đón ở giữa** màn hình; **xe chạy chậm và tự nhiên** theo đường vòng quanh bãi, vào cua mượt, tăng tốc / phanh dần, lùi ra khi đầy |
+| 2026-12-20 | **Engine theo lượt, không có thời gian**: một lần chạm xử lý xong mọi hệ quả và trả về sự kiện; hoạt cảnh phát lại sự kiện. Bỏ fixed-point và tick; vẫn giữ cấm `dart:math`, `double`, `/` trong `lib/engine/` |
+| 2026-12-20 | **Đón khách**: xe tới trạm sớm nhất được ưu tiên, lấy ở cột cùng màu gần **cột neo** của chỗ đỗ nhất (trái trước khi bằng nhau). Ưu tiên theo thứ tự tới để kết quả không phụ thuộc hoạt cảnh. Kẹt kiểm tra ngay, không chờ |
+| 2026-12-20 | **Xe dài 2 hoặc 3 tile, sức chứa 4 hoặc 6** (gấp đôi độ dài, ghế vẽ trên nóc xe). **Số màu tăng dần 2 → 6** theo màn (bỏ luật "mọi màn đủ 6 màu"). **5 chỗ đỗ** (màn 1: 4), tối đa 7 |
+| 2026-12-20 | **Bộ sinh mới**: xếp xe ngẫu nhiên, loại bãi không gỡ được, sinh lời giải mẫu với tối đa `conc` xe ở trạm, dựng cột khách theo thứ tự lên xe của lời giải mẫu; kiểm tra bằng cách chơi lại lời giải mẫu trong engine (không cần solver tìm kiếm); **chấm độ khó bằng tỷ lệ thắng khi chạm bừa** (300 lượt). Bộ sinh bắt đầu lại từ phiên bản 1 |
+| 2026-12-20 | **Booster mới**: Cẩu Xe (màn 3), +1 Chỗ Đỗ (màn 5, mỗi màn 1 lần), Xáo Màu (màn 7, chỉ đổi màu giữa xe cùng độ dài). **Hồi sinh = thêm 1 chỗ đỗ** (quảng cáo lần đầu, sau đó 150 xu). Kinh tế xu, giá, quà mở khoá giữ nguyên. Đề xuất của Claude, chờ chủ dự án duyệt qua PR này |
+| 2026-12-20 | Bỏ nút **1x / 2x** (theo lượt thì không cần). Bảng độ khó và số đo ban đầu lấy từ bản thử (mục 9) |
 
 ## 13. Còn cần chốt
 
 | Mục | Cần trước giai đoạn | Ghi chú |
 |---|---|---|
-| Tốc độ xe, gia tốc trọng lực, nhịp đón chính xác | 3 | Chốt bằng prototype; giá trị trong file này là mục tiêu ban đầu |
-| Màn Boss: có không, bao lâu một lần | 4 | |
-| Phụ đề tên app trên store, kiểm tra nhãn hiệu | 9 | Tránh tên gần các game bus đang có trên store |
+| Bộ booster và hồi sinh mới (mục 4.6–4.7) | 8 | Đề xuất trong file này; chủ dự án duyệt hoặc đổi |
+| Có giữ tên **Pixel Bus Loop** không | 11 | Package `com.chauvb.busloop` giữ nguyên; tên hiển thị đổi được tới trước bản store đầu tiên (gợi ý: Pixel Bus Jam, Pixel Bus Out). Tránh tên gần các game bus đang có trên store |
+| Tốc độ hoạt cảnh xe, nhịp khách lên xe | 10 | Giá trị mục 4.8 lấy từ bản thử; chốt khi chơi trên máy thật |
+| Màn khó định kỳ: có không, bao lâu một lần | 9 | |
+| Phụ đề tên app trên store, kiểm tra nhãn hiệu | 12 | |

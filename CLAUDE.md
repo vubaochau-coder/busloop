@@ -36,14 +36,17 @@ việc mình làm, trong cùng PR đó.
 - `lib/engine/` là Dart thuần: cấm Flutter, Flame, `dart:ui` và mọi file
   `lib/` ngoài `engine/`. `lib/game/` (Flame) chỉ vẽ và gửi lệnh, không chứa
   luật chơi. `tools/` chỉ dùng `lib/engine/`.
-- **Engine tất định**: số nguyên fixed-point, bộ sinh số ngẫu nhiên tự viết
-  (cấm `dart:math` `Random`), 60 tick / giây, mọi giới hạn tính bằng số bước.
-  Màn đã phát hành không được đổi (golden test).
-- Từ vựng cố định: `tile`, `bus`, `capacity`, `passenger`, `color`, `kind`,
-  `column`, `zone`, `curb`, `road`, `segment`, `loop`, `entry`, `exit`,
-  `depot`, `lane`, `cluster`, `jam`, `booster`, `revive`, `layout`, `level`,
-  `levelNumber`, `tick`, `difficulty`, `seed`. Không dùng từ đồng nghĩa
-  (`car`, `customer`, `stack`, `queue`, `block`, `map`, `stage`...).
+- **Engine tất định, theo lượt**: chỉ số nguyên, bộ sinh số ngẫu nhiên tự
+  viết (cấm `dart:math`, `double`, `/`), không có thời gian: mỗi lần chạm
+  xử lý xong và trả về sự kiện, hoạt cảnh chỉ phát lại sự kiện. Màn đã phát
+  hành không được đổi (golden test).
+- Từ vựng cố định: `tile`, `bus`, `capacity`, `length`, `heading`, `lot`,
+  `blocker`, `station`, `bay`, `anchorColumn`, `arrival`, `passenger`,
+  `color`, `kind`, `column`, `zone`, `curb`, `road`, `solution`, `jam`,
+  `booster`, `revive`, `layout`, `level`, `levelNumber`, `difficulty`,
+  `seed`. Không dùng từ đồng nghĩa (`car`, `customer`, `parking`, `slot`,
+  `stack`, `queue`, `map`, `stage`...). Từ của lối chơi cũ (`loop`, `lane`,
+  `depot`...) không dùng trong code mới.
 - Màn hình `*_screen.dart`, widget thành phần `*_widget.dart` hoặc trong
   `widgets/`, component Flame `*_component.dart`.
 - Code và comment trong code bằng tiếng Anh; tài liệu bằng tiếng Việt.
