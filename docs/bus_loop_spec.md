@@ -1,7 +1,7 @@
 # Game Design & Technical Specification — Bus Loop 2D
 
 > [!WARNING]
-> Bản spec gốc, giữ để tham khảo. Nhiều quyết định đã đổi (xe 20 chỗ, 6 màu cố định, engine tất định, layout là dữ liệu…). **Nguồn sự thật là [`roadmap.md`](roadmap.md).**
+> Bản spec gốc của **lối chơi cũ** (xe chạy vòng), chỉ còn giá trị lịch sử: ngày 2026-12-20 dự án đổi sang lối chơi "bãi xe kẹt". **Nguồn sự thật là [`roadmap.md`](roadmap.md).**
 
 > [!IMPORTANT]
 > Tài liệu này khóa toàn bộ thiết kế sản phẩm (GDD), bố cục UI/UX, cơ chế giao thông chống đè xe, quy tắc toán học cho xe 30 khách, và kiến trúc kỹ thuật để sẵn sàng bước vào giai đoạn **thiết kế UI (Figma)** hoặc **lập trình bản sản phẩm (MVP)**.
