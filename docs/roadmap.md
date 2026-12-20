@@ -799,9 +799,11 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 - ⬜ Nút bật / tắt rung (đã lưu trong `Settings`, bật sẵn): đưa vào màn cài
   đặt ở giai đoạn 8, cùng font pixel cho HUD và các thẻ.
 - ⬜ **Việc của chủ dự án để bản thử chạy thật** (giai đoạn 7):
-  1. Tạo project Firebase riêng, thêm app Android `com.chauvb.busloop`, bật
-     Crashlytics, Analytics, Remote Config, App Distribution; tải
-     `android/app/google-services.json` (gửi để commit).
+  1. 🟡 Project Firebase `pixel-bus-loop` đã tạo, app Android
+     `com.chauvb.busloop` (App ID `1:218520639666:android:5733cbace0abf4e8c8d1ab`),
+     `android/app/google-services.json` đã commit. Còn bật Crashlytics,
+     Remote Config, App Distribution (nhóm tester). Hướng dẫn từng bước:
+     [`setup_firebase.md`](setup_firebase.md).
   2. Trên GitHub: biến `FIREBASE_PROJECT_ID`, `FIREBASE_APP_ID`,
      `FIREBASE_TESTERS` hoặc `FIREBASE_TESTER_GROUPS`; secret
      `FIREBASE_SERVICE_ACCOUNT_JSON` (quyền App Distribution Admin +
