@@ -1,10 +1,13 @@
 import 'package:busloop/app_services.dart';
 import 'package:busloop/data/memory_game_store.dart';
 import 'package:busloop/main.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('the app opens on level 1, drawn by hand', (tester) async {
+  testWidgets('the app opens on level 1 with every passenger waiting', (
+    tester,
+  ) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(
         BusLoopApp(services: AppServices(store: MemoryGameStore())),
@@ -16,8 +19,12 @@ void main() {
     });
     await tester.pump();
     expect(find.text('Màn 1'), findsOneWidget);
-    expect(find.text('0 / 120'), findsOneWidget);
-    expect(find.text('1x'), findsOneWidget);
+    final left = find.textContaining('Khách còn ');
+    expect(left, findsOneWidget);
+    final text = (left.evaluate().single.widget as Text).data!;
+    final [shown, total] = text.substring('Khách còn '.length).split(' / ');
+    expect(shown, total);
+    expect(int.parse(total), greaterThanOrEqualTo(7 * 4));
     expect(find.text('Màn 3'), findsOneWidget, reason: 'locked booster');
   });
 }

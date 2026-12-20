@@ -6,7 +6,7 @@ import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/premium.dart';
 import 'package:busloop/data/progress.dart';
 import 'package:busloop/data/settings.dart';
-import 'package:busloop/engine/legacy/commands/booster_kind.dart';
+import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -36,18 +36,18 @@ void main() {
     await store.saveProgress(const Progress(levelNumber: 12, levelsWon: 11));
     const inventory = Inventory(
       coins: 70,
-      boosters: {BoosterKind.shuffleLanes: 3},
-      gifted: {BoosterKind.clearCurb, BoosterKind.shuffleLanes},
+      boosters: {BoosterKind.recolor: 3},
+      gifted: {BoosterKind.crane, BoosterKind.recolor},
     );
     await store.saveInventory(inventory);
-    await store.saveSettings(const Settings(speed: 2, sound: false));
+    await store.saveSettings(const Settings(sound: false));
     await store.savePremium(const Premium(adsRemoved: true));
     await Hive.close();
     final again = await HiveGameStore.open();
     expect((await again.progress()).levelNumber, 12);
     expect(await again.inventory(), inventory);
     expect((await again.premium()).adsRemoved, isTrue);
-    expect(await again.settings(), const Settings(speed: 2, sound: false));
+    expect(await again.settings(), const Settings(sound: false));
   });
 
   test('an unreadable value counts as a new player', () async {
@@ -62,7 +62,7 @@ void main() {
       final box = await Hive.openBox<String>(HiveBoxes.settings);
       await box.put(HiveGameStore.key, '{"v":1,"speed":2}');
       final store = await HiveGameStore.open();
-      expect(await store.settings(), const Settings(speed: 2));
+      expect(await store.settings(), const Settings());
     },
   );
 }

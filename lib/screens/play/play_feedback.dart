@@ -3,7 +3,7 @@ import '../../audio/game_sound.dart';
 import '../../audio/game_sound_engine.dart';
 import '../../audio/sound_player.dart';
 import '../../data/settings.dart';
-import '../../game/arena_cue.dart';
+import '../../game/lot_cue.dart';
 
 /// Sounds and vibrations of the play screen, following the player's
 /// settings at the moment they play.
@@ -15,18 +15,18 @@ class PlayFeedback {
   final SoundPlayer _sounds;
   final AppHaptics _haptics;
 
-  /// A moment of the arena.
-  void cue(ArenaCue cue) {
+  /// A moment of the scene.
+  void cue(LotCue cue) {
     switch (cue) {
-      case ArenaCue.tap:
+      case LotCue.tap:
         _sounds.play(GameSound.tap);
         _haptics.tap();
-      case ArenaCue.refused:
+      case LotCue.refused:
         _sounds.play(GameSound.refused);
         _haptics.knock();
-      case ArenaCue.board:
+      case LotCue.board:
         _sounds.board();
-      case ArenaCue.busFull:
+      case LotCue.busFull:
         _sounds.play(GameSound.full);
         _haptics.tap();
     }

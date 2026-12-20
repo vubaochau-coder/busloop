@@ -3,7 +3,7 @@ import 'package:busloop/ads/ad_placement.dart';
 import 'package:busloop/analytics/analytics_ad_event_sink.dart';
 import 'package:busloop/analytics/analytics_sink.dart';
 import 'package:busloop/analytics/game_analytics.dart';
-import 'package:busloop/engine/legacy/commands/booster_kind.dart';
+import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class RecordingSink implements AnalyticsSink {
@@ -19,10 +19,10 @@ void main() {
     final sink = RecordingSink();
     GameAnalytics(sink)
       ..levelStart(7)
-      ..levelWin(7, ticks: 60 * 95, taps: 14)
-      ..jam(8, ticks: 120, taps: 3)
+      ..levelWin(7, seconds: 95, taps: 14)
+      ..jam(8, seconds: 2, taps: 3)
       ..revive(8, byAd: true)
-      ..boosterUse(8, BoosterKind.shuffleLanes);
+      ..boosterUse(8, BoosterKind.recolor);
     expect(sink.events.map((e) => e.$1), [
       'level_start',
       'level_win',
@@ -37,7 +37,7 @@ void main() {
       'taps': 14,
     });
     expect(sink.events[3].$2['paid_with'], 'ad');
-    expect(sink.events[4].$2['booster'], 'shuffleLanes');
+    expect(sink.events[4].$2['booster'], 'recolor');
   });
 
   test('ads report shows per placement and the revenue of impressions', () {

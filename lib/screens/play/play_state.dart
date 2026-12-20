@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 import '../../data/inventory.dart';
 import '../../data/settings.dart';
-import '../../engine/legacy/commands/booster_kind.dart';
+import '../../engine/commands/booster_kind.dart';
 
 /// Where the player is in a level.
 enum PlayPhase { loading, playing, won, jammed }
@@ -27,11 +27,8 @@ final class PlayState extends Equatable {
   final int levelNumber;
   final Inventory inventory;
 
-  /// Speed, sound and vibration.
+  /// Sound and vibration.
   final Settings settings;
-
-  /// 1 or 2 (roadmap 4.8).
-  int get speed => settings.speed;
 
   /// Whether this level's revive by ad was used (later ones cost coins).
   final bool adReviveUsed;

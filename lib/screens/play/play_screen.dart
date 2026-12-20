@@ -8,29 +8,25 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../ads/ad_service.dart';
 import '../../app_services.dart';
-import '../../engine/legacy/commands/booster_commands.dart';
-import '../../engine/legacy/commands/booster_kind.dart';
-import '../../engine/legacy/commands/revive_command.dart';
-import '../../engine/legacy/level/level_source.dart';
-import '../../engine/legacy/level/level_spec.dart';
-import '../../engine/legacy/simulation/game_status.dart';
-import '../../game/arena_game.dart';
+import '../../engine/commands/revive_command.dart';
+import '../../engine/level/level_source.dart';
+import '../../engine/rules/board_status.dart';
+import '../../game/lot_game.dart';
 import '../../premium/shop_state.dart';
 import 'level_assets.dart';
+import 'play_boosters.dart';
 import 'play_cubit.dart';
 import 'play_feedback.dart';
 import 'play_state.dart';
-import 'prototype_tuning.dart';
 import 'widgets/booster_bar_widget.dart';
 import 'widgets/hud_widget.dart';
+import 'widgets/pick_banner_widget.dart';
 import 'widgets/play_overlay_widget.dart';
 import 'widgets/shop_sheet_widget.dart';
-import 'widgets/tuning_sheet_widget.dart';
 
-/// The play screen (roadmap 5): HUD, the Flame arena, the booster bar and
+/// The play screen (roadmap 5): HUD, the Flame scene, the booster bar and
 /// the cards for unlocks, wins and jams. Levels follow the saved progress.
-/// Tapping the coins opens the shop; a long press on the progress bar opens
-/// the prototype's tuning sheet.
+/// Tapping the coins opens the shop.
 class PlayScreen extends StatefulWidget {
   const PlayScreen({super.key, required this.services});
 
@@ -51,11 +47,20 @@ class _PlayScreenState extends State<PlayScreen> {
     settings: () => _cubit.state.settings,
     engine: _services.sound,
   );
+  late final PlayBoosters _boosters = PlayBoosters(
+    game: () => _game!,
+    cubit: _cubit,
+    feedback: _feedback,
+    analytics: _services.analytics,
+    tell: _tell,
+    onPicking: (picking) => setState(() => _picking = picking),
+  );
+  final Stopwatch _clock = Stopwatch();
   StreamSubscription<ShopState>? _shopSub;
   LevelSource? _source;
-  ArenaGame? _game;
-  LevelSpec? _spec;
-  PrototypeTuning _tuning = const PrototypeTuning();
+  LotGame? _game;
+  int _total = 0;
+  bool _picking = false;
 
   @override
   void initState() {
@@ -90,44 +95,56 @@ class _PlayScreenState extends State<PlayScreen> {
     _feedback.coins();
   }
 
-  /// Builds [levelNumber] off the UI thread (past the seed list the solver
-  /// runs) and starts it.
+  /// Builds [levelNumber] off the UI thread (past the seed list the seed
+  /// search runs) and starts it.
   Future<void> _openLevel(int levelNumber) async {
-    final spec = await compute(_source!.specFor, levelNumber);
+    final level = await compute(_source!.specFor, levelNumber);
     if (!mounted) return;
     setState(() {
-      _spec = spec;
+      _total = level.passengerCount;
+      _picking = false;
       final game = _game;
       if (game == null) {
-        _game = ArenaGame(
-          spec: spec,
-          config: _tuning.toConfig(),
+        _game = LotGame(
+          level: level,
           onCue: _feedback.cue,
-        )..revision.addListener(_onTick);
+          onSettled: _onSettled,
+        );
       } else {
-        game.start(spec, _tuning.toConfig());
+        game.start(level);
       }
-      _game!.speed = _cubit.state.speed;
     });
+    _started(levelNumber);
+  }
+
+  void _started(int levelNumber) {
+    _clock
+      ..reset()
+      ..start();
     _services.analytics.levelStart(levelNumber);
   }
 
-  /// Tells the cubit when the engine says the level is won or jammed.
-  void _onTick() {
+  /// Every animation has played: the card shows if the level is over.
+  void _onSettled() {
     final game = _game!;
-    final status = game.level.status;
     if (_cubit.state.phase != PlayPhase.playing) return;
     final levelNumber = _cubit.state.levelNumber;
-    final ticks = game.level.tick;
-    if (status == GameStatus.won) {
-      _feedback.won();
-      _services.analytics.levelWin(levelNumber, ticks: ticks, taps: game.taps);
-      _cubit.won();
-    }
-    if (status == GameStatus.jammed) {
-      _feedback.jammed();
-      _services.analytics.jam(levelNumber, ticks: ticks, taps: game.taps);
-      _cubit.jammed();
+    final seconds = _clock.elapsed.inSeconds;
+    switch (game.board.status) {
+      case BoardStatus.won:
+        _feedback.won();
+        _services.analytics.levelWin(
+          levelNumber,
+          seconds: seconds,
+          taps: game.taps,
+        );
+        _cubit.won();
+      case BoardStatus.jammed:
+        _feedback.jammed();
+        _services.analytics.jam(levelNumber, seconds: seconds, taps: game.taps);
+        _cubit.jammed();
+      case BoardStatus.playing:
+        break;
     }
   }
 
@@ -147,8 +164,9 @@ class _PlayScreenState extends State<PlayScreen> {
 
   void _restart() {
     _cubit.restart();
-    _game?.start(_spec!, _tuning.toConfig());
-    _services.analytics.levelStart(_cubit.state.levelNumber);
+    setState(() => _picking = false);
+    _game?.restart();
+    _started(_cubit.state.levelNumber);
   }
 
   /// After a win: maybe an interstitial, then the next level.
@@ -159,29 +177,15 @@ class _PlayScreenState extends State<PlayScreen> {
   }
 
   Future<void> _revive({required bool byAd}) async {
+    final game = _game!;
+    if (!ReviveCommand.canApply(game.board)) return;
     if (byAd && !_adReady(AdPlacement.revive)) return;
     final paid = byAd
         ? await _cubit.reviveWithAd()
         : await _cubit.reviveWithCoins();
     if (!paid) return;
-    const ReviveCommand().apply(_game!.level);
+    game.play(ReviveCommand.apply(game.board));
     _services.analytics.revive(_cubit.state.levelNumber, byAd: byAd);
-  }
-
-  Future<void> _useBooster(BoosterKind kind) async {
-    final world = _game!.level;
-    if (!const BoosterCommands().canApply(world, kind)) {
-      _tell('Chưa dùng được booster này lúc này.');
-      return;
-    }
-    if (!await _cubit.payForBooster(kind)) {
-      _tell('Không đủ xu.');
-      return;
-    }
-    const BoosterCommands().apply(world, kind);
-    _feedback.booster();
-    _services.analytics.boosterUse(_cubit.state.levelNumber, kind);
-    _game!.revision.value++;
   }
 
   void _tell(String text) {
@@ -205,21 +209,11 @@ class _PlayScreenState extends State<PlayScreen> {
     );
   }
 
-  Future<void> _openTuning() async {
-    final tuning = await showModalBottomSheet<PrototypeTuning>(
-      context: context,
-      builder: (_) => TuningSheetWidget(initial: _tuning),
-    );
-    if (tuning == null) return;
-    _tuning = tuning;
-    _restart();
-  }
-
   @override
   Widget build(BuildContext context) {
     final game = _game;
     return Scaffold(
-      backgroundColor: const Color(0xFF9CC57A),
+      backgroundColor: const Color(0xFF2A2F36),
       body: SafeArea(
         child: game == null
             ? const Center(child: CircularProgressIndicator())
@@ -231,7 +225,7 @@ class _PlayScreenState extends State<PlayScreen> {
     );
   }
 
-  Widget _playing(BuildContext context, ArenaGame game, PlayState state) {
+  Widget _playing(BuildContext context, LotGame game, PlayState state) {
     game
       ..devicePixelRatio = MediaQuery.devicePixelRatioOf(context)
       ..paused = state.unlocked != null;
@@ -240,26 +234,23 @@ class _PlayScreenState extends State<PlayScreen> {
       children: [
         HudWidget(
           game: game,
+          total: _total,
           levelNumber: state.levelNumber,
           coins: state.inventory.coins,
-          speed: state.speed,
           sound: state.settings.sound,
           onSoundToggle: _cubit.toggleSound,
           onShop: _openShop,
           onRestart: _restart,
-          onTuning: _openTuning,
-          onSpeedToggle: () {
-            game.speed = state.speed == 1 ? 2 : 1;
-            _cubit.setSpeed(game.speed);
-          },
         ),
         Expanded(
           child: Stack(
             children: [
               GameWidget(game: game),
+              if (_picking) PickBannerWidget(onCancel: _boosters.cancelPick),
               PlayOverlayWidget(
                 state: state,
                 cubit: _cubit,
+                canRevive: ReviveCommand.canApply(game.board),
                 onNext: _next,
                 onDouble: _doubleCoins,
                 onRevive: _revive,
@@ -273,7 +264,7 @@ class _PlayScreenState extends State<PlayScreen> {
           unlockLevelOf: (kind) =>
               _cubit.isUnlocked(kind) ? null : economy.unlockLevels[kind],
           price: economy.boosterPrice,
-          onUse: _useBooster,
+          onUse: _boosters.use,
         ),
       ],
     );

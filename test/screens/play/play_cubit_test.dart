@@ -4,7 +4,7 @@ import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/memory_game_store.dart';
 import 'package:busloop/data/progress.dart';
 import 'package:busloop/data/settings.dart';
-import 'package:busloop/engine/legacy/commands/booster_kind.dart';
+import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:busloop/screens/play/play_cubit.dart';
 import 'package:busloop/screens/play/play_state.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,7 +54,7 @@ void main() {
     expect(cubit.state.levelNumber, 1);
     expect(cubit.state.inventory.coins, 0);
     expect(cubit.state.unlocked, isNull);
-    expect(cubit.isUnlocked(BoosterKind.clearCurb), isFalse);
+    expect(cubit.isUnlocked(BoosterKind.crane), isFalse);
   });
 
   test('a win pays coins once and saves the next level', () async {
@@ -80,13 +80,13 @@ void main() {
     final cubit = await loaded(store);
     await cubit.won();
     await cubit.nextLevel();
-    expect(cubit.state.unlocked, BoosterKind.clearCurb);
-    expect(cubit.state.inventory.countOf(BoosterKind.clearCurb), 2);
+    expect(cubit.state.unlocked, BoosterKind.crane);
+    expect(cubit.state.inventory.countOf(BoosterKind.crane), 2);
     cubit.unlockSeen();
     expect(cubit.state.unlocked, isNull);
     // Coming back later does not give the gift again.
     final again = await loaded(store);
-    expect(again.state.inventory.countOf(BoosterKind.clearCurb), 2);
+    expect(again.state.inventory.countOf(BoosterKind.crane), 2);
     expect(again.state.unlocked, isNull);
   });
 
@@ -133,18 +133,21 @@ void main() {
         savedProgress: const Progress(levelNumber: 3),
         savedInventory: const Inventory(
           coins: 150,
-          gifted: {BoosterKind.clearCurb},
-          boosters: {BoosterKind.clearCurb: 1},
+          gifted: {BoosterKind.crane},
+          boosters: {BoosterKind.crane: 1},
         ),
       );
       final cubit = await loaded(store);
-      expect(await cubit.payForBooster(BoosterKind.clearCurb), isTrue);
-      expect(cubit.state.inventory.countOf(BoosterKind.clearCurb), 0);
+      expect(cubit.canPayFor(BoosterKind.crane), isTrue);
+      expect(cubit.canPayFor(BoosterKind.recolor), isFalse, reason: 'locked');
+      expect(await cubit.payForBooster(BoosterKind.crane), isTrue);
+      expect(cubit.state.inventory.countOf(BoosterKind.crane), 0);
       expect(cubit.state.inventory.coins, 150);
-      expect(await cubit.payForBooster(BoosterKind.clearCurb), isTrue);
+      expect(await cubit.payForBooster(BoosterKind.crane), isTrue);
       expect(cubit.state.inventory.coins, 50);
-      expect(await cubit.payForBooster(BoosterKind.clearCurb), isFalse);
-      expect(await cubit.payForBooster(BoosterKind.shuffleLanes), isFalse);
+      expect(cubit.canPayFor(BoosterKind.crane), isFalse, reason: 'no coins');
+      expect(await cubit.payForBooster(BoosterKind.crane), isFalse);
+      expect(await cubit.payForBooster(BoosterKind.recolor), isFalse);
       expect(store.savedInventory.coins, 50);
     },
   );
@@ -157,7 +160,7 @@ void main() {
       ),
     );
     await cubit.jammed();
-    expect(await cubit.payForBooster(BoosterKind.extraLoopPlace), isTrue);
+    expect(await cubit.payForBooster(BoosterKind.extraBay), isTrue);
     expect(cubit.state.phase, PlayPhase.playing);
   });
 
@@ -168,14 +171,10 @@ void main() {
     await cubit.reviveWithAd();
     cubit.restart();
     expect(cubit.state.adReviveUsed, isFalse);
-    await cubit.setSpeed(2);
     await cubit.toggleSound();
     await cubit.toggleHaptics();
-    expect(
-      store.savedSettings,
-      const Settings(speed: 2, sound: false, haptics: false),
-    );
-    expect((await loaded(store)).state.speed, 2);
+    expect(store.savedSettings, const Settings(sound: false, haptics: false));
+    expect((await loaded(store)).state.settings.sound, isFalse);
   });
 
   test('a bought booster pack adds boosters of every kind and coins', () async {

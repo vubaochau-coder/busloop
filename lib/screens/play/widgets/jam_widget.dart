@@ -3,11 +3,13 @@ import 'package:flutter/material.dart';
 import 'card_overlay_widget.dart';
 import 'coin_label_widget.dart';
 
-/// Shown when the loop is jammed (roadmap 4.6): revive (first by ad, then
-/// coins), use a booster below, or play again.
+/// Shown when the station is jammed (roadmap 4.4, 4.6): revive with one
+/// more bay (first by ad, then coins), use a booster below, or play again.
+/// At seven bays only playing again is left.
 class JamWidget extends StatelessWidget {
   const JamWidget({
     super.key,
+    required this.canRevive,
     required this.adAvailable,
     required this.revivePrice,
     required this.coins,
@@ -16,6 +18,8 @@ class JamWidget extends StatelessWidget {
     required this.onRestart,
   });
 
+  /// False when the station already has the most bays.
+  final bool canRevive;
   final bool adAvailable;
   final int revivePrice;
   final int coins;
@@ -30,12 +34,14 @@ class JamWidget extends StatelessWidget {
         Text('Kẹt xe!', style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 8),
         const Text(
-          'Vòng đầy và không xe nào đón được khách ở lề.\n'
-          'Hồi sinh sẽ chở hết khách sát lề đi.',
+          'Trạm đầy, không xe nào đón được khách đang đứng sát lề.\n'
+          'Hồi sinh: trạm có thêm 1 chỗ đỗ.',
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 16),
-        if (adAvailable)
+        if (!canRevive)
+          const Text('Trạm đã đủ 7 chỗ đỗ.')
+        else if (adAvailable)
           FilledButton.icon(
             onPressed: onReviveAd,
             icon: const Icon(Icons.ondemand_video),

@@ -3,19 +3,18 @@ import 'dart:ui';
 import '../../engine/model/bus_color.dart';
 import '../bus_palette.dart';
 import 'bus_pixels.dart';
-import 'digit_pixels.dart';
 import 'passenger_pixels.dart';
 import 'pixel_baker.dart';
 import 'sprite_colors.dart';
+import 'symbol_pixels.dart';
 
-/// Every sprite of the arena, baked once from the pixel maps. Drawn with
+/// Every sprite of the scene, baked once from the pixel maps. Drawn with
 /// [paintFor], which keeps the pixels sharp at any zoom.
 final class SpriteSheet {
   SpriteSheet._({
     required this.passengers,
     required this.buses,
-    required this.squashedBuses,
-    required this.digits,
+    required this.symbols,
   });
 
   /// The sheet, baked on first use.
@@ -23,13 +22,12 @@ final class SpriteSheet {
   static SpriteSheet? _instance;
 
   final Map<BusColor, Image> passengers;
-  final Map<BusColor, Image> buses;
 
-  /// The squash frame of each bus, right after a passenger boards.
-  final Map<BusColor, Image> squashedBuses;
+  /// Bus bodies by color, then length (2 or 3).
+  final Map<BusColor, Map<int, Image>> buses;
 
-  /// White digits 0–9, 3×5 pixels each.
-  final List<Image> digits;
+  /// The white 5 × 5 symbols, with a one-pixel shadow (6 × 6).
+  final Map<BusColor, Image> symbols;
 
   /// A paint for drawing sprites at [opacity], without smoothing.
   static Paint paintFor([double opacity = 1]) => Paint()
@@ -44,17 +42,30 @@ final class SpriteSheet {
     },
     buses: {
       for (final color in BusColor.values)
-        color: bakePixels(busPixels(color), _colors(color)),
+        color: {
+          for (final length in const [2, 3])
+            length: bakePixels(busPixels(length), _colors(color)),
+        },
     },
-    squashedBuses: {
+    symbols: {
       for (final color in BusColor.values)
-        color: bakePixels(busSquashPixels(color), _colors(color)),
+        color: bakePixels(_shadowed(symbolPixels[color]!), _colors(color)),
     },
-    digits: [
-      for (final digit in digitPixels)
-        bakePixels(digit, const {'w': spriteWhite}),
-    ],
   );
+
+  /// [symbol] in white over its dark shadow, one pixel down and right.
+  static List<String> _shadowed(List<String> symbol) => [
+    for (var y = 0; y < 6; y++)
+      [
+        for (var x = 0; x < 6; x++)
+          if (y < 5 && x < 5 && symbol[y][x] == 'w')
+            'w'
+          else if (y > 0 && x > 0 && symbol[y - 1][x - 1] == 'w')
+            'd'
+          else
+            '.',
+      ].join(),
+  ];
 
   static Map<String, Color> _colors(BusColor color) => {
     'k': spriteOutline,
@@ -65,5 +76,6 @@ final class SpriteSheet {
     'w': spriteWhite,
     'g': spriteGlass,
     'y': spriteHeadlight,
+    'r': spriteTailLight,
   };
 }

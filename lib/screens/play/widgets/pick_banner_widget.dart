@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+
+/// Shown while the Crane booster waits for the player to pick a bus.
+class PickBannerWidget extends StatelessWidget {
+  const PickBannerWidget({super.key, required this.onCancel});
+
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topCenter,
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Material(
+          color: const Color(0xFFF2C94C),
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 4, 4, 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.precision_manufacturing,
+                  color: Colors.black87,
+                ),
+                const SizedBox(width: 8),
+                const Text(
+                  'Chạm một xe trong bãi để cẩu',
+                  style: TextStyle(
+                    color: Colors.black87,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                TextButton(onPressed: onCancel, child: const Text('Huỷ')),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

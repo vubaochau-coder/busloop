@@ -1,4 +1,4 @@
-import '../engine/legacy/commands/booster_kind.dart';
+import '../engine/commands/booster_kind.dart';
 
 /// Prices and rewards (roadmap 10). Defaults packaged in the app; Remote
 /// Config may override the numbers (`RemoteEconomy`). Never the difficulty
@@ -13,9 +13,9 @@ final class EconomyConfig {
     this.packBoosters = 3,
     this.packCoins = 300,
     this.unlockLevels = const {
-      BoosterKind.clearCurb: 3,
-      BoosterKind.extraLoopPlace: 5,
-      BoosterKind.shuffleLanes: 7,
+      BoosterKind.crane: 3,
+      BoosterKind.extraBay: 5,
+      BoosterKind.recolor: 7,
     },
   });
 

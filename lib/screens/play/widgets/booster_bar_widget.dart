@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../engine/legacy/commands/booster_kind.dart';
+import '../../../engine/commands/booster_kind.dart';
 import '../booster_labels.dart';
 import 'coin_label_widget.dart';
 

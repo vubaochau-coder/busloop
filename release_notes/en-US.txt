@@ -1,1 +1,4 @@
 • The first version of Pixel Bus Loop.
+• Clear the jammed parking lot: tap a bus with a clear road ahead and it drives to the station.
+• Passengers at the curb board buses of their color; full buses drive off.
+• Boosters: Crane, +1 Bay and Recolor.

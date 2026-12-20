@@ -1,1 +1,4 @@
 • Versi pertama Pixel Bus Loop.
+• Urai parkiran yang macet: ketuk bus yang jalannya kosong, bus akan melaju ke halte.
+• Penumpang di tepi jalan naik ke bus yang warnanya sama; bus yang penuh langsung berangkat.
+• Booster: Derek, +1 Tempat Parkir, dan Acak Warna.

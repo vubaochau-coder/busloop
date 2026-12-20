@@ -260,15 +260,19 @@ lib/
                         giải mẫu, dựng cột khách, LevelGenerator (phiên bản)
     difficulty/         Chơi lại lời giải mẫu, chấm độ khó bằng chơi ngẫu nhiên,
                         kiểm mọi thứ tự (màn 1), SeedFinder
-  game/                 Flame: BoardGame, component bãi xe, trạm, vùng khách, xe chạy
+  game/                 Flame: LotGame (chạm → engine → cảnh), LotComponent (vẽ, chạm)
+    layout/             SceneLayout: vị trí vùng khách, trạm, đường, bãi theo màn hình
+    motion/             Đường xe chạy (bãi → đường vòng → chỗ đỗ, lùi ra, chạy đi),
+                        cẩu, easing
+    scene/              LotScene: phát lại sự kiện theo thời gian (xe, khách nhảy,
+                        cột tụt), hiệu ứng (rung, nháy đỏ, chữ ĐẦY / COMBO, hạt)
+    painters/           Vẽ nền, khách, xe, hiệu ứng (chỉ vẽ)
     sprites/            Bản đồ pixel (khách, xe 1×2 / 1×3, ký hiệu) + nướng thành ảnh
-    motion/             Đường xe chạy (bãi → đường vòng → chỗ đỗ, lùi ra, chạy đi), easing
-    effects/            Khách nhảy, xe rung khi bị chắn, nháy đỏ, khói, combo (chỉ vẽ)
   screens/              home, play (HUD + GameWidget + booster), win, jam, settings
   ads/ premium/ data/ analytics/ remote/ firebase/ l10n/
 assets/
   levels/               seeds.json (seed đã kiểm của từng màn) + màn vẽ tay
-  sprites/ sounds/ fonts/
+  sounds/ fonts/
 tools/
   build_seeds.dart      Sinh + kiểm tra + chấm độ khó, ghi assets/levels/seeds.json
   check_conventions.dart
@@ -276,10 +280,7 @@ test/
 docs/
 ```
 
-Engine của lối chơi cũ nằm ở `lib/engine/legacy/` (test ở
-`test/engine/legacy/`) từ giai đoạn 8, màn của nó ở `assets/levels/legacy/`
-và `test/golden/legacy_level_hashes.txt` từ giai đoạn 9; xoá cùng painter
-vòng / bến trong `game/` ở giai đoạn 10, khi màn chơi mới thay hẳn.
+Code, màn và test của lối chơi cũ đã xoá ở giai đoạn 10 (busloop#15).
 
 ### 3.3. Hive box
 
@@ -292,7 +293,7 @@ trường `"v"`.
 |---|---|
 | `busloop_settings_v1` | Âm thanh, rung, ngôn ngữ (trường tốc độ 1x / 2x của lối chơi cũ bỏ ở giai đoạn 10, vẫn đọc được dữ liệu cũ) |
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
-| `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá |
+| `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại) |
 | `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho |
 | `busloop_cosmetics_v1` | Skin xe đã mở và đang dùng (chừa sẵn, làm sau) |
 
@@ -703,7 +704,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 7 | 🟡 Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, App Distribution | Code xong, bản thử đã lên App Distribution; còn AdMob thật |
 | 8 | ✅ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
 | 9 | ✅ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
-| 10 | ⬜ **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
+| 10 | 🟡 **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
 | 11 | ⬜ Hoàn thiện | 15 ngôn ngữ, màn hình chính, cài đặt (rung), font pixel, icon, splash, trang store | Sẵn sàng close testing |
 | 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
 | 13+ | ⬜ Mở rộng | Ô bê tông, khách / xe "?", xe dài 4, skin xe… | Theo số liệu phân tích |
@@ -820,6 +821,24 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 **Đang làm (🟡)**
 
+- 🟡 Giai đoạn 10 (busloop#15, `feat/lot-play-screen`): `lib/game/` viết
+  lại: `LotGame` (chạm gửi cho engine, Cẩu Xe chờ chọn xe), `LotComponent`,
+  `layout/SceneLayout` (zoom theo bội số 16 px, căn giữa dọc),
+  `motion/` (`PathTrack` bo cua, `RoutePlanner`: xe ra bãi theo hướng đầu
+  xe, chạy đường vòng tới chỗ đỗ, lùi ra chạy đi, cẩu xe), `scene/`
+  (`LotScene` phát lại sự kiện: xe xuất phát cách nhau 0,26 s, xe mới chờ
+  xe cũ rời chỗ đỗ, khách nhảy lần lượt 0,11 s, cột tụt, ĐẦY / COMBO xN,
+  trạm thêm chỗ thì xe trượt sang chỗ mới; thẻ kết quả chỉ hiện khi cảnh
+  đã xong), `painters/`, sprite xe 1 × 2 / 1 × 3 (ghế trên nóc, ký hiệu
+  thẳng đứng). Màn chơi: HUD "Khách còn x / y", thanh booster mới (Cẩu Xe,
+  +1 Chỗ Đỗ, Xáo Màu, `PlayBoosters`), thẻ kẹt mới (hồi sinh = +1 chỗ đỗ,
+  hết khi đủ 7 chỗ), viền trạm vàng / cam / đỏ. Analytics `seconds` đo
+  bằng thời gian thật. `Settings` bỏ `speed`. Xoá engine, màn, golden và
+  painter của lối chơi cũ, `PrototypeTuning`. Phiên bản 0.2.0, ghi chú
+  phát hành 15 ngôn ngữ. Test: bố cục, đường xe, phát lại sự kiện (chơi
+  ngẫu nhiên, sau mỗi lần cảnh xong thì cột khách, chỗ đỗ, ghế khớp engine),
+  sprite xe. Còn chờ chủ dự án chơi thử trên máy thật.
+
 - 🟡 Giai đoạn 7 (busloop#8, `feat/monetization-data`): `lib/ads/` chép từ
   Akari (`AdManager`, AdMob, UMP consent; vị trí `revive`, `double_coins`,
   `level_complete`; `InterstitialPolicy` theo số màn thắng + thời gian),
@@ -837,20 +856,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 - ⛔ ~~Chơi thử lối chơi cũ trên máy thật, chốt `SimConfig`~~: bỏ, vì đổi
   lối chơi (2026-12-20).
-- ⬜ **Giai đoạn 10 – màn chơi mới** (`lib/game`, `lib/screens/play`):
-  - Sprite xe 1 × 2 / 1 × 3 (ghế trên nóc, ký hiệu thẳng đứng), khách giữ
-    sprite cũ.
-  - `motion/`: đường xe chạy có bo cua, ease-in-out, xe xuất phát cách nhau,
-    lùi ra quay đầu chạy đi; khách nhảy; cột tụt; rung, nháy đỏ.
-  - Nối lại `PlayCubit`, thanh booster (Cẩu Xe cần chọn xe), thẻ mở khoá /
-    thắng / kẹt, hồi sinh bằng quảng cáo / xu, analytics (`taps`, `seconds`
-    đo bằng thời gian thật), quảng cáo xen kẽ.
-  - App đọc màn mới (`level/LevelSource`, `assets/levels/seeds.json`).
-  - Xoá `lib/engine/legacy/`, `test/engine/legacy/`, `assets/levels/legacy/`,
-    `test/golden/legacy_level_hashes.txt`, painter cũ,
-    `SimConfig`, nút 1x / 2x và trường `speed` không dùng trong `Settings`
-    (giữ đọc được dữ liệu cũ).
-  - Nâng phiên bản **minor** (đổi lối chơi) và viết lại ghi chú phát hành.
+- ⬜ Chủ dự án chơi bản `Distribute` của giai đoạn 10 trên máy thật, duyệt
+  cảm giác (tốc độ xe, nhịp khách lên, độ khó các màn đầu) để giai đoạn 10
+  thành ✅.
 - ⬜ Nút bật / tắt rung (đã lưu trong `Settings`, bật sẵn): đưa vào màn cài
   đặt ở giai đoạn 11, cùng font pixel cho HUD và các thẻ.
 - ⬜ **Việc của chủ dự án để bản thử chạy thật** (giai đoạn 7):
@@ -917,6 +925,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | **Booster mới**: Cẩu Xe (màn 3), +1 Chỗ Đỗ (màn 5, mỗi màn 1 lần), Xáo Màu (màn 7, chỉ đổi màu giữa xe cùng độ dài). **Hồi sinh = thêm 1 chỗ đỗ** (quảng cáo lần đầu, sau đó 150 xu). Kinh tế xu, giá, quà mở khoá giữ nguyên. Chủ dự án duyệt khi merge busloop#12 |
 | 2026-12-20 | **Engine cũ chuyển vào `lib/engine/legacy/`** (và `test/engine/legacy/`) để engine bãi xe dùng đúng tên trong roadmap (`Bus`, `Column`, `LevelSpec`…) trong khi app vẫn chạy engine cũ tới giai đoạn 10. Dùng chung `Rng`, `BusColor`, `Passenger`, `PassengerKind`. Xe ở trạm là `ParkedBus` (xe + số khách + thứ tự tới), chỗ đỗ là chỉ số trong `Station` |
 | 2026-12-20 | Bỏ nút **1x / 2x** (theo lượt thì không cần). Bảng độ khó và số đo ban đầu lấy từ bản thử (mục 9) |
+| 2026-12-20 | Màn chơi mới (giai đoạn 10): **cảnh phát lại sự kiện** của engine theo thời gian (`LotScene`), engine không biết gì về hoạt cảnh; người chơi chạm tiếp được khi xe còn đang chạy. Thẻ thắng / kẹt chỉ hiện khi cảnh đã xong. Zoom làm tròn xuống bội số 16 px vật lý, trừ khi mất từ 1/3 kích thước trở lên (màn hình mật độ thấp) thì giữ kích thước thật; cảnh căn giữa theo chiều dọc. Chỗ đỗ vẽ dàn đều dưới vùng khách nên luôn nằm dưới cột neo. Cẩu Xe: bấm booster, chạm xe trong bãi, rồi mới trừ booster / xu. Booster cũ trong kho của bản thử bị bỏ (chưa phát hành). Phiên bản 0.2.0 |
 | 2026-12-20 | Bộ sinh bãi xe phiên bản 1 (giai đoạn 9): **màn 1 cũng sinh tự động** (seed đạt khi mọi thứ tự chạm đều thắng), không vẽ tay. Màn của lối chơi cũ giữ ở `assets/levels/legacy/` tới giai đoạn 10 để bản app hiện tại vẫn chạy. Số xe tăng đều trong từng nhóm của bảng mục 9; từ màn 21 số xe và tỷ lệ xe dài quay vòng. Mã băm tính trên kích thước bãi, số chỗ đỗ, seed, từng xe (id, vị trí, độ dài, hướng, màu) và từng cột khách |
 
 ## 13. Còn cần chốt

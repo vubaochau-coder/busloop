@@ -1,57 +1,57 @@
-import 'dart:math' as math;
-import 'dart:ui';
+import 'package:flutter/painting.dart';
 
-import '../../engine/legacy/simulation/world.dart';
-import '../effects/arena_effects.dart';
-import '../sprites/sprite_sheet.dart';
-import 'zone_painter.dart';
+import '../scene/floating_text.dart';
+import '../scene/scene_effects.dart';
 
-/// Draws the passengers jumping onto buses and the exhaust puffs.
+/// Draws bursts of pixels and floating words (roadmap 4.8).
 final class EffectsPainter {
-  const EffectsPainter(this.effects);
+  const EffectsPainter();
 
-  final ArenaEffects effects;
-
-  static const _pixel = 1 / 16;
-
-  void paint(Canvas canvas, World world) {
-    _paintPuffs(canvas);
-    _paintJumps(canvas, world);
-  }
-
-  void _paintJumps(Canvas canvas, World world) {
-    final sheet = SpriteSheet.instance;
-    for (final jump in effects.jumps) {
-      final bus = world.active.where((bus) => bus.id == jump.busId).firstOrNull;
-      final to = bus == null ? null : effects.buses.centerOf(world, bus);
-      if (to == null) continue;
-      final from = ZonePainter.curbCenter(world, jump.column);
-      final t = jump.age / ArenaEffects.jumpSeconds;
-      final lift = math.sin(t * math.pi) * 0.9;
-      final at = Offset.lerp(from, to, t)! - Offset(0, lift);
-      canvas.drawImageRect(
-        sheet.passengers[jump.color]!,
-        const Rect.fromLTWH(0, 0, 16, 16),
-        Rect.fromCenter(center: at, width: 1, height: 1),
-        SpriteSheet.paintFor(),
+  void paint(Canvas canvas, SceneEffects effects, double now) {
+    final paint = Paint();
+    for (final particle in effects.particles) {
+      paint.color = particle.color.withValues(
+        alpha: particle.life.clamp(0.0, 1.0),
       );
+      canvas.drawRect(
+        Rect.fromCenter(
+          center: particle.position,
+          width: particle.size,
+          height: particle.size,
+        ),
+        paint,
+      );
+    }
+    for (final text in effects.texts) {
+      _text(canvas, text, now);
     }
   }
 
-  void _paintPuffs(Canvas canvas) {
-    for (final puff in effects.puffs) {
-      final t = puff.age / ArenaEffects.puffSeconds;
-      final side = (3 + (t * 3).floor()) * _pixel;
-      canvas.drawRect(
-        Rect.fromCenter(center: puff.position, width: side, height: side),
-        Paint()
-          ..color = Color.from(
-            alpha: 0.7 * (1 - t),
-            red: 0.92,
-            green: 0.92,
-            blue: 0.9,
-          ),
-      );
+  void _text(Canvas canvas, FloatingText text, double now) {
+    final k = ((now - text.startAt) / FloatingText.seconds).clamp(0.0, 1.0);
+    final style = TextStyle(
+      fontFamily: 'Nunito',
+      fontWeight: FontWeight.w800,
+      fontSize: text.fontSize,
+    );
+    final at = text.position - Offset(0, k * 30);
+    for (final stroke in [true, false]) {
+      final painter = TextPainter(
+        text: TextSpan(
+          text: text.text,
+          style: stroke
+              ? style.copyWith(
+                  foreground: Paint()
+                    ..style = PaintingStyle.stroke
+                    ..strokeWidth = 4
+                    ..color = Color.fromRGBO(27, 29, 34, 1 - k),
+                )
+              : style.copyWith(color: text.color.withValues(alpha: 1 - k)),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      painter.paint(canvas, at - Offset(painter.width / 2, painter.height / 2));
+      painter.dispose();
     }
   }
 }
