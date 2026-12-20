@@ -1,27 +1,28 @@
 import 'package:flutter/material.dart';
 
-import '../../engine/legacy/commands/booster_kind.dart';
+import '../../engine/commands/booster_kind.dart';
 
-/// Names, icons and help of the boosters (Vietnamese until stage 8 brings
+/// Names, icons and help of the boosters (Vietnamese until stage 11 brings
 /// the 15 languages).
 extension BoosterLabels on BoosterKind {
   String get title => switch (this) {
-    BoosterKind.clearCurb => 'Hốt hàng đáy',
-    BoosterKind.extraLoopPlace => '+1 xe vòng',
-    BoosterKind.shuffleLanes => 'Xáo làn',
+    BoosterKind.crane => 'Cẩu xe',
+    BoosterKind.extraBay => '+1 chỗ đỗ',
+    BoosterKind.recolor => 'Xáo màu',
   };
 
   String get help => switch (this) {
-    BoosterKind.clearCurb =>
-      'Chở hết khách đang đứng sát lề đi, các cột tụt xuống một hàng.',
-    BoosterKind.extraLoopPlace =>
-      'Vòng chứa thêm 1 xe cho tới hết màn. Mỗi màn dùng được 1 lần.',
-    BoosterKind.shuffleLanes => 'Xáo lại các xe đang chờ trong bến.',
+    BoosterKind.crane =>
+      'Chọn một xe bất kỳ trong bãi, cẩu thẳng ra trạm. Cần một chỗ đỗ trống.',
+    BoosterKind.extraBay =>
+      'Trạm có thêm 1 chỗ đỗ tới hết màn. Mỗi màn dùng được 1 lần.',
+    BoosterKind.recolor =>
+      'Đổi màu các xe trong bãi với nhau (chỉ giữa xe cùng độ dài).',
   };
 
   IconData get icon => switch (this) {
-    BoosterKind.clearCurb => Icons.local_shipping,
-    BoosterKind.extraLoopPlace => Icons.add_road,
-    BoosterKind.shuffleLanes => Icons.shuffle,
+    BoosterKind.crane => Icons.precision_manufacturing,
+    BoosterKind.extraBay => Icons.local_parking,
+    BoosterKind.recolor => Icons.shuffle,
   };
 }

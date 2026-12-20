@@ -7,7 +7,7 @@ import '../../data/inventory.dart';
 import '../../data/progress.dart';
 import '../../data/settings.dart';
 import '../../economy/economy_config.dart';
-import '../../engine/legacy/commands/booster_kind.dart';
+import '../../engine/commands/booster_kind.dart';
 import 'play_state.dart';
 
 /// The rules around a level (roadmap 4.6, 4.7, 10): coins, boosters, revive,
@@ -106,6 +106,12 @@ class PlayCubit extends Cubit<PlayState> {
   bool isUnlocked(BoosterKind kind) =>
       economy.isUnlocked(kind, state.levelNumber);
 
+  /// Whether a booster of [kind] is owned or affordable now.
+  bool canPayFor(BoosterKind kind) =>
+      isUnlocked(kind) &&
+      (state.inventory.countOf(kind) > 0 ||
+          state.inventory.coins >= economy.boosterPrice);
+
   /// Takes one booster of [kind], or buys it when none is left. True when
   /// the screen may apply it; a booster used during a jam resumes play.
   Future<bool> payForBooster(BoosterKind kind) async {
@@ -146,9 +152,6 @@ class PlayCubit extends Cubit<PlayState> {
 
   /// The unlock announcement was seen.
   void unlockSeen() => emit(state.copyWith(unlocked: () => null));
-
-  Future<void> setSpeed(int speed) =>
-      _saveSettings(state.settings.copyWith(speed: speed));
 
   Future<void> toggleSound() =>
       _saveSettings(state.settings.copyWith(sound: !state.settings.sound));

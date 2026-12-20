@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../engine/legacy/commands/booster_kind.dart';
+import '../engine/commands/booster_kind.dart';
 
 /// Coins and boosters (roadmap 3.3, `busloop_inventory_v1`).
 final class Inventory extends Equatable {

@@ -17,6 +17,7 @@ class PlayOverlayWidget extends StatelessWidget {
     required this.onDouble,
     required this.onRevive,
     required this.onRestart,
+    required this.canRevive,
   });
 
   final PlayState state;
@@ -27,6 +28,9 @@ class PlayOverlayWidget extends StatelessWidget {
   /// Called with whether the revive is paid by an ad.
   final void Function({required bool byAd}) onRevive;
   final VoidCallback onRestart;
+
+  /// Whether one more bay can still be added.
+  final bool canRevive;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +50,7 @@ class PlayOverlayWidget extends StatelessWidget {
         onNext: onNext,
       ),
       PlayPhase.jammed => JamWidget(
+        canRevive: canRevive,
         adAvailable: !state.adReviveUsed,
         revivePrice: cubit.economy.revivePrice,
         coins: state.inventory.coins,

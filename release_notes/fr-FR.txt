@@ -1,1 +1,4 @@
 • La première version de Pixel Bus Loop.
+• Débloquez le parking embouteillé : touchez un bus dont la route est libre et il rejoint l'arrêt.
+• Les passagers au bord du trottoir montent dans les bus de leur couleur ; les bus pleins s'en vont.
+• Bonus : Grue, +1 place et Changer les couleurs.

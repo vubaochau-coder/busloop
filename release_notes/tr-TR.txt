@@ -1,1 +1,4 @@
 • Pixel Bus Loop'un ilk sürümü.
+• Sıkışan otoparkı aç: önü boş bir otobüse dokun, durağa gitsin.
+• Kaldırımdaki yolcular kendi renklerindeki otobüslere biner; dolan otobüsler yola çıkar.
+• Güçlendiriciler: Vinç, +1 Park Yeri ve Renk Karıştır.

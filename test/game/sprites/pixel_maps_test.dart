@@ -1,6 +1,5 @@
 import 'package:busloop/engine/model/bus_color.dart';
 import 'package:busloop/game/sprites/bus_pixels.dart';
-import 'package:busloop/game/sprites/digit_pixels.dart';
 import 'package:busloop/game/sprites/passenger_pixels.dart';
 import 'package:busloop/game/sprites/symbol_pixels.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -48,34 +47,31 @@ void main() {
     }
   });
 
-  test('buses are 20×36, front first, with the symbol twice as big', () {
-    for (final color in BusColor.values) {
-      final rows = busPixels(color);
-      expectSize(rows, busPixelWidth, busPixelLength);
-      expectLetters(rows, '.kcdgyw');
+  test('buses are 14 wide, 30 or 46 long, lights at both ends', () {
+    for (final length in [2, 3]) {
+      final rows = busPixels(length);
+      expectSize(rows, busPixelWidth, busPixelLength(length));
+      expectLetters(rows, '.kcdgyr');
       expect(rows[1], contains('y'), reason: 'headlights at the front');
-      expect(rows[busPixelLength - 2], contains('d'), reason: 'dark rear');
-      final whites = rows.join().split('').where((p) => p == 'w').length;
-      final symbolWhites = symbolPixels[color]!.join().split('w').length - 1;
-      expect(whites, symbolWhites * 4);
+      expect(rows[rows.length - 2], contains('r'), reason: 'tail lights');
+      expect(rows[3], contains('g'), reason: 'windshield');
     }
   });
 
-  test('the squash frame is wider and shorter, symbol intact', () {
-    for (final color in BusColor.values) {
-      final rows = busSquashPixels(color);
-      expectSize(rows, busSquashPixelWidth, busSquashPixelLength);
-      final whites = rows.join().split('').where((p) => p == 'w').length;
-      final normal = busPixels(color).join().split('').where((p) => p == 'w');
-      expect(whites, normal.length);
+  test('seats fit on the roof, two per tile, without overlapping', () {
+    for (final length in [2, 3]) {
+      final rows = busPixels(length);
+      final taken = <(int, int)>{};
+      for (var seat = 0; seat < 2 * length; seat++) {
+        final (left, top) = busSeatRect(length, seat);
+        for (var y = top; y < top + 5; y++) {
+          for (var x = left; x < left + 4; x++) {
+            expect(rows[y][x], 'c', reason: 'seat $seat at $x,$y');
+            expect(taken.add((x, y)), isTrue);
+          }
+        }
+        expect(top, greaterThan(busSymbolCenter.$2 + 3));
+      }
     }
-  });
-
-  test('digits are 3×5 and all different', () {
-    expect(digitPixels, hasLength(10));
-    for (final digit in digitPixels) {
-      expectSize(digit, 3, 5);
-    }
-    expect({for (final digit in digitPixels) digit.join()}, hasLength(10));
   });
 }

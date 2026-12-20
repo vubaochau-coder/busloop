@@ -1,0 +1,116 @@
+import 'dart:math' as math;
+import 'dart:ui';
+
+import 'package:flame/components.dart';
+import 'package:flame/events.dart';
+
+import '../engine/model/bus.dart';
+import 'lot_game.dart';
+import 'motion/pose.dart';
+import 'painters/bus_sprite_painter.dart';
+import 'painters/effects_painter.dart';
+import 'painters/ground_painter.dart';
+import 'painters/passenger_painter.dart';
+import 'scene/bus_phase.dart';
+import 'scene/scene_effects.dart';
+
+/// Draws the level in logical pixels and turns taps into lot tiles.
+class LotComponent extends PositionComponent
+    with TapCallbacks, HasGameReference<LotGame> {
+  LotComponent();
+
+  static const _flash = Color(0xFFFF4B3E);
+  static const _sparkle = Color(0xFFFFFFFF);
+  static const _pick = Color(0xFFF2C94C);
+
+  @override
+  bool containsLocalPoint(Vector2 point) => true;
+
+  @override
+  void render(Canvas canvas) {
+    final layout = game.layout;
+    if (layout == null) return;
+    final scene = game.scene;
+    final buses = BusSpritePainter(layout.tile);
+    GroundPainter(layout).paint(canvas, scene.bayCount, _bayLine());
+    for (final bus in game.board.lot.buses) {
+      _lotBus(canvas, buses, bus);
+    }
+    for (final waiting in scene.waiting) {
+      buses.paint(
+        canvas,
+        waiting.from,
+        waiting.bus.color,
+        waiting.bus.length,
+        0,
+      );
+    }
+    final passengers = PassengerPainter(layout)..paintColumns(canvas, scene);
+    for (final phase in [
+      BusPhase.parked,
+      BusPhase.arriving,
+      BusPhase.leaving,
+    ]) {
+      for (final bus in scene.buses.where((bus) => bus.phase == phase)) {
+        final seats = phase == BusPhase.leaving ? bus.bus.capacity : bus.seats;
+        buses.paint(
+          canvas,
+          scene.poseOf(bus),
+          bus.bus.color,
+          bus.bus.length,
+          seats,
+        );
+      }
+    }
+    passengers.paintHops(canvas, scene);
+    const EffectsPainter().paint(canvas, scene.effects, scene.clock);
+  }
+
+  void _lotBus(Canvas canvas, BusSpritePainter painter, Bus bus) {
+    final scene = game.scene;
+    final effects = scene.effects;
+    final now = scene.clock;
+    var pose = scene.planner.lotPose(bus);
+    final shake = SceneEffects.activeOf(effects.shakes, bus.id, now);
+    if (shake != null) {
+      final k = shake.progressAt(now);
+      final push =
+          math.sin(k * math.pi * 3) * (1 - k) * game.layout!.tile * 0.15;
+      final step = Offset(bus.heading.dx.toDouble(), bus.heading.dy.toDouble());
+      pose = Pose(pose.center + step * push, pose.angle);
+    }
+    Color? outline;
+    final flash = SceneEffects.activeOf(effects.flashes, bus.id, now);
+    if (flash != null && (flash.progressAt(now) * 6).floor().isEven) {
+      outline = _flash;
+    }
+    final sparkle = SceneEffects.activeOf(effects.sparkles, bus.id, now);
+    if (sparkle != null && (sparkle.progressAt(now) * 4).floor().isEven) {
+      outline = _sparkle;
+    }
+    if (game.isPicking && (now * 3).floor().isEven) outline ??= _pick;
+    painter.paint(canvas, pose, bus.color, bus.length, 0, outline: outline);
+  }
+
+  /// Bay lines: yellow, orange with one bay left, flashing red when full
+  /// or when a bus was just refused (roadmap 4.5).
+  Color _bayLine() {
+    final station = game.board.station;
+    final free = station.bays.where((bay) => bay == null).length;
+    final now = game.scene.clock;
+    final alarm = now - game.scene.effects.stationAlarmAt < 0.6;
+    if (free == 0 || alarm) {
+      return (now * 4).floor().isEven
+          ? const Color(0xFFFF5A4E)
+          : const Color(0xFFB8322A);
+    }
+    if (free == 1) return const Color(0xFFF39C32);
+    return const Color(0xFFF2C94C);
+  }
+
+  @override
+  void onTapDown(TapDownEvent event) {
+    final point = event.localPosition;
+    game.tapAt(Offset(point.x, point.y));
+  }
+}
