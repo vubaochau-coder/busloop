@@ -1,0 +1,225 @@
+name: Distribute
+
+# Bản thử nội bộ, build từ nhánh `main`: chạy sau khi CI trên main xanh
+# (không đẩy bản build chưa qua test), hoặc chạy tay từ tab Actions (luôn build
+# đầu nhánh main).
+#
+# Cần cấu hình trong Settings → Secrets and variables → Actions:
+#   Secrets:
+#     FIREBASE_SERVICE_ACCOUNT_JSON  nội dung file JSON của service account có
+#                                    quyền "Firebase App Distribution Admin"
+#                                    và "Firebase Crashlytics Admin"
+#                                    (cũng dùng để đọc số build đã có)
+#     ANDROID_KEYSTORE_BASE64        file .jks mã hóa base64 (base64 -i upload-keystore.jks)
+#     ANDROID_KEYSTORE_PASSWORD      mật khẩu keystore
+#     ANDROID_KEY_ALIAS              alias của key
+#     ANDROID_KEY_PASSWORD           mật khẩu key
+#   Variables:
+#     FIREBASE_PROJECT_ID            ID project Firebase riêng của Pixel Bus Loop
+#     FIREBASE_APP_ID                App ID Android com.chauvb.busloop trên
+#                                    Firebase (1:…:android:…). Chưa đặt thì
+#                                    workflow bỏ qua, không báo lỗi.
+#     FIREBASE_TESTERS               email tester, cách nhau bằng dấu phẩy
+#     FIREBASE_TESTER_GROUPS         alias nhóm tester trong Firebase
+#     (cần ít nhất một trong hai biến tester)
+#
+# Cần commit android/app/google-services.json (tải từ Firebase Console, không
+# phải bí mật) để bản build có Crashlytics, Analytics, Remote Config.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_notes:
+        description: Ghi chú phát hành (để trống thì dùng commit message)
+        required: false
+
+concurrency:
+  group: distribute
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Project Firebase riêng của Pixel Bus Loop (không dùng chung với các game
+  # khác, roadmap mục 12).
+  FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+  FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
+
+jobs:
+  distribute:
+    name: Build dev APK and upload to Firebase App Distribution
+    # Bỏ qua tới khi project Firebase được khai báo (biến FIREBASE_APP_ID).
+    if: >-
+      vars.FIREBASE_APP_ID != '' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Store build và Distribute dùng chung dãy số build: chạy lần lượt để hai
+    # lần chạy cùng lúc không lấy trùng số.
+    concurrency:
+      group: build-number
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Chạy tay: lấy đầu nhánh main.
+          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+
+      - name: Check Firebase config
+        run: |
+          if [ ! -f android/app/google-services.json ]; then
+            echo "::error::Thiếu android/app/google-services.json (tải từ Firebase Console)"
+            exit 1
+          fi
+
+      - name: Read Flutter version from .fvmrc
+        id: fvm
+        run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          # Cache Gradle giữa các lần chạy: build APK nhanh hơn, tốn ít phút hơn.
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.version }}
+          channel: stable
+          cache: true
+
+      # Không có keystore cố định thì mỗi lần chạy ký bằng một debug key mới,
+      # tester không cài đè được bản trước.
+      - name: Restore upload keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Thiếu secret ANDROID_KEYSTORE_BASE64"
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storePassword=$KEYSTORE_PASSWORD
+          keyPassword=$KEY_PASSWORD
+          keyAlias=$KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF
+
+      # Runner của repo private chỉ có ~7 GB RAM; android/gradle.properties cho
+      # Gradle tới 8 GB (mặc định của Flutter, hợp với máy dev). Khi R8 chạy,
+      # Gradle + Kotlin daemon vượt RAM, runner bị kill và job hiện "cancelled"
+      # (mất cả log). File ở ~/.gradle được ưu tiên hơn file của dự án.
+      - name: Limit Gradle memory on the runner
+        run: |
+          mkdir -p ~/.gradle
+          cat > ~/.gradle/gradle.properties <<EOF
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -XX:ReservedCodeCacheSize=256m
+          kotlin.daemon.jvmargs=-Xmx1g
+          org.gradle.workers.max=2
+          EOF
+
+      - run: flutter pub get --enforce-lockfile
+
+      # Số build chung một dãy với Store build: số lớn nhất trong tag store
+      # `v…+n` và trên App Distribution, cộng 1. Chạy lại (re-run) cũng lấy số
+      # mới, nên không có hai bản cùng số.
+      - name: Compute build number
+        id: build
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          name=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
+          number=$(python3 .github/scripts/next_build_number.py)
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "Version: $name ($number)"
+
+      # Bản release thường (chưa có flavor): cùng package với bản store, quảng
+      # cáo dùng ID của app; máy trong AdTestDevices vẫn nhận quảng cáo mẫu.
+      - run: flutter build apk --release --build-number=${{ steps.build.outputs.number }} --obfuscate --split-debug-info=build/symbols
+
+      - name: Write release notes
+        env:
+          INPUT_NOTES: ${{ github.event.inputs.release_notes }}
+          COMMIT_MESSAGE: ${{ github.event.workflow_run.head_commit.message }}
+          VERSION: ${{ steps.build.outputs.name }} (${{ steps.build.outputs.number }})
+        run: |
+          SHA=$(git rev-parse HEAD)
+          {
+            if [ -n "$INPUT_NOTES" ]; then
+              echo "$INPUT_NOTES"
+            elif [ -n "$COMMIT_MESSAGE" ]; then
+              echo "$COMMIT_MESSAGE"
+            else
+              git log -1 --format=%B
+            fi
+            echo
+            echo "Version: $VERSION"
+            echo "Commit: ${SHA:0:7}"
+          } > release-notes.txt
+          cat release-notes.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Upload to Firebase App Distribution
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          TESTERS: ${{ vars.FIREBASE_TESTERS }}
+          GROUPS: ${{ vars.FIREBASE_TESTER_GROUPS }}
+        run: |
+          # Bỏ khoảng trắng/xuống dòng thừa khi dán giá trị vào GitHub
+          # (firebase-tools báo "Invalid Firebase app ID" nếu còn sót).
+          FIREBASE_APP_ID="$(printf '%s' "$FIREBASE_APP_ID" | tr -d '[:space:]')"
+          TESTERS="$(printf '%s' "$TESTERS" | tr -d '[:space:]')"
+          GROUPS="$(printf '%s' "$GROUPS" | tr -d '[:space:]')"
+
+          if [ -z "$SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::Thiếu secret FIREBASE_SERVICE_ACCOUNT_JSON"
+            exit 1
+          fi
+          if [ -z "$FIREBASE_APP_ID" ]; then
+            echo "::error::Thiếu biến FIREBASE_APP_ID"
+            exit 1
+          fi
+          if [ -z "$TESTERS" ] && [ -z "$GROUPS" ]; then
+            echo "::error::Cần ít nhất một biến FIREBASE_TESTERS hoặc FIREBASE_TESTER_GROUPS"
+            exit 1
+          fi
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-sa.json"
+          echo "$SERVICE_ACCOUNT_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
+
+          args=()
+          [ -n "$TESTERS" ] && args+=(--testers "$TESTERS")
+          [ -n "$GROUPS" ] && args+=(--groups "$GROUPS")
+
+          npx -y firebase-tools@15.34.1 appdistribution:distribute \
+            build/app/outputs/flutter-apk/app-release.apk \
+            --app "$FIREBASE_APP_ID" \
+            --project "$FIREBASE_PROJECT_ID" \
+            --release-notes-file release-notes.txt \
+            "${args[@]}"
+
+      # Symbols Dart lên Crashlytics để stack trace Dart của bản thử đọc được.
+      # Lỗi ở bước này không chặn bản thử (đã lên App Distribution).
+      - name: Upload Dart symbols to Crashlytics
+        continue-on-error: true
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: .github/scripts/upload_crashlytics_symbols.sh build/symbols
+
+      - name: Remove credentials
+        if: always()
+        run: rm -f "$RUNNER_TEMP/firebase-sa.json" android/key.properties android/app/upload-keystore.jks

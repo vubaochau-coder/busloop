@@ -4,7 +4,7 @@
 /// the stored shape by migrating inside the box; bump the `_vN` suffix only
 /// when unavoidable, with code that moves the old data over.
 abstract final class HiveBoxes {
-  /// Speed 1x / 2x (sound, vibration and language come later).
+  /// Speed 1x / 2x, sound, vibration (language comes later).
   static const settings = 'busloop_settings_v1';
 
   /// Current level, levels won, jams and revives.
@@ -12,4 +12,7 @@ abstract final class HiveBoxes {
 
   /// Coins and boosters.
   static const inventory = 'busloop_inventory_v1';
+
+  /// The "no ads" pack and booster packs bought but not given yet.
+  static const premium = 'busloop_premium_v1';
 }

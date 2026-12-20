@@ -1,5 +1,5 @@
-import 'package:busloop/ads/rewarded_ads.dart';
-import 'package:busloop/ads/rewarded_placement.dart';
+import 'package:busloop/ads/ad_service.dart';
+import 'package:flutter/foundation.dart';
 import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/memory_game_store.dart';
 import 'package:busloop/data/progress.dart';
@@ -10,20 +10,38 @@ import 'package:busloop/screens/play/play_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Ads that pay out or not, counting how often they were shown.
-final class FakeAds implements RewardedAds {
+final class FakeAds extends AdService {
   FakeAds({this.reward = true});
 
   bool reward;
-  final shown = <RewardedPlacement>[];
+  final shown = <AdPlacement>[];
 
   @override
-  Future<bool> show(RewardedPlacement placement) async {
+  bool get isEnabled => true;
+
+  @override
+  bool isReady(AdPlacement placement) => true;
+
+  @override
+  ValueListenable<bool> get privacyOptionsRequired => ValueNotifier(false);
+
+  @override
+  Future<void> initialize() async {}
+
+  @override
+  Future<bool> showRewarded(AdPlacement placement) async {
     shown.add(placement);
     return reward;
   }
+
+  @override
+  Future<void> onLevelCompleteExit(int levelNumber) async {}
+
+  @override
+  Future<void> showPrivacyOptions() async {}
 }
 
-Future<PlayCubit> loaded(MemoryGameStore store, {RewardedAds? ads}) async {
+Future<PlayCubit> loaded(MemoryGameStore store, {AdService? ads}) async {
   final cubit = PlayCubit(store: store, ads: ads ?? FakeAds());
   await cubit.load();
   return cubit;
@@ -88,7 +106,7 @@ void main() {
     await cubit.jammed();
     expect(cubit.state.phase, PlayPhase.jammed);
     expect(await cubit.reviveWithAd(), isTrue);
-    expect(ads.shown, [RewardedPlacement.revive]);
+    expect(ads.shown, [AdPlacement.revive]);
     expect(cubit.state.phase, PlayPhase.playing);
     await cubit.jammed();
     expect(await cubit.reviveWithAd(), isFalse, reason: 'ad already used');
@@ -158,5 +176,16 @@ void main() {
       const Settings(speed: 2, sound: false, haptics: false),
     );
     expect((await loaded(store)).state.speed, 2);
+  });
+
+  test('a bought booster pack adds boosters of every kind and coins', () async {
+    final store = MemoryGameStore();
+    final cubit = await loaded(store);
+    await cubit.grantPacks(2);
+    for (final kind in BoosterKind.values) {
+      expect(cubit.state.inventory.countOf(kind), 6);
+    }
+    expect(cubit.state.inventory.coins, 600);
+    expect(store.savedInventory.coins, 600);
   });
 }

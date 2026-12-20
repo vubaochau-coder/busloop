@@ -1,43 +1,91 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'ads/no_rewarded_ads.dart';
-import 'ads/rewarded_ads.dart';
+import 'ads/ad_config.dart';
+import 'ads/ad_manager.dart';
+import 'ads/ad_service.dart';
+import 'ads/network/admob/admob_network.dart';
+import 'ads/no_ad_service.dart';
+import 'analytics/analytics_ad_event_sink.dart';
+import 'analytics/analytics_sink.dart';
+import 'analytics/firebase_analytics_sink.dart';
+import 'analytics/game_analytics.dart';
+import 'analytics/no_analytics_sink.dart';
+import 'app_services.dart';
 import 'audio/audio_players_sound_engine.dart';
-import 'audio/game_sound_engine.dart';
-import 'data/game_store.dart';
 import 'data/hive_game_store.dart';
+import 'firebase/firebase_boot.dart';
+import 'premium/no_purchase_gateway.dart';
+import 'premium/play_billing_gateway.dart';
+import 'premium/shop_cubit.dart';
+import 'remote/default_remote_values.dart';
+import 'remote/firebase_remote_values.dart';
+import 'remote/remote_economy.dart';
 import 'screens/play/play_screen.dart';
+
+/// Ads, the Play Store and Firebase run on Android only (web has none).
+bool get _isAndroid =>
+    !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  final firebase = await FirebaseBoot.start();
   await Hive.initFlutter();
   final store = await HiveGameStore.open();
+  final remote = RemoteEconomy(
+    (firebase ? await FirebaseRemoteValues.load() : null) ??
+        const DefaultRemoteValues(),
+  );
+  final AnalyticsSink analytics = firebase
+      ? FirebaseAnalyticsSink()
+      : const NoAnalyticsSink();
+  final shop = ShopCubit(
+    store: store,
+    gateway: _isAndroid ? PlayBillingGateway() : const NoPurchaseGateway(),
+  );
+  final ads = _adService(shop, remote, analytics);
   runApp(
     BusLoopApp(
-      store: store,
-      ads: const NoRewardedAds(),
-      sound: AudioPlayersSoundEngine()..warmUp(),
+      services: AppServices(
+        store: store,
+        ads: ads,
+        shop: shop,
+        analytics: GameAnalytics(analytics),
+        economy: remote.economy,
+        sound: AudioPlayersSoundEngine()..warmUp(),
+      ),
     ),
+  );
+  // Store prices, consent and the first ad loads come after the first
+  // frame (the saved purchases are read first).
+  await shop.initialize();
+  await ads.initialize();
+}
+
+/// AdMob on Android: Google's test units in debug builds, the app's units in
+/// release ([AdConfig.forBuild]). The "no ads" pack turns interstitials off.
+AdService _adService(
+  ShopCubit shop,
+  RemoteEconomy remote,
+  AnalyticsSink analytics,
+) {
+  if (!_isAndroid) return NoAdService();
+  return AdManager(
+    network: AdMobNetwork(),
+    config: AdConfig.forBuild(interstitial: remote.interstitial),
+    events: AnalyticsAdEventSink(analytics),
+    entitlements: shop,
   );
 }
 
 /// Root widget of Pixel Bus Loop.
 class BusLoopApp extends StatelessWidget {
-  const BusLoopApp({
-    super.key,
-    required this.store,
-    required this.ads,
-    this.sound,
-  });
+  const BusLoopApp({super.key, required this.services});
 
-  final GameStore store;
-  final RewardedAds ads;
-
-  /// Plays the sounds; `null` (tests) is silent.
-  final GameSoundEngine? sound;
+  final AppServices services;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +96,7 @@ class BusLoopApp extends StatelessWidget {
         colorSchemeSeed: const Color(0xFFF2A900),
         fontFamily: 'Nunito',
       ),
-      home: PlayScreen(store: store, ads: ads, sound: sound),
+      home: PlayScreen(services: services),
     );
   }
 }

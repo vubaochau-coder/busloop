@@ -16,6 +16,7 @@ class HudWidget extends StatelessWidget {
     required this.speed,
     required this.sound,
     required this.onSoundToggle,
+    required this.onShop,
     required this.onRestart,
     required this.onTuning,
     required this.onSpeedToggle,
@@ -27,6 +28,9 @@ class HudWidget extends StatelessWidget {
   final int speed;
   final bool sound;
   final VoidCallback onSoundToggle;
+
+  /// Tapping the coins opens the shop.
+  final VoidCallback onShop;
   final VoidCallback onRestart;
   final VoidCallback onTuning;
   final VoidCallback onSpeedToggle;
@@ -52,7 +56,14 @@ class HudWidget extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          CoinLabelWidget(coins: coins),
+          InkWell(
+            onTap: onShop,
+            borderRadius: BorderRadius.circular(8),
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: CoinLabelWidget(coins: coins),
+            ),
+          ),
           TextButton(onPressed: onSpeedToggle, child: Text('${speed}x')),
           IconButton(
             onPressed: onSoundToggle,

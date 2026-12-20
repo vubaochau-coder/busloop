@@ -1,8 +1,9 @@
 import 'inventory.dart';
+import 'premium.dart';
 import 'progress.dart';
 import 'settings.dart';
 
-/// Saved progress, inventory and settings. Hive in the app, memory in tests.
+/// Saved progress, inventory, settings and purchases. Hive in the app, memory in tests.
 abstract interface class GameStore {
   /// Saved progress, or a new player's.
   Future<Progress> progress();
@@ -18,4 +19,9 @@ abstract interface class GameStore {
   Future<Settings> settings();
 
   Future<void> saveSettings(Settings settings);
+
+  /// Saved purchases, or none.
+  Future<Premium> premium();
+
+  Future<void> savePremium(Premium premium);
 }

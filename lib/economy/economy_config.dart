@@ -1,7 +1,8 @@
 import '../engine/commands/booster_kind.dart';
 
 /// Prices and rewards (roadmap 10). Defaults packaged in the app; Remote
-/// Config may override them in stage 7. Never the difficulty (roadmap 8.5).
+/// Config may override the numbers (`RemoteEconomy`). Never the difficulty
+/// (roadmap 8.5).
 final class EconomyConfig {
   const EconomyConfig({
     this.winCoins = 10,
@@ -9,6 +10,8 @@ final class EconomyConfig {
     this.boosterPrice = 100,
     this.revivePrice = 150,
     this.unlockGift = 2,
+    this.packBoosters = 3,
+    this.packCoins = 300,
     this.unlockLevels = const {
       BoosterKind.clearCurb: 3,
       BoosterKind.extraLoopPlace: 5,
@@ -30,6 +33,12 @@ final class EconomyConfig {
 
   /// Boosters of a kind given when it unlocks.
   final int unlockGift;
+
+  /// Boosters of each kind in a bought booster pack.
+  final int packBoosters;
+
+  /// Coins in a bought booster pack.
+  final int packCoins;
 
   /// The level from which each booster can be used.
   final Map<BoosterKind, int> unlockLevels;
