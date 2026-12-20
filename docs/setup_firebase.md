@@ -267,16 +267,16 @@ File này không phải bí mật (Akari / Tents cũng commit). Chọn một tro
 
 ## 7. AdMob
 
-1. [ ] <https://apps.admob.com> → **Apps → Add app → Android** → "Is the app
+1. [x] <https://apps.admob.com> → **Apps → Add app → Android** → "Is the app
    listed on a supported app store?" chọn **No** → tên `Pixel Bus Loop`.
-2. [ ] Ghi **App ID** dạng `ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY`.
-3. [ ] **Ad units → Add ad unit**:
+2. [x] Ghi **App ID** dạng `ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY`.
+3. [x] **Ad units → Add ad unit**:
    - **Rewarded**, tên `revive_double` (dùng cho hồi sinh và nhân đôi xu).
    - **Interstitial**, tên `level_complete`.
    Ghi 2 ID dạng `ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ`.
 4. [ ] **App settings → Link to Firebase** → chọn project `pixel-bus-loop`
    (doanh thu quảng cáo hiện trong Analytics).
-5. [ ] Gửi Claude **App ID + 2 ID đơn vị** (không bí mật) để thay ID mẫu
+5. [x] Gửi Claude **App ID + 2 ID đơn vị** (không bí mật) để thay ID mẫu
    trong `lib/ads/app_admob_ids.dart` và `android/app/build.gradle.kts`.
    Bắt buộc trước bản store đầu tiên. Máy thử (Poco X7 Pro) đã nằm trong
    danh sách thiết bị test nên vẫn thấy quảng cáo mẫu.
@@ -306,6 +306,6 @@ File này không phải bí mật (Akari / Tents cũng commit). Chọn một tro
 
 - [ ] `google-services.json` (hoặc PR đã có file này)
 - [ ] Project ID và App ID Firebase
-- [ ] AdMob: App ID + ID đơn vị `revive_double` và `level_complete`
+- [x] AdMob: App ID + ID đơn vị `revive_double` và `level_complete`
 
 Không gửi: `firebase-sa.json`, file `.jks`, mật khẩu keystore.

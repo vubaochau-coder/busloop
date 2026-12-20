@@ -1,17 +1,12 @@
-import 'admob_test_ids.dart';
-
 /// Pixel Bus Loop ad units on AdMob (not secret: they ship inside the APK).
-/// The matching app ID is in android/app/build.gradle.kts.
-///
-/// The AdMob app is not created yet: these are Google's test units, so
-/// internal builds show sample ads. Replace them (and the app ID) before the
-/// first store build (roadmap Backlog).
+/// The matching app ID is in android/app/build.gradle.kts. Test devices
+/// registered in AdMob still get sample ads.
 class AppAdMobIds {
   AppAdMobIds._();
 
-  /// Unit "revive" / "double_coins" (rewarded).
-  static const rewarded = AdMobTestIds.rewarded;
+  /// Unit "revive_double": revive and double coins (rewarded).
+  static const rewarded = 'ca-app-pub-8391885617554349/8783681332';
 
   /// Unit "level_complete" (interstitial).
-  static const interstitial = AdMobTestIds.interstitial;
+  static const interstitial = 'ca-app-pub-8391885617554349/4844436322';
 }
