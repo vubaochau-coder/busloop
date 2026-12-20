@@ -267,7 +267,7 @@ lib/
     scene/              LotScene: phát lại sự kiện theo thời gian (xe, khách nhảy,
                         cột tụt), hiệu ứng (rung, nháy đỏ, chữ ĐẦY / COMBO, hạt)
     painters/           Vẽ nền, khách, xe, hiệu ứng (chỉ vẽ)
-    sprites/            Bản đồ pixel (khách, xe 1×2 / 1×3, ký hiệu) + nướng thành ảnh
+    sprites/            Bản đồ pixel (khách, xe 1×2 / 1×3) + nướng thành ảnh
   screens/              home, play (HUD + GameWidget + booster), win, jam, settings
   ads/ premium/ data/ analytics/ remote/ firebase/ l10n/
 assets/
@@ -429,15 +429,23 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   **vào cua mượt**, rồi **phanh dần** và đỗ vào chỗ đỗ, mũi xe hướng về vùng
   khách. Thời gian khoảng 0,8–2 giây tuỳ quãng đường (bản thử:
   `0,45 s + quãng đường / 300 px/s`, tăng tốc và phanh dạng ease-in-out).
-- **Nhiều xe cùng chạy**: người chơi chạm liên tiếp được, các xe xuất phát
-  cách nhau ít nhất 0,26 giây để không đè nhau trên đường. Xe đã rời bãi
-  trong engine nhưng chưa xuất phát vẫn vẽ ở chỗ cũ.
+- **Xe chạy ngay khi chạm**: các xe xuất phát cách nhau 0,26 giây. Nếu
+  đường phía trước đang có xe khác chạy tới trạm thì xe mới chờ trong bãi
+  tối đa 0,6 giây cho khỏi đè nhau, quá thì vẫn chạy. Xe đã rời bãi trong
+  engine nhưng chưa xuất phát vẫn vẽ ở chỗ cũ.
+- **Đường ngang hai nửa**: xe tới trạm chạy ở nửa dưới (gần bãi), xe đầy
+  chạy đi ở nửa trên (gần trạm). Xe tới dừng ở **cổng** cạnh chỗ đỗ của
+  mình (cách 1,4 tile) rồi mới rẽ vào (0,55 giây). Xe chỉ rẽ vào khi xe
+  trước của chỗ đỗ đó đã lùi ra hẳn và không xe nào đang rẽ vào / lùi ra
+  sẽ cắt ngang đường của nó; xe đầy cũng chỉ lùi ra khi không cắt ngang
+  xe đang rẽ vào. Xe được cẩu chờ trong bãi tới khi chỗ đỗ trống.
 - **Khách lên xe**: nhảy theo đường vòng cung từ ô lề vào xe (0,3 giây),
-  khách lên lần lượt cách nhau khoảng 0,11 giây; ghế trên nóc xe sáng dần.
-  Khách chỉ bắt đầu nhảy khi xe đã đỗ xong.
+  khách lên lần lượt cách nhau khoảng 0,11 giây; số trên nóc xe tăng dần.
+  Khách chỉ bắt đầu nhảy khi xe đã đỗ xong; mỗi cột giữ đúng thứ tự, xe
+  đỗ trước không phải chờ xe đỗ sau.
 - **Xe đầy**: chữ "ĐẦY!" (hoặc "COMBO xN"), lùi ra khỏi chỗ đỗ, quay đầu sang
   phải rồi tăng tốc chạy khỏi màn hình (khoảng 1,3 giây). Chỗ đỗ trống trong
-  engine ngay, nhưng xe mới vào chỗ đó chờ xe cũ đi khỏi rồi mới đỗ.
+  engine ngay; xe mới được chỗ đó vẫn xuất phát ngay và chờ ở cổng.
 - **Cột tụt xuống** khi khách ở lề rời đi.
 - Thẻ kết quả (thắng / kẹt) chỉ hiện khi mọi hoạt cảnh đã xong.
 - Không còn nút **1x / 2x**: lối chơi theo lượt không cần.
@@ -462,7 +470,7 @@ Từ trên xuống, giống bản thử:
 | HUD | ~8% | Số màn, `Khách còn 136 / 152`, xu, âm thanh, chơi lại |
 | Vùng khách | ~22% | `C` cột, hiện **6 hàng gần lề**, hàng thứ 7 vẽ mờ để biết phía sau còn khách. Vạch lề màu be ở đáy |
 | Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
-| Đường ngang | ~4% | Đường hai làn có vạch giữa, nối trạm với đường vòng quanh bãi |
+| Đường ngang | ~6% | Đường rộng 2 tile có vạch giữa: nửa dưới cho xe tới, nửa trên cho xe đầy chạy đi; nối trạm với đường vòng quanh bãi |
 | Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng quanh ba phía còn lại |
 | Thanh booster | ~8% | 3 booster: số đang có (`x2`), hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N` |
 | Thẻ trên màn chơi | — | Mở khoá booster (kèm quà), thắng (xu + "Nhân đôi xu" bằng quảng cáo + "Màn tiếp"), kẹt (hồi sinh, gợi ý booster, "Chơi lại"). Thẻ không che thanh booster |
@@ -486,36 +494,40 @@ trúng ô nào thì là xe chiếm ô đó).
 | Đường quanh bãi | Rộng khoảng 1,2 tile (chỉ để vẽ, engine không có đường) |
 | Bãi lớn nhất | 11 × 11 tile; vùng khách lớn nhất 12 cột |
 
-Vùng khách và bãi xe **zoom riêng**, mỗi phần theo bội số nguyên lớn nhất
-vừa khung của nó, để pixel luôn sắc nét. Xe đang chạy trên đường được xoay
+Vùng khách và bãi xe **zoom riêng**, làm tròn xuống bội số 16 px vật lý để
+pixel sắc nét, trừ khi làm tròn mất quá 10% kích thước thì giữ kích thước
+thật (xe to quan trọng hơn pixel tròn). **Khách không bao giờ vẽ to hơn ô
+bãi** (ô khách ≤ ô bãi), để xe không trông bé hơn khách. Xe đang chạy trên đường được xoay
 mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng trục.
 
 ### 6.2. Màu & hình
 
 - **6 màu khách / xe, cố định.** Không thêm màu thứ 7.
-- Mỗi màu có **một ký hiệu riêng** (5 × 5 px, trắng) **trên áo khách và trên
-  nóc xe** để người mù màu vẫn phân biệt được. Ký hiệu trên xe **luôn thẳng
-  đứng** dù xe quay hướng nào:
+- **Chỉ phân biệt bằng màu** (chủ dự án bỏ ký hiệu trên áo khách và nóc xe,
+  2026-12-20):
 
-  | Màu | Thân | Phần tối | Ký hiệu |
-  |---|---|---|---|
-  | Đỏ | `#E33C32` | `#A02822` | ♥ tim |
-  | Xanh dương | `#548EE7` | `#2758B0` | ◆ thoi |
-  | Vàng | `#F6C531` | `#B88A12` | ★ sao |
-  | Xanh lá | `#3BAA50` | `#22702F` | ✚ chữ thập |
-  | Tím | `#8630CB` | `#532383` | ☾ trăng |
-  | Cam | `#E0760D` | `#984C0C` | ▲ tam giác |
+  | Màu | Thân | Phần tối |
+  |---|---|---|
+  | Đỏ | `#E33C32` | `#A02822` |
+  | Xanh dương | `#548EE7` | `#2758B0` |
+  | Vàng | `#F6C531` | `#B88A12` |
+  | Xanh lá | `#3BAA50` | `#22702F` |
+  | Tím | `#8630CB` | `#532383` |
+  | Cam | `#E0760D` | `#984C0C` |
 
   Màu chung: viền `#1E2128`, da `#F2C9A0`, tóc `#5A3A22`, kính `#CFE8F5`.
   Bảng màu đã kiểm bằng mô phỏng mù màu đỏ, lục, lam (Machado 2009, khoảng
-  cách CIELAB): cặp gần nhau nhất ΔE ≥ 17; phần còn lại do ký hiệu gánh.
-- **Xe nhìn từ trên xuống**: kính lái và hai đèn vàng ở mũi xe (cho biết
-  hướng), hai đèn đỏ ở đuôi, ký hiệu màu sau kính lái, **ghế trên nóc** xếp
-  hai cột (4 hoặc 6 ghế): ghế trống màu tối, ghế có khách màu sáng. Người
-  chơi thấy sức chứa và số khách đã lên mà không cần chữ số.
+  cách CIELAB): cặp gần nhau nhất ΔE ≥ 17.
+- **Xe nhìn từ trên xuống, rộng 14 px**: **đầu xe** bo tròn, hai đèn vàng,
+  kính lái lớn màu kính có vệt sáng, gương chiếu hậu chìa ra hai bên;
+  **đuôi xe** vuông, mảng màu tối, hai đèn đỏ ở góc. Thân có viền tối hai
+  bên. Trên nóc ghi **`số khách / sức chứa`** (ví dụ `3/4`) bằng Nunito
+  ExtraBold cỡ 6,5 / 16 tile, chữ số căn giữa thân xe, chữ trắng viền
+  tối (chữ số pixel khó đọc khi nhỏ), **luôn thẳng đứng** dù xe quay hướng
+  nào.
 - **Sprite là bản đồ pixel trong code** (`lib/game/sprites/`, mỗi chữ cái một
   màu), nướng thành ảnh một lần khi mở game, vẽ không làm mịn
-  (`FilterQuality.none`). Dùng lại khách, ký hiệu, bảng màu của giai đoạn 6;
+  (`FilterQuality.none`). Dùng lại khách, bảng màu của giai đoạn 6;
   xe vẽ lại theo cỡ 1 × 2 và 1 × 3.
 - **Nền**: vùng khách màu cỏ `#3D6B4F` có sọc cột mờ, vạch lề be `#C9B98F`;
   trạm xám `#4A4F57` vạch vàng `#F2C94C`; đường `#30343B` vạch giữa be; bãi
@@ -838,6 +850,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   phát hành 15 ngôn ngữ. Test: bố cục, đường xe, phát lại sự kiện (chơi
   ngẫu nhiên, sau mỗi lần cảnh xong thì cột khách, chỗ đỗ, ghế khớp engine),
   sprite xe. Còn chờ chủ dự án chơi thử trên máy thật.
+- 🟡 Sửa theo góp ý chơi thử bản 0.2.0 (`fix/lot-scene-feedback`): xe chạy
+  ngay khi chạm (trước đây xe được chỗ đỗ vừa trống phải đứng chờ trong
+  bãi), đường ngang hai nửa (xe tới / xe đi), xe chờ ở cổng cạnh chỗ đỗ,
+  `TrafficGuard` chặn xe rẽ vào / lùi ra cắt ngang nhau, khách nhảy theo
+  thứ tự từng cột khi xe đã đỗ. Bỏ ký hiệu màu; nóc xe ghi `số khách /
+  sức chứa` bằng Nunito viền tối; vẽ lại xe cho rõ đầu / đuôi; xe to
+  hơn so với khách (ô khách ≤ ô bãi, zoom làm tròn mất tối đa 10%). Phiên bản
+  0.2.1, ghi chú phát hành 15 ngôn ngữ.
 
 - 🟡 Giai đoạn 7 (busloop#8, `feat/monetization-data`): `lib/ads/` chép từ
   Akari (`AdManager`, AdMob, UMP consent; vị trí `revive`, `double_coins`,
@@ -927,6 +947,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | Bỏ nút **1x / 2x** (theo lượt thì không cần). Bảng độ khó và số đo ban đầu lấy từ bản thử (mục 9) |
 | 2026-12-20 | Màn chơi mới (giai đoạn 10): **cảnh phát lại sự kiện** của engine theo thời gian (`LotScene`), engine không biết gì về hoạt cảnh; người chơi chạm tiếp được khi xe còn đang chạy. Thẻ thắng / kẹt chỉ hiện khi cảnh đã xong. Zoom làm tròn xuống bội số 16 px vật lý, trừ khi mất từ 1/3 kích thước trở lên (màn hình mật độ thấp) thì giữ kích thước thật; cảnh căn giữa theo chiều dọc. Chỗ đỗ vẽ dàn đều dưới vùng khách nên luôn nằm dưới cột neo. Cẩu Xe: bấm booster, chạm xe trong bãi, rồi mới trừ booster / xu. Booster cũ trong kho của bản thử bị bỏ (chưa phát hành). Phiên bản 0.2.0 |
 | 2026-12-20 | Bộ sinh bãi xe phiên bản 1 (giai đoạn 9): **màn 1 cũng sinh tự động** (seed đạt khi mọi thứ tự chạm đều thắng), không vẽ tay. Màn của lối chơi cũ giữ ở `assets/levels/legacy/` tới giai đoạn 10 để bản app hiện tại vẫn chạy. Số xe tăng đều trong từng nhóm của bảng mục 9; từ màn 21 số xe và tỷ lệ xe dài quay vòng. Mã băm tính trên kích thước bãi, số chỗ đỗ, seed, từng xe (id, vị trí, độ dài, hướng, màu) và từng cột khách |
+| 2026-12-20 | Theo góp ý chơi thử 0.2.0: **bỏ ký hiệu màu** trên khách và xe, chỉ phân biệt bằng màu (người mù màu khó hơn, chấp nhận); nóc xe ghi `số khách / sức chứa` bằng Nunito ExtraBold viền tối thay ghế (thử chữ số pixel 3 × 5 trước, khó đọc khi nhỏ). **Xe chạy ngay khi chạm**, chờ ở cổng cạnh chỗ đỗ nếu chỗ còn xe cũ; đường ngang rộng 2 tile, xe tới / xe đi mỗi bên một nửa, xe rẽ vào và xe lùi ra không cắt ngang nhau. Xe vẽ lại: đầu tròn, kính lớn, gương; đuôi vuông, tối, đèn đỏ. Xe to hơn: ô khách ≤ ô bãi (trước đây được to hơn 25%), zoom chỉ làm tròn xuống bội số 16 px khi mất ≤ 10% (trước đây mất tới ~1/3). Phiên bản 0.2.1 |
 
 ## 13. Còn cần chốt
 

@@ -41,7 +41,7 @@ final class PassengerPainter {
     final sheet = SpriteSheet.instance;
     for (final hop in scene.hops) {
       if (!hop.started) continue;
-      final k = ((scene.clock - hop.startAt) / 0.3).clamp(0.0, 1.0);
+      final k = hop.progressAt(scene.clock);
       final from = Offset(l.columnX(hop.column), l.curbY - l.zoneTile / 2);
       final to = scene.poseOf(hop.bus).center;
       final size = l.zoneTile + (l.tile - l.zoneTile) * k;

@@ -1,4 +1,5 @@
 • Die erste Version von Pixel Bus Loop.
 • Löse den verstopften Parkplatz: Tippe auf einen Bus mit freier Fahrt, und er fährt zur Haltestelle.
 • Fahrgäste am Bordstein steigen in Busse ihrer Farbe; volle Busse fahren los.
+• Jeder Bus zeigt Fahrgäste an Bord und seine Plätze (z. B. 3/4).
 • Booster: Kran, +1 Stellplatz und Farben tauschen.

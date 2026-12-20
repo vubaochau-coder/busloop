@@ -8,7 +8,7 @@ chạm xe buýt có đường trống phía trước để xe chạy ra trạm �
 hình; khách sát lề cùng màu lên xe, xe đầy thì đi. Trạm chỉ có vài chỗ đỗ,
 nên phải tính thứ tự gỡ xe để không bị kẹt.
 
-Trạng thái: lối chơi bãi xe chơi được (giai đoạn 10, phiên bản 0.2.0), chờ
+Trạng thái: lối chơi bãi xe chơi được (giai đoạn 10, phiên bản 0.2.1), chờ
 chơi thử trên máy thật; tiếp theo là hoàn thiện (15 ngôn ngữ, màn hình chính,
 icon) và phát hành. Lộ trình, luật chơi
 và mọi quyết định thiết kế nằm ở [`docs/roadmap.md`](docs/roadmap.md); việc đã
