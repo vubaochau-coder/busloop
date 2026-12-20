@@ -67,6 +67,6 @@ final class BusSpritePainter {
       local.dx * sin + local.dy * cos,
     );
     final center = pose.center + turned;
-    SeatLabelPainter.paint(canvas, center, seats, 2 * length, tile * 7.5 / 16);
+    SeatLabelPainter.paint(canvas, center, seats, 2 * length, tile * 6.5 / 16);
   }
 }

@@ -520,8 +520,9 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   kính lái lớn màu kính có vệt sáng, gương chiếu hậu chìa ra hai bên;
   **đuôi xe** vuông, mảng màu tối, hai đèn đỏ ở góc. Thân có viền tối hai
   bên. Trên nóc ghi **`số khách / sức chứa`** (ví dụ `3/4`) bằng Nunito
-  ExtraBold cao khoảng nửa tile, chữ trắng viền tối (chữ số pixel khó đọc
-  khi nhỏ), **luôn thẳng đứng** dù xe quay hướng nào.
+  ExtraBold cỡ 6,5 / 16 tile, chữ số căn giữa thân xe, chữ trắng viền
+  tối (chữ số pixel khó đọc khi nhỏ), **luôn thẳng đứng** dù xe quay hướng
+  nào.
 - **Sprite là bản đồ pixel trong code** (`lib/game/sprites/`, mỗi chữ cái một
   màu), nướng thành ảnh một lần khi mở game, vẽ không làm mịn
   (`FilterQuality.none`). Dùng lại khách, bảng màu của giai đoạn 6;

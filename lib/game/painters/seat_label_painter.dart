@@ -11,6 +11,9 @@ final class SeatLabelPainter {
 
   static const _outline = Color(0xFF1B1D22);
 
+  /// Height of Nunito digits, in font sizes.
+  static const _digitHeight = 0.705;
+
   /// Paints "[seats]/[capacity]" centered on [center], [fontSize] high.
   static void paint(
     Canvas canvas,
@@ -24,7 +27,13 @@ final class SeatLabelPainter {
       '$seats/$capacity',
       () => _layout('$seats/$capacity', fontSize),
     );
-    final at = center - Offset(fill.width / 2, fill.height / 2);
+    // Center the digits themselves, not the line box with its room for
+    // descenders: the baseline sits half a digit height below [center].
+    final baseline = fill.computeDistanceToActualBaseline(
+      TextBaseline.alphabetic,
+    );
+    final at =
+        center - Offset(fill.width / 2, baseline - fontSize * _digitHeight / 2);
     stroke.paint(canvas, at);
     fill.paint(canvas, at);
   }
