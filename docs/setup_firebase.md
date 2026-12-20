@@ -3,7 +3,7 @@
 Làm theo thứ tự. Mỗi bước có ô `[ ]` để đánh dấu. Lệnh viết cho macOS / Linux
 (Terminal); chỗ nào Windows khác thì có ghi riêng.
 
-Các giá trị mẫu dưới đây (`pixel-bus-loop`, `upload`, `testers`) có thể đổi,
+Các giá trị mẫu dưới đây (`pixel-bus-loop`, `upload`, `internal-testers`) có thể đổi,
 nhưng nếu đổi thì dùng đúng giá trị đó ở các bước sau.
 
 ---
@@ -69,8 +69,8 @@ nhưng nếu đổi thì dùng đúng giá trị đó ở các bước sau.
 
 6. [ ] **App Distribution**: menu **Release & Monitor → App Distribution →
    Get started**.
-   - Tab **Testers & Groups → Add group**, tên `Testers`, alias tự sinh là
-     `testers` (**ghi lại alias**). Thêm email các tester (cả email của bạn).
+   - Tab **Testers & Groups → Add group**, tên `internal-testers` (alias tự
+     sinh giống tên; **ghi lại alias**). Thêm email các tester (cả email của bạn).
 
 ---
 
@@ -204,7 +204,7 @@ gh variable set FIREBASE_PROJECT_ID -R vubaochau-coder/busloop --body pixel-bus-
 ```
 
 ```bash
-gh variable set FIREBASE_TESTER_GROUPS -R vubaochau-coder/busloop --body testers
+gh variable set FIREBASE_TESTER_GROUPS -R vubaochau-coder/busloop --body internal-testers
 ```
 
 Kiểm tra:
