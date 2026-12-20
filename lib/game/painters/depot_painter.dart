@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 
-import '../../engine/simulation/world.dart';
+import '../../engine/legacy/simulation/world.dart';
 import '../arena_layout.dart';
 import 'bus_painter.dart';
 

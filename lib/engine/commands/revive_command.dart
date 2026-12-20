@@ -1,16 +1,15 @@
-import '../simulation/game_status.dart';
-import '../simulation/world.dart';
-import 'clear_curb_command.dart';
+import '../rules/board.dart';
+import '../rules/board_event.dart';
+import '../rules/board_status.dart';
 
-/// Revive after a jam: a free "Hốt Hàng Đáy" (roadmap 4.6, 10). The level may
-/// jam again later; reviving again is then allowed.
-final class ReviveCommand {
-  const ReviveCommand();
+/// Revive after a jam: one more bay until the end of the level, as many
+/// times as the player pays for, up to the bay limit (roadmap 4.6).
+abstract final class ReviveCommand {
+  static bool canApply(Board board) =>
+      board.status == BoardStatus.jammed && board.station.canAddBay;
 
-  bool canApply(World world) =>
-      world.status == GameStatus.jammed &&
-      const ClearCurbCommand().canApply(world);
-
-  bool apply(World world) =>
-      canApply(world) && const ClearCurbCommand().apply(world);
+  static List<BoardEvent> apply(Board board) {
+    if (!canApply(board)) throw StateError('revive needs a jam and room');
+    return board.addBay();
+  }
 }

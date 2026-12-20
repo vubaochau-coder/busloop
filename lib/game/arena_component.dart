@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 
-import '../engine/simulation/world.dart' as sim;
+import '../engine/legacy/simulation/world.dart' as sim;
 import 'arena_layout.dart';
 import 'effects/arena_effects.dart';
 import 'painters/bus_painter.dart';

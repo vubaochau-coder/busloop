@@ -7,7 +7,7 @@ import '../../data/inventory.dart';
 import '../../data/progress.dart';
 import '../../data/settings.dart';
 import '../../economy/economy_config.dart';
-import '../../engine/commands/booster_kind.dart';
+import '../../engine/legacy/commands/booster_kind.dart';
 import 'play_state.dart';
 
 /// The rules around a level (roadmap 4.6, 4.7, 10): coins, boosters, revive,

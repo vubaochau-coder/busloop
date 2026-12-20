@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 
-import '../../engine/math/fixed_point.dart';
-import '../../engine/model/bus.dart';
-import '../../engine/model/bus_state.dart';
-import '../../engine/simulation/world.dart';
+import '../../engine/legacy/math/fixed_point.dart';
+import '../../engine/legacy/model/bus.dart';
+import '../../engine/legacy/model/bus_state.dart';
+import '../../engine/legacy/simulation/world.dart';
 import '../rect_road_geometry.dart';
 import '../road_pose.dart';
 import '../sprites/bus_pixels.dart';

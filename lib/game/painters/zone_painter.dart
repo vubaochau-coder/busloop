@@ -1,7 +1,7 @@
 import 'dart:ui';
 
-import '../../engine/math/fixed_point.dart';
-import '../../engine/simulation/world.dart';
+import '../../engine/legacy/math/fixed_point.dart';
+import '../../engine/legacy/simulation/world.dart';
 import '../sprites/sprite_sheet.dart';
 
 /// Draws the passengers of every column: the curb row at the bottom of the

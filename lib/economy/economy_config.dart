@@ -1,4 +1,4 @@
-import '../engine/commands/booster_kind.dart';
+import '../engine/legacy/commands/booster_kind.dart';
 
 /// Prices and rewards (roadmap 10). Defaults packaged in the app; Remote
 /// Config may override the numbers (`RemoteEconomy`). Never the difficulty

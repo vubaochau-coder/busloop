@@ -10,13 +10,13 @@
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:busloop/engine/generator/level_generator.dart';
-import 'package:busloop/engine/generator/seed_finder.dart';
-import 'package:busloop/engine/level/level_hash.dart';
-import 'package:busloop/engine/level/level_source.dart';
-import 'package:busloop/engine/level/level_spec_codec.dart';
-import 'package:busloop/engine/level/seed_list.dart';
-import 'package:busloop/engine/solver/every_order_check.dart';
+import 'package:busloop/engine/legacy/generator/level_generator.dart';
+import 'package:busloop/engine/legacy/generator/seed_finder.dart';
+import 'package:busloop/engine/legacy/level/level_hash.dart';
+import 'package:busloop/engine/legacy/level/level_source.dart';
+import 'package:busloop/engine/legacy/level/level_spec_codec.dart';
+import 'package:busloop/engine/legacy/level/seed_list.dart';
+import 'package:busloop/engine/legacy/solver/every_order_check.dart';
 
 const seedsPath = 'assets/levels/seeds.json';
 const hashesPath = 'test/golden/level_hashes.txt';

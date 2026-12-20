@@ -1,5 +1,5 @@
-import '../engine/commands/booster_kind.dart';
-import '../engine/generator/level_generator.dart';
+import '../engine/legacy/commands/booster_kind.dart';
+import '../engine/legacy/generator/level_generator.dart';
 import 'analytics_sink.dart';
 
 /// The game's analytics events (roadmap 10). Every level event carries the

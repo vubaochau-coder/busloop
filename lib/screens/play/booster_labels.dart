@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../engine/commands/booster_kind.dart';
+import '../../engine/legacy/commands/booster_kind.dart';
 
 /// Names, icons and help of the boosters (Vietnamese until stage 8 brings
 /// the 15 languages).

@@ -3,7 +3,7 @@ import 'package:busloop/ads/ad_placement.dart';
 import 'package:busloop/analytics/analytics_ad_event_sink.dart';
 import 'package:busloop/analytics/analytics_sink.dart';
 import 'package:busloop/analytics/game_analytics.dart';
-import 'package:busloop/engine/commands/booster_kind.dart';
+import 'package:busloop/engine/legacy/commands/booster_kind.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 class RecordingSink implements AnalyticsSink {
