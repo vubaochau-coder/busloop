@@ -4,4 +4,4 @@
 • Setas mostram para onde cada ônibus vai; o número mostra os assentos livres.
 • Reforços: Guindaste, +1 vaga e Trocar cores.
 • Jogue em 15 idiomas; escolha em Configurações ou use o do celular.
-• Nova tela inicial com Loja e Configurações (som, vibração, idioma).
+• Tela inicial e janelas em estilo pixel, com Loja e Configurações.

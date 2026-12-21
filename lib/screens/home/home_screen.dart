@@ -7,6 +7,9 @@ import '../play/play_screen.dart';
 import '../play/widgets/coin_label_widget.dart';
 import '../settings/settings_screen.dart';
 import '../shop/shop_sheet_widget.dart';
+import '../../widgets/pixel_button_variant.dart';
+import '../../widgets/pixel_button_widget.dart';
+import '../../widgets/pixel_sheet_widget.dart';
 import 'widgets/home_scene_painter.dart';
 
 /// The home screen (roadmap 5): the game name, a small jammed lot, a big
@@ -56,9 +59,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _openShop() async {
     final shop = _services.shop;
     if (shop == null) return;
-    await showModalBottomSheet<void>(
-      context: context,
-      builder: (_) => ShopSheetWidget(
+    await PixelSheetWidget.show<void>(
+      context,
+      (_) => ShopSheetWidget(
         shop: shop,
         ads: _services.ads,
         economy: _services.economy,
@@ -128,17 +131,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _play(BuildContext context) {
     final levelNumber = _levelNumber;
-    return FilledButton.icon(
+    return PixelButtonWidget(
       key: const ValueKey('home-play'),
-      style: FilledButton.styleFrom(
-        minimumSize: const Size.fromHeight(64),
-        textStyle: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-      ),
+      height: 68,
+      fontSize: 22,
+      icon: Icons.play_arrow_rounded,
       onPressed: levelNumber == null
           ? null
           : () => _open(PlayScreen(services: _services)),
-      icon: const Icon(Icons.play_arrow_rounded, size: 32),
-      label: Text(context.l10n.homePlay(levelNumber ?? 1)),
+      label: context.l10n.homePlay(levelNumber ?? 1),
     );
   }
 
@@ -162,15 +163,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _menuButton(IconData icon, String label, VoidCallback onPressed) {
-    return OutlinedButton.icon(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: _ink,
-        side: const BorderSide(color: Color(0xFF5B626B), width: 2),
-        minimumSize: const Size.fromHeight(52),
-      ),
+    return PixelButtonWidget(
+      variant: PixelButtonVariant.neutral,
+      icon: icon,
+      label: label,
       onPressed: onPressed,
-      icon: Icon(icon),
-      label: Text(label, overflow: TextOverflow.ellipsis),
     );
   }
 }

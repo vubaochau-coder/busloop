@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/title_font.dart';
-import 'card_overlay_widget.dart';
-import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
+import '../../../widgets/pixel_button_variant.dart';
+import '../../../widgets/pixel_button_widget.dart';
+import 'coin_label_widget.dart';
+import 'sheet_overlay_widget.dart';
 
-/// Shown when the level is won: coins earned, doubling by ad, next level.
+/// Shown when the level is won: coins earned; double them by ad or go on
+/// to the next level, side by side; or go home, a quiet link below.
 class WinWidget extends StatelessWidget {
   const WinWidget({
     super.key,
@@ -13,39 +15,57 @@ class WinWidget extends StatelessWidget {
     required this.canDouble,
     required this.onDouble,
     required this.onNext,
+    required this.onHome,
   });
 
   final int coins;
   final bool canDouble;
   final VoidCallback onDouble;
   final VoidCallback onNext;
+  final VoidCallback onHome;
 
   @override
   Widget build(BuildContext context) {
-    return CardOverlayWidget(
+    final l10n = context.l10n;
+    return SheetOverlayWidget(
+      title: l10n.winTitle,
+      titleColor: const Color(0xFF2E7D32),
       children: [
-        Text(
-          context.l10n.winTitle,
-          style: TitleFont.of(
-            context,
-            size: 48,
-            color: const Color(0xFF2E7D32),
-          ),
-        ),
+        Text(l10n.winSubtitle),
         const SizedBox(height: 8),
-        Text(context.l10n.winSubtitle),
-        const SizedBox(height: 12),
-        CoinLabelWidget(coins: coins, size: 24),
+        Center(child: CoinLabelWidget(coins: coins, size: 26)),
         const SizedBox(height: 16),
-        if (canDouble) ...[
-          OutlinedButton.icon(
-            onPressed: onDouble,
-            icon: const Icon(Icons.ondemand_video),
-            label: Text(context.l10n.winDoubleCoins),
-          ),
-          const SizedBox(height: 8),
-        ],
-        FilledButton(onPressed: onNext, child: Text(context.l10n.winNext)),
+        Row(
+          children: [
+            if (canDouble) ...[
+              Expanded(
+                child: PixelButtonWidget(
+                  key: const ValueKey('win-double'),
+                  label: l10n.winDoubleCoins,
+                  icon: Icons.ondemand_video,
+                  variant: PixelButtonVariant.secondary,
+                  onPressed: onDouble,
+                ),
+              ),
+              const SizedBox(width: 12),
+            ],
+            Expanded(
+              child: PixelButtonWidget(
+                key: const ValueKey('win-next'),
+                label: l10n.winNext,
+                icon: Icons.play_arrow_rounded,
+                onPressed: onNext,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        PixelButtonWidget(
+          key: const ValueKey('win-home'),
+          label: l10n.hudHome,
+          variant: PixelButtonVariant.link,
+          onPressed: onHome,
+        ),
       ],
     );
   }

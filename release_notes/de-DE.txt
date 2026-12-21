@@ -4,4 +4,4 @@
 • Pfeile zeigen, wohin ein Bus fährt; die Zahl zeigt freie Plätze.
 • Booster: Kran, +1 Stellplatz und Farben tauschen.
 • 15 Sprachen: wähle in den Einstellungen oder nutze die des Handys.
-• Neuer Startbildschirm mit Shop und Einstellungen (Ton, Vibration, Sprache).
+• Startbildschirm und Fenster im Pixel-Stil, mit Shop und Einstellungen.

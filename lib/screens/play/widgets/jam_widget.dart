@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/title_font.dart';
-import 'card_overlay_widget.dart';
-import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
 import '../../../engine/model/station.dart';
+import '../../../widgets/pixel_button_variant.dart';
+import '../../../widgets/pixel_button_widget.dart';
+import '../../../widgets/pixel_palette.dart';
+import 'coin_label_widget.dart';
+import 'sheet_overlay_widget.dart';
 
 /// Shown when the station is jammed (roadmap 4.4, 4.6): revive with one
 /// more bay (first by ad, then coins), use a booster below, or play again.
@@ -33,43 +35,49 @@ class JamWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return CardOverlayWidget(
+    return SheetOverlayWidget(
+      title: l10n.jamTitle,
+      titleColor: const Color(0xFFC62828),
       children: [
-        Text(
-          l10n.jamTitle,
-          style: TitleFont.of(
-            context,
-            size: 48,
-            color: const Color(0xFFC62828),
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(l10n.jamBody, textAlign: TextAlign.center),
+        Text(l10n.jamBody),
         const SizedBox(height: 16),
         if (!canRevive)
           Text(l10n.jamStationMax(Station.maxBays))
-        else if (adAvailable)
-          FilledButton.icon(
-            onPressed: onReviveAd,
-            icon: const Icon(Icons.ondemand_video),
-            label: Text(l10n.jamRevive),
-          )
         else
-          FilledButton(
-            onPressed: coins >= revivePrice ? onReviveCoins : null,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Flexible(child: Text('${l10n.jamRevive}  ')),
-                CoinLabelWidget(coins: revivePrice),
-              ],
-            ),
-          ),
+          _revive(context),
+        const SizedBox(height: 6),
+        Text(
+          l10n.jamOrUseBooster,
+          style: const TextStyle(fontSize: 12, color: PixelPalette.paperMuted),
+        ),
         const SizedBox(height: 4),
-        Text(l10n.jamOrUseBooster, style: const TextStyle(fontSize: 12)),
-        const SizedBox(height: 8),
-        TextButton(onPressed: onRestart, child: Text(l10n.jamRestart)),
+        PixelButtonWidget(
+          key: const ValueKey('jam-restart'),
+          label: l10n.jamRestart,
+          variant: canRevive
+              ? PixelButtonVariant.link
+              : PixelButtonVariant.primary,
+          onPressed: onRestart,
+        ),
       ],
+    );
+  }
+
+  Widget _revive(BuildContext context) {
+    final l10n = context.l10n;
+    if (adAvailable) {
+      return PixelButtonWidget(
+        key: const ValueKey('jam-revive'),
+        label: l10n.jamRevive,
+        icon: Icons.ondemand_video,
+        onPressed: onReviveAd,
+      );
+    }
+    return PixelButtonWidget(
+      key: const ValueKey('jam-revive'),
+      label: l10n.jamRevive,
+      trailing: CoinLabelWidget(coins: revivePrice, size: 17),
+      onPressed: coins >= revivePrice ? onReviveCoins : null,
     );
   }
 }

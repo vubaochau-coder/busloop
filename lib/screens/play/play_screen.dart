@@ -25,6 +25,7 @@ import 'widgets/play_overlay_widget.dart';
 import '../shop/shop_sheet_widget.dart';
 import '../../core/l10n_ext.dart';
 import '../../game/lot_texts.dart';
+import '../../widgets/pixel_sheet_widget.dart';
 
 /// The play screen (roadmap 5): HUD, the Flame scene, the booster bar and
 /// the cards for unlocks, wins and jams. Levels follow the saved progress.
@@ -179,6 +180,13 @@ class _PlayScreenState extends State<PlayScreen> {
     await _openLevel(_cubit.state.levelNumber);
   }
 
+  /// After a win: maybe an interstitial, then home (the progress is
+  /// already saved).
+  Future<void> _home() async {
+    await _services.ads.onLevelCompleteExit(_cubit.state.levelNumber);
+    if (mounted) await Navigator.maybePop(context);
+  }
+
   Future<void> _revive({required bool byAd}) async {
     final game = _game!;
     if (!ReviveCommand.canApply(game.board)) return;
@@ -207,9 +215,9 @@ class _PlayScreenState extends State<PlayScreen> {
   void _openShop() {
     final shop = _services.shop;
     if (shop == null) return;
-    showModalBottomSheet<void>(
-      context: context,
-      builder: (_) => ShopSheetWidget(
+    PixelSheetWidget.show<void>(
+      context,
+      (_) => ShopSheetWidget(
         shop: shop,
         ads: _services.ads,
         economy: _services.economy,
@@ -267,6 +275,7 @@ class _PlayScreenState extends State<PlayScreen> {
                 cubit: _cubit,
                 canRevive: ReviveCommand.canApply(game.board),
                 onNext: _next,
+                onHome: _home,
                 onDouble: _doubleCoins,
                 onRevive: _revive,
                 onRestart: _restart,

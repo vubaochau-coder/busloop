@@ -268,6 +268,7 @@ lib/
     painters/           Vẽ nền, khách, xe, hiệu ứng (chỉ vẽ)
     sprites/            Bản đồ pixel (khách, xe 1×2 / 1×3) + nướng thành ảnh
   screens/              home, play (HUD + GameWidget + booster), win, jam, settings
+  widgets/              nút và bảng pixel dùng chung (mục 6.2)
   ads/ premium/ data/ analytics/ remote/ firebase/ l10n/
 assets/
   levels/               seeds.json (seed đã kiểm của từng màn) + màn vẽ tay
@@ -393,7 +394,7 @@ Xe chỉ chạy thẳng theo hướng đầu xe, không lùi, không rẽ trong 
   có thời gian chờ.
 - Còn chỗ đỗ trống thì không bao giờ kẹt: luôn có ít nhất một xe trong bãi
   đi được (mục 8.1).
-- Kẹt thì hiện thẻ: hồi sinh, dùng booster ở thanh dưới, hoặc chơi lại. Thẻ
+- Kẹt thì hiện bảng: hồi sinh, dùng booster ở thanh dưới, hoặc chơi lại. Bảng
   nói rõ: "Trạm đầy, không xe nào đón được khách đang đứng sát lề".
 
 ### 4.5. Cảnh báo
@@ -437,6 +438,9 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   T thì đi đủ cả vòng). **Khung 1 thẳng hàng với L**: xe lên hết L chạy
   thẳng vào khung 1; khung khác thì rẽ sang Đ, chạy sang phải rồi rẽ lên.
   Không quay đầu. T là đoạn đường riêng (rộng 1,2 tile) giữa bãi và Đ.
+  **Hàng rào** (11d-5) chạy ngang màn hình ở mép Đ giáp T, chỉ chừa **một
+  lối** đúng bằng làn L: nhìn là hiểu xe phải đi vòng T → R → B → L mới ra
+  được Đ.
   Làn L, R nằm thẳng dưới khung 1, khung 7; khoảng cách giữa hai khung
   `max(1,75 tile, (rộng bãi + 1,2) / 6)` để vòng luôn bao quanh bãi (bãi
   hẹp thì vòng rộng hơn bãi). Cổng: khung 1 ở đỉnh làn L (xe hướng lên),
@@ -544,7 +548,7 @@ app; nút âm thanh trên HUD đổi cùng giá trị đó.
 | Đường ngang | ~6% | Đường rộng 2 tile có vạch giữa: nửa dưới cho xe tới, nửa trên cho xe đầy chạy đi; nối trạm với đường vòng quanh bãi |
 | Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng một chiều T, R, B, L quanh cả bốn phía (T nằm giữa bãi và đường ngang) |
 | Thanh booster | ~8% | 3 booster: số đang có (`x2`), hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N` |
-| Thẻ trên màn chơi | — | Mở khoá booster (kèm quà), thắng (xu + "Nhân đôi xu" bằng quảng cáo + "Màn tiếp"), kẹt (hồi sinh, gợi ý booster, "Chơi lại"). Thẻ không che thanh booster |
+| Bảng trên màn chơi | — | Bảng trượt lên từ đáy vùng chơi (dễ bấm khi cầm máy một tay): mở khoá booster (kèm quà); thắng (xu; hàng 1 "Nhân đôi xu" bằng quảng cáo + "Màn tiếp" cạnh nhau, hàng 2 link "Trang chủ"); kẹt (hồi sinh, gợi ý booster, link "Chơi lại"). Bảng không che thanh booster |
 
 Máy dài hơn 9:16 thì phần thừa nới cho bãi xe, không kéo giãn hình. Bãi
 11 × 11 trên máy rộng 360 dp: ô khoảng 28 dp, đủ để chạm chính xác (chạm
@@ -620,6 +624,19 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   font hệ thống (`TitleFont` trong `lib/core/`). Đã thử Pixelify Sans,
   Press Start 2P, VT323, Silkscreen, Jersey: thiếu dấu tiếng Việt hoặc
   chữ Nga.
+- **Hàng rào** giữa Đ và vòng quanh bãi (11d-5): thanh ngang be `#D9C9A0`
+  cao 2 px, cọc gỗ `#6B5A3E` 2 × 4 px cách nhau khoảng 8 px, bóng tối 1 px
+  dưới chân; hở đúng làn L (`FencePainter`).
+- **Nút và bảng (11d-5)**: một kiểu chung cho cả app, trong `lib/widgets/`.
+  `PixelButtonWidget`: hộp pixel viền `#1E2128` dày 3 dp, góc khuyết một
+  pixel, vệt sáng mép trên, bóng cứng 2 pixel phía dưới, bấm thì lún xuống;
+  kiểu `primary` vàng `#F2C94C` (hành động chính), `secondary` xanh
+  `#4F8EDB` (quảng cáo, phụ), `neutral` xám đậm (nút trên nền tối), `link`
+  chữ gạch chân (lối ra ít nổi bật). `PixelSheetWidget`: bảng nền giấy
+  `#F4EFE2` viền pixel, sát đáy màn hình, tiêu đề Handjet. Mọi popup là
+  bảng từ dưới lên: thắng / kẹt / mở khoá (trong vùng chơi), Cửa hàng, chọn
+  ngôn ngữ (`PixelSheetWidget.show`). Không dùng `AlertDialog`, `Card` hay
+  nút Material mặc định cho popup mới.
 - **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari),
   pixel art: xe buýt vàng nhìn thẳng mặt đỗ ở trạm (biển trạm tròn xanh,
   lề đường), hai khách áo vàng (cùng màu xe) đứng chờ trên lề, nền trời
@@ -1035,6 +1052,11 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        (mục 4.8), thêm đoạn T giữa bãi và Đ, làn L / R thẳng dưới khung 1 /
        khung 7, xe tới khung 1 chạy thẳng lên từ L; đường dài chạy nhanh
        hơn (tối đa 2,2 giây). Test: không xoay tại chỗ, đúng thứ tự vòng.
+     - 🟡 11d-5 (`feat/pixel-sheets-fence`): popup thành bảng từ dưới lên,
+       một kiểu pixel chung cho nút và bảng (mục 6.2); bảng thắng rộng hết
+       màn hình, hàng 1 "Nhân đôi xu" + "Màn tiếp", hàng 2 link "Trang chủ"
+       (có quảng cáo xen kẽ như "Màn tiếp"); Cửa hàng, chọn ngôn ngữ, nút màn
+       hình chính cùng kiểu; hàng rào giữa Đ và vòng, chỉ hở làn L (mục 4.8).
      - ⬜ 11d-2: chạm chỗ khoá để mở (booster, xu, quảng cáo), chỗ VIP, giá.
        Chờ chủ dự án chốt tiền tệ, hình đồng xu và các booster.
   5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
@@ -1102,6 +1124,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Chốt mockup 11d: **4 chỗ mặc định + 2 khoá + 1 VIP = 7** (bỏ "5 chỗ đỗ"); chỗ khoá mở tối đa 2 lần mỗi màn; khung chỗ đỗ hẹp, cách xa, **bao trọn xe dài**, **xe sát mép trên**. **Xe rộng 15 px, kính tối**, mũi tên kiểu B (đầu tam giác đặc). **Số trên xe = chỗ còn trống**, hiện cả trong bãi, 0 thì ẩn |
 | 2026-12-21 | 11d chia hai: **11d-1** phần vẽ (xe, mũi tên, số, 7 khung, 4 chỗ, sinh lại màn); **11d-2** chạm chỗ khoá, VIP, giá, làm sau khi chốt tiền tệ, đồng xu, booster. Cột neo tính theo 7 vị trí cố định (`C × (2i + 1) ~/ 14`), mở chỗ không làm xe trượt. Zoom bãi giảm nếu cần để đủ chỗ cho 7 khung |
 | 2026-12-21 | Theo góp ý chơi thử 0.3.0 (10): **đón khách quét từng hàng, từ trái sang phải**, mỗi cột một khách mỗi lượt, xe cùng màu tới trước được ưu tiên; **bỏ cột neo** (vị trí chỗ đỗ không được ảnh hưởng kết quả: khó đoán, tối kị trong game giải đố). Cảnh tự chọn khung trống trên màn hình (hết cảnh xe chờ ở cổng khi còn khung trống). Combo đếm theo thứ tự xe chạy đi trên màn hình. **Đường đi một chiều T → R → B → L → Đ**, khung 1 thẳng hàng với L (11d-4). Khách đổi sang cột trống: ý tưởng, chốt sau |
+| 2026-12-21 | Theo góp ý chơi thử 0.3.0 (12): **popup chuẩn hoá thành bảng trượt từ đáy** (dễ bấm một tay), nút **kiểu pixel** chung cho cả app; bảng thắng có thêm link **Trang chủ** dưới hàng "Nhân đôi xu" + "Màn tiếp". Vẽ **hàng rào** giữa đường Đ và vòng quanh bãi, chỉ một lối ra ở làn L, để đường một chiều T → R → B → L dễ hiểu (11d-5) |
 
 ## 13. Còn cần chốt
 
