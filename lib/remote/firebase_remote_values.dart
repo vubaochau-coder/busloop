@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
 
@@ -27,7 +29,10 @@ final class FirebaseRemoteValues implements RemoteValues {
       );
       await config.setDefaults(RemoteKeys.defaults);
       await config.activate();
-      config.fetch().catchError((Object e) => debugPrint('Remote fetch: $e'));
+      // In the background: the values apply from the next start.
+      unawaited(
+        config.fetch().catchError((Object e) => debugPrint('Remote fetch: $e')),
+      );
       return FirebaseRemoteValues._(config);
     } on Object catch (error) {
       debugPrint('Remote Config unavailable: $error');

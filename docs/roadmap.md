@@ -238,7 +238,7 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 | Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ✅ |
 | Báo cáo sự cố | `firebase_core` + `firebase_crashlytics` | ✅ |
 | **Phân tích & cấu hình từ xa** | **`firebase_analytics` + `firebase_remote_config` ngay từ đầu** (mới so với Akari), xem mục 10 | ✅ |
-| Lint | `flutter_lints` | ✅ |
+| Lint | `flutter_lints` + `unawaited_futures` (như Tents) | ✅ |
 
 ### 3.2. Cấu trúc thư mục (sau giai đoạn 10)
 
@@ -1153,6 +1153,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Theo góp ý chơi thử 0.3.0 (10): **đón khách quét từng hàng, từ trái sang phải**, mỗi cột một khách mỗi lượt, xe cùng màu tới trước được ưu tiên; **bỏ cột neo** (vị trí chỗ đỗ không được ảnh hưởng kết quả: khó đoán, tối kị trong game giải đố). Cảnh tự chọn khung trống trên màn hình (hết cảnh xe chờ ở cổng khi còn khung trống). Combo đếm theo thứ tự xe chạy đi trên màn hình. **Đường đi một chiều T → R → B → L → Đ**, khung 1 thẳng hàng với L (11d-4). Khách đổi sang cột trống: ý tưởng, chốt sau |
 | 2026-12-21 | Theo góp ý chơi thử 0.3.0 (12): **popup chuẩn hoá thành bảng trượt từ đáy** (dễ bấm một tay), nút **kiểu pixel** chung cho cả app; bảng thắng có thêm link **Trang chủ** dưới hàng "Nhân đôi xu" + "Màn tiếp". Vẽ **hàng rào** giữa đường Đ và vòng quanh bãi, chỉ một lối ra ở làn L, để đường một chiều T → R → B → L dễ hiểu (11d-5) |
 | 2026-12-21 | Lỗi hàng chờ (góp ý chơi thử 0.3.0 (12)): chọn liền 3 xe khi trạm đầy thì xe vào chỗ không theo thứ tự và hai xe đè nhau. Nguyên nhân: engine trả chỗ ngay khi xe đầy nên nhiều xe được rời bãi hơn số khung trống trên màn hình, và xe chạy theo lịch thời gian nên xuyên qua nhau. **Chặn chạm khi trạm trên màn hình đầy** (như trạm đầy, kể cả Cẩu Xe), **xe chạy như giao thông** (giữ khoảng cách, nhường xe trên đường, giữ đường xe đang vào / ra), **cổng chung ở đầu làn L**, ngay lối mở hàng rào (11d-5) |
+| 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 
 ## 13. Còn cần chốt
 
