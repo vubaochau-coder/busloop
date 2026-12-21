@@ -551,11 +551,14 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   font hệ thống (`TitleFont` trong `lib/core/`). Đã thử Pixelify Sans,
   Press Start 2P, VT323, Silkscreen, Jersey: thiếu dấu tiếng Việt hoặc
   chữ Nga.
-- **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari) vẽ
-  bằng chính sprite của game, đọc bản đồ pixel từ `lib/game/sprites/`: ba
-  khách trên lề, ba xe đỏ / vàng / xanh trong bãi, xe vàng nhô lên lề tới
-  khách của nó, trên nền tối `#2A2F36`. Sinh icon Android (kèm adaptive
-  icon), splash Android ≤ 11 và 12+, logo `assets/branding/`.
+- **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari),
+  pixel art: xe buýt vàng nhìn thẳng mặt đỗ ở trạm (biển trạm tròn xanh,
+  lề đường), hai khách áo vàng (cùng màu xe) đứng chờ trên lề, nền trời
+  xanh một dải màu, không mây, không vạch đường. Mặt xe vẽ trong script;
+  khách là sprite của game (đọc từ `lib/game/sprites/`). Ưu tiên đẹp, bắt
+  mắt hơn là giải thích lối chơi (tên game đã nói lên cách chơi). Sinh icon
+  Android (kèm adaptive icon), splash Android ≤ 11 và 12+ (nền tối
+  `#2A2F36` như màn hình chính), logo `assets/branding/`.
 
 ## 7. Bố cục màn (layout)
 
@@ -741,7 +744,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 8 | ✅ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
 | 9 | ✅ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
 | 10 | 🟡 **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
-| 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung, ngôn ngữ) (✅ 11b), font pixel, icon, splash (🟡 11c), trang store | Sẵn sàng close testing |
+| 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung, ngôn ngữ) (✅ 11b), font pixel, icon, splash (✅ 11c), trang store | Sẵn sàng close testing |
 | 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
 | 13+ | ⬜ Mở rộng | Ô bê tông, khách / xe "?", xe dài 4, skin xe… | Theo số liệu phân tích |
 
@@ -937,9 +940,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      `lib/screens/shop/`. Test bố cục 15 ngôn ngữ thêm màn hình chính và
      cài đặt. Vẫn 0.3.0 (đã nâng bậc minor từ bản store gần nhất).
      ✅ busloop#19.
-  3. 🟡 11c (`feat/title-font-icon`): font pixel Handjet cho tiêu đề lớn
-     (mục 6.2), icon, splash, logo `assets/branding/` sinh bằng
-     `tools/generate_icons.py`. Ghi chú phát hành không thêm ý (bản store
+  3. ✅ 11c (`feat/title-font-icon`, busloop#20): font pixel Handjet cho
+     tiêu đề lớn (mục 6.2), icon, splash, logo `assets/branding/` sinh bằng
+     `tools/generate_icons.py`. Icon vẽ lại theo góp ý của chủ dự án
+     (`feat/icon-bus-stop`): xe ở trạm, khách chờ, nền trời xanh. Ghi chú phát hành không thêm ý (bản store
      đầu tiên, các file đã sát 500 ký tự).
   4. ⬜ 11d: nội dung trang store 15 ngôn ngữ.
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
@@ -1000,6 +1004,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | Giai đoạn 11 **chia 4 PR nhỏ** (11a 15 ngôn ngữ, 11b màn hình chính + cài đặt, 11c font + icon + splash, 11d trang store), mỗi PR `Distribute` riêng. **Font pixel chỉ cho tiêu đề lớn** (tên game, "Thắng!", "Kẹt!"; phải có dấu tiếng Việt; JA/KO/ZH/TH giữ Nunito / font hệ thống), chữ còn lại Nunito. **Màn hình chính gọn**, vào chơi nhanh. Ngôn ngữ mặc định theo máy, chọn tay ở 11b |
 | 2026-12-21 | Màn hình chính và cài đặt (11b): ngôn ngữ chọn tay lưu trong `busloop_settings_v1` (trường `language`, không có thì theo điện thoại); cài đặt do một `SettingsCubit` chung giữ. Gói booster mua ở cửa hàng vẫn được cộng khi vào màn chơi (xu trên màn hình chính cập nhật sau lần chơi kế tiếp) |
 | 2026-12-21 | Font tiêu đề lớn là **Handjet** đậm (chỉ font pixel OFL tìm được có đủ dấu tiếng Việt và chữ Nga). **Icon vẽ bằng sprite của game** (khách trên lề, ba xe, xe vàng ra đón) trên nền tối `#2A2F36`; splash cùng nền tối ở cả chế độ sáng / tối |
+| 2026-12-21 | **Icon vẽ lại** theo góp ý: icon bằng sprite nhìn từ trên xuống (ba xe, khách) và các phương án kể lối chơi (xe thoát khỏi bãi kẹt) bị loại vì kém bắt mắt; chọn **xe buýt vàng nhìn thẳng mặt đỗ ở trạm, hai khách chờ, nền trời xanh trơn**. Không vẽ người trong xe, không vạch kẻ đường (trông như xe nằm ngang đường) |
 
 ## 13. Còn cần chốt
 
