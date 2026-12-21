@@ -171,4 +171,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gameStationFull => 'Station full!';
+
+  @override
+  String homePlay(int level) {
+    return 'Play · Level $level';
+  }
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsSound => 'Sound';
+
+  @override
+  String get settingsHaptics => 'Vibration';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get languageSystem => 'Phone language';
+
+  @override
+  String get hudHome => 'Home';
 }

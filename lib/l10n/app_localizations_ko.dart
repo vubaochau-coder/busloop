@@ -166,4 +166,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gameStationFull => '정류장 만차!';
+
+  @override
+  String homePlay(int level) {
+    return '플레이 · 레벨 $level';
+  }
+
+  @override
+  String get settingsTitle => '설정';
+
+  @override
+  String get settingsSound => '소리';
+
+  @override
+  String get settingsHaptics => '진동';
+
+  @override
+  String get settingsLanguage => '언어';
+
+  @override
+  String get languageSystem => '휴대폰 언어';
+
+  @override
+  String get hudHome => '홈';
 }

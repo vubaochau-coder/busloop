@@ -22,7 +22,7 @@ import 'widgets/booster_bar_widget.dart';
 import 'widgets/hud_widget.dart';
 import 'widgets/pick_banner_widget.dart';
 import 'widgets/play_overlay_widget.dart';
-import 'widgets/shop_sheet_widget.dart';
+import '../shop/shop_sheet_widget.dart';
 import '../../core/l10n_ext.dart';
 import '../../game/lot_texts.dart';
 
@@ -46,7 +46,7 @@ class _PlayScreenState extends State<PlayScreen> {
     economy: _services.economy,
   );
   late final PlayFeedback _feedback = PlayFeedback(
-    settings: () => _cubit.state.settings,
+    settings: () => _services.settings.state,
     engine: _services.sound,
   );
   late final PlayBoosters _boosters = PlayBoosters(
@@ -191,6 +191,11 @@ class _PlayScreenState extends State<PlayScreen> {
     _services.analytics.revive(_cubit.state.levelNumber, byAd: byAd);
   }
 
+  Future<void> _toggleSound() async {
+    await _services.settings.toggleSound();
+    if (mounted) setState(() {});
+  }
+
   void _tell(String text) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -246,8 +251,9 @@ class _PlayScreenState extends State<PlayScreen> {
           total: _total,
           levelNumber: state.levelNumber,
           coins: state.inventory.coins,
-          sound: state.settings.sound,
-          onSoundToggle: _cubit.toggleSound,
+          sound: _services.settings.state.sound,
+          onSoundToggle: _toggleSound,
+          onHome: () => Navigator.maybePop(context),
           onShop: _openShop,
           onRestart: _restart,
         ),

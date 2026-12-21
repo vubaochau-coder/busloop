@@ -410,6 +410,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Station full!'**
   String get gameStationFull;
+
+  /// Big button on the home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Play · Level {level}'**
+  String homePlay(int level);
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound'**
+  String get settingsSound;
+
+  /// No description provided for @settingsHaptics.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get settingsHaptics;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Language choice: follow the phone language
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get languageSystem;
+
+  /// No description provided for @hudHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get hudHome;
 }
 
 class _AppLocalizationsDelegate

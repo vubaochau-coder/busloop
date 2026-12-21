@@ -47,5 +47,12 @@
   "unlockPlay": "Jugar",
   "gameFull": "¡LLENO!",
   "gameCombo": "¡COMBO x{count}!",
-  "gameStationFull": "¡Parada llena!"
+  "gameStationFull": "¡Parada llena!",
+  "homePlay": "Jugar · Nivel {level}",
+  "settingsTitle": "Ajustes",
+  "settingsSound": "Sonido",
+  "settingsHaptics": "Vibración",
+  "settingsLanguage": "Idioma",
+  "languageSystem": "Idioma del teléfono",
+  "hudHome": "Inicio"
 }

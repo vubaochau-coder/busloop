@@ -176,4 +176,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get gameStationFull => 'Haltestelle voll!';
+
+  @override
+  String homePlay(int level) {
+    return 'Spielen · Level $level';
+  }
+
+  @override
+  String get settingsTitle => 'Einstellungen';
+
+  @override
+  String get settingsSound => 'Ton';
+
+  @override
+  String get settingsHaptics => 'Vibration';
+
+  @override
+  String get settingsLanguage => 'Sprache';
+
+  @override
+  String get languageSystem => 'Sprache des Handys';
+
+  @override
+  String get hudHome => 'Start';
 }

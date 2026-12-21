@@ -47,5 +47,12 @@
   "unlockPlay": "开始",
   "gameFull": "满员！",
   "gameCombo": "连击 x{count}！",
-  "gameStationFull": "车站满了！"
+  "gameStationFull": "车站满了！",
+  "homePlay": "开始 · 第 {level} 关",
+  "settingsTitle": "设置",
+  "settingsSound": "声音",
+  "settingsHaptics": "振动",
+  "settingsLanguage": "语言",
+  "languageSystem": "跟随手机",
+  "hudHome": "主页"
 }

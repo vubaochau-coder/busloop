@@ -47,5 +47,12 @@
   "unlockPlay": "Chơi",
   "gameFull": "ĐẦY!",
   "gameCombo": "COMBO x{count}!",
-  "gameStationFull": "Trạm đầy!"
+  "gameStationFull": "Trạm đầy!",
+  "homePlay": "Chơi · Màn {level}",
+  "settingsTitle": "Cài đặt",
+  "settingsSound": "Âm thanh",
+  "settingsHaptics": "Rung",
+  "settingsLanguage": "Ngôn ngữ",
+  "languageSystem": "Theo điện thoại",
+  "hudHome": "Trang chủ"
 }

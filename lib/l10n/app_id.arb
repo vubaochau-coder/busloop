@@ -47,5 +47,12 @@
   "unlockPlay": "Main",
   "gameFull": "PENUH!",
   "gameCombo": "KOMBO x{count}!",
-  "gameStationFull": "Halte penuh!"
+  "gameStationFull": "Halte penuh!",
+  "homePlay": "Main · Level {level}",
+  "settingsTitle": "Pengaturan",
+  "settingsSound": "Suara",
+  "settingsHaptics": "Getar",
+  "settingsLanguage": "Bahasa",
+  "languageSystem": "Bahasa ponsel",
+  "hudHome": "Beranda"
 }

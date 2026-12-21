@@ -174,4 +174,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gameStationFull => 'Остановка заполнена!';
+
+  @override
+  String homePlay(int level) {
+    return 'Играть · Уровень $level';
+  }
+
+  @override
+  String get settingsTitle => 'Настройки';
+
+  @override
+  String get settingsSound => 'Звук';
+
+  @override
+  String get settingsHaptics => 'Вибрация';
+
+  @override
+  String get settingsLanguage => 'Язык';
+
+  @override
+  String get languageSystem => 'Язык телефона';
+
+  @override
+  String get hudHome => 'Главная';
 }

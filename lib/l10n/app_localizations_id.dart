@@ -172,4 +172,27 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gameStationFull => 'Halte penuh!';
+
+  @override
+  String homePlay(int level) {
+    return 'Main · Level $level';
+  }
+
+  @override
+  String get settingsTitle => 'Pengaturan';
+
+  @override
+  String get settingsSound => 'Suara';
+
+  @override
+  String get settingsHaptics => 'Getar';
+
+  @override
+  String get settingsLanguage => 'Bahasa';
+
+  @override
+  String get languageSystem => 'Bahasa ponsel';
+
+  @override
+  String get hudHome => 'Beranda';
 }

@@ -124,5 +124,23 @@
   "gameStationFull": "Station full!",
   "@gameStationFull": {
     "description": "Shout when a tapped bus cannot go: every bay is taken"
-  }
+  },
+  "homePlay": "Play · Level {level}",
+  "@homePlay": {
+    "description": "Big button on the home screen",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "settingsSound": "Sound",
+  "settingsHaptics": "Vibration",
+  "settingsLanguage": "Language",
+  "languageSystem": "Phone language",
+  "@languageSystem": {
+    "description": "Language choice: follow the phone language"
+  },
+  "hudHome": "Home"
 }

@@ -5,13 +5,17 @@ import 'package:busloop/data/progress.dart';
 import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:busloop/l10n/app_localizations.dart';
 import 'package:busloop/main.dart';
+import 'package:busloop/screens/home/home_screen.dart';
 import 'package:busloop/screens/play/widgets/hud_widget.dart';
+import 'package:busloop/screens/settings/settings_screen.dart';
 import 'package:busloop/screens/play/widgets/jam_widget.dart';
 import 'package:busloop/screens/play/widgets/unlock_widget.dart';
 import 'package:busloop/screens/play/widgets/win_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../widget_test.dart' show pumpUntil;
 
 Widget _card(Locale locale, Widget child) => MaterialApp(
   locale: locale,
@@ -31,29 +35,33 @@ void _noop() {}
 /// (360 × 640), so translated text that overflows fails the test.
 void main() {
   for (final language in appLanguages) {
-    testWidgets('${language.tag}: play screen fits on 360×640', (tester) async {
+    testWidgets('${language.tag}: home, settings and play fit on 360×640', (
+      tester,
+    ) async {
       await tester.binding.setSurfaceSize(const Size(360, 640));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final store = MemoryGameStore(
         savedProgress: const Progress(levelNumber: 8),
       );
-      await tester.runAsync(() async {
-        await tester.pumpWidget(
-          BusLoopApp(
-            services: AppServices(store: store),
-            locale: language.locale,
-          ),
-        );
-        for (
-          var i = 0;
-          i < 50 && find.byType(HudWidget).evaluate().isEmpty;
-          i++
-        ) {
-          await Future<void>.delayed(const Duration(milliseconds: 100));
-          await tester.pump();
-        }
-      });
+      await tester.pumpWidget(
+        BusLoopApp(
+          services: AppServices(store: store),
+          locale: language.locale,
+        ),
+      );
+      final play = find.byKey(const ValueKey('home-play'));
+      await pumpUntil(tester, find.byType(HomeScreen));
       await tester.pump();
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byIcon(Icons.settings));
+      await tester.pumpAndSettle();
+      expect(find.byType(SettingsScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+      // The level loads with real file reads: start it outside the fake clock.
+      await tester.runAsync(() => tester.tap(play));
+      await pumpUntil(tester, find.byType(HudWidget, skipOffstage: false));
       expect(find.byType(HudWidget), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

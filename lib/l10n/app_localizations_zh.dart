@@ -165,6 +165,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gameStationFull => '车站满了！';
+
+  @override
+  String homePlay(int level) {
+    return '开始 · 第 $level 关';
+  }
+
+  @override
+  String get settingsTitle => '设置';
+
+  @override
+  String get settingsSound => '声音';
+
+  @override
+  String get settingsHaptics => '振动';
+
+  @override
+  String get settingsLanguage => '语言';
+
+  @override
+  String get languageSystem => '跟随手机';
+
+  @override
+  String get hudHome => '主页';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -328,4 +351,27 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get gameStationFull => '車站滿了！';
+
+  @override
+  String homePlay(int level) {
+    return '開始 · 第 $level 關';
+  }
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get settingsSound => '聲音';
+
+  @override
+  String get settingsHaptics => '震動';
+
+  @override
+  String get settingsLanguage => '語言';
+
+  @override
+  String get languageSystem => '跟隨手機';
+
+  @override
+  String get hudHome => '主頁';
 }

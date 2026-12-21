@@ -47,5 +47,12 @@
   "unlockPlay": "Jogar",
   "gameFull": "CHEIO!",
   "gameCombo": "COMBO x{count}!",
-  "gameStationFull": "Parada cheia!"
+  "gameStationFull": "Parada cheia!",
+  "homePlay": "Jogar · Nível {level}",
+  "settingsTitle": "Configurações",
+  "settingsSound": "Som",
+  "settingsHaptics": "Vibração",
+  "settingsLanguage": "Idioma",
+  "languageSystem": "Idioma do celular",
+  "hudHome": "Início"
 }

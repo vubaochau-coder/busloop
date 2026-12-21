@@ -5,7 +5,6 @@ import '../../ads/rewarded_gate.dart';
 import '../../data/game_store.dart';
 import '../../data/inventory.dart';
 import '../../data/progress.dart';
-import '../../data/settings.dart';
 import '../../economy/economy_config.dart';
 import '../../engine/commands/booster_kind.dart';
 import 'play_state.dart';
@@ -29,14 +28,9 @@ class PlayCubit extends Cubit<PlayState> {
   /// Reads the saved game and starts the current level.
   Future<void> load() async {
     _progress = await store.progress();
-    final settings = await store.settings();
     final inventory = await store.inventory();
     emit(
-      state.copyWith(
-        levelNumber: _progress.levelNumber,
-        inventory: inventory,
-        settings: settings,
-      ),
+      state.copyWith(levelNumber: _progress.levelNumber, inventory: inventory),
     );
     await _startLevel(_progress.levelNumber);
   }
@@ -152,17 +146,6 @@ class PlayCubit extends Cubit<PlayState> {
 
   /// The unlock announcement was seen.
   void unlockSeen() => emit(state.copyWith(unlocked: () => null));
-
-  Future<void> toggleSound() =>
-      _saveSettings(state.settings.copyWith(sound: !state.settings.sound));
-
-  Future<void> toggleHaptics() =>
-      _saveSettings(state.settings.copyWith(haptics: !state.settings.haptics));
-
-  Future<void> _saveSettings(Settings settings) async {
-    await store.saveSettings(settings);
-    emit(state.copyWith(settings: settings));
-  }
 
   /// Starts [levelNumber], giving the gift of every booster unlocked by now
   /// and not given yet (also for players who skipped an unlock level).

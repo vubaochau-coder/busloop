@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 
 import '../../data/inventory.dart';
-import '../../data/settings.dart';
 import '../../engine/commands/booster_kind.dart';
 
 /// Where the player is in a level.
@@ -13,7 +12,6 @@ final class PlayState extends Equatable {
     this.phase = PlayPhase.loading,
     this.levelNumber = 1,
     this.inventory = const Inventory(),
-    this.settings = const Settings(),
     this.adReviveUsed = false,
     this.winCoins = 0,
     this.coinsDoubled = false,
@@ -26,9 +24,6 @@ final class PlayState extends Equatable {
   /// the player goes on (the saved progress already points to the next).
   final int levelNumber;
   final Inventory inventory;
-
-  /// Sound and vibration.
-  final Settings settings;
 
   /// Whether this level's revive by ad was used (later ones cost coins).
   final bool adReviveUsed;
@@ -46,7 +41,6 @@ final class PlayState extends Equatable {
     PlayPhase? phase,
     int? levelNumber,
     Inventory? inventory,
-    Settings? settings,
     bool? adReviveUsed,
     int? winCoins,
     bool? coinsDoubled,
@@ -55,7 +49,6 @@ final class PlayState extends Equatable {
     phase: phase ?? this.phase,
     levelNumber: levelNumber ?? this.levelNumber,
     inventory: inventory ?? this.inventory,
-    settings: settings ?? this.settings,
     adReviveUsed: adReviveUsed ?? this.adReviveUsed,
     winCoins: winCoins ?? this.winCoins,
     coinsDoubled: coinsDoubled ?? this.coinsDoubled,
@@ -67,7 +60,6 @@ final class PlayState extends Equatable {
     phase,
     levelNumber,
     inventory,
-    settings,
     adReviveUsed,
     winCoins,
     coinsDoubled,

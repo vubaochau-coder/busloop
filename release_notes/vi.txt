@@ -3,4 +3,5 @@
 • Khách đứng sát lề lên xe cùng màu, xe đầy thì chạy đi.
 • Mỗi xe hiện số khách đã lên và số chỗ (ví dụ 3/4).
 • Booster: Cẩu Xe, +1 Chỗ Đỗ và Xáo Màu.
-• Chơi bằng 15 ngôn ngữ; game theo ngôn ngữ của điện thoại.
+• Chơi bằng 15 ngôn ngữ; chọn trong Cài đặt hoặc theo điện thoại.
+• Màn hình chính mới, có Cửa hàng và Cài đặt (âm thanh, rung, ngôn ngữ).
