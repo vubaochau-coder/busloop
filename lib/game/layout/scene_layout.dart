@@ -4,9 +4,10 @@ import 'dart:ui';
 import '../../engine/model/station.dart';
 import '../sprites/bus_pixels.dart';
 
-/// Where everything is drawn, in logical pixels (roadmap 5, 6.1): the
-/// passenger zone at the top, the station in the middle, the road, then
-/// the lot with a ring road around its sides and bottom. The zone and the
+/// Where everything is drawn, in logical pixels (roadmap 4.8, 5, 6.1):
+/// the passenger zone at the top, the station, the road Đ under it, then
+/// the lot inside a one-way ring road (sides T, R, B, L). The ring's L and
+/// R lanes line up with the first and last bay places. The zone and the
 /// lot are zoomed apart, each to whole multiples of its 16-pixel sprites.
 final class SceneLayout {
   SceneLayout._({
@@ -29,10 +30,7 @@ final class SceneLayout {
     required int columnCount,
   }) {
     final usable = size.width - 2 * margin;
-    var tile = math.min(
-      usable / (lotWidth + 2 * ringTiles),
-      usable / stationWidthTiles,
-    );
+    var tile = usable / (6 * pitchTiles(lotWidth) + bayFramePixels / 16);
     var zone = math.min(usable / columnCount, tile);
     final tall = _height(tile, zone, lotHeight);
     if (tall > size.height) {
@@ -77,9 +75,13 @@ final class SceneLayout {
   static const int bayDepthPixels = 46 + 2 * 3;
   static const int bayGapPixels = 7;
 
-  /// Width of the whole row of bay frames, in lot tiles.
-  static const double stationWidthTiles =
-      (Station.maxBays * (bayFramePixels + bayGapPixels) - bayGapPixels) / 16;
+  /// Distance between two bay places, in lot tiles: frames and gaps, or
+  /// more for a wide lot, so that the ring's L and R lanes, which line up
+  /// with the first and last places, clear the lot.
+  static double pitchTiles(int lotWidth) => math.max(
+    (bayFramePixels + bayGapPixels) / 16,
+    (lotWidth + ringTiles) / (Station.maxBays - 1),
+  );
 
   final Size size;
 
@@ -115,8 +117,20 @@ final class SceneLayout {
 
   /// Middle of the half of the road full buses drive off on.
   double get roadOutY => roadTop + roadHeight * 0.25;
+  double get roadBottom => roadTop + roadHeight;
+
+  /// Middle of the ring's T lane, between the road and the lot.
+  double get ringTopY => roadBottom + ring / 2;
+
+  /// Middle of the ring's B lane, under the lot.
+  double get ringBottomY => lotBottom + ring / 2;
+
+  /// Middle of the ring's L and R lanes: under the first and last bays.
+  double get ringLeftX => bayX(0);
+  double get ringRightX => bayX(Station.maxBays - 1);
+
   double get lotLeft => (size.width - lotWidth * tile) / 2;
-  double get lotTop => roadTop + roadHeight;
+  double get lotTop => roadBottom + ring;
   double get lotBottom => lotTop + lotHeight * tile;
 
   /// Center of column [column] across.
@@ -127,10 +141,7 @@ final class SceneLayout {
   /// a bay never moves when another one opens (roadmap 4.10, 7).
   double bayX(int bay) =>
       size.width / 2 +
-      (bay - (Station.maxBays - 1) / 2) *
-          (bayFramePixels + bayGapPixels) *
-          tile /
-          16;
+      (bay - (Station.maxBays - 1) / 2) * pitchTiles(lotWidth) * tile;
 
   /// The dashed frame of bay place [bay].
   Rect bayFrame(int bay) => Rect.fromCenter(
@@ -162,7 +173,7 @@ final class SceneLayout {
 
   static double _height(double tile, double zone, int lotHeight) =>
       (SceneLayout.visibleRows + 1.1) * zone +
-      tile * (stationTiles + roadTiles + ringTiles + lotHeight);
+      tile * (stationTiles + roadTiles + 2 * ringTiles + lotHeight);
 
   /// Rounds [logical] down to whole steps of 16 physical pixels, so one
   /// sprite pixel is a whole number of screen pixels, unless that would

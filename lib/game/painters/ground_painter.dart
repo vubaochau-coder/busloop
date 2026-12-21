@@ -53,18 +53,21 @@ final class GroundPainter {
     StationPainter(l).paint(canvas, bayCount, line);
   }
 
+  /// The road Đ across the screen and the ring T, R, B, L around the lot.
   void _roads(Canvas canvas) {
     final l = layout;
     final paint = Paint()..color = _road;
-    final ring = l.ring;
-    final left = l.lotLeft - ring;
-    final right = l.lotLeft + l.lotWidth * l.tile;
-    final bottom = l.lotBottom + ring;
+    final half = l.ring / 2;
+    final left = l.ringLeftX - half;
+    final right = l.ringRightX + half;
+    final top = l.roadBottom;
+    final bottom = l.lotBottom + l.ring;
     canvas
       ..drawRect(Rect.fromLTWH(0, l.roadTop, l.size.width, l.roadHeight), paint)
-      ..drawRect(Rect.fromLTRB(left, l.roadTop, left + ring, bottom), paint)
-      ..drawRect(Rect.fromLTRB(right, l.roadTop, right + ring, bottom), paint)
-      ..drawRect(Rect.fromLTRB(left, l.lotBottom, right + ring, bottom), paint);
+      ..drawRect(Rect.fromLTRB(left, top, right, top + l.ring), paint)
+      ..drawRect(Rect.fromLTRB(left, l.lotBottom, right, bottom), paint)
+      ..drawRect(Rect.fromLTRB(left, top, left + l.ring, bottom), paint)
+      ..drawRect(Rect.fromLTRB(right - l.ring, top, right, bottom), paint);
     paint.color = _dash;
     final y = l.roadCenterY - 1;
     for (var x = 6.0; x < l.size.width; x += 22) {
