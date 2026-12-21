@@ -1020,8 +1020,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 - ⬜ Chủ dự án chơi bản `Distribute` của giai đoạn 10 trên máy thật, duyệt
   cảm giác (tốc độ xe, nhịp khách lên, độ khó các màn đầu) để giai đoạn 10
   thành ✅.
-- ⬜ Nút bật / tắt rung (đã lưu trong `Settings`, bật sẵn): đưa vào màn cài
-  đặt ở giai đoạn 11, cùng font pixel cho HUD và các thẻ.
+- ✅ Nút bật / tắt rung trong màn cài đặt (busloop#19). Font pixel cho HUD
+  và các thẻ: tiêu đề đã dùng Handjet (busloop#20); HUD nằm trong việc nâng
+  cấp giao diện bên dưới.
 - ⬜ **Việc của chủ dự án để bản thử chạy thật** (giai đoạn 7):
   1. ✅ Project Firebase `pixel-bus-loop`, app Android `com.chauvb.busloop`
      (App ID `1:218520639666:android:5733cbace0abf4e8c8d1ab`),
@@ -1075,7 +1076,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        (mục 4.8), thêm đoạn T giữa bãi và Đ, làn L / R thẳng dưới khung 1 /
        khung 7, xe tới khung 1 chạy thẳng lên từ L; đường dài chạy nhanh
        hơn (tối đa 2,2 giây). Test: không xoay tại chỗ, đúng thứ tự vòng.
-     - 🟡 11d-5 (`feat/pixel-sheets-fence`): popup thành bảng từ dưới lên,
+     - ✅ 11d-5 (`feat/pixel-sheets-fence`, busloop#27): popup thành bảng từ dưới lên,
        một kiểu pixel chung cho nút và bảng (mục 6.2); bảng thắng rộng hết
        màn hình, hàng 1 "Nhân đôi xu" + "Màn tiếp", hàng 2 link "Trang chủ"
        (có quảng cáo xen kẽ như "Màn tiếp"); Cửa hàng, chọn ngôn ngữ, nút màn
@@ -1083,7 +1084,15 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        Sửa lỗi hàng chờ: trạm trên màn hình đầy thì chạm bị từ chối (mục
        4.2), xe chạy như giao thông, xếp hàng ở cổng chung đầu làn L, không
        còn hai xe đè nhau (mục 4.8). Test chạy ngẫu nhiên nhiều màn, hai cỡ
-       màn hình: không xe nào đè nhau, không kẹt.
+       màn hình: không xe nào đè nhau, không kẹt. Kèm busloop#28 bật lint
+       `unawaited_futures` như Tents.
+     - ⬜ 11d-6 **Nâng cấp giao diện** (chủ dự án ưu tiên làm tiếp, trước
+       11d-2 và 11e): đưa phần còn dùng widget Material mặc định sang bộ
+       pixel `lib/widgets/` (cài đặt, HUD, thanh booster, banner chọn xe),
+       chia nhiều PR nhỏ theo góp ý của chủ dự án. Xem
+       [`dev_notes.md`](dev_notes.md) mục 3 (chụp ảnh bản web) và mục 6.
+     - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
+       hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
      - ⬜ 11d-2: chạm chỗ khoá để mở (booster, xu, quảng cáo), chỗ VIP, giá.
        Chờ chủ dự án chốt tiền tệ, hình đồng xu và các booster.
   5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).

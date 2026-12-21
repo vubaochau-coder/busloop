@@ -8,6 +8,8 @@ quy trình, kiến trúc, luật chơi, kích thước & pixel art, layout, bộ
 độ khó, quy ước code và lộ trình. Đọc file đó trước khi làm. Muốn đổi một quyết
 định thì sửa `docs/roadmap.md` trước (kèm một dòng trong "Nhật ký quyết định"),
 rồi mới sửa code. `docs/bus_loop_spec.md` là spec gốc, chỉ để tham khảo.
+Mẹo thực hành (bản web để chụp giao diện, dò lỗi chuyển động xe, lỗi đã
+biết): [`docs/dev_notes.md`](docs/dev_notes.md).
 
 Việc nào đã xong / đang làm / chưa làm xem ở mục **Backlog** (cuối mục 11
 của `docs/roadmap.md`). Mỗi PR tự cập nhật trạng thái (✅ / 🟡 / ⬜ / ⛔) của
