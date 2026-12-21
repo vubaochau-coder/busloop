@@ -1,6 +1,5 @@
 import 'package:busloop/engine/level/level_spec.dart';
 import 'package:busloop/engine/model/heading.dart';
-import 'package:busloop/engine/model/bus_color.dart';
 import 'package:busloop/engine/rules/board.dart';
 import 'package:busloop/engine/rules/board_event.dart';
 import 'package:busloop/engine/rules/board_status.dart';
@@ -30,12 +29,12 @@ void main() {
       'a free bus parks in the leftmost empty bay and boards passengers',
       () {
         final board = Board.fromLevel(sampleLevel());
-        // Bay 0 anchors column 0: red from column 0 first, then column 1.
+        // Row by row, left to right: columns 0 and 1, then 0 and 1 again.
         expect(eventsOf(board.tapBus(1)), [
           'BusParked(1 -> 0)',
           'PassengerBoarded(column 0 -> bus 1)',
-          'PassengerBoarded(column 0 -> bus 1)',
           'PassengerBoarded(column 1 -> bus 1)',
+          'PassengerBoarded(column 0 -> bus 1)',
           'PassengerBoarded(column 1 -> bus 1)',
           'BusLeft(1 from 0, combo 1)',
         ]);
@@ -48,46 +47,7 @@ void main() {
       },
     );
 
-    test('the earliest-arrived bus boards first; full buses chain a combo', () {
-      // Seven columns, so bay i anchors column i.
-      final spec = sampleLevel();
-      final board = Board.fromLevel(
-        level(
-          buses: spec.buses,
-          columns: [
-            [red, red, blue, blue],
-            [blue, blue, red, red],
-            [red, red, red, red],
-            for (var i = 0; i < 4; i++) <BusColor>[],
-          ],
-          bayCount: 2,
-        ),
-      )..tapBus(1);
-      expect(eventsOf(board.tapBus(3)), [
-        'BusParked(3 -> 0)',
-        'PassengerBoarded(column 2 -> bus 3)',
-        'PassengerBoarded(column 2 -> bus 3)',
-      ]);
-      expect(board.station.bayAt(0)!.passengerCount, 2);
-      // Bus 2 is free now. It takes blue from column 1 (its anchor); when a
-      // red reaches that curb, bus 3 (arrived first) takes it before bus 2
-      // goes on with column 0.
-      expect(eventsOf(board.tapBus(2)), [
-        'BusParked(2 -> 1)',
-        'PassengerBoarded(column 1 -> bus 2)',
-        'PassengerBoarded(column 1 -> bus 2)',
-        'PassengerBoarded(column 1 -> bus 3)',
-        'PassengerBoarded(column 1 -> bus 3)',
-        'BusLeft(3 from 0, combo 1)',
-        'PassengerBoarded(column 0 -> bus 2)',
-        'PassengerBoarded(column 0 -> bus 2)',
-        'BusLeft(2 from 1, combo 2)',
-      ]);
-      expect(board.status, BoardStatus.won);
-      expect(board.passengerCount, 0);
-    });
-
-    test('nearest column to the anchor, left on a tie', () {
+    test('one passenger per column per sweep, columns left to right', () {
       final board = Board.fromLevel(
         level(
           width: 2,
@@ -97,21 +57,57 @@ void main() {
             bus(2, 1, 0, 2, Heading.up, blue),
           ],
           columns: [
-            [red, red],
+            [red, red, red],
+            [red],
             [blue, blue, blue, blue],
-            [red, red],
           ],
           bayCount: 1,
         ),
       );
-      final events = eventsOf(board.tapBus(1));
-      expect(events.sublist(1), [
+      // The second red of column 0 waits for the red of column 1.
+      expect(eventsOf(board.tapBus(1)).sublist(1), [
+        'PassengerBoarded(column 0 -> bus 1)',
+        'PassengerBoarded(column 1 -> bus 1)',
         'PassengerBoarded(column 0 -> bus 1)',
         'PassengerBoarded(column 0 -> bus 1)',
-        'PassengerBoarded(column 2 -> bus 1)',
-        'PassengerBoarded(column 2 -> bus 1)',
         'BusLeft(1 from 0, combo 1)',
       ]);
+    });
+
+    test('the earliest-arrived bus of a color boards first; full buses '
+        'chain a combo', () {
+      final board = Board.fromLevel(
+        level(
+          width: 3,
+          height: 2,
+          buses: [
+            bus(1, 0, 0, 2, Heading.up, red),
+            bus(2, 1, 0, 2, Heading.up, red),
+            bus(3, 2, 0, 2, Heading.up, yellow),
+          ],
+          columns: [
+            [
+              for (var i = 0; i < 4; i++) yellow,
+              for (var i = 0; i < 8; i++) red,
+            ],
+          ],
+          bayCount: 3,
+        ),
+      )..tapBus(2);
+      expect(eventsOf(board.tapBus(1)), ['BusParked(1 -> 1)']);
+      final events = eventsOf(board.tapBus(3));
+      expect(events.first, 'BusParked(3 -> 2)');
+      expect(
+        events.where((e) => e.startsWith('BusLeft')),
+        [
+          'BusLeft(3 from 2, combo 1)',
+          'BusLeft(2 from 0, combo 2)',
+          'BusLeft(1 from 1, combo 3)',
+        ],
+        reason: 'bus 2 arrived before bus 1, wherever it parked',
+      );
+      expect(events[6], 'PassengerBoarded(column 0 -> bus 2)');
+      expect(board.status, BoardStatus.won);
     });
   });
 

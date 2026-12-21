@@ -18,6 +18,10 @@ final class VisualBus {
   });
 
   final Bus bus;
+
+  /// The bay place it is drawn in: a place free on screen, which may
+  /// differ from the engine's bay (where a bus parks never changes the
+  /// rules, roadmap 4.3).
   final int bay;
 
   /// Where it stood in the lot.
@@ -48,8 +52,9 @@ final class VisualBus {
   /// Whether the engine filled it: it leaves once its passengers landed.
   bool full = false;
 
-  /// How it ranks among the buses filled by one command (1, 2…).
-  int combo = 1;
+  /// The command that filled it: buses filled by one command make a
+  /// combo, counted in the order they drive off on screen.
+  int chain = 0;
 
   /// When it starts to leave, once full and seated.
   double? leaveAt;
