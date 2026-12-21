@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/l10n_ext.dart';
+import '../../../widgets/pixel_icon.dart';
+import '../../../widgets/pixel_icon_widget.dart';
 
 /// Shown while the Crane booster waits for the player to pick a bus.
 class PickBannerWidget extends StatelessWidget {
@@ -21,10 +23,7 @@ class PickBannerWidget extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
-                  Icons.precision_manufacturing,
-                  color: Colors.black87,
-                ),
+                const PixelIconWidget(PixelIcon.crane, size: 24),
                 const SizedBox(width: 8),
                 Text(
                   context.l10n.pickBusToCrane,

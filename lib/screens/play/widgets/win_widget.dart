@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../core/l10n_ext.dart';
 import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_button_widget.dart';
+import '../../../widgets/pixel_icon.dart';
+import '../../../widgets/pixel_icon_widget.dart';
 import 'coin_label_widget.dart';
 import 'sheet_overlay_widget.dart';
 
@@ -42,7 +44,7 @@ class WinWidget extends StatelessWidget {
                 child: PixelButtonWidget(
                   key: const ValueKey('win-double'),
                   label: l10n.winDoubleCoins,
-                  icon: Icons.ondemand_video,
+                  icon: const PixelIconWidget(PixelIcon.ad),
                   variant: PixelButtonVariant.secondary,
                   onPressed: onDouble,
                 ),
@@ -53,7 +55,7 @@ class WinWidget extends StatelessWidget {
               child: PixelButtonWidget(
                 key: const ValueKey('win-next'),
                 label: l10n.winNext,
-                icon: Icons.play_arrow_rounded,
+                icon: const Icon(Icons.play_arrow_rounded),
                 onPressed: onNext,
               ),
             ),

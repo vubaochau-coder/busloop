@@ -4,6 +4,8 @@ import '../../../core/l10n_ext.dart';
 import '../../../engine/model/station.dart';
 import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_button_widget.dart';
+import '../../../widgets/pixel_icon.dart';
+import '../../../widgets/pixel_icon_widget.dart';
 import '../../../widgets/pixel_palette.dart';
 import 'coin_label_widget.dart';
 import 'sheet_overlay_widget.dart';
@@ -69,7 +71,7 @@ class JamWidget extends StatelessWidget {
       return PixelButtonWidget(
         key: const ValueKey('jam-revive'),
         label: l10n.jamRevive,
-        icon: Icons.ondemand_video,
+        icon: const PixelIconWidget(PixelIcon.ad),
         onPressed: onReviveAd,
       );
     }

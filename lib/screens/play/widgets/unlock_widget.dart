@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/l10n_ext.dart';
 import '../../../engine/commands/booster_kind.dart';
 import '../../../widgets/pixel_button_widget.dart';
+import '../../../widgets/pixel_icon_widget.dart';
 import '../booster_labels.dart';
 import 'sheet_overlay_widget.dart';
 
@@ -23,7 +24,7 @@ class UnlockWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return SheetOverlayWidget(
-      leading: Icon(kind.icon, size: 48, color: const Color(0xFF4F8EDB)),
+      leading: PixelIconWidget(kind.icon, size: 48),
       title: l10n.unlockTitle(kind.titleIn(l10n)),
       children: [
         Text(kind.helpIn(l10n)),

@@ -4,4 +4,4 @@
 • Frecce: dove va ogni autobus; il numero: i posti liberi.
 • Potenziamenti: Gru, +1 posto e Cambia colori.
 • Gioca in 15 lingue; scegli in Impostazioni o usa quella del telefono.
-• Schermata iniziale e finestre in stile pixel, con Negozio e Impostazioni.
+• Schermata iniziale, finestre e icone in stile pixel, con Negozio e Impostazioni.
