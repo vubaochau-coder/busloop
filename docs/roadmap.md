@@ -463,6 +463,24 @@ Engine chừa sẵn `passenger.kind`, `bus.length` và ô đặc biệt trong b�
 - **Xe dài 4** (8 chỗ); **xe khoá** cần một xe khác rời bãi mới mở.
 - **Trạm hai phía** hoặc nhiều vùng khách (bố cục mới, mục 7).
 
+### 4.10. Chỗ đỗ khoá, chỗ VIP (giai đoạn 11d, chưa làm)
+
+Học từ các game cùng thể loại đang hot (chủ dự án góp ý 2026-12-21). Chỉ
+lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
+
+- **Trạm luôn vẽ đủ 7 chỗ đỗ** dạng khung nét đứt. `B` chỗ đầu mở sẵn; các
+  chỗ còn lại vẽ **khoá** (ổ khoá + giá). Người chơi thấy trước còn bao nhiêu
+  chỗ có thể mở.
+- **Chạm chỗ khoá = dùng +1 Chỗ Đỗ**: còn booster thì dùng, hết thì trả xu
+  hoặc xem quảng cáo. Thay cho nút +1 Chỗ Đỗ trên thanh booster (thanh còn
+  Cẩu Xe, Xáo Màu). Hồi sinh vẫn là mở một chỗ khoá.
+- **Chỗ VIP**: thêm **1 chỗ đỗ vĩnh viễn** cho người mua gói của cửa hàng,
+  vẽ riêng (viền vàng, chữ VIP). Chưa mua thì chỗ VIP hiện khoá kèm nút mở
+  cửa hàng.
+- Engine: số chỗ đỗ đầu màn = `bayCount` của màn (+1 nếu có VIP). Màn đã
+  phát hành không đổi (golden test giữ nguyên). Analytics thêm tham số `vip`.
+- Câu hỏi còn mở: mục 13.
+
 ## 5. Bố cục màn hình (dọc)
 
 **Màn hình chính** (mở app vào đây): xu ở góc phải, tên game, một cảnh bãi
@@ -537,6 +555,11 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   ExtraBold cỡ 6,5 / 16 tile, chữ số căn giữa thân xe, chữ trắng viền
   tối (chữ số pixel khó đọc khi nhỏ), **luôn thẳng đứng** dù xe quay hướng
   nào.
+- **Mũi tên hướng chạy (giai đoạn 11d, chưa làm)**: xe **trong bãi** có
+  mũi tên trắng viền tối trên nóc chỉ hướng đầu xe, **không ghi số** (xe
+  trong bãi luôn trống; sức chứa đọc theo độ dài, xe ngắn 4, xe dài 6). Xe
+  **rời bãi** (trên đường, ở trạm) thì mũi tên đổi thành
+  `số khách / sức chứa` như hiện nay. Mockup đã gửi chủ dự án 2026-12-21.
 - **Sprite là bản đồ pixel trong code** (`lib/game/sprites/`, mỗi chữ cái một
   màu), nướng thành ảnh một lần khi mở game, vẽ không làm mịn
   (`FilterQuality.none`). Dùng lại khách, bảng màu của giai đoạn 6;
@@ -744,7 +767,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 8 | ✅ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
 | 9 | ✅ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
 | 10 | 🟡 **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
-| 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung, ngôn ngữ) (✅ 11b), font pixel, icon, splash (✅ 11c), trang store | Sẵn sàng close testing |
+| 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung, ngôn ngữ) (✅ 11b), font pixel, icon, splash (✅ 11c), trạm có chỗ khoá / VIP và mũi tên trên xe (11d), trang store (11e) | Sẵn sàng close testing |
 | 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
 | 13+ | ⬜ Mở rộng | Ô bê tông, khách / xe "?", xe dài 4, skin xe… | Theo số liệu phân tích |
 
@@ -945,7 +968,11 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      `tools/generate_icons.py`. Icon vẽ lại theo góp ý của chủ dự án
      (`feat/icon-bus-stop`): xe ở trạm, khách chờ, nền trời xanh. Ghi chú phát hành không thêm ý (bản store
      đầu tiên, các file đã sát 500 ký tự).
-  4. ⬜ 11d: nội dung trang store 15 ngôn ngữ.
+  4. ⬜ 11d: giao diện trạm và xe theo góp ý 2026-12-21 (mục 4.10, 6.2):
+     trạm vẽ đủ 7 chỗ nét đứt, chỗ khoá chạm để mở (+1 Chỗ Đỗ), chỗ VIP cho
+     người mua gói cửa hàng, mũi tên hướng chạy trên xe trong bãi. Làm trước
+     trang store vì ảnh chụp store cần giao diện cuối.
+  5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định
@@ -1006,11 +1033,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Font tiêu đề lớn là **Handjet** đậm (chỉ font pixel OFL tìm được có đủ dấu tiếng Việt và chữ Nga). **Icon vẽ bằng sprite của game** (khách trên lề, ba xe, xe vàng ra đón) trên nền tối `#2A2F36`; splash cùng nền tối ở cả chế độ sáng / tối |
 | 2026-12-21 | **Icon vẽ lại** theo góp ý: icon bằng sprite nhìn từ trên xuống (ba xe, khách) và các phương án kể lối chơi (xe thoát khỏi bãi kẹt) bị loại vì kém bắt mắt; chọn **xe buýt vàng nhìn thẳng mặt đỗ ở trạm, hai khách chờ, nền trời xanh trơn**. Không vẽ người trong xe, không vạch kẻ đường (trông như xe nằm ngang đường) |
 
+| 2026-12-21 | Góp ý giao diện theo game cùng thể loại đang hot: **trạm vẽ đủ 7 chỗ nét đứt, chỗ chưa mở có khoá** (chạm = +1 Chỗ Đỗ), **chỗ VIP vĩnh viễn** cho người mua gói cửa hàng, **mũi tên hướng chạy** trên xe trong bãi (số khách chỉ hiện khi xe rời bãi). Thêm bước 11d, trang store lùi thành 11e. Chưa làm ngay |
 ## 13. Còn cần chốt
 
 | Mục | Cần trước giai đoạn | Ghi chú |
 |---|---|---|
-| Có giữ tên **Pixel Bus Loop** không | 11 | Package `com.chauvb.busloop` giữ nguyên; tên hiển thị đổi được tới trước bản store đầu tiên (gợi ý: Pixel Bus Jam, Pixel Bus Out). Tránh tên gần các game bus đang có trên store |
+| Có giữ tên **Pixel Bus Loop** không | 11 | Package `com.chauvb.busloop` giữ nguyên; tên hiển thị đổi được tới trước bản store đầu tiên (gợi ý: Pixel Bus Jam, Pixel Bus Out). Tránh tên gần các game bus đang có trên store. Lưu ý: game hot `com.bus.loop.rush.traffic.master` cũng có chữ "Bus Loop" |
+| Chỗ VIP: gói nào mở (gộp vào `remove_ads` hay sản phẩm mới), giá | 11d | Có VIP thì tối đa 7 hay 8 chỗ; VIP làm màn dễ hơn với người trả tiền |
+| Chỗ khoá: giá mở bằng xu (100 như booster hay 150 như hồi sinh), có giữ giới hạn mỗi màn 1 lần không | 11d | Quảng cáo mở được mấy lần mỗi màn |
 | Tốc độ hoạt cảnh xe, nhịp khách lên xe | 10 | Giá trị mục 4.8 lấy từ bản thử; chốt khi chơi trên máy thật |
 | Màn khó định kỳ: có không, bao lâu một lần | 9 | |
 | Phụ đề tên app trên store, kiểm tra nhãn hiệu | 12 | |
