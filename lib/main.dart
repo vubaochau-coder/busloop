@@ -23,7 +23,10 @@ import 'premium/shop_cubit.dart';
 import 'remote/default_remote_values.dart';
 import 'remote/firebase_remote_values.dart';
 import 'remote/remote_economy.dart';
-import 'screens/play/play_screen.dart';
+import 'data/settings.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'screens/home/home_screen.dart';
+import 'settings/settings_cubit.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/app_locale.dart';
 import 'core/l10n_ext.dart';
@@ -51,18 +54,16 @@ Future<void> main() async {
     gateway: _isAndroid ? PlayBillingGateway() : const NoPurchaseGateway(),
   );
   final ads = _adService(shop, remote, analytics);
-  runApp(
-    BusLoopApp(
-      services: AppServices(
-        store: store,
-        ads: ads,
-        shop: shop,
-        analytics: GameAnalytics(analytics),
-        economy: remote.economy,
-        sound: AudioPlayersSoundEngine()..warmUp(),
-      ),
-    ),
+  final services = AppServices(
+    store: store,
+    ads: ads,
+    shop: shop,
+    analytics: GameAnalytics(analytics),
+    economy: remote.economy,
+    sound: AudioPlayersSoundEngine()..warmUp(),
   );
+  await services.settings.load();
+  runApp(BusLoopApp(services: services));
   // Store prices, consent and the first ad loads come after the first
   // frame (the saved purchases are read first).
   await shop.initialize();
@@ -91,11 +92,21 @@ class BusLoopApp extends StatelessWidget {
 
   final AppServices services;
 
-  /// The UI language; the device's when null.
+  /// The UI language, over the one picked in the settings (tests).
   final Locale? locale;
 
   @override
   Widget build(BuildContext context) {
+    return BlocBuilder<SettingsCubit, Settings>(
+      bloc: services.settings,
+      buildWhen: (before, after) => before.language != after.language,
+      builder: (context, settings) =>
+          _app(locale ?? appLanguageByTag(settings.language)?.locale),
+    );
+  }
+
+  /// [locale] `null` follows the phone.
+  Widget _app(Locale? locale) {
     return MaterialApp(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
@@ -112,7 +123,7 @@ class BusLoopApp extends StatelessWidget {
         colorSchemeSeed: const Color(0xFFF2A900),
         fontFamily: 'Nunito',
       ),
-      home: PlayScreen(services: services),
+      home: HomeScreen(services: services),
     );
   }
 }

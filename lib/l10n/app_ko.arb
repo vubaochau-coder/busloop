@@ -47,5 +47,12 @@
   "unlockPlay": "플레이",
   "gameFull": "만원!",
   "gameCombo": "콤보 x{count}!",
-  "gameStationFull": "정류장 만차!"
+  "gameStationFull": "정류장 만차!",
+  "homePlay": "플레이 · 레벨 {level}",
+  "settingsTitle": "설정",
+  "settingsSound": "소리",
+  "settingsHaptics": "진동",
+  "settingsLanguage": "언어",
+  "languageSystem": "휴대폰 언어",
+  "hudHome": "홈"
 }

@@ -3,4 +3,5 @@
 • Los pasajeros junto al bordillo suben a los autobuses de su color; los autobuses llenos se van.
 • Cada autobús muestra los pasajeros a bordo y sus asientos (p. ej. 3/4).
 • Potenciadores: Grúa, +1 plaza y Cambiar colores.
-• Juega en 15 idiomas; el juego usa el idioma de tu teléfono.
+• Juega en 15 idiomas; elige uno en Ajustes o usa el del teléfono.
+• Nueva pantalla de inicio con Tienda y Ajustes (sonido, vibración, idioma).

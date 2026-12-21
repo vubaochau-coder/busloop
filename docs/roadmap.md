@@ -233,7 +233,7 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 | State app (menu, HUD, tiến độ) | `flutter_bloc`, `equatable` | ✅ |
 | Lưu trữ | `hive_flutter`, chia box theo nhóm dữ liệu (mục 3.3), giá trị là chuỗi JSON có `"v"` | ✅ |
 | Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ✅ (giai đoạn 11a) |
-| Giao diện ngoài màn chơi | HUD, thanh booster, menu là widget Flutter; font pixel cho số và tiêu đề | ⬜ |
+| Giao diện ngoài màn chơi | HUD, thanh booster, màn hình chính, cài đặt là widget Flutter (Nunito); font pixel chỉ cho tiêu đề lớn (11c) | 🟡 |
 | Âm thanh, rung | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`), haptic | ✅ |
 | Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ✅ |
 | Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ✅ |
@@ -463,11 +463,21 @@ Engine chừa sẵn `passenger.kind`, `bus.length` và ô đặc biệt trong b�
 
 ## 5. Bố cục màn hình (dọc)
 
-Từ trên xuống, giống bản thử:
+**Màn hình chính** (mở app vào đây): xu ở góc phải, tên game, một cảnh bãi
+xe pixel nhỏ vẽ bằng chính sprite của game (khách trên lề, xe đỗ ngang dọc),
+nút lớn `Chơi · Màn N`, dưới là hàng nút Cửa hàng, Cài đặt. Từ màn chơi về
+màn hình chính bằng nút nhà trên HUD (hoặc nút Back).
+
+**Cài đặt**: âm thanh, rung, ngôn ngữ (16 lựa chọn: theo điện thoại hoặc một
+trong 15 ngôn ngữ, đổi là cả app đổi ngay), quyền riêng tư quảng cáo (chỉ
+hiện khi luật đồng ý áp dụng). Cài đặt dùng chung một `SettingsCubit` cho cả
+app; nút âm thanh trên HUD đổi cùng giá trị đó.
+
+**Màn chơi**, từ trên xuống, giống bản thử:
 
 | Vùng | Chiều cao (gần đúng) | Nội dung |
 |---|---|---|
-| HUD | ~8% | Số màn, `Khách còn 136 / 152`, xu, âm thanh, chơi lại |
+| HUD | ~8% | Nút về màn hình chính, số màn, `Khách còn 136 / 152`, xu, âm thanh, chơi lại |
 | Vùng khách | ~22% | `C` cột, hiện **6 hàng gần lề**, hàng thứ 7 vẽ mờ để biết phía sau còn khách. Vạch lề màu be ở đáy |
 | Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
 | Đường ngang | ~6% | Đường rộng 2 tile có vạch giữa: nửa dưới cho xe tới, nửa trên cho xe đầy chạy đi; nối trạm với đường vòng quanh bãi |
@@ -717,7 +727,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 8 | ✅ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
 | 9 | ✅ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
 | 10 | 🟡 **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
-| 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung), font pixel, icon, splash, trang store | Sẵn sàng close testing |
+| 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung, ngôn ngữ) (🟡 11b), font pixel, icon, splash, trang store | Sẵn sàng close testing |
 | 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
 | 13+ | ⬜ Mở rộng | Ô bê tông, khách / xe "?", xe dài 4, skin xe… | Theo số liệu phân tích |
 
@@ -903,9 +913,15 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      (`LotTexts`); ngôn ngữ theo máy (`resolveAppLocale`, zh TW/HK/MO dùng
      chữ phồn thể); test mọi ngôn ngữ cùng khoá, có ghi chú phát hành, và
      không tràn chữ ở 360 × 640. Thẻ cuộn được khi bãi thấp. Phiên bản 0.3.0.
-  2. ⬜ 11b: màn hình chính (tên game, cảnh bãi xe pixel nhỏ, nút lớn
-     "Chơi · Màn N", hàng nút Cửa hàng, Cài đặt) và cài đặt (âm thanh, rung,
-     chọn ngôn ngữ, quyền riêng tư quảng cáo).
+     ✅ busloop#18.
+  2. 🟡 11b (`feat/home-settings`): màn hình chính (`HomeScreen`: tên game,
+     cảnh bãi xe pixel nhỏ `HomeScenePainter`, nút lớn "Chơi · Màn N", hàng
+     nút Cửa hàng, Cài đặt) và cài đặt (`SettingsScreen`: âm thanh, rung,
+     chọn ngôn ngữ, quyền riêng tư quảng cáo). `SettingsCubit` dùng chung cả
+     app (bỏ cài đặt khỏi `PlayCubit`), `Settings` thêm trường `language`
+     (đọc được dữ liệu cũ). Nút nhà trên HUD. Cửa hàng chuyển sang
+     `lib/screens/shop/`. Test bố cục 15 ngôn ngữ thêm màn hình chính và
+     cài đặt. Vẫn 0.3.0 (đã nâng bậc minor từ bản store gần nhất).
   3. ⬜ 11c: font pixel có dấu tiếng Việt cho tiêu đề lớn, icon, splash.
   4. ⬜ 11d: nội dung trang store 15 ngôn ngữ.
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
@@ -964,6 +980,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | Theo góp ý chơi thử 0.2.0: **bỏ ký hiệu màu** trên khách và xe, chỉ phân biệt bằng màu (người mù màu khó hơn, chấp nhận); nóc xe ghi `số khách / sức chứa` bằng Nunito ExtraBold viền tối thay ghế (thử chữ số pixel 3 × 5 trước, khó đọc khi nhỏ). **Xe chạy ngay khi chạm**, chờ ở cổng cạnh chỗ đỗ nếu chỗ còn xe cũ; đường ngang rộng 2 tile, xe tới / xe đi mỗi bên một nửa, xe rẽ vào và xe lùi ra không cắt ngang nhau. Xe vẽ lại: đầu tròn, kính lớn, gương; đuôi vuông, tối, đèn đỏ. Xe to hơn: ô khách ≤ ô bãi (trước đây được to hơn 25%), zoom chỉ làm tròn xuống bội số 16 px khi mất ≤ 10% (trước đây mất tới ~1/3). Phiên bản 0.2.1 |
 | 2026-12-20 | **ID AdMob thật** cho bản release (app `~3068320226`, đơn vị `revive_double`, `level_complete`); bản debug vẫn dùng ID mẫu. Máy thử phải đăng ký trong AdMob vì bản `Distribute` là bản release |
 | 2026-12-20 | Giai đoạn 11 **chia 4 PR nhỏ** (11a 15 ngôn ngữ, 11b màn hình chính + cài đặt, 11c font + icon + splash, 11d trang store), mỗi PR `Distribute` riêng. **Font pixel chỉ cho tiêu đề lớn** (tên game, "Thắng!", "Kẹt!"; phải có dấu tiếng Việt; JA/KO/ZH/TH giữ Nunito / font hệ thống), chữ còn lại Nunito. **Màn hình chính gọn**, vào chơi nhanh. Ngôn ngữ mặc định theo máy, chọn tay ở 11b |
+| 2026-12-21 | Màn hình chính và cài đặt (11b): ngôn ngữ chọn tay lưu trong `busloop_settings_v1` (trường `language`, không có thì theo điện thoại); cài đặt do một `SettingsCubit` chung giữ. Gói booster mua ở cửa hàng vẫn được cộng khi vào màn chơi (xu trên màn hình chính cập nhật sau lần chơi kế tiếp) |
 
 ## 13. Còn cần chốt
 

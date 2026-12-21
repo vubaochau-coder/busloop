@@ -3,4 +3,5 @@
 • Os passageiros na calçada embarcam nos ônibus da sua cor; ônibus cheios vão embora.
 • Cada ônibus mostra os passageiros a bordo e os assentos (ex.: 3/4).
 • Reforços: Guindaste, +1 vaga e Trocar cores.
-• Jogue em 15 idiomas; o jogo usa o idioma do seu celular.
+• Jogue em 15 idiomas; escolha em Configurações ou use o do celular.
+• Nova tela inicial com Loja e Configurações (som, vibração, idioma).

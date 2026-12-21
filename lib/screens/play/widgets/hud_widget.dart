@@ -4,7 +4,7 @@ import '../../../game/lot_game.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
 
-/// Top bar: level number, passengers left, coins, sound and restart
+/// Top bar: home, level number, passengers left, coins, sound and restart
 /// (roadmap 5).
 class HudWidget extends StatelessWidget {
   const HudWidget({
@@ -17,6 +17,7 @@ class HudWidget extends StatelessWidget {
     required this.onSoundToggle,
     required this.onShop,
     required this.onRestart,
+    required this.onHome,
   });
 
   final LotGame game;
@@ -32,6 +33,9 @@ class HudWidget extends StatelessWidget {
   final VoidCallback onShop;
   final VoidCallback onRestart;
 
+  /// Back to the home screen.
+  final VoidCallback onHome;
+
   @override
   Widget build(BuildContext context) {
     return IconTheme(
@@ -39,7 +43,7 @@ class HudWidget extends StatelessWidget {
       child: DefaultTextStyle.merge(
         style: const TextStyle(color: _ink),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 4, 4),
+          padding: const EdgeInsets.fromLTRB(0, 8, 4, 4),
           child: _row(context),
         ),
       ),
@@ -51,6 +55,12 @@ class HudWidget extends StatelessWidget {
   Widget _row(BuildContext context) {
     return Row(
       children: [
+        IconButton(
+          onPressed: onHome,
+          visualDensity: VisualDensity.compact,
+          tooltip: context.l10n.hudHome,
+          icon: const Icon(Icons.home_rounded),
+        ),
         Text(
           context.l10n.hudLevel(levelNumber),
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),

@@ -168,4 +168,27 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gameStationFull => 'ป้ายเต็ม!';
+
+  @override
+  String homePlay(int level) {
+    return 'เล่น · ด่าน $level';
+  }
+
+  @override
+  String get settingsTitle => 'การตั้งค่า';
+
+  @override
+  String get settingsSound => 'เสียง';
+
+  @override
+  String get settingsHaptics => 'การสั่น';
+
+  @override
+  String get settingsLanguage => 'ภาษา';
+
+  @override
+  String get languageSystem => 'ตามภาษาโทรศัพท์';
+
+  @override
+  String get hudHome => 'หน้าหลัก';
 }

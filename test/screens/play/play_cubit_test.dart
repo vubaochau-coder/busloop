@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/memory_game_store.dart';
 import 'package:busloop/data/progress.dart';
-import 'package:busloop/data/settings.dart';
 import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:busloop/screens/play/play_cubit.dart';
 import 'package:busloop/screens/play/play_state.dart';
@@ -164,17 +163,13 @@ void main() {
     expect(cubit.state.phase, PlayPhase.playing);
   });
 
-  test('restart gives the ad revive back; settings are saved', () async {
+  test('restart gives the ad revive back', () async {
     final store = MemoryGameStore();
     final cubit = await loaded(store);
     await cubit.jammed();
     await cubit.reviveWithAd();
     cubit.restart();
     expect(cubit.state.adReviveUsed, isFalse);
-    await cubit.toggleSound();
-    await cubit.toggleHaptics();
-    expect(store.savedSettings, const Settings(sound: false, haptics: false));
-    expect((await loaded(store)).state.settings.sound, isFalse);
   });
 
   test('a bought booster pack adds boosters of every kind and coins', () async {

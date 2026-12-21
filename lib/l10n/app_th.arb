@@ -47,5 +47,12 @@
   "unlockPlay": "เล่น",
   "gameFull": "เต็ม!",
   "gameCombo": "คอมโบ x{count}!",
-  "gameStationFull": "ป้ายเต็ม!"
+  "gameStationFull": "ป้ายเต็ม!",
+  "homePlay": "เล่น · ด่าน {level}",
+  "settingsTitle": "การตั้งค่า",
+  "settingsSound": "เสียง",
+  "settingsHaptics": "การสั่น",
+  "settingsLanguage": "ภาษา",
+  "languageSystem": "ตามภาษาโทรศัพท์",
+  "hudHome": "หน้าหลัก"
 }

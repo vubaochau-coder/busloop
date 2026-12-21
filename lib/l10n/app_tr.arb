@@ -47,5 +47,12 @@
   "unlockPlay": "Oyna",
   "gameFull": "DOLU!",
   "gameCombo": "KOMBO x{count}!",
-  "gameStationFull": "Durak dolu!"
+  "gameStationFull": "Durak dolu!",
+  "homePlay": "Oyna · Seviye {level}",
+  "settingsTitle": "Ayarlar",
+  "settingsSound": "Ses",
+  "settingsHaptics": "Titreşim",
+  "settingsLanguage": "Dil",
+  "languageSystem": "Telefonun dili",
+  "hudHome": "Ana sayfa"
 }

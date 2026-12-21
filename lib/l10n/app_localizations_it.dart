@@ -174,4 +174,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get gameStationFull => 'Fermata piena!';
+
+  @override
+  String homePlay(int level) {
+    return 'Gioca · Livello $level';
+  }
+
+  @override
+  String get settingsTitle => 'Impostazioni';
+
+  @override
+  String get settingsSound => 'Suono';
+
+  @override
+  String get settingsHaptics => 'Vibrazione';
+
+  @override
+  String get settingsLanguage => 'Lingua';
+
+  @override
+  String get languageSystem => 'Lingua del telefono';
+
+  @override
+  String get hudHome => 'Home';
 }

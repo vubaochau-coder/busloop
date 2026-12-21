@@ -47,5 +47,12 @@
   "unlockPlay": "Играть",
   "gameFull": "ПОЛОН!",
   "gameCombo": "КОМБО x{count}!",
-  "gameStationFull": "Остановка заполнена!"
+  "gameStationFull": "Остановка заполнена!",
+  "homePlay": "Играть · Уровень {level}",
+  "settingsTitle": "Настройки",
+  "settingsSound": "Звук",
+  "settingsHaptics": "Вибрация",
+  "settingsLanguage": "Язык",
+  "languageSystem": "Язык телефона",
+  "hudHome": "Главная"
 }

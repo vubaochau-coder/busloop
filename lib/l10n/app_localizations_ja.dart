@@ -165,4 +165,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get gameStationFull => '停留所が満車！';
+
+  @override
+  String homePlay(int level) {
+    return 'プレイ · レベル $level';
+  }
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get settingsSound => 'サウンド';
+
+  @override
+  String get settingsHaptics => 'バイブ';
+
+  @override
+  String get settingsLanguage => '言語';
+
+  @override
+  String get languageSystem => '端末の言語';
+
+  @override
+  String get hudHome => 'ホーム';
 }

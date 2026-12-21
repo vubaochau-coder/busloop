@@ -169,4 +169,27 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get gameStationFull => 'Trạm đầy!';
+
+  @override
+  String homePlay(int level) {
+    return 'Chơi · Màn $level';
+  }
+
+  @override
+  String get settingsTitle => 'Cài đặt';
+
+  @override
+  String get settingsSound => 'Âm thanh';
+
+  @override
+  String get settingsHaptics => 'Rung';
+
+  @override
+  String get settingsLanguage => 'Ngôn ngữ';
+
+  @override
+  String get languageSystem => 'Theo điện thoại';
+
+  @override
+  String get hudHome => 'Trang chủ';
 }

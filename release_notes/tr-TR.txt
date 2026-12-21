@@ -3,4 +3,5 @@
 • Kaldırımdaki yolcular kendi renklerindeki otobüslere biner; dolan otobüsler yola çıkar.
 • Her otobüs içindeki yolcuları ve koltuk sayısını gösterir (ör. 3/4).
 • Güçlendiriciler: Vinç, +1 Park Yeri ve Renk Karıştır.
-• 15 dilde oyna; oyun telefonunun dilini kullanır.
+• 15 dilde oyna; Ayarlar'dan seç ya da telefonun dilini kullan.
+• Mağaza ve Ayarlar (ses, titreşim, dil) içeren yeni ana ekran.

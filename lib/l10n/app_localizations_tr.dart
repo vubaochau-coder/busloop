@@ -172,4 +172,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gameStationFull => 'Durak dolu!';
+
+  @override
+  String homePlay(int level) {
+    return 'Oyna · Seviye $level';
+  }
+
+  @override
+  String get settingsTitle => 'Ayarlar';
+
+  @override
+  String get settingsSound => 'Ses';
+
+  @override
+  String get settingsHaptics => 'Titreşim';
+
+  @override
+  String get settingsLanguage => 'Dil';
+
+  @override
+  String get languageSystem => 'Telefonun dili';
+
+  @override
+  String get hudHome => 'Ana sayfa';
 }
