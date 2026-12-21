@@ -4,4 +4,4 @@
 • Mũi tên chỉ hướng xe chạy; con số là số chỗ còn trống.
 • Booster: Cẩu Xe, +1 Chỗ Đỗ và Xáo Màu.
 • Chơi bằng 15 ngôn ngữ; chọn trong Cài đặt hoặc theo điện thoại.
-• Màn hình chính và hộp thoại kiểu pixel, có Cửa hàng và Cài đặt (âm thanh, rung, ngôn ngữ).
+• Màn hình chính, hộp thoại và biểu tượng kiểu pixel, có Cửa hàng và Cài đặt (âm thanh, rung, ngôn ngữ).

@@ -11,6 +11,8 @@ import 'package:busloop/screens/settings/settings_screen.dart';
 import 'package:busloop/screens/play/widgets/jam_widget.dart';
 import 'package:busloop/screens/play/widgets/unlock_widget.dart';
 import 'package:busloop/screens/play/widgets/win_widget.dart';
+import 'package:busloop/widgets/pixel_icon.dart';
+import 'package:busloop/widgets/pixel_icon_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -53,7 +55,11 @@ void main() {
       await pumpUntil(tester, find.byType(HomeScreen));
       await tester.pump();
       expect(tester.takeException(), isNull);
-      await tester.tap(find.byIcon(Icons.settings));
+      await tester.tap(
+        find.byWidgetPredicate(
+          (w) => w is PixelIconWidget && w.icon == PixelIcon.settings,
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.byType(SettingsScreen), findsOneWidget);
       expect(tester.takeException(), isNull);

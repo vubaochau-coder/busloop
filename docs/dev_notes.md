@@ -101,6 +101,9 @@ Cảnh xe (`lib/game/scene/`) chạy được trong test, không cần vẽ:
   Handjet (`TitleFont`), chữ thường Nunito.
 - Đã dùng: màn hình chính, bảng thắng / kẹt / mở khoá, Cửa hàng, chọn ngôn
   ngữ.
+- Biểu tượng: `PixelIconWidget(PixelIcon.x)` (bản đồ 16 × 16 trong
+  `pixel_icon_pixels.dart`), thay `Icon` được vì lấy cỡ từ `IconTheme`.
+  Cần biểu tượng mới thì vẽ thêm vào đó, đừng dùng `Icons.*`.
 - **Còn widget Material mặc định**: `settings_screen.dart` (`ListTile`,
   công tắc), `hud_widget.dart`, `booster_bar_widget.dart`,
   `pick_banner_widget.dart` (`IconButton` / nút Material). Đây là chỗ bắt

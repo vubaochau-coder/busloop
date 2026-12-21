@@ -4,4 +4,4 @@
 • Arrows show where each bus drives; the number shows seats left.
 • Boosters: Crane, +1 Bay and Recolor.
 • Play in 15 languages; pick one in Settings or follow your phone.
-• Pixel-style home screen and popups, with Shop and Settings (sound, vibration, language).
+• Pixel-style home screen, popups and icons, with Shop and Settings (sound, vibration, language).

@@ -22,7 +22,9 @@ class PixelButtonWidget extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
   final PixelButtonVariant variant;
-  final IconData? icon;
+
+  /// Shown before the label: an `Icon` or a `PixelIconWidget`.
+  final Widget? icon;
 
   /// Shown after the label, such as a price in coins.
   final Widget? trailing;
@@ -134,7 +136,7 @@ class _PixelButtonWidgetState extends State<PixelButtonWidget> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[Icon(icon), const SizedBox(width: 6)],
+              if (icon != null) ...[icon, const SizedBox(width: 6)],
               Text(widget.label),
               if (trailing != null) ...[const SizedBox(width: 8), trailing],
             ],

@@ -9,6 +9,8 @@ import '../settings/settings_screen.dart';
 import '../shop/shop_sheet_widget.dart';
 import '../../widgets/pixel_button_variant.dart';
 import '../../widgets/pixel_button_widget.dart';
+import '../../widgets/pixel_icon.dart';
+import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_sheet_widget.dart';
 import 'widgets/home_scene_painter.dart';
 
@@ -135,7 +137,7 @@ class _HomeScreenState extends State<HomeScreen> {
       key: const ValueKey('home-play'),
       height: 68,
       fontSize: 22,
-      icon: Icons.play_arrow_rounded,
+      icon: const Icon(Icons.play_arrow_rounded),
       onPressed: levelNumber == null
           ? null
           : () => _open(PlayScreen(services: _services)),
@@ -147,13 +149,11 @@ class _HomeScreenState extends State<HomeScreen> {
     final l10n = context.l10n;
     return Row(
       children: [
-        Expanded(
-          child: _menuButton(Icons.storefront, l10n.shopTitle, _openShop),
-        ),
+        Expanded(child: _menuButton(PixelIcon.shop, l10n.shopTitle, _openShop)),
         const SizedBox(width: 12),
         Expanded(
           child: _menuButton(
-            Icons.settings,
+            PixelIcon.settings,
             l10n.settingsTitle,
             () => _open(SettingsScreen(services: _services)),
           ),
@@ -162,10 +162,10 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _menuButton(IconData icon, String label, VoidCallback onPressed) {
+  Widget _menuButton(PixelIcon icon, String label, VoidCallback onPressed) {
     return PixelButtonWidget(
       variant: PixelButtonVariant.neutral,
-      icon: icon,
+      icon: PixelIconWidget(icon),
       label: label,
       onPressed: onPressed,
     );

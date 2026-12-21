@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../game/lot_game.dart';
+import '../../../widgets/pixel_icon.dart';
+import '../../../widgets/pixel_icon_widget.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
 
@@ -59,7 +61,7 @@ class HudWidget extends StatelessWidget {
           onPressed: onHome,
           visualDensity: VisualDensity.compact,
           tooltip: context.l10n.hudHome,
-          icon: const Icon(Icons.home_rounded),
+          icon: const PixelIconWidget(PixelIcon.home),
         ),
         Text(
           context.l10n.hudLevel(levelNumber),
@@ -85,7 +87,7 @@ class HudWidget extends StatelessWidget {
           onPressed: onSoundToggle,
           visualDensity: VisualDensity.compact,
           tooltip: sound ? context.l10n.hudSoundOff : context.l10n.hudSoundOn,
-          icon: Icon(sound ? Icons.volume_up : Icons.volume_off),
+          icon: PixelIconWidget(sound ? PixelIcon.soundOn : PixelIcon.soundOff),
         ),
         IconButton(
           onPressed: onRestart,

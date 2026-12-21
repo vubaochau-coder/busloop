@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../engine/commands/booster_kind.dart';
+import '../../../widgets/pixel_icon.dart';
+import '../../../widgets/pixel_icon_widget.dart';
 import '../booster_labels.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
@@ -65,7 +67,10 @@ class BoosterBarWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(lockedUntil == null ? kind.icon : Icons.lock, size: 22),
+              PixelIconWidget(
+                lockedUntil == null ? kind.icon : PixelIcon.lock,
+                size: 24,
+              ),
               Text(kind.titleIn(l10n), style: const TextStyle(fontSize: 12)),
               badge,
             ],
