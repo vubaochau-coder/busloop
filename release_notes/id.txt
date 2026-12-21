@@ -1,7 +1,7 @@
 • Versi pertama Pixel Bus Loop.
 • Urai parkiran yang macet: ketuk bus yang jalannya kosong, bus akan melaju ke halte.
 • Penumpang di tepi jalan naik ke bus yang warnanya sama; bus yang penuh langsung berangkat.
-• Setiap bus menampilkan jumlah penumpang dan kursinya (mis. 3/4).
+• Panah menunjukkan arah bus; angkanya menunjukkan kursi yang masih kosong.
 • Booster: Derek, +1 Tempat Parkir, dan Acak Warna.
 • Main dalam 15 bahasa; pilih di Pengaturan atau ikuti ponsel.
 • Layar utama baru dengan Toko dan Pengaturan (suara, getar, bahasa).

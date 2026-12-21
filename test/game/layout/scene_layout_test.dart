@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:busloop/engine/model/station.dart';
 import 'package:busloop/game/layout/scene_layout.dart';
 import 'package:busloop/game/motion/path_track.dart';
+import 'package:busloop/game/sprites/bus_pixels.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 SceneLayout _layout({double ratio = 3, double height = 640}) => SceneLayout.fit(
@@ -56,15 +57,43 @@ void main() {
     expect(layout.tileAt(Offset(center.dx, layout.roadTop)), isNull);
   });
 
-  test('each bay is drawn under its anchor column', () {
-    final layout = _layout();
-    for (var bays = 4; bays <= Station.maxBays; bays++) {
-      final station = Station(bayCount: bays, columnCount: 12);
-      for (var bay = 0; bay < bays; bay++) {
-        final x = layout.bayX(bay, bays);
-        final column = ((x - layout.zoneLeft) / layout.zoneTile + 1e-9).floor();
-        expect(column, station.anchorColumn(bay), reason: '$bay of $bays');
+  test('all 7 bay frames fit the screen, apart, left to right '
+      '(roadmap 4.10)', () {
+    for (final lotWidth in [6, 9, 11]) {
+      final layout = SceneLayout.fit(
+        size: const Size(360, 700),
+        pixelRatio: 3,
+        lotWidth: lotWidth,
+        lotHeight: lotWidth,
+        columnCount: 6,
+      );
+      final first = layout.bayFrame(0);
+      final last = layout.bayFrame(Station.maxBays - 1);
+      expect(first.left, greaterThanOrEqualTo(0), reason: '$lotWidth');
+      expect(last.right, lessThanOrEqualTo(360), reason: '$lotWidth');
+      for (var bay = 1; bay < Station.maxBays; bay++) {
+        final gap = layout.bayFrame(bay).left - layout.bayFrame(bay - 1).right;
+        expect(gap, greaterThan(layout.tile / 4));
       }
+      expect(last.bottom, lessThanOrEqualTo(layout.stationBottom));
+      expect(first.top, greaterThanOrEqualTo(layout.stationTop));
+    }
+  });
+
+  test('parked buses hang from the top of their frame, the longest one '
+      'inside it', () {
+    final layout = _layout();
+    final pixel = layout.tile / 16;
+    final frame = layout.bayFrame(3);
+    for (final length in [2, 3]) {
+      final center = layout.parkCenter(3, length);
+      final half = busPixelLength(length) * pixel / 2;
+      expect(center.dx, closeTo(frame.center.dx, 1e-9));
+      expect(center.dy - half, closeTo(frame.top + 3 * pixel, 1e-9));
+      expect(
+        center.dy + half,
+        lessThanOrEqualTo(frame.bottom - 3 * pixel + 1e-9),
+      );
     }
   });
 

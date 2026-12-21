@@ -1,8 +1,8 @@
 import 'package:flutter/painting.dart';
 
-/// Draws "seats/capacity" on a bus roof in Nunito ExtraBold, white with a
-/// dark outline so it reads on every bus color (roadmap 6.2). Laid-out
-/// texts are kept for reuse, since a level only ever shows a few of them.
+/// Draws the seats a bus still has free on its roof in Nunito ExtraBold,
+/// white with a dark outline so it reads on every bus color (roadmap 6.2).
+/// Laid-out texts are kept for reuse, since there are only a few of them.
 final class SeatLabelPainter {
   SeatLabelPainter._();
 
@@ -14,18 +14,17 @@ final class SeatLabelPainter {
   /// Height of Nunito digits, in font sizes.
   static const _digitHeight = 0.705;
 
-  /// Paints "[seats]/[capacity]" centered on [center], [fontSize] high.
+  /// Paints [seatsLeft] centered on [center], [fontSize] high.
   static void paint(
     Canvas canvas,
     Offset center,
-    int seats,
-    int capacity,
+    int seatsLeft,
     double fontSize,
   ) {
     if (fontSize != _cachedSize) _clear(fontSize);
     final (stroke, fill) = _cache.putIfAbsent(
-      '$seats/$capacity',
-      () => _layout('$seats/$capacity', fontSize),
+      '$seatsLeft',
+      () => _layout('$seatsLeft', fontSize),
     );
     // Center the digits themselves, not the line box with its room for
     // descenders: the baseline sits half a digit height below [center].

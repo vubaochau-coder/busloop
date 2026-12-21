@@ -210,7 +210,7 @@ void main() {
     }
   });
 
-  test('an added bay moves the bays apart, then they settle', () {
+  test('an opened bay leaves parked buses where they are (roadmap 4.10)', () {
     final board = Board.fromLevel(generated.level);
     final scene = _scene(board);
     final stays = board.lot.freeBuses.firstWhere((bus) {
@@ -222,12 +222,8 @@ void main() {
     final before = scene.poseOf(scene.buses.first).center.dx;
     scene.play(board.addBay());
     expect(scene.bayCount, board.station.bayCount);
-    expect(scene.poseOf(scene.buses.first).center.dx, closeTo(before, 1e-6));
     _run(scene, 1);
-    expect(
-      scene.poseOf(scene.buses.first).center.dx,
-      isNot(closeTo(before, 1)),
-    );
+    expect(scene.poseOf(scene.buses.first).center.dx, closeTo(before, 1e-6));
   });
 
   test('the generated level is winnable (sanity)', () {

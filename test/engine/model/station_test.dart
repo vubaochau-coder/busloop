@@ -6,14 +6,17 @@ import 'package:test/test.dart';
 import '../lot_test_helpers.dart';
 
 void main() {
-  test('anchor columns spread the bays evenly (roadmap 7)', () {
-    final station = Station(bayCount: 5, columnCount: 12);
+  test('anchor columns spread all 7 bay places evenly, open or not '
+      '(roadmap 7)', () {
+    final station = Station(bayCount: 4, columnCount: 12);
     expect(
-      [for (var i = 0; i < 5; i++) station.anchorColumn(i)],
-      [1, 3, 6, 8, 10],
+      [for (var i = 0; i < 7; i++) station.anchorColumn(i)],
+      [0, 2, 4, 6, 7, 9, 11],
     );
     final small = Station(bayCount: 4, columnCount: 6);
-    expect([for (var i = 0; i < 4; i++) small.anchorColumn(i)], [0, 2, 3, 5]);
+    expect([for (var i = 0; i < 4; i++) small.anchorColumn(i)], [0, 1, 2, 3]);
+    station.addBay();
+    expect(station.anchorColumn(2), 4, reason: 'a new bay moves no anchor');
   });
 
   test('first empty bay is the leftmost one', () {

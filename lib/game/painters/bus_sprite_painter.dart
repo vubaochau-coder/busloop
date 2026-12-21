@@ -7,8 +7,9 @@ import '../sprites/bus_pixels.dart';
 import '../sprites/sprite_sheet.dart';
 import 'seat_label_painter.dart';
 
-/// Draws a bus at a pose, with "seats/capacity" on its roof, which stays
-/// upright whichever way the bus turns (roadmap 6.2).
+/// Draws a bus at a pose, with the seats it still has free on its roof,
+/// upright whichever way the bus turns, and hidden once it is full
+/// (roadmap 6.2). Buses still in the lot also show their arrow.
 final class BusSpritePainter {
   const BusSpritePainter(this.tile);
 
@@ -22,12 +23,18 @@ final class BusSpritePainter {
     Pose pose,
     BusColor color,
     int length,
-    int seats, {
+    int seatsLeft, {
+    bool arrow = false,
     Color? outline,
   }) {
     final pixel = tile / 16 * pose.scale;
     final long = busPixelLength(length).toDouble();
-    final body = Rect.fromLTWH(-busPixelWidth / 2, -long / 2, 14, long);
+    final body = Rect.fromLTWH(
+      -busPixelWidth / 2,
+      -long / 2,
+      busPixelWidth.toDouble(),
+      long,
+    );
     canvas
       ..save()
       ..translate(pose.center.dx, pose.center.dy)
@@ -41,13 +48,14 @@ final class BusSpritePainter {
     if (outline != null) {
       canvas.drawRect(body.inflate(1), Paint()..color = outline);
     }
+    final sheet = SpriteSheet.instance;
     canvas.drawImage(
-      SpriteSheet.instance.buses[color]![length]!,
+      (arrow ? sheet.lotBuses : sheet.buses)[color]![length]!,
       body.topLeft,
       SpriteSheet.paintFor(),
     );
     canvas.restore();
-    _label(canvas, pose, length, long, pixel, seats);
+    if (seatsLeft > 0) _label(canvas, pose, length, long, pixel, seatsLeft);
   }
 
   void _label(
@@ -56,7 +64,7 @@ final class BusSpritePainter {
     int length,
     double long,
     double pixel,
-    int seats,
+    int seatsLeft,
   ) {
     final (lx, ly) = busLabelCenter(length);
     final local = Offset(lx - busPixelWidth / 2, ly - long / 2) * pixel;
@@ -67,6 +75,6 @@ final class BusSpritePainter {
       local.dx * sin + local.dy * cos,
     );
     final center = pose.center + turned;
-    SeatLabelPainter.paint(canvas, center, seats, 2 * length, tile * 6.5 / 16);
+    SeatLabelPainter.paint(canvas, center, seatsLeft, tile * 6.5 / 16);
   }
 }

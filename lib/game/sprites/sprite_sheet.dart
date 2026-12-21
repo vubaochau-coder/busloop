@@ -10,7 +10,11 @@ import 'sprite_colors.dart';
 /// Every sprite of the scene, baked once from the pixel maps. Drawn with
 /// [paintFor], which keeps the pixels sharp at any zoom.
 final class SpriteSheet {
-  SpriteSheet._({required this.passengers, required this.buses});
+  SpriteSheet._({
+    required this.passengers,
+    required this.buses,
+    required this.lotBuses,
+  });
 
   /// The sheet, baked on first use.
   static SpriteSheet get instance => _instance ??= _bake();
@@ -20,6 +24,9 @@ final class SpriteSheet {
 
   /// Bus bodies by color, then length (2 or 3).
   final Map<BusColor, Map<int, Image>> buses;
+
+  /// The same with the arrow on the roof, for buses still in the lot.
+  final Map<BusColor, Map<int, Image>> lotBuses;
 
   /// A paint for drawing sprites at [opacity], without smoothing.
   static Paint paintFor([double opacity = 1]) => Paint()
@@ -39,6 +46,13 @@ final class SpriteSheet {
             length: bakePixels(busPixels(length), _colors(color)),
         },
     },
+    lotBuses: {
+      for (final color in BusColor.values)
+        color: {
+          for (final length in const [2, 3])
+            length: bakePixels(busPixels(length, arrow: true), _colors(color)),
+        },
+    },
   );
 
   static Map<String, Color> _colors(BusColor color) => {
@@ -47,7 +61,8 @@ final class SpriteSheet {
     's': spriteSkin,
     'c': color.fill,
     'd': color.dark,
-    'w': spriteWhite,
+    'w': spriteGlassShine,
+    'a': spriteWhite,
     'g': spriteGlass,
     'y': spriteHeadlight,
     'r': spriteTailLight,

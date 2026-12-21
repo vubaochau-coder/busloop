@@ -463,7 +463,7 @@ Engine chừa sẵn `passenger.kind`, `bus.length` và ô đặc biệt trong b�
 - **Xe dài 4** (8 chỗ); **xe khoá** cần một xe khác rời bãi mới mở.
 - **Trạm hai phía** hoặc nhiều vùng khách (bố cục mới, mục 7).
 
-### 4.10. Chỗ đỗ khoá, chỗ VIP (giai đoạn 11d, chưa làm)
+### 4.10. Chỗ đỗ khoá, chỗ VIP (giai đoạn 11d: 11d-1 xong phần vẽ, 11d-2 chưa làm)
 
 Học từ các game cùng thể loại đang hot (chủ dự án góp ý 2026-12-21). Chỉ
 lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
@@ -478,6 +478,14 @@ lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
   khung (không căn đáy, để xe ngắn khỏi thụt xuống).
 - **Chỗ khoá mở tối đa 2 lần mỗi màn** (2 chỗ khoá), bằng booster, xu hoặc
   quảng cáo.
+- **11d-1 (đã làm)**: trạm vẽ 7 khung cố định giữa màn hình (khung 21 × 52
+  px sprite, cách nhau 7 px; zoom bãi giảm nếu cần để đủ chỗ cho 7 khung),
+  chỗ đã mở là khung nét đứt màu cảnh báo của trạm (vàng / cam / đỏ, mục
+  4.5), 3 chỗ còn lại vẽ khoá (nền tối, nét đứt xám, ổ khoá pixel), chưa
+  ghi giá. Mở chỗ vẫn như cũ (booster +1 Chỗ Đỗ, hồi sinh), lấp khung từ
+  trái sang phải; **xe đang đỗ không trượt** khi mở thêm chỗ. Chưa có chạm
+  chỗ khoá, chỗ VIP, giá: để 11d-2, sau khi chốt tiền tệ, đồng xu và
+  booster.
 - **Chạm chỗ khoá = dùng +1 Chỗ Đỗ**: còn booster thì dùng, hết thì trả xu
   hoặc xem quảng cáo. Thay cho nút +1 Chỗ Đỗ trên thanh booster (thanh còn
   Cẩu Xe, Xáo Màu). Hồi sinh vẫn là mở một chỗ khoá.
@@ -487,7 +495,7 @@ lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
 - Engine: số chỗ đỗ đầu màn = `bayCount` của màn (+1 nếu có VIP), **`bayCount`
   mặc định 4** (trước là 5), tối đa 7 (`Station.maxBays`). Chưa có bản store
   nên được sinh lại màn: bộ sinh màn, bộ kiểm độ khó và golden test chỉnh
-  theo 4 chỗ trong 11d. Analytics thêm tham số `vip`.
+  theo 4 chỗ (đã làm ở 11d-1). Analytics thêm tham số `vip` (11d-2).
 - Câu hỏi còn mở: mục 13.
 
 ## 5. Bố cục màn hình (dọc)
@@ -554,28 +562,26 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   | Tím | `#8630CB` | `#532383` |
   | Cam | `#E0760D` | `#984C0C` |
 
-  Màu chung: viền `#1E2128`, da `#F2C9A0`, tóc `#5A3A22`, kính `#CFE8F5`.
+  Màu chung: viền `#1E2128`, da `#F2C9A0`, tóc `#5A3A22`, kính xe tối
+  `#242832` có vệt sáng `#5C687C` (11d; trước là `#CFE8F5`), mũi tên trắng.
   Bảng màu đã kiểm bằng mô phỏng mù màu đỏ, lục, lam (Machado 2009, khoảng
   cách CIELAB): cặp gần nhau nhất ΔE ≥ 17.
-- **Xe nhìn từ trên xuống, rộng 14 px** (11d đổi thành **15 px**, số lẻ để
-  mũi tên 5 px nằm đúng giữa; mỗi bên chừa nửa pixel trong tile):
-  **đầu xe** bo tròn, hai đèn vàng,
-  kính lái lớn màu kính có vệt sáng (11d đổi **kính tối** `#242832`, vệt
-  sáng `#5C687C`, để mũi tên trắng không lẫn vào kính), gương chiếu hậu chìa ra hai bên;
-  **đuôi xe** vuông, mảng màu tối, hai đèn đỏ ở góc. Thân có viền tối hai
-  bên. Trên nóc ghi **`số khách / sức chứa`** (ví dụ `3/4`) bằng Nunito
-  ExtraBold cỡ 6,5 / 16 tile, chữ số căn giữa thân xe, chữ trắng viền
-  tối (chữ số pixel khó đọc khi nhỏ), **luôn thẳng đứng** dù xe quay hướng
-  nào.
-- **Mũi tên hướng chạy (giai đoạn 11d, chưa làm)**: xe **trong bãi** có
-  mũi tên trắng (bóng màu thân tối) trên nóc, sát kính lái, chỉ hướng đầu
-  xe. Kiểu **B** (chốt 2026-12-21, mockup `arrows2.png`), rộng 5 px, cao 6 px:
-  `..W..` / `.WWW.` / `WWWWW` / `..W..` ×3 (đầu tam giác đặc, đuôi 3 px).
-  Ra khỏi bãi thì bỏ mũi tên.
-- **Số trên xe (11d) = số chỗ còn trống** (`capacity` trừ số khách đã lên),
-  thay cho `số khách / sức chứa`. Hiện **ngay từ trong bãi** (lúc này bằng
-  `capacity`), nằm giữa phần nóc còn lại sau mũi tên, luôn thẳng đứng. Đủ
-  khách (số 0) thì ẩn, vì xe đang chạy ra.
+- **Xe nhìn từ trên xuống, rộng 15 px** (11d; trước là 14): số lẻ để mũi
+  tên 5 px nằm đúng giữa, mỗi bên chừa nửa pixel trong tile. **Đầu xe** bo
+  tròn, hai đèn vàng, kính lái lớn **màu tối** có vệt sáng (để mũi tên trắng
+  không lẫn vào kính), gương chiếu hậu chìa ra hai bên; **đuôi xe** vuông,
+  mảng màu tối, hai đèn đỏ ở góc. Thân có viền tối hai bên.
+- **Mũi tên hướng chạy (11d)**: xe **trong bãi** có mũi tên trắng (bóng màu
+  thân tối ngay dưới) trên nóc, cách kính lái một hàng, chỉ hướng đầu xe.
+  Kiểu **B** (chốt 2026-12-21, mockup `arrows2.png`), rộng 5 px, cao 6 px:
+  `..a..` / `.aaa.` / `aaaaa` / `..a..` ×3 (đầu tam giác đặc, đuôi 3 px).
+  Ra khỏi bãi thì bỏ mũi tên. Sprite có mũi tên nướng riêng (`lotBuses`).
+- **Số trên xe = số chỗ còn trống** (11d; trước là `số khách / sức chứa`):
+  `capacity` trừ số khách đã lên, Nunito ExtraBold cỡ 6,5 / 16 tile, chữ
+  trắng viền tối, **luôn thẳng đứng** dù xe quay hướng nào. Hiện **ngay từ
+  trong bãi** (lúc này bằng `capacity`), nằm giữa phần nóc từ sau mũi tên
+  tới đuôi xe, giữ chỗ đó cả khi mũi tên đã bỏ. Đủ khách (số 0) thì ẩn, vì
+  xe đang chạy ra.
 - **Sprite là bản đồ pixel trong code** (`lib/game/sprites/`, mỗi chữ cái một
   màu), nướng thành ảnh một lần khi mở game, vẽ không làm mịn
   (`FilterQuality.none`). Dùng lại khách, bảng màu của giai đoạn 6;
@@ -605,11 +611,13 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   khách hiện `R`, số chỗ đỗ `B` và **cột neo** của từng chỗ đỗ.
 - **MVP**: một kiểu bố cục duy nhất (vùng khách trên, trạm giữa, bãi chữ nhật
   dưới). Layout **tính từ tham số độ khó** (mục 9), không cần file JSON vẽ tay.
-- **Cột neo** (số nguyên, engine không dùng số thực): chỗ đỗ dàn đều theo
-  chiều ngang, chỗ đỗ `i` (đánh số từ 0) neo vào cột `(C × (2i + 1)) ~/ (2B)`.
-  Ví dụ `C = 12, B = 5`: cột 1, 3, 6, 8, 10. Hình vẽ đặt tâm chỗ đỗ thẳng
-  dưới cột neo. Khi booster / hồi sinh thêm chỗ đỗ, `B` tăng và cột neo của
-  mọi chỗ đỗ tính lại (xe đang đỗ trượt sang vị trí mới trong hoạt cảnh).
+- **Cột neo** (số nguyên, engine không dùng số thực): trạm luôn có đủ 7 vị
+  trí chỗ đỗ (mở hoặc khoá, mục 4.10) dàn đều theo chiều ngang, chỗ đỗ `i`
+  (đánh số từ 0) neo vào cột `(C × (2i + 1)) ~/ 14`. Ví dụ `C = 12`: cột 0,
+  2, 4, 6, 7, 9, 11. Mở thêm chỗ đỗ **không đổi** cột neo của chỗ nào (từ
+  11d; trước đó tính theo `B` và xe đang đỗ trượt sang chỗ mới). Hình vẽ
+  đặt 7 khung giữa màn hình theo cùng thứ tự; khung không nhất thiết nằm
+  thẳng dưới cột neo (vùng khách có thể hẹp hơn hàng khung).
 - **Sau MVP**: bãi có ô bê tông (hình bãi tự do), trạm hai phía, nhiều vùng
   khách. Khi đó layout thành dữ liệu JSON trong `assets/layouts/`.
 
@@ -660,8 +668,9 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   Bản Dart (giai đoạn 9): sinh một màn 5–30 ms, tìm seed đạt (gồm 300 lượt
   chơi bừa) 5–65 ms; `build_seeds` cho 1000 màn khoảng 20 giây.
 - Mỗi seed thử tối đa 400 lần xếp bãi (`LevelGenerator.maxAttempts`); seed
-  không ra màn nào thì bỏ qua. `SeedFinder` thử seed 0, 1, 2… tối đa 400
-  seed.
+  không ra màn nào thì bỏ qua. `SeedFinder` thử seed 0, 1, 2… tối đa 1500
+  seed (11d-1: trước là 400; với 4 chỗ đỗ, màn sau màn 150 hiếm khi đạt
+  khoảng thắng khi chơi bừa, 400 seed không đủ cho vài màn).
 
 ### 8.5. Seed, đóng băng màn và phiên bản bộ sinh
 
@@ -704,18 +713,22 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
 | Màn | Bãi | Xe | Màu | Chỗ đỗ `B` | `conc` | Xe dài 3 | Bị chắn lúc đầu | Cột khách | Thắng khi chơi bừa |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 1 | 6 × 6 | 7 | 2 | 4 | 2 | 15% | ≥ 30% | 6 | 100% |
-| 2–5 | 7 × 8 | 10–14 | 3 | 5 | 2 | 20% | ≥ 40% | 8 | ≥ 80% |
-| 6–10 | 9 × 9 | 16–22 | 4 | 5 | 3 | 25% | ≥ 50% | 10 | 50–85% |
-| 11–20 | 10 × 10 | 24–30 | 5 | 5 | 3 | 25% | ≥ 55% | 10 | 30–65% |
-| 21+ | 11 × 11 | 30–36 | 6 | 5 | 3 | 25–30% | ≥ 60% | 12 | 15–45% |
+| 2–5 | 7 × 8 | 10–14 | 3 | 4 | 2 | 20% | ≥ 40% | 8 | ≥ 80% |
+| 6–10 | 9 × 9 | 16–22 | 4 | 4 | 3 | 25% | ≥ 50% | 10 | 50–85% |
+| 11–20 | 10 × 10 | 24–30 | 5 | 4 | 3 | 25% | ≥ 55% | 10 | 30–65% |
+| 21+ | 11 × 11 | 30–36 | 6 | 4 | 3 | 25–30% | ≥ 60% | 12 | 15–45% |
 
 - Số xe tăng đều trong mỗi nhóm (`DifficultyTable`): màn 2–5 là 10, 11, 12,
   14; màn 6–10 là 16, 17, 19, 20, 22; màn 11–20 từ 24 lên 30; từ màn 21 số xe
   quay vòng 30 → 36 và tỷ lệ xe dài 3 quay vòng 25 → 30% để hai màn liền nhau
   khác nhau.
-- Số đo 1000 màn trong `seeds.json` (phiên bản 1, tỷ lệ thắng khi chơi bừa,
-  thấp nhất / trung vị / cao nhất): màn 1: 100%; 2–5: 94 / 100 / 100%;
-  6–10: 69 / 78 / 84%; 11–20: 30 / 47 / 63%; 21–1000: 15 / 25 / 45%.
+- Số đo 1000 màn trong `seeds.json` (phiên bản 1, 4 chỗ đỗ từ 11d-1, tỷ lệ
+  thắng khi chơi bừa, thấp nhất / trung vị / cao nhất): màn 1: 100%; 2–5:
+  82 / 95 / 100%; 6–10: 57 / 75 / 78%; 11–20: 31 / 39 / 45%; 21–1000: 15 /
+  20 / 45% (khi còn 5 chỗ: 94 / 100 / 100, 69 / 78 / 84, 30 / 47 / 63,
+  15 / 25 / 45). Với 4 chỗ, màn ngẫu nhiên từ màn 21 thường chỉ thắng 0–5%
+  khi chơi bừa; seed đạt khoảng 15–45% hiếm hơn nhiều. Nếu chơi thử thấy
+  quá khó thì giảm số màu / số xe ở các nhóm cuối (chủ dự án quyết).
 
 - Hiện 6 hàng khách gần lề ở mọi màn.
 - Số đo bản thử (300 lượt chơi bừa): màn mẫu 1 / 2 / 3 / 4 / 5 thắng 100% /
@@ -984,11 +997,15 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      `tools/generate_icons.py`. Icon vẽ lại theo góp ý của chủ dự án
      (`feat/icon-bus-stop`): xe ở trạm, khách chờ, nền trời xanh. Ghi chú phát hành không thêm ý (bản store
      đầu tiên, các file đã sát 500 ký tự).
-  4. ⬜ 11d: giao diện trạm và xe theo góp ý 2026-12-21 (mục 4.10, 6.2):
-     trạm 4 chỗ mở + 2 khoá + VIP, khung nét đứt bao trọn xe dài, xe sát
-     mép trên; chỗ khoá chạm để mở (+1 Chỗ Đỗ); xe rộng 15 px, kính tối,
-     mũi tên kiểu B; số trên xe = chỗ còn trống; sinh lại màn cho 4 chỗ. Làm trước
-     trang store vì ảnh chụp store cần giao diện cuối.
+  4. 🟡 11d: giao diện trạm và xe theo góp ý 2026-12-21 (mục 4.10, 6.2).
+     Làm trước trang store vì ảnh chụp store cần giao diện cuối.
+     - ✅ 11d-1 (`feat/station-bays-bus-arrow`): xe rộng 15 px, kính tối,
+       mũi tên kiểu B trên xe trong bãi, số trên xe = chỗ còn trống; trạm 7
+       khung cố định (4 mở, 3 khoá), khung bao trọn xe dài, xe sát mép trên,
+       cột neo theo 7 vị trí; mọi màn 4 chỗ đỗ, sinh lại `seeds.json` và
+       golden test.
+     - ⬜ 11d-2: chạm chỗ khoá để mở (booster, xu, quảng cáo), chỗ VIP, giá.
+       Chờ chủ dự án chốt tiền tệ, hình đồng xu và các booster.
   5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
@@ -1052,6 +1069,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | 2026-12-21 | Góp ý giao diện theo game cùng thể loại đang hot: **trạm vẽ đủ 7 chỗ nét đứt, chỗ chưa mở có khoá** (chạm = +1 Chỗ Đỗ), **chỗ VIP vĩnh viễn** cho người mua gói cửa hàng, **mũi tên hướng chạy** trên xe trong bãi (số khách chỉ hiện khi xe rời bãi). Thêm bước 11d, trang store lùi thành 11e. Chưa làm ngay |
 | 2026-12-21 | Chốt mockup 11d: **4 chỗ mặc định + 2 khoá + 1 VIP = 7** (bỏ "5 chỗ đỗ"); chỗ khoá mở tối đa 2 lần mỗi màn; khung chỗ đỗ hẹp, cách xa, **bao trọn xe dài**, **xe sát mép trên**. **Xe rộng 15 px, kính tối**, mũi tên kiểu B (đầu tam giác đặc). **Số trên xe = chỗ còn trống**, hiện cả trong bãi, 0 thì ẩn |
+| 2026-12-21 | 11d chia hai: **11d-1** phần vẽ (xe, mũi tên, số, 7 khung, 4 chỗ, sinh lại màn); **11d-2** chạm chỗ khoá, VIP, giá, làm sau khi chốt tiền tệ, đồng xu, booster. Cột neo tính theo 7 vị trí cố định (`C × (2i + 1) ~/ 14`), mở chỗ không làm xe trượt. Zoom bãi giảm nếu cần để đủ chỗ cho 7 khung |
 ## 13. Còn cần chốt
 
 | Mục | Cần trước giai đoạn | Ghi chú |
