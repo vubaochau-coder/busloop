@@ -430,18 +430,21 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
 
 ### 4.8. Hoạt cảnh (chỉ là hình, không đổi luật)
 
-- **Đường đi một chiều (11d-4, chưa làm; chủ dự án chốt 2026-12-21)**: gọi
+- **Đường đi một chiều (11d-4; chủ dự án chốt 2026-12-21)**: gọi
   bãi là P, bốn cạnh đường quanh bãi là T (trên), R (phải), B (dưới), L
   (trái), đường dưới trạm là Đ, các khung 1–7 từ trái sang. Xe luôn đi theo
   thứ tự **T → R → B → L → Đ → khung**, vào vòng ở cạnh nó ra khỏi bãi (ra
   T thì đi đủ cả vòng). **Khung 1 thẳng hàng với L**: xe lên hết L chạy
   thẳng vào khung 1; khung khác thì rẽ sang Đ, chạy sang phải rồi rẽ lên.
-  Không quay đầu. T là đoạn đường riêng giữa bãi và Đ. Đường dài thì xe
-  chạy nhanh hơn để mỗi chuyến không quá khoảng 2 giây. Hai mục dưới đây
-  mô tả cách đang có, sẽ sửa theo mục này.
-- **Xe rời bãi**: tăng tốc theo hướng đầu xe ra **đường vòng quanh bãi** (đường
-  ở hai bên, dưới đáy, và đường ngang giữa bãi với trạm), chạy theo đường,
-  **vào cua mượt**, rồi **phanh dần** và đỗ vào chỗ đỗ, mũi xe hướng về vùng
+  Không quay đầu. T là đoạn đường riêng (rộng 1,2 tile) giữa bãi và Đ.
+  Làn L, R nằm thẳng dưới khung 1, khung 7; khoảng cách giữa hai khung
+  `max(1,75 tile, (rộng bãi + 1,2) / 6)` để vòng luôn bao quanh bãi (bãi
+  hẹp thì vòng rộng hơn bãi). Cổng: khung 1 ở đỉnh làn L (xe hướng lên),
+  khung khác cách tâm khung 0,9 tile trên nửa gần bãi của Đ. Bán kính cua
+  0,6 tile trên vòng, 0,8 tile khi rẽ vào khung. Đường dài thì xe chạy
+  nhanh hơn, mỗi chuyến tới cổng tối đa 2,2 giây.
+- **Xe rời bãi**: tăng tốc theo hướng đầu xe ra **đường vòng quanh bãi**,
+  chạy một chiều theo mục trên, **vào cua mượt**, rồi **phanh dần** và đỗ vào chỗ đỗ, mũi xe hướng về vùng
   khách. Thời gian khoảng 0,8–2 giây tuỳ quãng đường (bản thử:
   `0,45 s + quãng đường / 300 px/s`, tăng tốc và phanh dạng ease-in-out).
 - **Xe chạy ngay khi chạm**: các xe xuất phát cách nhau 0,26 giây. Nếu
@@ -539,7 +542,7 @@ app; nút âm thanh trên HUD đổi cùng giá trị đó.
 | Vùng khách | ~22% | `C` cột, hiện **6 hàng gần lề**, hàng thứ 7 vẽ mờ để biết phía sau còn khách. Vạch lề màu be ở đáy |
 | Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
 | Đường ngang | ~6% | Đường rộng 2 tile có vạch giữa: nửa dưới cho xe tới, nửa trên cho xe đầy chạy đi; nối trạm với đường vòng quanh bãi |
-| Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng quanh ba phía còn lại |
+| Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng một chiều T, R, B, L quanh cả bốn phía (T nằm giữa bãi và đường ngang) |
 | Thanh booster | ~8% | 3 booster: số đang có (`x2`), hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N` |
 | Thẻ trên màn chơi | — | Mở khoá booster (kèm quà), thắng (xu + "Nhân đôi xu" bằng quảng cáo + "Màn tiếp"), kẹt (hồi sinh, gợi ý booster, "Chơi lại"). Thẻ không che thanh booster |
 
@@ -1028,8 +1031,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        chọn khung trống trên màn hình nên xe không đứng chờ ở cổng khi còn
        khung trống; combo đếm theo thứ tự xe chạy đi trên màn hình; sinh
        lại `seeds.json` và golden test.
-     - ⬜ 11d-4: đường đi một chiều T → R → B → L → Đ (mục 4.8), khung 1
-       thẳng hàng với cạnh L.
+     - ✅ 11d-4 (`feat/one-way-loop`): đường đi một chiều T → R → B → L → Đ
+       (mục 4.8), thêm đoạn T giữa bãi và Đ, làn L / R thẳng dưới khung 1 /
+       khung 7, xe tới khung 1 chạy thẳng lên từ L; đường dài chạy nhanh
+       hơn (tối đa 2,2 giây). Test: không xoay tại chỗ, đúng thứ tự vòng.
      - ⬜ 11d-2: chạm chỗ khoá để mở (booster, xu, quảng cáo), chỗ VIP, giá.
        Chờ chủ dự án chốt tiền tệ, hình đồng xu và các booster.
   5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
