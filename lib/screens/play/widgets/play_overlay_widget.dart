@@ -19,6 +19,7 @@ class PlayOverlayWidget extends StatelessWidget {
     required this.onRevive,
     required this.onRestart,
     required this.canRevive,
+    required this.bayCount,
   });
 
   final PlayState state;
@@ -33,6 +34,9 @@ class PlayOverlayWidget extends StatelessWidget {
 
   /// Whether one more bay can still be added.
   final bool canRevive;
+
+  /// Bays of the station now.
+  final int bayCount;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +58,7 @@ class PlayOverlayWidget extends StatelessWidget {
       ),
       PlayPhase.jammed => JamWidget(
         canRevive: canRevive,
+        bayCount: bayCount,
         adAvailable: !state.adReviveUsed,
         revivePrice: cubit.economy.revivePrice,
         coins: state.inventory.coins,

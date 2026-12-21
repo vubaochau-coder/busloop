@@ -126,6 +126,29 @@ class PlayCubit extends Cubit<PlayState> {
     return true;
   }
 
+  /// Whether a locked bay is paid with an ad: the player is short of
+  /// [EconomyConfig.bayPrice] coins (roadmap 4.10).
+  bool get bayByAd => state.inventory.coins < economy.bayPrice;
+
+  /// Pays to open a locked bay: [EconomyConfig.bayPrice] coins, or a
+  /// rewarded ad when short of them. True when the screen may open it; a
+  /// bay opened during a jam resumes play.
+  Future<bool> payForBay() async {
+    final playable =
+        state.phase == PlayPhase.playing || state.phase == PlayPhase.jammed;
+    if (!playable) return false;
+    if (bayByAd) {
+      if (!await watchRewardedAd(ads, AdPlacement.openBay)) return false;
+    } else {
+      final inventory = state.inventory;
+      await _saveInventory(
+        inventory.copyWith(coins: inventory.coins - economy.bayPrice),
+      );
+    }
+    emit(state.copyWith(phase: PlayPhase.playing));
+    return true;
+  }
+
   /// Adds [count] bought booster packs: boosters of every kind and coins.
   Future<void> grantPacks(int count) async {
     var inventory = state.inventory.copyWith(

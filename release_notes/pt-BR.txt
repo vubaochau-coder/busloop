@@ -1,8 +1,8 @@
 • A primeira versão de Pixel Bus Loop.
 • Libere o estacionamento travado: toque em um ônibus com o caminho livre e ele vai até a parada.
 • Os passageiros na calçada embarcam nos ônibus da sua cor; ônibus cheios vão embora.
-• Setas mostram para onde cada ônibus vai; o número mostra os assentos livres.
-• Reforços: Guindaste, +1 vaga e Trocar cores.
+• Setas: para onde cada ônibus vai; o número: assentos livres.
+• Reforços: Guindaste, Trocar cores; toque em vagas fechadas.
 • 15 idiomas, à escolha em Configurações.
 • Início, janelas, ícones, Loja e Configurações em pixel.
 • Passageiros saem da estação; flores balançam.

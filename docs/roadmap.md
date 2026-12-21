@@ -345,8 +345,9 @@ giới hạn. Phần hoạt cảnh trong `lib/game/` được dùng `double`.
   dọc, **chỉ khách ở ô lề lên xe được**. Khách rời lề thì cả cột tụt xuống
   một bậc (trọng lực).
 - **Trạm đón (`station`)**: nằm giữa vùng khách và bãi xe, có `B` **chỗ đỗ
-  (`bay`)** xếp ngang ở giữa (mặc định 5, màn 1 là 4, tối đa 7 khi dùng
-  booster / hồi sinh). Xe đỗ ở chỗ nào **không ảnh hưởng** ai lên xe
+  (`bay`)** xếp ngang ở giữa (mọi màn 4; mở thêm tối đa 2 chỗ khoá bằng
+  chạm chỗ khoá / hồi sinh, cộng 1 chỗ VIP cho người có gói Premium, tối
+  đa 7; mục 4.10). Xe đỗ ở chỗ nào **không ảnh hưởng** ai lên xe
   (mục 4.3).
 - **Khách (`passenger`)**: một màu, `kind` mặc định là khách thường.
 - **6 màu cố định** (mục 6.2). Màn đầu dùng ít màu, tăng dần tới đủ 6 (mục 9).
@@ -412,10 +413,10 @@ Xe chỉ chạy thẳng theo hướng đầu xe, không lùi, không rẽ trong 
 
 ### 4.6. Hồi sinh
 
-- **Hồi sinh = thêm 1 chỗ đỗ** cho tới hết màn (như booster +1 Chỗ Đỗ), gỡ
-  kẹt ngay vì có chỗ cho xe tiếp theo. Tối đa 7 chỗ đỗ; đã 7 chỗ mà vẫn kẹt
-  thì chỉ còn chơi lại (Cẩu Xe cần chỗ đỗ trống, Xáo Màu không đổi xe ở
-  trạm).
+- **Hồi sinh = mở 1 chỗ khoá** cho tới hết màn (như chạm chỗ khoá, mục
+  4.10), gỡ kẹt ngay vì có chỗ cho xe tiếp theo. Tính vào 2 chỗ khoá của
+  màn; đã mở hết chỗ khoá mà vẫn kẹt thì chỉ còn chơi lại (Cẩu Xe cần chỗ
+  đỗ trống, Xáo Màu không đổi xe ở trạm).
 - Lần hồi sinh **đầu tiên của mỗi lượt chơi màn là xem quảng cáo**, các lần
   sau trả **150 xu**. Chơi lại màn thì được lại lượt quảng cáo.
 
@@ -427,11 +428,13 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
 | Booster | Tác dụng | Mở ở màn |
 |---|---|---|
 | 🏗️ **Cẩu Xe** | Chọn một xe bất kỳ trong bãi, cẩu thẳng ra trạm, bỏ qua xe chắn. Cần một chỗ đỗ trống | 3 |
-| 🅿️ **+1 Chỗ Đỗ** | Thêm một chỗ đỗ cho tới hết màn. **Mỗi màn 1 lần**. Gỡ được kẹt | 5 |
 | 🔀 **Xáo Màu** | Đổi màu các xe **trong bãi** với nhau, chỉ giữa các xe cùng độ dài (để tổng sức chứa mỗi màu không đổi). Dùng bộ sinh số của màn với seed `(seed màn, số lần đã xáo)` nên vẫn tất định | 7 |
 
 - Booster dùng được cả khi đang kẹt. Khi kẹt, Cẩu Xe không dùng được (không
-  còn chỗ đỗ); +1 Chỗ Đỗ thì gỡ kẹt ngay.
+  còn chỗ đỗ); chạm chỗ khoá thì gỡ kẹt ngay.
+- **Bỏ booster +1 Chỗ Đỗ** (2026-12-21): thêm chỗ đỗ giờ là chạm chỗ khoá
+  trên trạm (mục 4.10). +1 Chỗ Đỗ còn trong kho của bản thử bị bỏ (chưa
+  phát hành).
 - Xáo Màu có thể làm màn không còn cách thắng; người chơi vẫn còn hồi sinh
   và các booster khác. Chấp nhận, như booster ở các game cùng thể loại.
 - Kinh tế booster và hồi sinh: mục 10.
@@ -454,9 +457,10 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   sát lối mở của hàng rào, ngoài đường Đ. Mọi xe xếp hàng ở đó và chỉ ra
   Đ khi khung của mình trống và cả đoạn đường từ cổng vào khung không vướng
   xe nào; xe vào khung theo thứ tự tới cổng. Bán kính cua 0,6 tile trên
-  vòng, 0,8 tile khi rẽ vào khung. Đường dài thì xe chạy nhanh hơn
-  (khoảng 11,5 tile/giây, đường vòng xa tới cổng tối đa khoảng 2,2 giây
-  khi đường trống).
+  vòng, 0,8 tile khi rẽ vào khung. **Tốc độ đều 8 tile/giây** trên mọi
+  đường (từ cổng vào khung vẫn 9 tile/giây); đường dài thì đi lâu hơn,
+  không chạy nhanh hơn (chủ dự án góp ý 2026-12-21; trước là 11,5
+  tile/giây và tăng tốc trên đường dài).
 - **Xe rời bãi**: tăng tốc theo hướng đầu xe ra **đường vòng quanh bãi**,
   chạy một chiều theo mục trên, **vào cua mượt**, rồi **phanh dần** và đỗ vào chỗ đỗ, mũi xe hướng về vùng
   khách. Thời gian khoảng 0,8–2 giây tuỳ quãng đường (bản thử:
@@ -514,7 +518,7 @@ Engine chừa sẵn `passenger.kind`, `bus.length` và ô đặc biệt trong b�
   sang cột trống (có hoạt cảnh), vẫn giữ luật quét từng hàng (4.3). Gợi ý
   ban đầu: khách cuối cột dài nhất sang cột vừa trống. Chốt luật cụ thể sau.
 
-### 4.10. Chỗ đỗ khoá, chỗ VIP (giai đoạn 11d: 11d-1 xong phần vẽ, 11d-2 chưa làm)
+### 4.10. Chỗ đỗ khoá, chỗ VIP (giai đoạn 11d: 11d-1 phần vẽ, 11d-2 chạm chỗ khoá, VIP)
 
 Học từ các game cùng thể loại đang hot (chủ dự án góp ý 2026-12-21). Chỉ
 lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
@@ -537,14 +541,23 @@ lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
   trái sang phải; **xe đang đỗ không trượt** khi mở thêm chỗ. Chưa có chạm
   chỗ khoá, chỗ VIP, giá: để 11d-2, sau khi chốt tiền tệ, đồng xu và
   booster.
-- **Chạm chỗ khoá = dùng +1 Chỗ Đỗ**: còn booster thì dùng, hết thì trả xu
-  hoặc xem quảng cáo. Thay cho nút +1 Chỗ Đỗ trên thanh booster (thanh còn
-  Cẩu Xe, Xáo Màu). Hồi sinh vẫn là mở một chỗ khoá.
-- **Chỗ VIP**: thêm **1 chỗ đỗ vĩnh viễn** cho người mua gói của cửa hàng,
-  vẽ riêng (viền vàng, chữ VIP). Chưa mua thì chỗ VIP hiện khoá kèm nút mở
-  cửa hàng.
+- **Chạm chỗ khoá = mở chỗ đó** (11d-2, chủ dự án chốt 2026-12-21): mỗi
+  chỗ khoá ghi **100 xu** (`bay_price`, Remote Config); không đủ xu thì
+  ghi **icon quảng cáo pixel** và chạm là xem quảng cáo có thưởng
+  (`open_bay`). Không có booster +1 Chỗ Đỗ nữa, nên cũng hết thông báo
+  "mỗi màn 1 lần": giới hạn là số chỗ khoá còn lại. Mở từ màn 1. Thanh
+  booster còn Cẩu Xe, Xáo Màu. Hồi sinh cũng mở một chỗ khoá.
+- **Chỗ VIP**: thêm **1 chỗ đỗ vĩnh viễn** cho người mua gói **Premium**
+  (là gói `remove_ads` cũ, giữ mã sản phẩm; nay gồm bỏ quảng cáo xen kẽ +
+  chỗ VIP; chủ dự án chọn 2026-12-21). Chưa mua thì khung cuối là khung
+  tím viền vàng, vương miện + chữ VIP; chạm thì mở bảng Premium (mô tả,
+  link "Gói có gì?" mở danh sách lợi ích, nút mua). Đã mua thì chỗ VIP là
+  khung mở thứ 5 (ngay sau 4 chỗ của màn) có vương miện ở giữa, hai khung
+  cuối là chỗ khoá. Mua giữa màn thì chỗ VIP mở ngay.
 - Engine: số chỗ đỗ đầu màn = `bayCount` của màn (+1 nếu có VIP), **`bayCount`
-  mặc định 4** (trước là 5), tối đa 7 (`Station.maxBays`). Chưa có bản store
+  mặc định 4** (trước là 5), tối đa `bayCount + 2 (+1 VIP)` (`Station.limit`,
+  không quá `Station.maxBays` = 7). Lệnh `OpenBayCommand` (chạm chỗ khoá),
+  `ReviveCommand`, `Board.openVipBay`. Chưa có bản store
   nên được sinh lại màn: bộ sinh màn, bộ kiểm độ khó và golden test chỉnh
   theo 4 chỗ (đã làm ở 11d-1). Analytics thêm tham số `vip` (11d-2).
 - Câu hỏi còn mở: mục 13.
@@ -676,7 +689,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   để đọc được cả trên bảng giấy lẫn nền tối, màu lấy từ bảng màu xe. Bộ hiện
   có: xu (đồng vàng), Trang chủ (nhà mái đỏ), Cài đặt (bánh răng), âm thanh
   bật / tắt (loa trắng, sóng / dấu X đỏ), Cẩu Xe (cần cẩu vàng nhấc xe đỏ),
-  +1 Chỗ Đỗ (biển P xanh, dấu cộng xanh lá), Xáo Màu (mũi tên đỏ và xanh
+  Xáo Màu (mũi tên đỏ và xanh
   đuổi nhau), quảng cáo (màn hình có nút phát), premium (vương miện), khoá
   (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng). Thay icon Material ở HUD,
   thanh booster, banner chọn xe, bảng mở khoá / thắng / kẹt, màn hình chính,
@@ -825,8 +838,9 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   nhân đôi xu khi thắng.
 - **Kinh tế (giai đoạn 5, mặc định trong `EconomyConfig`, Remote Config ghi
   đè được ở giai đoạn 7)**: thắng màn **+10 xu** (xem quảng cáo nhân đôi);
-  mỗi booster **100 xu** khi hết; hồi sinh sau lần đầu **150 xu**. Booster
-  **mở dần**: Cẩu Xe từ màn 3, +1 Chỗ Đỗ từ màn 5, Xáo Màu từ màn 7 (mục 4.7);
+  mỗi booster **100 xu** khi hết; hồi sinh sau lần đầu **150 xu**; mở một
+  chỗ khoá **100 xu**, không đủ thì xem quảng cáo (mục 4.10). Booster
+  **mở dần**: Cẩu Xe từ màn 3, Xáo Màu từ màn 7 (mục 4.7);
   mở ra **tặng 2** cái (người chơi vượt qua mốc mà chưa nhận thì nhận bù).
 - Bản không có quảng cáo (web, iOS chưa làm) cho thưởng ngay. Quảng cáo
   có thưởng chưa tải xong thì báo "Quảng cáo chưa sẵn sàng", không cho
@@ -836,20 +850,24 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   giây** (tính từ lúc mở app với lần đầu). Quảng cáo có thưởng không tính.
   Cả ba con số đặt qua Remote Config. Gói không quảng cáo tắt quảng cáo xen
   kẽ, giữ quảng cáo có thưởng (người chơi tự chọn xem).
-- **IAP** (Google Play, mở từ nút xu trên HUD): `remove_ads` (một lần, bỏ
-  quảng cáo xen kẽ; khôi phục khi cài lại, thu hồi khi hoàn tiền) và
+- **IAP** (Google Play, mở từ nút xu trên HUD): `remove_ads`, hiện tên
+  **Premium** (một lần, bỏ quảng cáo xen kẽ + chỗ đỗ VIP vĩnh viễn, mục
+  4.10; mở cả từ chỗ VIP trên trạm; khôi phục khi cài lại, thu hồi khi
+  hoàn tiền) và
   `booster_pack` (mua nhiều lần: 3 mỗi loại booster + 300 xu). Gói booster đã
   trả tiền được ghi vào `busloop_premium_v1` trước, rồi mới cộng vào kho, để
   không mất khi app tắt giữa chừng. Skin xe pixel là hướng mở rộng (chừa sẵn
   box `busloop_cosmetics_v1`).
 - **Firebase Analytics ngay từ đầu**: `level_start`, `level_win`, `jam`,
-  `revive` (`paid_with` ad / coins), `booster_use`, `ad_shown` (theo vị trí),
+  `revive` (`paid_with` ad / coins), `bay_open` (mở chỗ khoá, `paid_with`),
+  `booster_use`, `ad_shown` (theo vị trí),
   `ad_impression` (doanh thu từng lượt hiển thị); sự kiện màn kèm
   `level_number`, `generator_version`, `seconds` (thời gian thật trên màn,
-  engine không có thời gian) và `taps` (số lần chạm xe đi được).
+  engine không có thời gian) và `taps` (số lần chạm xe đi được);
+  `level_start` kèm `vip` (0 / 1).
 - **Remote Config chỉ cho quảng cáo, giá và kinh tế**, không cho bảng độ khó
   (mục 8.5) và không cho màn mở booster. Khoá: `win_coins`,
-  `win_ad_multiplier`, `booster_price`, `revive_price`, `unlock_gift`,
+  `win_ad_multiplier`, `booster_price`, `revive_price`, `bay_price`, `unlock_gift`,
   `pack_boosters`, `pack_coins`, `interstitial_first_level`,
   `interstitial_every_wins`, `interstitial_min_seconds`; mặc định đóng gói
   trong app lấy từ `EconomyConfig` / `InterstitialPolicyConfig`. Giá trị tải
@@ -1121,8 +1139,12 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
          bãi; chiều cao dư dồn lên nhà ga (mục 5, 6.2).
      - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
        hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
-     - ⬜ 11d-2: chạm chỗ khoá để mở (booster, xu, quảng cáo), chỗ VIP, giá.
-       Chờ chủ dự án chốt tiền tệ, hình đồng xu và các booster.
+     - 🟡 11d-2 (`feat/locked-bays-premium`): bỏ nút chơi lại trên HUD; bỏ
+       booster +1 Chỗ Đỗ, chạm chỗ khoá để mở (100 xu hoặc quảng cáo, tối
+       đa 2 mỗi màn tính cả hồi sinh); chỗ VIP cho gói Premium (gói
+       `remove_ads` cũ), vương miện + bảng Premium kèm lợi ích; xe chạy
+       đều 8 tile/giây. Ô đỗ dùng icon xu, quảng cáo, vương miện, khoá của
+       bộ `PixelIcon`. Chưa kiểm trên máy thật.
   5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
@@ -1192,6 +1214,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Lỗi hàng chờ (góp ý chơi thử 0.3.0 (12)): chọn liền 3 xe khi trạm đầy thì xe vào chỗ không theo thứ tự và hai xe đè nhau. Nguyên nhân: engine trả chỗ ngay khi xe đầy nên nhiều xe được rời bãi hơn số khung trống trên màn hình, và xe chạy theo lịch thời gian nên xuyên qua nhau. **Chặn chạm khi trạm trên màn hình đầy** (như trạm đầy, kể cả Cẩu Xe), **xe chạy như giao thông** (giữ khoảng cách, nhường xe trên đường, giữ đường xe đang vào / ra), **cổng chung ở đầu làn L**, ngay lối mở hàng rào (11d-5) |
 | 2026-12-21 | **Biểu tượng trong app là pixel art 16 × 16 vẽ trong code** (`PixelIcon`), cùng cách với sprite, có viền tối để dùng trên mọi nền; bỏ icon Material ở HUD, booster, xu, Trang chủ, Cài đặt, âm thanh, quảng cáo, Cửa hàng (11d-6) |
 | 2026-12-21 | Nâng cấp giao diện (11d-6): **nhà ga trên vùng khách**, mỗi cột một cửa, hàng khách mờ đứng trong cửa; cảnh lấy thêm 0,5 ô khách (bãi nhỏ đi khoảng 2% khi màn hình thấp) và chiều cao dư dồn lên nhà ga trước (trước đây chia đều trên dưới, để lại dải đen dưới bãi). **Nền đen quanh vòng thành bãi cỏ** có cây cỏ động. Không kéo làn L, R sát bãi vì khung 1 phải thẳng hàng với L (11d-4) |
+| 2026-12-21 | 11d-2 theo góp ý chủ dự án: **bỏ nút chơi lại trên HUD** (chỉ còn ở bảng kẹt); **bỏ booster +1 Chỗ Đỗ**, chạm chỗ khoá để mở (**100 xu**, không đủ thì **xem quảng cáo**), tối đa 2 chỗ khoá mỗi màn tính cả hồi sinh; **gói `remove_ads` thành Premium** (bỏ quảng cáo xen kẽ + chỗ VIP vĩnh viễn), chỗ VIP chưa mua hiện vương miện, chạm mở bảng Premium kèm link lợi ích; **xe chạy đều 8 tile/giây**, không tăng tốc trên đường dài. Analytics thêm `bay_open` (`paid_with`) và `vip` ở `level_start` |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 
 ## 13. Còn cần chốt
@@ -1199,8 +1222,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | Mục | Cần trước giai đoạn | Ghi chú |
 |---|---|---|
 | Có giữ tên **Pixel Bus Loop** không | 11 | Package `com.chauvb.busloop` giữ nguyên; tên hiển thị đổi được tới trước bản store đầu tiên (gợi ý: Pixel Bus Jam, Pixel Bus Out). Tránh tên gần các game bus đang có trên store. Lưu ý: game hot `com.bus.loop.rush.traffic.master` cũng có chữ "Bus Loop" |
-| Chỗ VIP: gói nào mở (gộp vào `remove_ads` hay sản phẩm mới), giá | 11d | Tối đa 7 chỗ (đã chốt); VIP làm màn dễ hơn với người trả tiền |
-| Chỗ khoá: giá mở bằng xu (100 như booster hay 150 như hồi sinh); hồi sinh khi đã mở hết 2 chỗ khoá thì làm gì | 11d | Quảng cáo mở được mấy lần mỗi màn |
+| Giá gói Premium trên Play (mã `remove_ads` giữ nguyên, nay gồm chỗ VIP) | 12 | Đã chốt gói (2026-12-21); giá đặt trên Play Console |
 | Tốc độ hoạt cảnh xe, nhịp khách lên xe | 10 | Giá trị mục 4.8 lấy từ bản thử; chốt khi chơi trên máy thật |
 | Màn khó định kỳ: có không, bao lâu một lần | 9 | |
 | Phụ đề tên app trên store, kiểm tra nhãn hiệu | 12 | |

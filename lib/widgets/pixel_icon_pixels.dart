@@ -15,7 +15,6 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.soundOn => _soundOn,
     PixelIcon.soundOff => _soundOff,
     PixelIcon.crane => _crane,
-    PixelIcon.extraBay => _extraBay,
     PixelIcon.recolor => _recolor,
     PixelIcon.ad => _ad,
     PixelIcon.crown => _crown,
@@ -160,25 +159,6 @@ const _crane = [
   '.kkkkk.kAk..kAk.',
   '.kAAAk..k....k..',
   '.kkkkk..........',
-];
-
-const _extraBay = [
-  '...kkkkkkkkk....',
-  '..kbbbbbbbbbk...',
-  '.kbwwwwwwbbbbk..',
-  '.kbwwbbbwwbbbk..',
-  '.kbwwbbbwwbbbk..',
-  '.kbwwwwwwbbbbk..',
-  '.kbwwbbbbbbbbk..',
-  '.kbwwbbbbbkkkkk.',
-  '.kbwwbbbbkkgggk.',
-  '.kBbbbbbbkkgwgkk',
-  '..kBBBBBkkwwwwwk',
-  '...kkkkkkkggwggk',
-  '........kkkgwgkk',
-  '.........kgggk..',
-  '.........kkkkk..',
-  '................',
 ];
 
 const _recolor = [

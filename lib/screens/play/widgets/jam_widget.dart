@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n_ext.dart';
-import '../../../engine/model/station.dart';
 import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_button_widget.dart';
 import '../../../widgets/pixel_icon.dart';
@@ -12,11 +11,12 @@ import 'sheet_overlay_widget.dart';
 
 /// Shown when the station is jammed (roadmap 4.4, 4.6): revive with one
 /// more bay (first by ad, then coins), use a booster below, or play again.
-/// At seven bays only playing again is left.
+/// With every locked bay open only playing again is left.
 class JamWidget extends StatelessWidget {
   const JamWidget({
     super.key,
     required this.canRevive,
+    required this.bayCount,
     required this.adAvailable,
     required this.revivePrice,
     required this.coins,
@@ -27,6 +27,9 @@ class JamWidget extends StatelessWidget {
 
   /// False when the station already has the most bays.
   final bool canRevive;
+
+  /// Bays of the station now.
+  final int bayCount;
   final bool adAvailable;
   final int revivePrice;
   final int coins;
@@ -44,7 +47,7 @@ class JamWidget extends StatelessWidget {
         Text(l10n.jamBody),
         const SizedBox(height: 16),
         if (!canRevive)
-          Text(l10n.jamStationMax(Station.maxBays))
+          Text(l10n.jamStationMax(bayCount))
         else
           _revive(context),
         const SizedBox(height: 6),

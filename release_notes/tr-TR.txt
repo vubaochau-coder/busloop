@@ -2,7 +2,7 @@
 • Sıkışan otoparkı aç: önü boş bir otobüse dokun, durağa gitsin.
 • Kaldırımdaki yolcular kendi renklerindeki otobüslere biner; dolan otobüsler yola çıkar.
 • Oklar otobüsün gideceği yönü, sayı ise boş koltukları gösterir.
-• Güçlendiriciler: Vinç, +1 Park Yeri ve Renk Karıştır.
+• Güçlendiriciler: Vinç, Renk Karıştır; kilitli yerlere dokun.
 • 15 dilde oyna; Ayarlar'dan seç ya da telefonun dilini kullan.
 • Piksel tarzı ana ekran, pencereler, simgeler, Mağaza ve Ayarlar.
 • Yolcular istasyondan çıkıyor; çiçekler sallanıyor.

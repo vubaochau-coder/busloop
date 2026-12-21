@@ -28,13 +28,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hudSoundOn => '开启声音';
 
   @override
-  String get hudRestart => '重来';
-
-  @override
   String get boosterCrane => '吊车';
-
-  @override
-  String get boosterExtraBay => '+1 车位';
 
   @override
   String get boosterRecolor => '换色';
@@ -43,19 +37,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get boosterCraneHelp => '选择停车场里的任意一辆巴士，直接吊到车站。需要一个空车位。';
 
   @override
-  String get boosterExtraBayHelp => '车站多 1 个车位，直到本关结束。每关一次。';
-
-  @override
   String get boosterRecolorHelp => '交换停车场里巴士的颜色（只在长度相同的巴士之间）。';
 
   @override
   String get boosterNeedFreeBay => '需要一个空车位才能使用吊车。';
-
-  @override
-  String get boosterExtraBayUsed => '+1 车位每关只能用一次。';
-
-  @override
-  String get boosterStationMax => '车站的车位已满额。';
 
   @override
   String get boosterNeedTwoBuses => '停车场里至少要有 2 辆巴士。';
@@ -87,10 +72,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => '去除广告';
+  String get shopRemoveAds => '高级版';
 
   @override
-  String get shopRemoveAdsDetail => '关卡之间不再有广告';
+  String get shopRemoveAdsDetail => '关卡之间无广告 + 1 个 VIP 车位';
 
   @override
   String get shopOwned => '已购买';
@@ -188,6 +173,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hudHome => '主页';
+
+  @override
+  String get premiumTitle => '高级版';
+
+  @override
+  String get premiumBody => '一次购买，永久拥有。';
+
+  @override
+  String get premiumBenefitsLink => '包含什么？';
+
+  @override
+  String get premiumBenefitVip => 'VIP 车位：每关多 1 个车位';
+
+  @override
+  String get premiumBenefitNoAds => '关卡之间无广告';
+
+  @override
+  String get premiumBenefitRewarded => '奖励广告只在你想看时播放';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -214,13 +217,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get hudSoundOn => '開啟聲音';
 
   @override
-  String get hudRestart => '重來';
-
-  @override
   String get boosterCrane => '吊車';
-
-  @override
-  String get boosterExtraBay => '+1 車位';
 
   @override
   String get boosterRecolor => '換色';
@@ -229,19 +226,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get boosterCraneHelp => '選擇停車場裡的任意一輛巴士，直接吊到車站。需要一個空車位。';
 
   @override
-  String get boosterExtraBayHelp => '車站多 1 個車位，直到本關結束。每關一次。';
-
-  @override
   String get boosterRecolorHelp => '交換停車場裡巴士的顏色（只在長度相同的巴士之間）。';
 
   @override
   String get boosterNeedFreeBay => '需要一個空車位才能使用吊車。';
-
-  @override
-  String get boosterExtraBayUsed => '+1 車位每關只能用一次。';
-
-  @override
-  String get boosterStationMax => '車站的車位已滿額。';
 
   @override
   String get boosterNeedTwoBuses => '停車場裡至少要有 2 輛巴士。';
@@ -273,10 +261,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get shopRemoveAds => '移除廣告';
+  String get shopRemoveAds => '高級版';
 
   @override
-  String get shopRemoveAdsDetail => '關卡之間不再有廣告';
+  String get shopRemoveAdsDetail => '關卡之間無廣告 + 1 個 VIP 車位';
 
   @override
   String get shopOwned => '已購買';
@@ -374,4 +362,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hudHome => '主頁';
+
+  @override
+  String get premiumTitle => '高級版';
+
+  @override
+  String get premiumBody => '一次購買，永久擁有。';
+
+  @override
+  String get premiumBenefitsLink => '包含什麼？';
+
+  @override
+  String get premiumBenefitVip => 'VIP 車位：每關多 1 個車位';
+
+  @override
+  String get premiumBenefitNoAds => '關卡之間無廣告';
+
+  @override
+  String get premiumBenefitRewarded => '獎勵廣告只在你想看時播放';
 }

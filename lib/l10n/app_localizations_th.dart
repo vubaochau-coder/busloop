@@ -28,13 +28,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get hudSoundOn => 'เปิดเสียง';
 
   @override
-  String get hudRestart => 'เริ่มใหม่';
-
-  @override
   String get boosterCrane => 'เครน';
-
-  @override
-  String get boosterExtraBay => '+1 ช่องจอด';
 
   @override
   String get boosterRecolor => 'สลับสี';
@@ -44,20 +38,10 @@ class AppLocalizationsTh extends AppLocalizations {
       'เลือกรถบัสคันใดก็ได้ในลานจอด แล้วยกไปที่ป้ายได้ทันที ต้องมีช่องจอดว่าง';
 
   @override
-  String get boosterExtraBayHelp =>
-      'ป้ายมีช่องจอดเพิ่ม 1 ช่องจนจบด่าน ใช้ได้ด่านละครั้ง';
-
-  @override
   String get boosterRecolorHelp => 'สลับสีรถบัสในลานจอด (เฉพาะรถที่ยาวเท่ากัน)';
 
   @override
   String get boosterNeedFreeBay => 'ต้องมีช่องจอดว่างจึงจะใช้เครนได้';
-
-  @override
-  String get boosterExtraBayUsed => '+1 ช่องจอด ใช้ได้ด่านละครั้งเท่านั้น';
-
-  @override
-  String get boosterStationMax => 'ป้ายมีช่องจอดครบแล้ว';
 
   @override
   String get boosterNeedTwoBuses => 'ต้องมีรถบัสในลานจอดอย่างน้อย 2 คัน';
@@ -89,10 +73,11 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => 'ลบโฆษณา';
+  String get shopRemoveAds => 'พรีเมียม';
 
   @override
-  String get shopRemoveAdsDetail => 'ไม่มีโฆษณาระหว่างด่านอีกต่อไป';
+  String get shopRemoveAdsDetail =>
+      'ไม่มีโฆษณาระหว่างด่าน + ช่องจอด VIP 1 ช่อง';
 
   @override
   String get shopOwned => 'ซื้อแล้ว';
@@ -191,4 +176,22 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get hudHome => 'หน้าหลัก';
+
+  @override
+  String get premiumTitle => 'พรีเมียม';
+
+  @override
+  String get premiumBody => 'ซื้อครั้งเดียว ใช้ได้ตลอดไป';
+
+  @override
+  String get premiumBenefitsLink => 'มีอะไรบ้าง?';
+
+  @override
+  String get premiumBenefitVip => 'ช่องจอด VIP: เพิ่ม 1 ช่องจอดทุกด่าน';
+
+  @override
+  String get premiumBenefitNoAds => 'ไม่มีโฆษณาระหว่างด่าน';
+
+  @override
+  String get premiumBenefitRewarded => 'โฆษณารับรางวัลเฉพาะเมื่อคุณต้องการ';
 }

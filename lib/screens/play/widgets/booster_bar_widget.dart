@@ -7,7 +7,7 @@ import '../booster_labels.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
 
-/// The three boosters under the depot (roadmap 5): count, or price when
+/// The boosters under the lot (roadmap 4.7): count, or price when
 /// none is left, or the level that unlocks it.
 class BoosterBarWidget extends StatelessWidget {
   const BoosterBarWidget({

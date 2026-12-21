@@ -153,23 +153,11 @@ abstract class AppLocalizations {
   /// **'Turn sound on'**
   String get hudSoundOn;
 
-  /// No description provided for @hudRestart.
-  ///
-  /// In en, this message translates to:
-  /// **'Restart'**
-  String get hudRestart;
-
   /// Booster: lifts any bus from the parking lot to the station
   ///
   /// In en, this message translates to:
   /// **'Crane'**
   String get boosterCrane;
-
-  /// Booster: one more parking bay at the station for the level
-  ///
-  /// In en, this message translates to:
-  /// **'+1 Bay'**
-  String get boosterExtraBay;
 
   /// Booster: shuffles the colors of the buses in the lot
   ///
@@ -183,12 +171,6 @@ abstract class AppLocalizations {
   /// **'Pick any bus in the lot and lift it straight to the station. Needs a free bay.'**
   String get boosterCraneHelp;
 
-  /// No description provided for @boosterExtraBayHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'The station gets 1 more bay until the end of the level. Once per level.'**
-  String get boosterExtraBayHelp;
-
   /// No description provided for @boosterRecolorHelp.
   ///
   /// In en, this message translates to:
@@ -200,18 +182,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You need a free bay to use the crane.'**
   String get boosterNeedFreeBay;
-
-  /// No description provided for @boosterExtraBayUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'+1 Bay can only be used once per level.'**
-  String get boosterExtraBayUsed;
-
-  /// No description provided for @boosterStationMax.
-  ///
-  /// In en, this message translates to:
-  /// **'The station already has every bay.'**
-  String get boosterStationMax;
 
   /// No description provided for @boosterNeedTwoBuses.
   ///
@@ -270,13 +240,13 @@ abstract class AppLocalizations {
   /// No description provided for @shopRemoveAds.
   ///
   /// In en, this message translates to:
-  /// **'Remove ads'**
+  /// **'Premium'**
   String get shopRemoveAds;
 
   /// No description provided for @shopRemoveAdsDetail.
   ///
   /// In en, this message translates to:
-  /// **'No more ads between levels'**
+  /// **'No ads between levels + 1 VIP bay'**
   String get shopRemoveAdsDetail;
 
   /// No description provided for @shopOwned.
@@ -452,6 +422,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Home'**
   String get hudHome;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy once, keep it forever.'**
+  String get premiumBody;
+
+  /// No description provided for @premiumBenefitsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'What do I get?'**
+  String get premiumBenefitsLink;
+
+  /// No description provided for @premiumBenefitVip.
+  ///
+  /// In en, this message translates to:
+  /// **'VIP bay: one more bay in every level'**
+  String get premiumBenefitVip;
+
+  /// No description provided for @premiumBenefitNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads between levels'**
+  String get premiumBenefitNoAds;
+
+  /// No description provided for @premiumBenefitRewarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus ads only when you choose to watch'**
+  String get premiumBenefitRewarded;
 }
 
 class _AppLocalizationsDelegate

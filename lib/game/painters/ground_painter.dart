@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import '../station/station_look.dart';
 import '../layout/scene_layout.dart';
 import '../scene/scenery_spot.dart';
 import 'fence_painter.dart';
@@ -29,7 +30,7 @@ final class GroundPainter {
 
   void paint(
     Canvas canvas,
-    int bayCount,
+    StationLook look,
     Color bayLine, {
     required double clock,
     required List<ScenerySpot> scenery,
@@ -47,7 +48,7 @@ final class GroundPainter {
         fill,
       );
     }
-    _paintStation(canvas, bayCount, bayLine);
+    _paintStation(canvas, look, bayLine);
     canvas.drawRect(
       Rect.fromLTWH(0, l.curbY, width, l.zoneTile * 0.15),
       fill..color = _curb,
@@ -59,13 +60,13 @@ final class GroundPainter {
     SceneryPainter(scenery).paint(canvas, clock);
   }
 
-  void _paintStation(Canvas canvas, int bayCount, Color line) {
+  void _paintStation(Canvas canvas, StationLook look, Color line) {
     final l = layout;
     canvas.drawRect(
       Rect.fromLTRB(0, l.curbY, l.size.width, l.stationBottom),
       Paint()..color = _stationColor,
     );
-    StationPainter(l).paint(canvas, bayCount, line);
+    StationPainter(l).paint(canvas, look, line);
   }
 
   /// The road Đ across the screen and the ring T, R, B, L around the lot.

@@ -27,25 +27,17 @@
   },
   "hudSoundOff": "Mute sound",
   "hudSoundOn": "Turn sound on",
-  "hudRestart": "Restart",
   "boosterCrane": "Crane",
   "@boosterCrane": {
     "description": "Booster: lifts any bus from the parking lot to the station"
-  },
-  "boosterExtraBay": "+1 Bay",
-  "@boosterExtraBay": {
-    "description": "Booster: one more parking bay at the station for the level"
   },
   "boosterRecolor": "Recolor",
   "@boosterRecolor": {
     "description": "Booster: shuffles the colors of the buses in the lot"
   },
   "boosterCraneHelp": "Pick any bus in the lot and lift it straight to the station. Needs a free bay.",
-  "boosterExtraBayHelp": "The station gets 1 more bay until the end of the level. Once per level.",
   "boosterRecolorHelp": "Swaps the colors of the buses in the lot (only between buses of the same length).",
   "boosterNeedFreeBay": "You need a free bay to use the crane.",
-  "boosterExtraBayUsed": "+1 Bay can only be used once per level.",
-  "boosterStationMax": "The station already has every bay.",
   "boosterNeedTwoBuses": "You need at least 2 buses in the lot.",
   "notEnoughCoins": "Not enough coins.",
   "adNotReady": "The ad isn't ready yet. Try again in a few minutes.",
@@ -65,8 +57,8 @@
       }
     }
   },
-  "shopRemoveAds": "Remove ads",
-  "shopRemoveAdsDetail": "No more ads between levels",
+  "shopRemoveAds": "Premium",
+  "shopRemoveAdsDetail": "No ads between levels + 1 VIP bay",
   "shopOwned": "Owned",
   "shopAdPrivacy": "Ad privacy",
   "shopThanks": "Thank you for your support!",
@@ -142,5 +134,11 @@
   "@languageSystem": {
     "description": "Language choice: follow the phone language"
   },
-  "hudHome": "Home"
+  "hudHome": "Home",
+  "premiumTitle": "Premium",
+  "premiumBody": "Buy once, keep it forever.",
+  "premiumBenefitsLink": "What do I get?",
+  "premiumBenefitVip": "VIP bay: one more bay in every level",
+  "premiumBenefitNoAds": "No ads between levels",
+  "premiumBenefitRewarded": "Bonus ads only when you choose to watch"
 }

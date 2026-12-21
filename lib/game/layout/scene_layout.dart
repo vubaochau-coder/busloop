@@ -166,6 +166,14 @@ final class SceneLayout {
 
   double get _frameTop => stationTop + tile / 8;
 
+  /// The bay place under [point], or null.
+  int? bayAt(Offset point) {
+    for (var bay = 0; bay < Station.maxBays; bay++) {
+      if (bayFrame(bay).contains(point)) return bay;
+    }
+    return null;
+  }
+
   /// Center of a bus of [length] parked in [bay]: its nose 3 pixels below
   /// the top of the frame, whatever its length (roadmap 4.10).
   Offset parkCenter(int bay, int length) => Offset(

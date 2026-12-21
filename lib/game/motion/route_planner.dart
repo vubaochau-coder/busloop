@@ -28,14 +28,12 @@ final class RoutePlanner {
   /// Seconds the crane takes to carry a bus to the station.
   static const double craneSeconds = 1.0;
 
-  /// Longest drive from the lot to the gate on a clear road: longer
-  /// routes go faster.
-  static const double maxDriveSeconds = 2.2;
+  /// Top speed on the road, in tiles a second: the same on every route,
+  /// a long way round takes longer (roadmap 4.8).
+  static const double cruiseTiles = 8;
 
-  /// Top speed along [track], in logical pixels a second: about 11 tiles
-  /// a second, faster on a long way round.
-  double cruiseSpeed(PathTrack track) =>
-      math.max(layout.tile * 11.5, track.length / (maxDriveSeconds - 0.35));
+  /// Top speed along [track], in logical pixels a second.
+  double cruiseSpeed(PathTrack track) => layout.tile * cruiseTiles;
 
   /// Top speed from the gate into a bay.
   double get enterSpeed => layout.tile * 9;

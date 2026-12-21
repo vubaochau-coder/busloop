@@ -28,13 +28,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hudSoundOn => 'Activar sonido';
 
   @override
-  String get hudRestart => 'Reiniciar';
-
-  @override
   String get boosterCrane => 'Grúa';
-
-  @override
-  String get boosterExtraBay => '+1 plaza';
 
   @override
   String get boosterRecolor => 'Cambiar colores';
@@ -44,23 +38,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elige cualquier autobús del aparcamiento y llévalo directo a la parada. Necesita una plaza libre.';
 
   @override
-  String get boosterExtraBayHelp =>
-      'La parada tiene 1 plaza más hasta el final del nivel. Una vez por nivel.';
-
-  @override
   String get boosterRecolorHelp =>
       'Intercambia los colores de los autobuses del aparcamiento (solo entre autobuses de la misma longitud).';
 
   @override
   String get boosterNeedFreeBay =>
       'Necesitas una plaza libre para usar la grúa.';
-
-  @override
-  String get boosterExtraBayUsed =>
-      '+1 plaza solo se puede usar una vez por nivel.';
-
-  @override
-  String get boosterStationMax => 'La parada ya tiene todas las plazas.';
 
   @override
   String get boosterNeedTwoBuses =>
@@ -96,10 +79,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => 'Quitar anuncios';
+  String get shopRemoveAds => 'Premium';
 
   @override
-  String get shopRemoveAdsDetail => 'Sin anuncios entre niveles';
+  String get shopRemoveAdsDetail => 'Sin anuncios entre niveles + 1 plaza VIP';
 
   @override
   String get shopOwned => 'Comprado';
@@ -198,4 +181,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hudHome => 'Inicio';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumBody => 'Compra una vez, tuyo para siempre.';
+
+  @override
+  String get premiumBenefitsLink => '¿Qué incluye?';
+
+  @override
+  String get premiumBenefitVip => 'Plaza VIP: una plaza más en cada nivel';
+
+  @override
+  String get premiumBenefitNoAds => 'Sin anuncios entre niveles';
+
+  @override
+  String get premiumBenefitRewarded => 'Anuncios con premio solo si tú quieres';
 }
