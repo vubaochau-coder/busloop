@@ -1,18 +1,23 @@
 import 'dart:ui';
 
 import '../layout/scene_layout.dart';
+import '../scene/scenery_spot.dart';
 import 'fence_painter.dart';
+import 'scenery_painter.dart';
 import 'station_painter.dart';
+import 'terminal_painter.dart';
 
-/// The ground of the scene (roadmap 5, 6.2): grass zone with column
-/// stripes, curb line, station with its bay frames, roads, the lot grid
-/// and the fence between the road and the ring.
+/// The ground of the scene (roadmap 5, 6.2): the terminal, grass zone
+/// with column stripes, curb line, station with its bay frames, roads, the
+/// lot grid, the fence between the road and the ring, and plants on the
+/// lawn around the ring.
 final class GroundPainter {
   const GroundPainter(this.layout);
 
   final SceneLayout layout;
 
-  static const _background = Color(0xFF2A2F36);
+  /// Lawn around the ring road, darker than the passenger zone.
+  static const _lawn = Color(0xFF2F5640);
   static const _grass = Color(0xFF3D6B4F);
   static const _stripe = Color(0x1F000000);
   static const _curb = Color(0xFFC9B98F);
@@ -22,17 +27,23 @@ final class GroundPainter {
   static const _lot = Color(0xFF3A3F47);
   static const _grid = Color(0x14FFFFFF);
 
-  void paint(Canvas canvas, int bayCount, Color bayLine) {
+  void paint(
+    Canvas canvas,
+    int bayCount,
+    Color bayLine, {
+    required double clock,
+    required List<ScenerySpot> scenery,
+  }) {
     final l = layout;
     final width = l.size.width;
     final fill = Paint();
-    canvas.drawRect(Offset.zero & l.size, fill..color = _background);
+    canvas.drawRect(Offset.zero & l.size, fill..color = _lawn);
     canvas.drawRect(Rect.fromLTRB(0, 0, width, l.curbY), fill..color = _grass);
     fill.color = _stripe;
     for (var c = 0; c < l.columnCount; c += 2) {
       final left = l.zoneLeft + c * l.zoneTile;
       canvas.drawRect(
-        Rect.fromLTWH(left, l.zoneTop, l.zoneTile, l.curbY - l.zoneTop),
+        Rect.fromLTWH(left, l.doorstepY, l.zoneTile, l.curbY - l.doorstepY),
         fill,
       );
     }
@@ -44,6 +55,8 @@ final class GroundPainter {
     _roads(canvas);
     _lotGrid(canvas);
     FencePainter(l).paint(canvas);
+    TerminalPainter(l).paint(canvas, clock);
+    SceneryPainter(scenery).paint(canvas, clock);
   }
 
   void _paintStation(Canvas canvas, int bayCount, Color line) {

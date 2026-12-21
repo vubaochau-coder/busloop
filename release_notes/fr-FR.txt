@@ -3,5 +3,6 @@
 • Les passagers au bord du trottoir montent dans les bus de leur couleur ; les bus pleins s'en vont.
 • Flèches : où va chaque bus ; le nombre : les places libres.
 • Bonus : Grue, +1 place et Changer les couleurs.
-• Jouez en 15 langues ; choisissez dans Paramètres ou suivez le téléphone.
-• Écran d'accueil, fenêtres et icônes en pixel art, avec Boutique et Paramètres.
+• 15 langues, au choix dans Paramètres.
+• Accueil, fenêtres, icônes, Boutique et Paramètres en pixel art.
+• Les passagers sortent de la gare ; les fleurs se balancent.

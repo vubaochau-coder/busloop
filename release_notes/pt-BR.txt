@@ -3,5 +3,6 @@
 • Os passageiros na calçada embarcam nos ônibus da sua cor; ônibus cheios vão embora.
 • Setas mostram para onde cada ônibus vai; o número mostra os assentos livres.
 • Reforços: Guindaste, +1 vaga e Trocar cores.
-• Jogue em 15 idiomas; escolha em Configurações ou use o do celular.
-• Tela inicial, janelas e ícones em estilo pixel, com Loja e Configurações.
+• 15 idiomas, à escolha em Configurações.
+• Início, janelas, ícones, Loja e Configurações em pixel.
+• Passageiros saem da estação; flores balançam.

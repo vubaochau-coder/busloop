@@ -11,8 +11,11 @@ import 'painters/bus_sprite_painter.dart';
 import 'painters/effects_painter.dart';
 import 'painters/ground_painter.dart';
 import 'painters/passenger_painter.dart';
+import 'layout/scene_layout.dart';
 import 'scene/bus_phase.dart';
 import 'scene/scene_effects.dart';
+import 'scene/scenery_planner.dart';
+import 'scene/scenery_spot.dart';
 
 /// Draws the level in logical pixels and turns taps into lot tiles.
 class LotComponent extends PositionComponent
@@ -23,6 +26,18 @@ class LotComponent extends PositionComponent
   static const _sparkle = Color(0xFFFFFFFF);
   static const _pick = Color(0xFFF2C94C);
 
+  SceneLayout? _sceneryLayout;
+  List<ScenerySpot> _scenery = const [];
+
+  /// The scenery of [layout], planned once per layout.
+  List<ScenerySpot> _sceneryOf(SceneLayout layout) {
+    if (!identical(layout, _sceneryLayout)) {
+      _sceneryLayout = layout;
+      _scenery = SceneryPlanner(layout).plan();
+    }
+    return _scenery;
+  }
+
   @override
   bool containsLocalPoint(Vector2 point) => true;
 
@@ -32,7 +47,13 @@ class LotComponent extends PositionComponent
     if (layout == null) return;
     final scene = game.scene;
     final buses = BusSpritePainter(layout.tile);
-    GroundPainter(layout).paint(canvas, scene.bayCount, _bayLine());
+    GroundPainter(layout).paint(
+      canvas,
+      scene.bayCount,
+      _bayLine(),
+      clock: scene.clock,
+      scenery: _sceneryOf(layout),
+    );
     for (final bus in game.board.lot.buses) {
       _lotBus(canvas, buses, bus);
     }

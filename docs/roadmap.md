@@ -566,10 +566,11 @@ app; nút âm thanh trên HUD đổi cùng giá trị đó.
 | Vùng | Chiều cao (gần đúng) | Nội dung |
 |---|---|---|
 | HUD | ~8% | Nút về màn hình chính, số màn, `Khách còn 136 / 152`, xu, âm thanh, chơi lại |
-| Vùng khách | ~22% | `C` cột, hiện **6 hàng gần lề**, hàng thứ 7 vẽ mờ để biết phía sau còn khách. Vạch lề màu be ở đáy |
+| Nhà ga | ≥ 0,5 ô khách (+ phần dư) | Mặt tiền nhà ga gạch: mỗi cột khách một cửa, hàng thứ 7 (vẽ mờ) đứng trong cửa như khách vừa bước ra; mái hiên sọc, đồng hồ, mái, trời có mây trôi. Chiều cao dư của màn hình dồn lên đây trước (tối đa 2 ô khách) nên dưới bãi không còn khoảng trống |
+| Vùng khách | ~22% | `C` cột, hiện **6 hàng gần lề**, hàng thứ 7 vẽ mờ để biết phía sau còn khách. Hai bên cột là bãi cỏ có cỏ, hoa đung đưa và bướm bay. Vạch lề màu be ở đáy |
 | Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
 | Đường ngang | ~6% | Đường rộng 2 tile có vạch giữa: nửa dưới cho xe tới, nửa trên cho xe đầy chạy đi; nối trạm với đường vòng quanh bãi |
-| Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng một chiều T, R, B, L quanh cả bốn phía (T nằm giữa bãi và đường ngang) |
+| Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng một chiều T, R, B, L quanh cả bốn phía (T nằm giữa bãi và đường ngang). Đất trống quanh vòng và giữa vòng với bãi (bãi hẹp hơn khoảng giữa khung 1 và 7) là bãi cỏ tối có cỏ, hoa, bụi cây, không còn nền đen |
 | Thanh booster | ~8% | 3 booster: số đang có (`x2`), hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N` |
 | Bảng trên màn chơi | — | Bảng trượt lên từ đáy vùng chơi (dễ bấm khi cầm máy một tay): mở khoá booster (kèm quà); thắng (xu; hàng 1 "Nhân đôi xu" bằng quảng cáo + "Màn tiếp" cạnh nhau, hàng 2 link "Trang chủ"); kẹt (hồi sinh, gợi ý booster, link "Chơi lại"). Bảng không che thanh booster |
 
@@ -640,6 +641,15 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
 - **Nền**: vùng khách màu cỏ `#3D6B4F` có sọc cột mờ, vạch lề be `#C9B98F`;
   trạm xám `#4A4F57` vạch vàng `#F2C94C`; đường `#30343B` vạch giữa be; bãi
   `#3A3F47` vạch ô trắng mờ.
+- **Nhà ga và cây cỏ (11d-6)**: mặt tiền gạch `#B5653F` (mạch `#94502F`),
+  cửa mở `#2B2533` có hai cánh kính `#7FA8C9` thẳng trên mỗi cột khách,
+  cửa sổ ở ngoài vùng cột, mái hiên sọc xanh `#4F8EDB` / kem `#E9DDBE`,
+  đồng hồ kim quay, mái `#4A4F57`, trời `#8FC6E8` có mây trôi
+  (`TerminalPainter`, vẽ theo pixel của ô khách). Đất trống quanh vòng là
+  cỏ tối `#2F5640`. Cỏ, hoa (đỏ, vàng, trắng; 2–3 khung hình đung đưa
+  lệch nhịp), bụi cây, bướm là bản đồ pixel trong
+  `lib/game/sprites/scenery_pixels.dart`; chỗ đặt chọn bằng hàm băm theo ô
+  (`SceneryPlanner`), không bao giờ đè lên đường, bãi, trạm hay cột khách.
 - **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** (tên game ở màn hình
   chính, "Thắng!", "Kẹt!") dùng font pixel **Handjet** đậm 700 (OFL, bản
   tĩnh cắt từ font biến thiên, `assets/fonts/Handjet-Bold.ttf`), vì có đủ
@@ -1106,6 +1116,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
          đặt, âm thanh, ba booster, quảng cáo, vương miện, khoá, Cửa hàng
          (mục 6.2), thay icon Material ở mọi chỗ đang dùng (trừ nút phát và
          vài icon trong Cài đặt).
+       - 🟡 Cảnh nhà ga trên vùng khách (khách bước ra từ cửa), cỏ hoa
+         động hai bên cột, bãi cỏ thay nền đen quanh vòng và giữa vòng với
+         bãi; chiều cao dư dồn lên nhà ga (mục 5, 6.2).
      - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
        hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
      - ⬜ 11d-2: chạm chỗ khoá để mở (booster, xu, quảng cáo), chỗ VIP, giá.
@@ -1178,6 +1191,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Theo góp ý chơi thử 0.3.0 (12): **popup chuẩn hoá thành bảng trượt từ đáy** (dễ bấm một tay), nút **kiểu pixel** chung cho cả app; bảng thắng có thêm link **Trang chủ** dưới hàng "Nhân đôi xu" + "Màn tiếp". Vẽ **hàng rào** giữa đường Đ và vòng quanh bãi, chỉ một lối ra ở làn L, để đường một chiều T → R → B → L dễ hiểu (11d-5) |
 | 2026-12-21 | Lỗi hàng chờ (góp ý chơi thử 0.3.0 (12)): chọn liền 3 xe khi trạm đầy thì xe vào chỗ không theo thứ tự và hai xe đè nhau. Nguyên nhân: engine trả chỗ ngay khi xe đầy nên nhiều xe được rời bãi hơn số khung trống trên màn hình, và xe chạy theo lịch thời gian nên xuyên qua nhau. **Chặn chạm khi trạm trên màn hình đầy** (như trạm đầy, kể cả Cẩu Xe), **xe chạy như giao thông** (giữ khoảng cách, nhường xe trên đường, giữ đường xe đang vào / ra), **cổng chung ở đầu làn L**, ngay lối mở hàng rào (11d-5) |
 | 2026-12-21 | **Biểu tượng trong app là pixel art 16 × 16 vẽ trong code** (`PixelIcon`), cùng cách với sprite, có viền tối để dùng trên mọi nền; bỏ icon Material ở HUD, booster, xu, Trang chủ, Cài đặt, âm thanh, quảng cáo, Cửa hàng (11d-6) |
+| 2026-12-21 | Nâng cấp giao diện (11d-6): **nhà ga trên vùng khách**, mỗi cột một cửa, hàng khách mờ đứng trong cửa; cảnh lấy thêm 0,5 ô khách (bãi nhỏ đi khoảng 2% khi màn hình thấp) và chiều cao dư dồn lên nhà ga trước (trước đây chia đều trên dưới, để lại dải đen dưới bãi). **Nền đen quanh vòng thành bãi cỏ** có cây cỏ động. Không kéo làn L, R sát bãi vì khung 1 phải thẳng hàng với L (11d-4) |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 
 ## 13. Còn cần chốt

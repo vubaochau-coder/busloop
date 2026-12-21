@@ -3,5 +3,6 @@
 • I passeggeri sul marciapiede salgono sugli autobus del loro colore; gli autobus pieni partono.
 • Frecce: dove va ogni autobus; il numero: i posti liberi.
 • Potenziamenti: Gru, +1 posto e Cambia colori.
-• Gioca in 15 lingue; scegli in Impostazioni o usa quella del telefono.
-• Schermata iniziale, finestre e icone in stile pixel, con Negozio e Impostazioni.
+• 15 lingue, da scegliere in Impostazioni.
+• Home, finestre, icone, Negozio e Impostazioni in stile pixel.
+• I passeggeri escono dalla stazione; i fiori ondeggiano.

@@ -1,7 +1,8 @@
 • Die erste Version von Pixel Bus Loop.
-• Löse den verstopften Parkplatz: Tippe auf einen Bus mit freier Fahrt, und er fährt zur Haltestelle.
+• Löse den verstopften Parkplatz: tippe auf einen Bus mit freier Fahrt, er fährt zur Haltestelle.
 • Fahrgäste am Bordstein steigen in Busse ihrer Farbe; volle Busse fahren los.
 • Pfeile zeigen, wohin ein Bus fährt; die Zahl zeigt freie Plätze.
 • Booster: Kran, +1 Stellplatz und Farben tauschen.
-• 15 Sprachen: wähle in den Einstellungen oder nutze die des Handys.
-• Startbildschirm, Fenster und Symbole im Pixel-Stil, mit Shop und Einstellungen.
+• 15 Sprachen, wählbar in den Einstellungen.
+• Start, Fenster, Symbole, Shop, Einstellungen im Pixel-Stil.
+• Fahrgäste verlassen den Bahnhof, Blumen wiegen sich.
