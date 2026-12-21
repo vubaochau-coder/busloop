@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_services.dart';
 import '../../core/l10n_ext.dart';
+import '../../core/title_font.dart';
 import '../play/play_screen.dart';
 import '../play/widgets/coin_label_widget.dart';
 import '../settings/settings_screen.dart';
@@ -113,11 +114,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return Text(
       context.l10n.appTitle,
       textAlign: TextAlign.center,
+      // The name is Latin in every language: always the pixel font.
       style: const TextStyle(
+        fontFamily: TitleFont.family,
         color: Color(0xFFF2C94C),
-        fontSize: 36,
-        fontWeight: FontWeight.w900,
-        height: 1.1,
+        fontSize: 60,
+        fontWeight: FontWeight.w700,
+        height: 1,
+        shadows: [Shadow(color: Color(0xFF8A5A00), offset: Offset(0, 4))],
       ),
     );
   }
