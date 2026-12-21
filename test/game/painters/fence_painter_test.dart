@@ -33,11 +33,16 @@ void main() {
           color: BusColor.red,
         );
         for (var bay = 0; bay < Station.maxBays; bay++) {
-          final drive = planner.drive(bus, bay);
+          final drive = planner.drive(bus);
+          final end = drive.poseAt(drive.length).center;
+          final enter = planner.enter(end, bay, bus.length);
+          Offset at(double d) => d <= drive.length
+              ? drive.poseAt(d).center
+              : enter.poseAt(d - drive.length).center;
           var crossings = 0;
-          var before = drive.poseAt(0).center;
-          for (var d = 1.0; d <= drive.length; d += 1) {
-            final now = drive.poseAt(d).center;
+          var before = at(0);
+          for (var d = 1.0; d <= drive.length + enter.length; d += 1) {
+            final now = at(d);
             final side = (before.dy - l.roadBottom) * (now.dy - l.roadBottom);
             if (side <= 0 && before.dy != now.dy) {
               crossings++;

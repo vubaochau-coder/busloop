@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import '../../engine/model/station.dart';
+import '../motion/pose.dart';
 import '../sprites/bus_pixels.dart';
 
 /// Where everything is drawn, in logical pixels (roadmap 4.8, 5, 6.1):
@@ -169,6 +170,14 @@ final class SceneLayout {
     final y = ((point.dy - lotTop) / tile).floor();
     if (x < 0 || y < 0 || x >= lotWidth || y >= lotHeight) return null;
     return (x, y);
+  }
+
+  /// Whether a bus of [length] standing at [pose] is all in the lot.
+  bool lotHolds(Pose pose, int length) {
+    final reach = busPixelLength(length) / 32 * tile;
+    final nose = Offset(math.sin(pose.angle), -math.cos(pose.angle)) * reach;
+    return tileAt(pose.center + nose) != null &&
+        tileAt(pose.center - nose) != null;
   }
 
   static double _height(double tile, double zone, int lotHeight) =>

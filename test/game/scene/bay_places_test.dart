@@ -21,7 +21,7 @@ VisualBus _at(int bay, {BusPhase phase = BusPhase.parked, bool full = false}) =>
         bay: bay,
         from: const Pose(Offset.zero, 0),
         drive: PathTrack.through(const [Offset.zero, Offset(0, 10)], 1),
-        driveSeconds: 1,
+        cruise: 1,
         craned: false,
         launchAt: 0,
       )
@@ -35,9 +35,20 @@ void main() {
     expect(BayPlaces.free([_at(0, phase: BusPhase.gone), _at(1)], 4), 0);
   });
 
-  test('a place whose bus is full but still boarding is used last', () {
-    final buses = [_at(0, full: true), _at(1), _at(2), _at(3)];
-    expect(BayPlaces.free(buses, 4), 0);
-    expect(BayPlaces.free([_at(0, full: true), _at(1)], 4), 2);
+  test('with every place taken, the soonest gone one: driving off first, '
+      'then full and seated; none while a bus still boards or comes', () {
+    final boarding = _at(0, full: true)..pendingHops = 2;
+    final seated = _at(1, full: true);
+    final leaving = _at(2, phase: BusPhase.leaving, full: true);
+    final coming = _at(3, phase: BusPhase.driving);
+    expect(BayPlaces.free([boarding, seated, leaving, coming], 4), 2);
+    expect(BayPlaces.free([boarding, seated, _at(2), coming], 4), 1);
+    expect(BayPlaces.free([boarding, _at(1), _at(2), coming], 4), isNull);
+  });
+
+  test('a place is not handed out twice', () {
+    final seated = _at(0, full: true);
+    final next = _at(0, phase: BusPhase.driving);
+    expect(BayPlaces.free([seated, next, _at(1)], 2), isNull);
   });
 }

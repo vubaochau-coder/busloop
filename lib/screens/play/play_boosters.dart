@@ -76,8 +76,10 @@ final class PlayBoosters {
 
   Future<void> _crane(int busId) async {
     onPicking(false);
-    final board = game().board;
+    final lot = game();
+    final board = lot.board;
     if (!CraneCommand.canApply(board)) return;
+    if (!lot.canSendNow) return lot.refuseStationFull();
     if (!await cubit.payForBooster(BoosterKind.crane)) return;
     final result = CraneCommand.apply(board, busId);
     if (result is TapAccepted) _played(BoosterKind.crane, result.events);

@@ -12,7 +12,7 @@ final class VisualBus {
     required this.bay,
     required this.from,
     required this.drive,
-    required this.driveSeconds,
+    required this.cruise,
     required this.craned,
     required this.launchAt,
   });
@@ -29,7 +29,13 @@ final class VisualBus {
 
   /// The road to the gate beside the bay; unused when [craned].
   final PathTrack drive;
-  final double driveSeconds;
+
+  /// Top speed on the road, in logical pixels a second.
+  final double cruise;
+
+  /// How far along [drive] it is, and how fast it goes now.
+  double travelled = 0;
+  double speed = 0;
   final bool craned;
 
   /// Scene seconds when it may leave the lot.
@@ -42,6 +48,9 @@ final class VisualBus {
 
   /// From the gate into the bay, planned when the bus turns in.
   PathTrack? enter;
+
+  /// The road it is on: to the gate, then into the bay.
+  PathTrack get track => enter ?? drive;
 
   /// Passengers already sitting.
   int seats = 0;
