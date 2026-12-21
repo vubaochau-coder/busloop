@@ -468,17 +468,26 @@ Engine chừa sẵn `passenger.kind`, `bus.length` và ô đặc biệt trong b�
 Học từ các game cùng thể loại đang hot (chủ dự án góp ý 2026-12-21). Chỉ
 lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
 
-- **Trạm luôn vẽ đủ 7 chỗ đỗ** dạng khung nét đứt. `B` chỗ đầu mở sẵn; các
-  chỗ còn lại vẽ **khoá** (ổ khoá + giá). Người chơi thấy trước còn bao nhiêu
-  chỗ có thể mở.
+- **Trạm luôn vẽ đủ 7 chỗ đỗ** dạng khung nét đứt: **4 chỗ mở sẵn + 2 chỗ
+  khoá + 1 chỗ VIP** (chốt 2026-12-21, mockup `station2.png`). Chỗ khoá vẽ
+  ổ khoá + giá. Người chơi thấy trước còn bao nhiêu chỗ có thể mở.
+- **Khung chỗ đỗ**: hẹp (xe 15 px + 3 px mỗi bên), các chỗ cách nhau rộng
+  cho thoáng. **Khung phải bao trọn xe dài nhất** (xe 3 tile = 46 px, cộng
+  lề trên dưới), mockup đầu còn để xe dài lòi ra ngoài: khi code tính chiều
+  cao khung từ `busPixelLength` của xe dài nhất. **Xe đỗ sát mép trên** của
+  khung (không căn đáy, để xe ngắn khỏi thụt xuống).
+- **Chỗ khoá mở tối đa 2 lần mỗi màn** (2 chỗ khoá), bằng booster, xu hoặc
+  quảng cáo.
 - **Chạm chỗ khoá = dùng +1 Chỗ Đỗ**: còn booster thì dùng, hết thì trả xu
   hoặc xem quảng cáo. Thay cho nút +1 Chỗ Đỗ trên thanh booster (thanh còn
   Cẩu Xe, Xáo Màu). Hồi sinh vẫn là mở một chỗ khoá.
 - **Chỗ VIP**: thêm **1 chỗ đỗ vĩnh viễn** cho người mua gói của cửa hàng,
   vẽ riêng (viền vàng, chữ VIP). Chưa mua thì chỗ VIP hiện khoá kèm nút mở
   cửa hàng.
-- Engine: số chỗ đỗ đầu màn = `bayCount` của màn (+1 nếu có VIP). Màn đã
-  phát hành không đổi (golden test giữ nguyên). Analytics thêm tham số `vip`.
+- Engine: số chỗ đỗ đầu màn = `bayCount` của màn (+1 nếu có VIP), **`bayCount`
+  mặc định 4** (trước là 5), tối đa 7 (`Station.maxBays`). Chưa có bản store
+  nên được sinh lại màn: bộ sinh màn, bộ kiểm độ khó và golden test chỉnh
+  theo 4 chỗ trong 11d. Analytics thêm tham số `vip`.
 - Câu hỏi còn mở: mục 13.
 
 ## 5. Bố cục màn hình (dọc)
@@ -548,18 +557,25 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   Màu chung: viền `#1E2128`, da `#F2C9A0`, tóc `#5A3A22`, kính `#CFE8F5`.
   Bảng màu đã kiểm bằng mô phỏng mù màu đỏ, lục, lam (Machado 2009, khoảng
   cách CIELAB): cặp gần nhau nhất ΔE ≥ 17.
-- **Xe nhìn từ trên xuống, rộng 14 px**: **đầu xe** bo tròn, hai đèn vàng,
-  kính lái lớn màu kính có vệt sáng, gương chiếu hậu chìa ra hai bên;
+- **Xe nhìn từ trên xuống, rộng 14 px** (11d đổi thành **15 px**, số lẻ để
+  mũi tên 5 px nằm đúng giữa; mỗi bên chừa nửa pixel trong tile):
+  **đầu xe** bo tròn, hai đèn vàng,
+  kính lái lớn màu kính có vệt sáng (11d đổi **kính tối** `#242832`, vệt
+  sáng `#5C687C`, để mũi tên trắng không lẫn vào kính), gương chiếu hậu chìa ra hai bên;
   **đuôi xe** vuông, mảng màu tối, hai đèn đỏ ở góc. Thân có viền tối hai
   bên. Trên nóc ghi **`số khách / sức chứa`** (ví dụ `3/4`) bằng Nunito
   ExtraBold cỡ 6,5 / 16 tile, chữ số căn giữa thân xe, chữ trắng viền
   tối (chữ số pixel khó đọc khi nhỏ), **luôn thẳng đứng** dù xe quay hướng
   nào.
 - **Mũi tên hướng chạy (giai đoạn 11d, chưa làm)**: xe **trong bãi** có
-  mũi tên trắng viền tối trên nóc chỉ hướng đầu xe, **không ghi số** (xe
-  trong bãi luôn trống; sức chứa đọc theo độ dài, xe ngắn 4, xe dài 6). Xe
-  **rời bãi** (trên đường, ở trạm) thì mũi tên đổi thành
-  `số khách / sức chứa` như hiện nay. Mockup đã gửi chủ dự án 2026-12-21.
+  mũi tên trắng (bóng màu thân tối) trên nóc, sát kính lái, chỉ hướng đầu
+  xe. Kiểu **B** (chốt 2026-12-21, mockup `arrows2.png`), rộng 5 px, cao 6 px:
+  `..W..` / `.WWW.` / `WWWWW` / `..W..` ×3 (đầu tam giác đặc, đuôi 3 px).
+  Ra khỏi bãi thì bỏ mũi tên.
+- **Số trên xe (11d) = số chỗ còn trống** (`capacity` trừ số khách đã lên),
+  thay cho `số khách / sức chứa`. Hiện **ngay từ trong bãi** (lúc này bằng
+  `capacity`), nằm giữa phần nóc còn lại sau mũi tên, luôn thẳng đứng. Đủ
+  khách (số 0) thì ẩn, vì xe đang chạy ra.
 - **Sprite là bản đồ pixel trong code** (`lib/game/sprites/`, mỗi chữ cái một
   màu), nướng thành ảnh một lần khi mở game, vẽ không làm mịn
   (`FilterQuality.none`). Dùng lại khách, bảng màu của giai đoạn 6;
@@ -969,8 +985,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      (`feat/icon-bus-stop`): xe ở trạm, khách chờ, nền trời xanh. Ghi chú phát hành không thêm ý (bản store
      đầu tiên, các file đã sát 500 ký tự).
   4. ⬜ 11d: giao diện trạm và xe theo góp ý 2026-12-21 (mục 4.10, 6.2):
-     trạm vẽ đủ 7 chỗ nét đứt, chỗ khoá chạm để mở (+1 Chỗ Đỗ), chỗ VIP cho
-     người mua gói cửa hàng, mũi tên hướng chạy trên xe trong bãi. Làm trước
+     trạm 4 chỗ mở + 2 khoá + VIP, khung nét đứt bao trọn xe dài, xe sát
+     mép trên; chỗ khoá chạm để mở (+1 Chỗ Đỗ); xe rộng 15 px, kính tối,
+     mũi tên kiểu B; số trên xe = chỗ còn trống; sinh lại màn cho 4 chỗ. Làm trước
      trang store vì ảnh chụp store cần giao diện cuối.
   5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
@@ -1034,13 +1051,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | **Icon vẽ lại** theo góp ý: icon bằng sprite nhìn từ trên xuống (ba xe, khách) và các phương án kể lối chơi (xe thoát khỏi bãi kẹt) bị loại vì kém bắt mắt; chọn **xe buýt vàng nhìn thẳng mặt đỗ ở trạm, hai khách chờ, nền trời xanh trơn**. Không vẽ người trong xe, không vạch kẻ đường (trông như xe nằm ngang đường) |
 
 | 2026-12-21 | Góp ý giao diện theo game cùng thể loại đang hot: **trạm vẽ đủ 7 chỗ nét đứt, chỗ chưa mở có khoá** (chạm = +1 Chỗ Đỗ), **chỗ VIP vĩnh viễn** cho người mua gói cửa hàng, **mũi tên hướng chạy** trên xe trong bãi (số khách chỉ hiện khi xe rời bãi). Thêm bước 11d, trang store lùi thành 11e. Chưa làm ngay |
+| 2026-12-21 | Chốt mockup 11d: **4 chỗ mặc định + 2 khoá + 1 VIP = 7** (bỏ "5 chỗ đỗ"); chỗ khoá mở tối đa 2 lần mỗi màn; khung chỗ đỗ hẹp, cách xa, **bao trọn xe dài**, **xe sát mép trên**. **Xe rộng 15 px, kính tối**, mũi tên kiểu B (đầu tam giác đặc). **Số trên xe = chỗ còn trống**, hiện cả trong bãi, 0 thì ẩn |
 ## 13. Còn cần chốt
 
 | Mục | Cần trước giai đoạn | Ghi chú |
 |---|---|---|
 | Có giữ tên **Pixel Bus Loop** không | 11 | Package `com.chauvb.busloop` giữ nguyên; tên hiển thị đổi được tới trước bản store đầu tiên (gợi ý: Pixel Bus Jam, Pixel Bus Out). Tránh tên gần các game bus đang có trên store. Lưu ý: game hot `com.bus.loop.rush.traffic.master` cũng có chữ "Bus Loop" |
-| Chỗ VIP: gói nào mở (gộp vào `remove_ads` hay sản phẩm mới), giá | 11d | Có VIP thì tối đa 7 hay 8 chỗ; VIP làm màn dễ hơn với người trả tiền |
-| Chỗ khoá: giá mở bằng xu (100 như booster hay 150 như hồi sinh), có giữ giới hạn mỗi màn 1 lần không | 11d | Quảng cáo mở được mấy lần mỗi màn |
+| Chỗ VIP: gói nào mở (gộp vào `remove_ads` hay sản phẩm mới), giá | 11d | Tối đa 7 chỗ (đã chốt); VIP làm màn dễ hơn với người trả tiền |
+| Chỗ khoá: giá mở bằng xu (100 như booster hay 150 như hồi sinh); hồi sinh khi đã mở hết 2 chỗ khoá thì làm gì | 11d | Quảng cáo mở được mấy lần mỗi màn |
 | Tốc độ hoạt cảnh xe, nhịp khách lên xe | 10 | Giá trị mục 4.8 lấy từ bản thử; chốt khi chơi trên máy thật |
 | Màn khó định kỳ: có không, bao lâu một lần | 9 | |
 | Phụ đề tên app trên store, kiểm tra nhãn hiệu | 12 | |
