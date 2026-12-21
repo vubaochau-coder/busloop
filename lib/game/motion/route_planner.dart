@@ -42,13 +42,12 @@ final class RoutePlanner {
     return Pose(center, _angleOf(bus.heading));
   }
 
-  /// The bus parked in [bay] of [bayCount], nose towards the zone.
-  Pose parkPose(int bay, int bayCount, int length) =>
-      Pose(layout.parkCenter(bay, bayCount, length), 0);
+  /// The bus parked in [bay], nose towards the zone.
+  Pose parkPose(int bay, int length) => Pose(layout.parkCenter(bay, length), 0);
 
   /// From the lot, forwards out to the ring road, up to the near half of
   /// the road and along it to the gate beside [bay].
-  PathTrack drive(Bus bus, int bay, int bayCount) {
+  PathTrack drive(Bus bus, int bay) {
     final start = lotPose(bus).center;
     final near = layout.roadInY;
     final left = layout.lotLeft - layout.ring / 2;
@@ -71,7 +70,7 @@ final class RoutePlanner {
         ]);
     }
     final joined = points.last.dx;
-    final bayX = layout.bayX(bay, bayCount);
+    final bayX = layout.bayX(bay);
     final side = joined > bayX ? 1 : -1;
     points.add(Offset(bayX + side * layout.tile * 1.4, near));
     return PathTrack.through(points, layout.tile * 1.1);
@@ -79,8 +78,8 @@ final class RoutePlanner {
 
   /// From the gate at [from] (where [drive] ended), round the corner and
   /// up into [bay].
-  PathTrack enter(Offset from, int bay, int bayCount, int length) {
-    final park = layout.parkCenter(bay, bayCount, length);
+  PathTrack enter(Offset from, int bay, int length) {
+    final park = layout.parkCenter(bay, length);
     return PathTrack.through([
       from,
       Offset(park.dx, layout.roadInY),
@@ -90,8 +89,8 @@ final class RoutePlanner {
 
   /// [k] of the way (0 to 1) out of [bay]: backs out onto the half of the
   /// road near the station turning right, then speeds off the right of the screen.
-  Pose leavePose(int bay, int bayCount, int length, double k) {
-    final park = layout.parkCenter(bay, bayCount, length);
+  Pose leavePose(int bay, int length, double k) {
+    final park = layout.parkCenter(bay, length);
     final turn = Offset(park.dx - layout.tile * 1.1, layout.roadOutY);
     if (k < backingShare) {
       final t = Easing.inOut(k / backingShare);

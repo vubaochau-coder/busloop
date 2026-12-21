@@ -32,6 +32,7 @@ void main() {
       final rows = busPixels(length);
       expectSize(rows, busPixelWidth, busPixelLength(length));
       expectLetters(rows, '.kcdgwyr');
+      expect(rows.join(), isNot(contains('a')), reason: 'no arrow');
       expect(rows[0], startsWith('...'), reason: 'rounded nose');
       expect(rows.last, startsWith('..k'), reason: 'square back');
       expect(rows[1], contains('y'), reason: 'headlights at the front');
@@ -41,12 +42,27 @@ void main() {
     }
   });
 
-  test('the seat count sits on plain roof, between glass and back', () {
+  test('the arrow points up, right in the middle, behind the glass', () {
     for (final length in [2, 3]) {
-      final rows = busPixels(length);
+      final rows = busPixels(length, arrow: true);
+      expectSize(rows, busPixelWidth, busPixelLength(length));
+      final tip = rows[busArrowTop];
+      expect(tip.indexOf('a'), busPixelWidth ~/ 2, reason: 'centered tip');
+      expect(tip.split('a').length - 1, 1);
+      for (var y = busArrowTop; y <= busArrowTop + 6; y++) {
+        final row = rows[y];
+        expect(row.split('').reversed.join(), row, reason: 'symmetric $y');
+      }
+      expect(rows[busArrowTop + 6], contains('d'), reason: 'shadow under');
+    }
+  });
+
+  test('the seats-left count sits on plain roof, between arrow and back', () {
+    for (final length in [2, 3]) {
+      final rows = busPixels(length, arrow: true);
       final (_, cy) = busLabelCenter(length);
       for (var y = (cy - 4).floor(); y <= (cy + 4).ceil(); y++) {
-        expect(rows[y].substring(3, 11), 'cccccccc', reason: 'row $y');
+        expect(rows[y].substring(3, 12), 'ccccccccc', reason: 'row $y');
       }
     }
   });

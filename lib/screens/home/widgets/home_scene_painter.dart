@@ -20,17 +20,16 @@ class HomeScenePainter extends CustomPainter {
   static const _curb = Color(0xFFB8B2A3);
   static const _line = Color(0xFF5B626B);
 
-  /// Buses: column, row of the top-left tile, length, faces right, color,
-  /// passengers on board.
+  /// Buses: column, row of the top-left tile, length, faces right, color.
   static const _buses = [
-    (0, 2, 3, false, BusColor.red, 2),
-    (1, 2, 2, false, BusColor.blue, 0),
-    (2, 2, 3, true, BusColor.yellow, 4),
-    (2, 3, 2, true, BusColor.green, 1),
-    (4, 3, 3, false, BusColor.purple, 0),
-    (5, 3, 2, false, BusColor.orange, 3),
-    (1, 4, 3, true, BusColor.blue, 0),
-    (0, 5, 3, true, BusColor.yellow, 2),
+    (0, 2, 3, false, BusColor.red),
+    (1, 2, 2, false, BusColor.blue),
+    (2, 2, 3, true, BusColor.yellow),
+    (2, 3, 2, true, BusColor.green),
+    (4, 3, 3, false, BusColor.purple),
+    (5, 3, 2, false, BusColor.orange),
+    (1, 4, 3, true, BusColor.blue),
+    (0, 5, 3, true, BusColor.yellow),
   ];
 
   static const _passengers = [
@@ -55,7 +54,7 @@ class HomeScenePainter extends CustomPainter {
     _ground(canvas, tile);
     _curbRow(canvas, tile);
     final painter = BusSpritePainter(tile);
-    for (final (column, row, length, right, color, seats) in _buses) {
+    for (final (column, row, length, right, color) in _buses) {
       final across = right ? length : 1;
       final down = right ? 1 : length;
       final center = Offset(
@@ -63,7 +62,14 @@ class HomeScenePainter extends CustomPainter {
         (row + down / 2) * tile,
       );
       final angle = right ? math.pi / 2 : 0.0;
-      painter.paint(canvas, Pose(center, angle), color, length, seats);
+      painter.paint(
+        canvas,
+        Pose(center, angle),
+        color,
+        length,
+        2 * length,
+        arrow: true,
+      );
     }
     canvas.restore();
   }

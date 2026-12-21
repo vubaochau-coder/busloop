@@ -11,7 +11,7 @@ final class SeedFinder {
   const SeedFinder({
     this.generator = const LevelGenerator(),
     this.randomPlay = const RandomPlay(),
-    this.maxSeeds = 400,
+    this.maxSeeds = 1500,
   });
 
   final LevelGenerator generator;

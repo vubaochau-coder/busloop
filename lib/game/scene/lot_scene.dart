@@ -54,7 +54,7 @@ final class LotScene {
   /// How far each column still has to fall, in zone tiles.
   late final List<double> drops;
 
-  /// Bays as shown (the engine may already have more).
+  /// Bays open as shown (the engine may already have more).
   int bayCount;
 
   final List<VisualBus> buses = [];
@@ -97,7 +97,7 @@ final class LotScene {
             ..full = true
             ..combo = event.combo;
         case BayAdded():
-          _addBays(event.bayCount);
+          bayCount = event.bayCount;
         case BusesRecolored():
           for (final bus in event.buses) {
             effects.sparkle(bus.id, clock);
@@ -109,7 +109,7 @@ final class LotScene {
   void _park(Bus bus, int bay, bool craned) {
     final launch = math.max(clock, _lastLaunch + launchGap);
     _lastLaunch = launch;
-    final drive = planner.drive(bus, bay, bayCount);
+    final drive = planner.drive(bus, bay);
     buses.add(
       VisualBus(
         bus: bus,
@@ -123,21 +123,12 @@ final class LotScene {
     );
   }
 
-  void _addBays(int count) {
-    final layout = planner.layout;
-    for (final bus in buses) {
-      final before = layout.bayX(bus.bay, bayCount);
-      bus.slide += before - layout.bayX(bus.bay, count);
-    }
-    bayCount = count;
-  }
-
   VisualBus _active(int busId) => buses.lastWhere((bus) => bus.bus.id == busId);
 
   /// Where [bus] is drawn now.
   Pose poseOf(VisualBus bus) => _poser.at(bus, bus.elapsed(clock));
 
-  BusPoser get _poser => BusPoser(planner, bayCount);
+  BusPoser get _poser => BusPoser(planner);
 
   /// Where a bus turning in or driving off will be in [seconds].
   Pose? _ahead(VisualBus bus, double seconds) {
@@ -154,7 +145,6 @@ final class LotScene {
   void update(double dt) {
     clock += dt;
     for (final bus in buses) {
-      bus.slide *= math.max(0, 1 - dt * 8);
       _advance(bus);
     }
     buses.removeWhere((bus) => bus.phase == BusPhase.gone);
@@ -215,7 +205,7 @@ final class LotScene {
   BusPhase _enterIfClear(VisualBus bus) {
     if (!_bayClear(bus)) return BusPhase.atGate;
     final gate = bus.drive.poseAt(bus.drive.length).center;
-    final enter = planner.enter(gate, bus.bay, bayCount, bus.bus.length);
+    final enter = planner.enter(gate, bus.bay, bus.bus.length);
     Pose path(double t) {
       final k = (t / RoutePlanner.enterSeconds).clamp(0.0, 1.0);
       return enter.poseAt(enter.length * Easing.inOut(k));
@@ -234,7 +224,6 @@ final class LotScene {
     if (clock < leaveAt) return BusPhase.parked;
     Pose path(double t) => planner.leavePose(
       bus.bay,
-      bayCount,
       bus.bus.length,
       t / RoutePlanner.leaveSeconds,
     );

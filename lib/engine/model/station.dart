@@ -36,9 +36,10 @@ final class Station {
 
   bool get canAddBay => bayCount < maxBays;
 
-  /// The column a bay takes passengers from first: bays spread evenly
-  /// across the zone (roadmap 7).
-  int anchorColumn(int bay) => columnCount * (2 * bay + 1) ~/ (2 * bayCount);
+  /// The column a bay takes passengers from first: the station always
+  /// shows all [maxBays] bay places, spread evenly, open or locked, so an
+  /// anchor never moves when a bay opens (roadmap 4.10, 7).
+  int anchorColumn(int bay) => columnCount * (2 * bay + 1) ~/ (2 * maxBays);
 
   void park(int bay, ParkedBus parked) {
     if (_bays[bay] != null) throw StateError('bay $bay is taken');

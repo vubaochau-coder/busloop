@@ -1,9 +1,11 @@
 import 'dart:ui';
 
 import '../layout/scene_layout.dart';
+import 'station_painter.dart';
 
 /// The ground of the scene (roadmap 5, 6.2): grass zone with column
-/// stripes, curb line, station with its bays, roads and the lot grid.
+/// stripes, curb line, station with its bay frames, roads and the lot
+/// grid.
 final class GroundPainter {
   const GroundPainter(this.layout);
 
@@ -44,22 +46,11 @@ final class GroundPainter {
 
   void _paintStation(Canvas canvas, int bayCount, Color line) {
     final l = layout;
-    final paint = Paint()..color = _stationColor;
     canvas.drawRect(
       Rect.fromLTRB(0, l.curbY, l.size.width, l.stationBottom),
-      paint,
+      Paint()..color = _stationColor,
     );
-    paint.color = line;
-    final half = l.bayWidth(bayCount) / 2;
-    final depth = l.tile * 3.2;
-    for (var bay = 0; bay < bayCount; bay++) {
-      final x = l.bayX(bay, bayCount);
-      final top = l.stationTop + 2;
-      canvas
-        ..drawRect(Rect.fromLTWH(x - half, top, 2, depth), paint)
-        ..drawRect(Rect.fromLTWH(x + half - 2, top, 2, depth), paint)
-        ..drawRect(Rect.fromLTWH(x - half, top, half * 2, 2), paint);
-    }
+    StationPainter(l).paint(canvas, bayCount, line);
   }
 
   void _roads(Canvas canvas) {

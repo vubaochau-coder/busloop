@@ -54,9 +54,6 @@ final class VisualBus {
   /// When it starts to leave, once full and seated.
   double? leaveAt;
 
-  /// Drawn x offset while sliding to a new bay place (bays added).
-  double slide = 0;
-
   /// Seconds into [phase] at scene time [now].
   double elapsed(double now) => now - phaseAt;
 }

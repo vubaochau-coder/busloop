@@ -1,7 +1,7 @@
 • La prima versione di Pixel Bus Loop.
 • Libera il parcheggio bloccato: tocca un autobus con la strada libera e andrà alla fermata.
 • I passeggeri sul marciapiede salgono sugli autobus del loro colore; gli autobus pieni partono.
-• Ogni autobus mostra i passeggeri a bordo e i posti (es. 3/4).
+• Frecce: dove va ogni autobus; il numero: i posti liberi.
 • Potenziamenti: Gru, +1 posto e Cambia colori.
 • Gioca in 15 lingue; scegli in Impostazioni o usa quella del telefono.
 • Nuova schermata iniziale con Negozio e Impostazioni (suono, vibrazione, lingua).

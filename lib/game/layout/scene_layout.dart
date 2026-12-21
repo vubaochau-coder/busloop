@@ -1,6 +1,9 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../../engine/model/station.dart';
+import '../sprites/bus_pixels.dart';
+
 /// Where everything is drawn, in logical pixels (roadmap 5, 6.1): the
 /// passenger zone at the top, the station in the middle, the road, then
 /// the lot with a ring road around its sides and bottom. The zone and the
@@ -26,7 +29,10 @@ final class SceneLayout {
     required int columnCount,
   }) {
     final usable = size.width - 2 * margin;
-    var tile = usable / (lotWidth + 2 * ringTiles);
+    var tile = math.min(
+      usable / (lotWidth + 2 * ringTiles),
+      usable / stationWidthTiles,
+    );
     var zone = math.min(usable / columnCount, tile);
     final tall = _height(tile, zone, lotHeight);
     if (tall > size.height) {
@@ -61,8 +67,19 @@ final class SceneLayout {
   /// Rows of passengers shown in full; one more is drawn faded.
   static const int visibleRows = 6;
 
-  /// Depth of the station, in lot tiles (a bus of 3 and some room).
-  static const double stationTiles = 3.4;
+  /// Depth of the station, in lot tiles (a bay frame and some room).
+  static const double stationTiles = 3.5;
+
+  /// Bay frames, in sprite pixels (16 to a tile): a bus and 3 pixels on
+  /// each side, the longest bus and 3 pixels at both ends; [bayGap]
+  /// between two frames (roadmap 4.10).
+  static const int bayFramePixels = 15 + 2 * 3;
+  static const int bayDepthPixels = 46 + 2 * 3;
+  static const int bayGapPixels = 7;
+
+  /// Width of the whole row of bay frames, in lot tiles.
+  static const double stationWidthTiles =
+      (Station.maxBays * (bayFramePixels + bayGapPixels) - bayGapPixels) / 16;
 
   final Size size;
 
@@ -105,17 +122,31 @@ final class SceneLayout {
   /// Center of column [column] across.
   double columnX(int column) => zoneLeft + (column + 0.5) * zoneTile;
 
-  /// Center of bay [bay] of [bayCount]: bays spread evenly under the zone,
-  /// so each sits under its anchor column (roadmap 7).
-  double bayX(int bay, int bayCount) =>
-      zoneLeft + zoneWidth * (2 * bay + 1) / (2 * bayCount);
+  /// Center of bay place [bay]: the station always shows all
+  /// [Station.maxBays] places, open or locked, centered on the screen, so
+  /// a bay never moves when another one opens (roadmap 4.10, 7).
+  double bayX(int bay) =>
+      size.width / 2 +
+      (bay - (Station.maxBays - 1) / 2) *
+          (bayFramePixels + bayGapPixels) *
+          tile /
+          16;
 
-  double bayWidth(int bayCount) =>
-      math.min(tile * 1.6, zoneWidth / bayCount - 4);
+  /// The dashed frame of bay place [bay].
+  Rect bayFrame(int bay) => Rect.fromCenter(
+    center: Offset(bayX(bay), _frameTop + bayDepthPixels * tile / 32),
+    width: bayFramePixels * tile / 16,
+    height: bayDepthPixels * tile / 16,
+  );
 
-  /// Center of a parked bus of [length], nose up against the zone.
-  Offset parkCenter(int bay, int bayCount, int length) =>
-      Offset(bayX(bay, bayCount), stationTop + tile * 0.25 + length * tile / 2);
+  double get _frameTop => stationTop + tile / 8;
+
+  /// Center of a bus of [length] parked in [bay]: its nose 3 pixels below
+  /// the top of the frame, whatever its length (roadmap 4.10).
+  Offset parkCenter(int bay, int length) => Offset(
+    bayX(bay),
+    _frameTop + (3 + busPixelLength(length) / 2) * tile / 16,
+  );
 
   /// Center of the lot tile ([x], [y]).
   Offset tileCenter(double x, double y) =>

@@ -1,5 +1,6 @@
 import 'package:busloop/engine/level/level_spec.dart';
 import 'package:busloop/engine/model/heading.dart';
+import 'package:busloop/engine/model/bus_color.dart';
 import 'package:busloop/engine/rules/board.dart';
 import 'package:busloop/engine/rules/board_event.dart';
 import 'package:busloop/engine/rules/board_status.dart';
@@ -48,22 +49,35 @@ void main() {
     );
 
     test('the earliest-arrived bus boards first; full buses chain a combo', () {
-      final board = Board.fromLevel(sampleLevel())..tapBus(1);
+      // Seven columns, so bay i anchors column i.
+      final spec = sampleLevel();
+      final board = Board.fromLevel(
+        level(
+          buses: spec.buses,
+          columns: [
+            [red, red, blue, blue],
+            [blue, blue, red, red],
+            [red, red, red, red],
+            for (var i = 0; i < 4; i++) <BusColor>[],
+          ],
+          bayCount: 2,
+        ),
+      )..tapBus(1);
       expect(eventsOf(board.tapBus(3)), [
         'BusParked(3 -> 0)',
-        'PassengerBoarded(column 1 -> bus 3)',
-        'PassengerBoarded(column 1 -> bus 3)',
+        'PassengerBoarded(column 2 -> bus 3)',
+        'PassengerBoarded(column 2 -> bus 3)',
       ]);
       expect(board.station.bayAt(0)!.passengerCount, 2);
-      // Bus 2 is free now. It takes blue from column 2 (its anchor); when a
+      // Bus 2 is free now. It takes blue from column 1 (its anchor); when a
       // red reaches that curb, bus 3 (arrived first) takes it before bus 2
       // goes on with column 0.
       expect(eventsOf(board.tapBus(2)), [
         'BusParked(2 -> 1)',
-        'PassengerBoarded(column 2 -> bus 2)',
-        'PassengerBoarded(column 2 -> bus 2)',
-        'PassengerBoarded(column 2 -> bus 3)',
-        'PassengerBoarded(column 2 -> bus 3)',
+        'PassengerBoarded(column 1 -> bus 2)',
+        'PassengerBoarded(column 1 -> bus 2)',
+        'PassengerBoarded(column 1 -> bus 3)',
+        'PassengerBoarded(column 1 -> bus 3)',
         'BusLeft(3 from 0, combo 1)',
         'PassengerBoarded(column 0 -> bus 2)',
         'PassengerBoarded(column 0 -> bus 2)',

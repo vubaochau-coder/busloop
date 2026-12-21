@@ -42,7 +42,8 @@ class LotComponent extends PositionComponent
         waiting.from,
         waiting.bus.color,
         waiting.bus.length,
-        0,
+        waiting.bus.capacity,
+        arrow: true,
       );
     }
     final passengers = PassengerPainter(layout)..paintColumns(canvas, scene);
@@ -55,13 +56,15 @@ class LotComponent extends PositionComponent
       BusPhase.lifting,
     ]) {
       for (final bus in scene.buses.where((bus) => bus.phase == phase)) {
-        final seats = phase == BusPhase.leaving ? bus.bus.capacity : bus.seats;
+        final left = phase == BusPhase.leaving
+            ? 0
+            : bus.bus.capacity - bus.seats;
         buses.paint(
           canvas,
           scene.poseOf(bus),
           bus.bus.color,
           bus.bus.length,
-          seats,
+          left,
         );
       }
     }
@@ -92,7 +95,15 @@ class LotComponent extends PositionComponent
       outline = _sparkle;
     }
     if (game.isPicking && (now * 3).floor().isEven) outline ??= _pick;
-    painter.paint(canvas, pose, bus.color, bus.length, 0, outline: outline);
+    painter.paint(
+      canvas,
+      pose,
+      bus.color,
+      bus.length,
+      bus.capacity,
+      arrow: true,
+      outline: outline,
+    );
   }
 
   /// Bay lines: yellow, orange with one bay left, flashing red when full
