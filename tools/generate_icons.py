@@ -3,10 +3,11 @@ icon), the Android splash (11 and below, 12+) and the store / Firebase logo.
 
 Run: python3 tools/generate_icons.py   (needs Pillow)
 
-Adapted from Pixel Akari's generator. The picture is the game itself, in its
-own pixels: passengers at the curb on top, and below them three buses in the
-lot, the yellow one pulling out toward them. Bus and passenger pixels are
-read from lib/game/sprites/, so the icon follows the sprites.
+Adapted from Pixel Akari's generator. The picture, in pixel art: a yellow
+bus seen from the front, stopped at a bus stop under a plain blue sky, two
+passengers in yellow (the bus's color) waiting on the sidewalk by the stop
+sign. The passengers are the game's own sprite, read from
+lib/game/sprites/passenger_pixels.dart; the bus front is drawn here.
 """
 import re
 from pathlib import Path
@@ -16,57 +17,83 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 SPRITES = ROOT / "lib/game/sprites"
 
-BACKGROUND = (42, 47, 54)  # the home screen (#2A2F36)
-ASPHALT = (58, 64, 72)  # the lot (#3A4048)
-CURB = (184, 178, 163)  # the curb (#B8B2A3)
-SPLASH_BG = "#2A2F36"
+SKY_TOP = (96, 180, 246)
+SKY_BOTTOM = (190, 230, 255)
+ROAD = (64, 70, 82)
+SIDEWALK = (196, 190, 176)
+SIDEWALK_TOP = (222, 216, 202)
+CURB_SIDE = (150, 144, 132)
+POLE = (110, 116, 128)
+SIGN = (84, 142, 231)
+SPLASH_BG = "#2A2F36"  # the home screen
 
-COMMON = {
+PALETTE = {
     "k": (30, 33, 40),  # outline
+    "c": (246, 197, 49),  # yellow body
+    "d": (196, 146, 20),  # dark body
+    "l": (255, 228, 120),  # roof shine
+    "g": (150, 214, 240),  # glass
+    "w": (240, 250, 255),  # glass shine
+    "y": (255, 246, 200),  # headlight
+    "m": (140, 146, 156),  # grille, mirrors
+    "n": (44, 52, 72),  # destination sign
+    "e": (255, 214, 90),  # sign text
+    "q": (240, 240, 240),  # bumper
+    "b": (34, 36, 44),  # tires
     "h": (90, 58, 34),  # hair
     "s": (242, 201, 160),  # skin
-    "g": (207, 232, 245),  # glass
-    "w": (255, 255, 255),  # glass shine
-    "y": (255, 243, 176),  # headlight
-    "r": (255, 106, 92),  # tail light
 }
-# (body, dark body) of each color, as lib/game/bus_palette.dart.
-COLORS = {
-    "red": ((227, 60, 50), (160, 40, 34)),
-    "blue": ((84, 142, 231), (39, 88, 176)),
-    "yellow": ((246, 197, 49), (184, 138, 18)),
-    "green": ((59, 170, 80), (34, 112, 47)),
-    "purple": ((134, 48, 203), (83, 35, 131)),
-}
+SHIRT = (246, 197, 49)
+SHIRT_DARK = (184, 138, 18)
 
-# The picture is drawn on a grid of SIZE × SIZE sprite pixels.
-SIZE = 48
+# The left half of the bus front (28 × 30), mirrored for the right half.
+BUS_FRONT_HALF = [
+    ".....kkkkkkkkk",
+    "....klllllllll",
+    "...klccccccccc",
+    "..klcckkkkkkkk",
+    "..kccknnnneeee",
+    "..kcckkkkkkkkk",
+    "..kccccccccccc",
+    "kkkcckkkkkkkkk",
+    "kmkckgwwgggggg",
+    "kmkckgwggggggg",
+    "kkkckggggggggg",
+    "..kckggggggggg",
+    "..kckggggggggg",
+    "..kckggggggggg",
+    "..kckggggggggg",
+    "..kckkkkkkkkkk",
+    "..kccccccccccc",
+    "..kcclllcccccc",
+    "..kckkkkcccccc",
+    "..kckyykckkkkk",
+    "..kckyykckmkmk",
+    "..kcckkccckkkk",
+    "..kccccccccccc",
+    "..kddddddddddd",
+    "..kkkkkkkkkkkk",
+    "..kqqqqqqqqqqq",
+    "..kkkkkkkkkkkk",
+    "...kbbbk......",
+    "...kbbbk......",
+    "...kkkkk......",
+]
 
-
-def _dart_strings(source, name):
-    """The string list `const name = [...]` (or a single string) in source."""
-    match = re.search(rf"const {name} = (\[.*?\]|'[^']*');", source, re.S)
-    return re.findall(r"'([^']*)'", match.group(1))
-
-
-def bus_rows(length):
-    """The bus sprite of [length] tiles, front at the top (bus_pixels.dart)."""
-    source = (SPRITES / "bus_pixels.dart").read_text()
-    front = _dart_strings(source, "_front")
-    side = _dart_strings(source, "_side")[0]
-    rear = _dart_strings(source, "_rear")
-    middle = 16 * length - 2 - len(front) - len(rear)
-    return front + [side] * middle + rear
+# The picture is drawn on a grid of SIZE × SIZE pixels, plus a margin of
+# sky and ground around it when a launcher crops the edges.
+SIZE = 54
+GROUND = 46  # top of the road
 
 
 def passenger_rows():
+    """The passenger sprite (passenger_pixels.dart), its 12 visible rows."""
     source = (SPRITES / "passenger_pixels.dart").read_text()
-    return _dart_strings(source, "_body")
+    match = re.search(r"const _body = (\[.*?\]);", source, re.S)
+    return re.findall(r"'([^']*)'", match.group(1))[4:]
 
 
-def stamp(img, rows, x0, y0, color):
-    body, dark = COLORS[color]
-    palette = {**COMMON, "c": body, "d": dark}
+def stamp(img, rows, x0, y0, palette):
     px = img.load()
     for y, row in enumerate(rows):
         for x, ch in enumerate(row):
@@ -74,49 +101,64 @@ def stamp(img, rows, x0, y0, color):
                 px[x0 + x, y0 + y] = palette[ch] + (255,)
 
 
-def draw_scene():
-    """The picture on a transparent SIZE × SIZE grid."""
-    img = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+def lerp(a, b, t):
+    return tuple(round(p + (q - p) * t) for p, q in zip(a, b))
+
+
+def draw_scene(margin=0):
+    """The picture on a (SIZE + 2 margin) grid, sky and ground filling it."""
+    n = SIZE + 2 * margin
+    img = Image.new("RGBA", (n, n))
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 15, SIZE - 1, SIZE - 1], fill=ASPHALT + (255,))
-    d.rectangle([0, 13, SIZE - 1, 14], fill=CURB + (255,))
-    people = passenger_rows()
-    # Three passengers waiting, cropped to their 12 visible rows.
-    for i, color in enumerate(("yellow", "yellow", "red")):
-        stamp(img, people[4:], 1 + i * 15, 1, color)
-    bus = bus_rows(2)
-    stamp(img, bus, 2, 17, "red")
-    stamp(img, bus, 32, 17, "blue")
-    # The yellow bus pulls out over the curb, toward its passengers.
-    stamp(img, bus, 17, 12, "yellow")
+    for y in range(n):
+        d.line([0, y, n, y], fill=lerp(SKY_TOP, SKY_BOTTOM, y / (n - 1)) + (255,))
+    o = margin
+    ground = o + GROUND
+    curb = o + 31
+    d.rectangle([0, ground, n, n], fill=ROAD + (255,))
+    d.rectangle([curb, ground - 2, n, n], fill=SIDEWALK + (255,))
+    d.rectangle([curb, ground - 2, n, ground - 1], fill=SIDEWALK_TOP + (255,))
+    d.rectangle([curb - 1, ground - 2, curb - 1, n], fill=CURB_SIDE + (255,))
+    _stop_sign(d, o)
+    d.rectangle([o + 2, ground, o + 29, ground + 1], fill=lerp(ROAD, (0, 0, 0), 0.4) + (255,))
+    bus = [half + half[::-1] for half in BUS_FRONT_HALF]
+    stamp(img, bus, o + 2, ground + 1 - len(bus), PALETTE)
+    people = {**PALETTE, "c": SHIRT, "d": SHIRT_DARK}
+    rows = passenger_rows()
+    stamp(img, rows, o + 40, ground - 2 - len(rows), people)
+    stamp(img, rows, o + 32, ground - 2 - len(rows), people)
     return img
 
 
-def art(size, fraction):
-    """The picture scaled with sharp pixels, centred, fraction wide."""
-    scene = draw_scene()
-    side = int(size * fraction)
-    # Whole-pixel blow-up first, then a smooth shrink: sharp, even pixels.
-    big = SIZE * (side // SIZE + 1) * 4
-    scaled = scene.resize((big, big), Image.NEAREST).resize((side, side), Image.LANCZOS)
-    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    out.alpha_composite(scaled, ((size - side) // 2,) * 2)
-    return out
+def _stop_sign(d, o):
+    """A round blue bus stop sign on a pole, at the curb."""
+    white = (255, 255, 255, 255)
+    d.rectangle([o + 33, o + 18, o + 34, o + GROUND - 2], fill=POLE + (255,))
+    d.ellipse([o + 29, o + 9, o + 38, o + 18], fill=PALETTE["k"] + (255,))
+    d.ellipse([o + 30, o + 10, o + 37, o + 17], fill=SIGN + (255,))
+    d.rectangle([o + 32, o + 12, o + 35, o + 14], fill=white)
+    d.point((o + 32, o + 15), fill=white)
+    d.point((o + 35, o + 15), fill=white)
+
+
+def scaled(scene, size):
+    """The scene at size px: whole-pixel blow-up, then a smooth shrink."""
+    n = scene.width
+    big = n * (size // n + 1) * 4
+    return scene.resize((big, big), Image.NEAREST).resize((size, size), Image.LANCZOS)
 
 
 def icon(size, rounded=False):
-    bg = Image.new("RGBA", (size, size), BACKGROUND + (255,))
-    # A margin, so round launcher masks do not cut the picture.
-    pic = art(size, 0.84)
-    bg.alpha_composite(pic)
+    # A small margin, so round launcher masks keep the passengers whole.
+    img = scaled(draw_scene(margin=3), size)
     if not rounded:
-        return bg
+        return img
     mask = Image.new("L", (size * 4, size * 4), 0)
     ImageDraw.Draw(mask).rounded_rectangle(
         [0, 0, size * 4 - 1, size * 4 - 1], radius=int(size * 4 * 0.23), fill=255
     )
     out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    out.paste(bg, mask=mask.resize((size, size), Image.LANCZOS))
+    out.paste(img, mask=mask.resize((size, size), Image.LANCZOS))
     return out
 
 
@@ -127,13 +169,15 @@ def save(img, rel, rgb=False):
 
 
 def android(res):
+    # The adaptive icon shows the middle 72/108 and keeps 66/108 safe:
+    # SIZE / (SIZE + 2 margin) = 66 / 108 gives a margin of 17.
+    adaptive_scene = draw_scene(margin=17)
     for density, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
         save(icon(px), f"{res}/mipmap-{density}/ic_launcher.png", rgb=True)
         adaptive = px * 108 // 48
-        save(Image.new("RGB", (adaptive, adaptive), BACKGROUND),
+        save(Image.new("RGB", (adaptive, adaptive), SKY_TOP),
              f"{res}/mipmap-{density}/ic_launcher_background.png")
-        # The adaptive icon's safe zone is the middle 66/108.
-        save(art(adaptive, 0.62), f"{res}/mipmap-{density}/ic_launcher_foreground.png")
+        save(scaled(adaptive_scene, adaptive), f"{res}/mipmap-{density}/ic_launcher_foreground.png")
     for density, px in {"mdpi": 160, "hdpi": 240, "xhdpi": 320, "xxhdpi": 480, "xxxhdpi": 640}.items():
         save(icon(px, rounded=True), f"{res}/drawable-{density}/splash_logo.png")
         size = px * 288 // 160
