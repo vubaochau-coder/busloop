@@ -33,10 +33,7 @@ final class Board {
         for (final colors in level.columns)
           Column([for (final color in colors) Passenger(color)]),
       ],
-      station: Station(
-        bayCount: level.bayCount,
-        columnCount: level.columns.length,
-      ),
+      station: Station(bayCount: level.bayCount),
       seed: level.seed,
     );
   }

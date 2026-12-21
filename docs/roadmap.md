@@ -189,7 +189,6 @@ Chép nguyên mục "Số phiên bản" của Akari:
 | Xe chắn đường | `blocker` | `obstacle`, `blocking` |
 | Trạm đón | `station` | `stop`, `depot` |
 | Chỗ đỗ ở trạm | `bay` | `slot`, `spot` |
-| Cột neo của chỗ đỗ | `anchorColumn` | `nearColumn`, `target` |
 | Thứ tự xe tới trạm | `arrival` | `order`, `index` |
 | Khách | `passenger` | `customer`, `rider`, `person`, `people` |
 | Màu khách / xe | `color` (enum `BusColor`) | `type`, `kind` (dành cho loại khách) |
@@ -213,7 +212,7 @@ Từ của lối chơi cũ (`loop`, `entry`, `exit`, `depot`, `lane`, `segment`,
 dùng.
 
 **5. Kiểm tra chất lượng bắt buộc (quality gates)**
-- Mọi luật chơi (xe bị chắn, trạm đầy, vào chỗ đỗ, đón khách theo cột neo,
+- Mọi luật chơi (xe bị chắn, trạm đầy, vào chỗ đỗ, đón khách theo hàng,
   trọng lực cột, xe đầy rời đi, kẹt, thắng) và **từng booster** bắt buộc có
   unit test.
 - Golden test bộ sinh màn (mục 8.5).
@@ -251,7 +250,7 @@ lib/
   engine/               ★ Lõi game – Dart thuần, KHÔNG import Flutter / Flame
     math/               Bộ sinh số ngẫu nhiên tự viết (mục 3.4)
     model/              BusColor, Heading, Bus, Lot, Column, Zone, Bay, Station
-    level/              LevelSpec (bãi, cột khách, số chỗ đỗ, cột neo), mã hoá JSON,
+    level/              LevelSpec (bãi, cột khách, số chỗ đỗ), mã hoá JSON,
                         mã băm, danh sách seed, nguồn màn
     rules/              Board (trạng thái màn + tapBus), BlockerFinder, Boarding,
                         Outcome; mỗi luật một class
@@ -314,8 +313,8 @@ cách thắng trên máy dev đúng với game thật, và cho test.
 1. **Bộ sinh số ngẫu nhiên tự viết** trong `lib/engine/math/` (SplitMix32
    hiện có, chỉ phép tính số nguyên 32-bit có mặt nạ, chạy đúng cả trên Dart
    VM lẫn web). **Cấm import `dart:math`** trong toàn bộ `lib/engine/`.
-2. **Engine chỉ dùng số nguyên**: vị trí xe là toạ độ tile, cột neo của chỗ
-   đỗ là số cột. **Cấm `double` và phép chia `/`** (dùng `~/`) trong toàn bộ
+2. **Engine chỉ dùng số nguyên**: vị trí xe là toạ độ tile, cột khách là
+   số thứ tự. **Cấm `double` và phép chia `/`** (dùng `~/`) trong toàn bộ
    `lib/engine/`.
 3. **Engine không có thời gian.** Mỗi lần chạm xe là một lệnh; engine xử lý
    xong toàn bộ hệ quả (xe ra trạm, khách lên xe, xe đầy rời đi, kẹt / thắng)
@@ -346,8 +345,8 @@ giới hạn. Phần hoạt cảnh trong `lib/game/` được dùng `double`.
   một bậc (trọng lực).
 - **Trạm đón (`station`)**: nằm giữa vùng khách và bãi xe, có `B` **chỗ đỗ
   (`bay`)** xếp ngang ở giữa (mặc định 5, màn 1 là 4, tối đa 7 khi dùng
-  booster / hồi sinh). Mỗi chỗ đỗ có một **cột neo** (`anchorColumn`): cột
-  khách gần chỗ đỗ đó nhất, tính sẵn trong `LevelSpec`.
+  booster / hồi sinh). Xe đỗ ở chỗ nào **không ảnh hưởng** ai lên xe
+  (mục 4.3).
 - **Khách (`passenger`)**: một màu, `kind` mặc định là khách thường.
 - **6 màu cố định** (mục 6.2). Màn đầu dùng ít màu, tăng dần tới đủ 6 (mục 9).
 - **Luật số lượng**: tổng khách mỗi màu **bằng** tổng sức chứa các xe màu đó.
@@ -371,13 +370,18 @@ Xe chỉ chạy thẳng theo hướng đầu xe, không lùi, không rẽ trong 
 
 ### 4.3. Đón khách
 
-- Lặp cho tới khi không còn ai lên được: trong các xe đang ở trạm còn ghế
-  trống, chọn **xe tới trạm sớm nhất** đang có khách cùng màu ở ô lề của ít
-  nhất một cột. Xe đó đón **một** khách ở **cột gần cột neo của nó nhất**
-  (bằng nhau thì cột bên trái). Cột đó tụt xuống một bậc.
+- **Quét từng hàng, từ trái sang phải** (chủ dự án chốt 2026-12-21): mỗi
+  lượt quét đi qua các cột từ trái sang phải; khách ở ô lề của mỗi cột (mỗi
+  cột tối đa **một** khách mỗi lượt) lên **xe cùng màu tới trạm sớm nhất**
+  còn ghế. Cột đó tụt xuống một bậc. Hết lượt thì quét lượt sau (tức hàng
+  kế tiếp), tới khi một lượt không ai lên được.
+- Ví dụ: xe đỏ còn 2 ghế, cột 1 có 2 khách đỏ ở đầu, cột 2 có 1 khách đỏ ở
+  đầu: lên khách đầu cột 1, rồi khách đầu cột 2; khách thứ hai của cột 1
+  chờ lượt sau.
 - Xe **đầy** thì rời trạm ngay, chỗ đỗ trống ngay.
-- Vì xe tới trước được ưu tiên, kết quả không phụ thuộc hoạt cảnh: xe tới
-  sau chỉ lấy khách mà các xe tới trước không lấy được.
+- **Vị trí chỗ đỗ không bao giờ ảnh hưởng ai lên xe** (bỏ "cột neo" từ
+  2026-12-21: luật cũ lấy khách ở cột gần chỗ đỗ nhất, người chơi khó đoán).
+  Chỉ thứ tự tới trạm quyết định khi có nhiều xe cùng màu.
 - Một lần chạm có thể làm nhiều xe đầy liên tiếp: hoạt cảnh tính **combo**.
 
 ### 4.4. Thắng / kẹt
@@ -426,6 +430,15 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
 
 ### 4.8. Hoạt cảnh (chỉ là hình, không đổi luật)
 
+- **Đường đi một chiều (11d-4, chưa làm; chủ dự án chốt 2026-12-21)**: gọi
+  bãi là P, bốn cạnh đường quanh bãi là T (trên), R (phải), B (dưới), L
+  (trái), đường dưới trạm là Đ, các khung 1–7 từ trái sang. Xe luôn đi theo
+  thứ tự **T → R → B → L → Đ → khung**, vào vòng ở cạnh nó ra khỏi bãi (ra
+  T thì đi đủ cả vòng). **Khung 1 thẳng hàng với L**: xe lên hết L chạy
+  thẳng vào khung 1; khung khác thì rẽ sang Đ, chạy sang phải rồi rẽ lên.
+  Không quay đầu. T là đoạn đường riêng giữa bãi và Đ. Đường dài thì xe
+  chạy nhanh hơn để mỗi chuyến không quá khoảng 2 giây. Hai mục dưới đây
+  mô tả cách đang có, sẽ sửa theo mục này.
 - **Xe rời bãi**: tăng tốc theo hướng đầu xe ra **đường vòng quanh bãi** (đường
   ở hai bên, dưới đáy, và đường ngang giữa bãi với trạm), chạy theo đường,
   **vào cua mượt**, rồi **phanh dần** và đỗ vào chỗ đỗ, mũi xe hướng về vùng
@@ -445,9 +458,12 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   khách lên lần lượt cách nhau khoảng 0,11 giây; số trên nóc xe tăng dần.
   Khách chỉ bắt đầu nhảy khi xe đã đỗ xong; mỗi cột giữ đúng thứ tự, xe
   đỗ trước không phải chờ xe đỗ sau.
-- **Xe đầy**: chữ "ĐẦY!" (hoặc "COMBO xN"), lùi ra khỏi chỗ đỗ, quay đầu sang
+- **Xe đầy**: chữ "ĐẦY!" (hoặc "COMBO xN": N đếm theo thứ tự xe **chạy đi
+  trên màn hình**, không theo thứ tự engine, để không hiện x3 trước x2),
+  lùi ra khỏi chỗ đỗ, quay đầu sang
   phải rồi tăng tốc chạy khỏi màn hình (khoảng 1,3 giây). Chỗ đỗ trống trong
-  engine ngay; xe mới được chỗ đó vẫn xuất phát ngay và chờ ở cổng.
+  engine ngay; xe mới được đưa vào khung khác đang trống trên màn hình, chỉ
+  chờ ở cổng khi mọi khung đều có xe.
 - **Cột tụt xuống** khi khách ở lề rời đi.
 - Thẻ kết quả (thắng / kẹt) chỉ hiện khi mọi hoạt cảnh đã xong.
 - Không còn nút **1x / 2x**: lối chơi theo lượt không cần.
@@ -462,6 +478,11 @@ Engine chừa sẵn `passenger.kind`, `bus.length` và ô đặc biệt trong b�
 - **Xe "?"**: chưa thấy màu cho tới khi đường trước mũi xe trống.
 - **Xe dài 4** (8 chỗ); **xe khoá** cần một xe khác rời bãi mới mở.
 - **Trạm hai phía** hoặc nhiều vùng khách (bố cục mới, mục 7).
+
+- **Khách đổi cột (ý tưởng, chưa chốt)**: về cuối màn có cột hết khách
+  sớm, nhịp chơi chậm lại. Ý định: khách đang chờ ở cột còn đông di chuyển
+  sang cột trống (có hoạt cảnh), vẫn giữ luật quét từng hàng (4.3). Gợi ý
+  ban đầu: khách cuối cột dài nhất sang cột vừa trống. Chốt luật cụ thể sau.
 
 ### 4.10. Chỗ đỗ khoá, chỗ VIP (giai đoạn 11d: 11d-1 xong phần vẽ, 11d-2 chưa làm)
 
@@ -608,16 +629,14 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
 ## 7. Bố cục màn (layout)
 
 - Layout của một màn gồm: kích thước bãi `w × h`, số cột khách `C`, số hàng
-  khách hiện `R`, số chỗ đỗ `B` và **cột neo** của từng chỗ đỗ.
+  khách hiện `R`, số chỗ đỗ `B`.
 - **MVP**: một kiểu bố cục duy nhất (vùng khách trên, trạm giữa, bãi chữ nhật
   dưới). Layout **tính từ tham số độ khó** (mục 9), không cần file JSON vẽ tay.
-- **Cột neo** (số nguyên, engine không dùng số thực): trạm luôn có đủ 7 vị
-  trí chỗ đỗ (mở hoặc khoá, mục 4.10) dàn đều theo chiều ngang, chỗ đỗ `i`
-  (đánh số từ 0) neo vào cột `(C × (2i + 1)) ~/ 14`. Ví dụ `C = 12`: cột 0,
-  2, 4, 6, 7, 9, 11. Mở thêm chỗ đỗ **không đổi** cột neo của chỗ nào (từ
-  11d; trước đó tính theo `B` và xe đang đỗ trượt sang chỗ mới). Hình vẽ
-  đặt 7 khung giữa màn hình theo cùng thứ tự; khung không nhất thiết nằm
-  thẳng dưới cột neo (vùng khách có thể hẹp hơn hàng khung).
+- Trạm luôn vẽ đủ 7 khung (mở hoặc khoá, mục 4.10) giữa màn hình. Vì vị trí
+  chỗ đỗ không ảnh hưởng luật (4.3), **cảnh tự chọn khung** cho xe: khung
+  mở bên trái nhất chưa có xe nào trên màn hình (kể cả xe đang chạy tới);
+  hết thì khung có xe đã đầy sắp đi (`BayPlaces`). Engine vẫn có số chỗ đỗ
+  riêng của nó, chỉ dùng để đếm chỗ trống.
 - **Sau MVP**: bãi có ô bê tông (hình bãi tự do), trạm hai phía, nhiều vùng
   khách. Khi đó layout thành dữ liệu JSON trong `assets/layouts/`.
 
@@ -655,8 +674,8 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
 
 ### 8.4. Kiểm tra có ít nhất một cách thắng
 
-- **Chơi lại lời giải mẫu bằng chính engine** (luật 4.2–4.4, gồm luật cột
-  neo): phải thắng. Không thắng (vì luật đón khách của engine khác cách mô
+- **Chơi lại lời giải mẫu bằng chính engine** (luật 4.2–4.4, gồm luật đón
+  khách theo hàng): phải thắng. Không thắng (vì luật đón khách của engine khác cách mô
   phỏng ở 8.3) thì loại seed. Không cần tìm kiếm như solver cũ.
 - Booster và hồi sinh **không** tính vào cách thắng.
 - **Chấm độ khó bằng chơi ngẫu nhiên**: chạy 300 lượt chạm ngẫu nhiên (mỗi lượt
@@ -698,8 +717,8 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   là chuỗi chữ cái theo màu `r b y g p o` tính từ lề ra. Mã băm: FNV-1a 32
   bit trên toàn bộ nội dung màn, lưu ở `test/golden/level_hashes.txt`.
 - **Trước khi phát hành lần đầu** được sửa bộ sinh và chạy lại
-  `tools/build_seeds.dart` thoải mái (chưa ai chơi). Đổi luật đón khách hoặc
-  cách tính cột neo thì **bắt buộc chạy lại tool** để kiểm lại mọi seed.
+  `tools/build_seeds.dart` thoải mái (chưa ai chơi). Đổi luật đón khách thì
+  **bắt buộc chạy lại tool** để kiểm lại mọi seed.
 
 ## 9. Độ khó & tiến trình
 
@@ -722,11 +741,11 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   14; màn 6–10 là 16, 17, 19, 20, 22; màn 11–20 từ 24 lên 30; từ màn 21 số xe
   quay vòng 30 → 36 và tỷ lệ xe dài 3 quay vòng 25 → 30% để hai màn liền nhau
   khác nhau.
-- Số đo 1000 màn trong `seeds.json` (phiên bản 1, 4 chỗ đỗ từ 11d-1, tỷ lệ
-  thắng khi chơi bừa, thấp nhất / trung vị / cao nhất): màn 1: 100%; 2–5:
-  82 / 95 / 100%; 6–10: 57 / 75 / 78%; 11–20: 31 / 39 / 45%; 21–1000: 15 /
-  20 / 45% (khi còn 5 chỗ: 94 / 100 / 100, 69 / 78 / 84, 30 / 47 / 63,
-  15 / 25 / 45). Với 4 chỗ, màn ngẫu nhiên từ màn 21 thường chỉ thắng 0–5%
+- Số đo 1000 màn trong `seeds.json` (phiên bản 1, 4 chỗ đỗ, đón khách theo
+  hàng từ 11d-3, tỷ lệ thắng khi chơi bừa, thấp nhất / trung vị / cao
+  nhất): màn 1: 100%; 2–5: 82 / 94 / 99%; 6–10: 50 / 72 / 76%; 11–20: 31 /
+  41 / 64%; 21–1000: 15 / 20 / 45%; seed lớn nhất 154 (khi còn 5 chỗ và
+  cột neo: 94 / 100 / 100, 69 / 78 / 84, 30 / 47 / 63, 15 / 25 / 45). Với 4 chỗ, màn ngẫu nhiên từ màn 21 thường chỉ thắng 0–5%
   khi chơi bừa; seed đạt khoảng 15–45% hiếm hơn nhiều. Nếu chơi thử thấy
   quá khó thì giảm số màu / số xe ở các nhóm cuối (chủ dự án quyết).
 
@@ -1004,6 +1023,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        khung cố định (4 mở, 3 khoá), khung bao trọn xe dài, xe sát mép trên,
        cột neo theo 7 vị trí; mọi màn 4 chỗ đỗ, sinh lại `seeds.json` và
        golden test.
+     - ✅ 11d-3 (`feat/row-scan-boarding`): đón khách quét từng hàng từ
+       trái sang phải, xe tới trước ưu tiên, bỏ cột neo (mục 4.3); cảnh tự
+       chọn khung trống trên màn hình nên xe không đứng chờ ở cổng khi còn
+       khung trống; combo đếm theo thứ tự xe chạy đi trên màn hình; sinh
+       lại `seeds.json` và golden test.
+     - ⬜ 11d-4: đường đi một chiều T → R → B → L → Đ (mục 4.8), khung 1
+       thẳng hàng với cạnh L.
      - ⬜ 11d-2: chạm chỗ khoá để mở (booster, xu, quảng cáo), chỗ VIP, giá.
        Chờ chủ dự án chốt tiền tệ, hình đồng xu và các booster.
   5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
@@ -1070,6 +1096,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Góp ý giao diện theo game cùng thể loại đang hot: **trạm vẽ đủ 7 chỗ nét đứt, chỗ chưa mở có khoá** (chạm = +1 Chỗ Đỗ), **chỗ VIP vĩnh viễn** cho người mua gói cửa hàng, **mũi tên hướng chạy** trên xe trong bãi (số khách chỉ hiện khi xe rời bãi). Thêm bước 11d, trang store lùi thành 11e. Chưa làm ngay |
 | 2026-12-21 | Chốt mockup 11d: **4 chỗ mặc định + 2 khoá + 1 VIP = 7** (bỏ "5 chỗ đỗ"); chỗ khoá mở tối đa 2 lần mỗi màn; khung chỗ đỗ hẹp, cách xa, **bao trọn xe dài**, **xe sát mép trên**. **Xe rộng 15 px, kính tối**, mũi tên kiểu B (đầu tam giác đặc). **Số trên xe = chỗ còn trống**, hiện cả trong bãi, 0 thì ẩn |
 | 2026-12-21 | 11d chia hai: **11d-1** phần vẽ (xe, mũi tên, số, 7 khung, 4 chỗ, sinh lại màn); **11d-2** chạm chỗ khoá, VIP, giá, làm sau khi chốt tiền tệ, đồng xu, booster. Cột neo tính theo 7 vị trí cố định (`C × (2i + 1) ~/ 14`), mở chỗ không làm xe trượt. Zoom bãi giảm nếu cần để đủ chỗ cho 7 khung |
+| 2026-12-21 | Theo góp ý chơi thử 0.3.0 (10): **đón khách quét từng hàng, từ trái sang phải**, mỗi cột một khách mỗi lượt, xe cùng màu tới trước được ưu tiên; **bỏ cột neo** (vị trí chỗ đỗ không được ảnh hưởng kết quả: khó đoán, tối kị trong game giải đố). Cảnh tự chọn khung trống trên màn hình (hết cảnh xe chờ ở cổng khi còn khung trống). Combo đếm theo thứ tự xe chạy đi trên màn hình. **Đường đi một chiều T → R → B → L → Đ**, khung 1 thẳng hàng với L (11d-4). Khách đổi sang cột trống: ý tưởng, chốt sau |
+
 ## 13. Còn cần chốt
 
 | Mục | Cần trước giai đoạn | Ghi chú |

@@ -140,7 +140,7 @@ void main() {
     final scene = _scene(board);
     _playUntilReuse(board, scene);
     final reused = scene.buses.last;
-    _run(scene, LotScene.launchGap + 0.05);
+    _run(scene, LotScene.launchGap + LotScene.maxHold + 0.05);
     expect(reused.phase, anyOf(BusPhase.driving, BusPhase.atGate));
   });
 

@@ -11,6 +11,7 @@ import '../motion/easing.dart';
 import '../motion/pose.dart';
 import '../motion/route_planner.dart';
 import 'bus_phase.dart';
+import 'bay_places.dart';
 import 'bus_poser.dart';
 import 'hop.dart';
 import 'scene_effects.dart';
@@ -66,6 +67,10 @@ final class LotScene {
   double _lastLaunch = -10;
   double _lastBoarding = -10;
 
+  /// Commands played so far, and buses of each that already drove off.
+  int _chains = 0;
+  final Map<int, int> _chainLeft = {};
+
   TrafficGuard get _guard =>
       TrafficGuard(tile: planner.layout.tile, ahead: _ahead);
 
@@ -85,17 +90,18 @@ final class LotScene {
 
   /// Schedules [events] after everything already playing.
   void play(List<BoardEvent> events) {
+    _chains++;
     for (final event in events) {
       switch (event) {
         case BusParked():
-          _park(event.bus, event.bay, event.craned);
+          _park(event.bus, event.craned);
         case PassengerBoarded():
           final bus = _active(event.busId)..pendingHops += 1;
           hops.add(Hop(column: event.column, color: event.color, bus: bus));
         case BusLeft():
           _active(event.busId)
             ..full = true
-            ..combo = event.combo;
+            ..chain = _chains;
         case BayAdded():
           bayCount = event.bayCount;
         case BusesRecolored():
@@ -106,7 +112,8 @@ final class LotScene {
     }
   }
 
-  void _park(Bus bus, int bay, bool craned) {
+  void _park(Bus bus, bool craned) {
+    final bay = BayPlaces.free(buses, bayCount);
     final launch = math.max(clock, _lastLaunch + launchGap);
     _lastLaunch = launch;
     final drive = planner.drive(bus, bay);
@@ -273,10 +280,11 @@ final class LotScene {
 
   void _announceFull(VisualBus bus) {
     final at = poseOf(bus).center;
-    final combo = bus.combo > 1;
+    final count = _chainLeft[bus.chain] = (_chainLeft[bus.chain] ?? 0) + 1;
+    final combo = count > 1;
     effects
       ..say(
-        combo ? texts.combo(bus.combo) : texts.full,
+        combo ? texts.combo(count) : texts.full,
         at,
         clock,
         color: combo ? const Color(0xFFFFE36B) : const Color(0xFFFFFFFF),
