@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:busloop/engine/model/station.dart';
@@ -46,6 +47,25 @@ void main() {
       expect(layout.lotTop, greaterThan(layout.roadTop));
       expect(layout.lotBottom + layout.ring, lessThanOrEqualTo(height + 1e-6));
       expect(layout.lotLeft - layout.ring, greaterThanOrEqualTo(0));
+    }
+  });
+
+  test('the spare height goes above the scene first, so nothing is left '
+      'empty under the ring road; the terminal always shows its doors', () {
+    for (final height in [520.0, 640.0, 760.0, 1200.0]) {
+      final layout = _layout(height: height);
+      final under = height - (layout.lotBottom + layout.ring);
+      final cap = SceneLayout.terminalSpareTiles * layout.zoneTile;
+      expect(under, lessThanOrEqualTo(math.max(0, layout.top - cap) + 1e-6));
+      expect(
+        layout.doorstepY,
+        greaterThanOrEqualTo(layout.zoneTile * 1.4 - 1e-9),
+      );
+      expect(
+        layout.doorstepY,
+        closeTo(layout.curbY - SceneLayout.visibleRows * layout.zoneTile, 1e-9),
+        reason: 'the faded row stands in the doorways',
+      );
     }
   });
 

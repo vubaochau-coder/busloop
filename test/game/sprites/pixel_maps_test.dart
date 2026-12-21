@@ -1,6 +1,7 @@
 import 'package:busloop/engine/model/bus_color.dart';
 import 'package:busloop/game/sprites/bus_pixels.dart';
 import 'package:busloop/game/sprites/passenger_pixels.dart';
+import 'package:busloop/game/sprites/scenery_pixels.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void expectSize(List<String> rows, int width, int height) {
@@ -63,6 +64,20 @@ void main() {
       final (_, cy) = busLabelCenter(length);
       for (var y = (cy - 4).floor(); y <= (cy + 4).ceil(); y++) {
         expect(rows[y].substring(3, 12), 'ccccccccc', reason: 'row $y');
+      }
+    }
+  });
+
+  test('scenery frames of one plant or animal share one size', () {
+    for (final frames in [
+      tuftFrames,
+      flowerFrames,
+      const [bushPixels],
+      butterflyFrames,
+    ]) {
+      for (final frame in frames) {
+        expectSize(frame, frames.first.first.length, frames.first.length);
+        expectLetters(frame, '.kglpy');
       }
     }
   });

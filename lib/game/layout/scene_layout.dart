@@ -49,7 +49,7 @@ final class SceneLayout {
       columnCount: columnCount,
       lotWidth: lotWidth,
       lotHeight: lotHeight,
-      top: math.max(0, spare / 2),
+      top: _topOf(math.max(0, spare), zone),
     );
   }
 
@@ -62,6 +62,14 @@ final class SceneLayout {
   /// Width of the road under the station, in lot tiles: buses drive in
   /// on the lower half and drive off on the upper half.
   static const double roadTiles = 2;
+
+  /// Height of the terminal front always kept above the passengers, in
+  /// zone tiles: its doors are behind the faded row (roadmap 5).
+  static const double terminalTiles = 0.5;
+
+  /// Spare height given to the terminal at most, in zone tiles, before the
+  /// rest is shared above and under the scene.
+  static const double terminalSpareTiles = 2;
 
   /// Rows of passengers shown in full; one more is drawn faded.
   static const int visibleRows = 6;
@@ -93,7 +101,9 @@ final class SceneLayout {
   final int lotWidth;
   final int lotHeight;
 
-  /// Room left above the scene, which is centered top to bottom.
+  /// Room above the terminal: the spare height goes there first, so the
+  /// terminal shows more of itself and nothing is left empty under the
+  /// lot (roadmap 5).
   final double top;
 
   double get ring => tile * ringTiles;
@@ -102,8 +112,11 @@ final class SceneLayout {
   double get zoneLeft => (size.width - zoneWidth) / 2;
   double get zoneWidth => columnCount * zoneTile;
 
-  /// Top of the zone, with room for the faded row.
-  double get zoneTop => top + zoneTile * 0.2;
+  /// Top of the zone, with room for the faded row and the terminal.
+  double get zoneTop => top + zoneTile * (terminalTiles + 0.2);
+
+  /// The doorstep of the terminal: the feet of the faded row.
+  double get doorstepY => curbY - visibleRows * zoneTile;
 
   /// The curb line: bottom of the zone.
   double get curbY => zoneTop + (visibleRows + 0.7) * zoneTile;
@@ -181,8 +194,15 @@ final class SceneLayout {
   }
 
   static double _height(double tile, double zone, int lotHeight) =>
-      (SceneLayout.visibleRows + 1.1) * zone +
+      (SceneLayout.visibleRows + 1.1 + terminalTiles) * zone +
       tile * (stationTiles + roadTiles + 2 * ringTiles + lotHeight);
+
+  /// Spare height above the scene: up to [terminalSpareTiles] zone tiles,
+  /// then half of the rest.
+  static double _topOf(double spare, double zone) {
+    final cap = terminalSpareTiles * zone;
+    return spare <= cap ? spare : cap + (spare - cap) / 2;
+  }
 
   /// Rounds [logical] down to whole steps of 16 physical pixels, so one
   /// sprite pixel is a whole number of screen pixels, unless that would

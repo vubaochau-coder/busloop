@@ -4,4 +4,5 @@
 • Oklar otobüsün gideceği yönü, sayı ise boş koltukları gösterir.
 • Güçlendiriciler: Vinç, +1 Park Yeri ve Renk Karıştır.
 • 15 dilde oyna; Ayarlar'dan seç ya da telefonun dilini kullan.
-• Mağaza ve Ayarlar (ses, titreşim, dil) içeren piksel tarzı ana ekran ve pencereler.
+• Piksel tarzı ana ekran, pencereler, Mağaza ve Ayarlar.
+• Yolcular istasyondan çıkıyor; çiçekler sallanıyor.

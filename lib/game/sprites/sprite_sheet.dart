@@ -5,6 +5,8 @@ import '../bus_palette.dart';
 import 'bus_pixels.dart';
 import 'passenger_pixels.dart';
 import 'pixel_baker.dart';
+import 'scenery_pixels.dart';
+import '../scene/scenery_kind.dart';
 import 'sprite_colors.dart';
 
 /// Every sprite of the scene, baked once from the pixel maps. Drawn with
@@ -14,6 +16,7 @@ final class SpriteSheet {
     required this.passengers,
     required this.buses,
     required this.lotBuses,
+    required this.scenery,
   });
 
   /// The sheet, baked on first use.
@@ -27,6 +30,9 @@ final class SpriteSheet {
 
   /// The same with the arrow on the roof, for buses still in the lot.
   final Map<BusColor, Map<int, Image>> lotBuses;
+
+  /// The frames of every plant and animal around the scene.
+  final Map<SceneryKind, List<Image>> scenery;
 
   /// A paint for drawing sprites at [opacity], without smoothing.
   static Paint paintFor([double opacity = 1]) => Paint()
@@ -53,7 +59,40 @@ final class SpriteSheet {
             length: bakePixels(busPixels(length, arrow: true), _colors(color)),
         },
     },
+    scenery: {
+      for (final kind in SceneryKind.values)
+        kind: [
+          for (final frame in _sceneryFrames(kind))
+            bakePixels(frame, _sceneryColors(kind)),
+        ],
+    },
   );
+
+  static List<List<String>> _sceneryFrames(SceneryKind kind) => switch (kind) {
+    SceneryKind.tuft => tuftFrames,
+    SceneryKind.redFlower ||
+    SceneryKind.yellowFlower ||
+    SceneryKind.whiteFlower => flowerFrames,
+    SceneryKind.bush => const [bushPixels],
+    SceneryKind.butterfly => butterflyFrames,
+  };
+
+  static Map<String, Color> _sceneryColors(SceneryKind kind) => {
+    'k': kind == SceneryKind.butterfly ? spriteOutline : _leafDark,
+    'g': _leaf,
+    'l': _leafLight,
+    'y': spriteHeadlight,
+    'p': switch (kind) {
+      SceneryKind.redFlower => const Color(0xFFE85A5A),
+      SceneryKind.yellowFlower => const Color(0xFFF6C531),
+      SceneryKind.butterfly => const Color(0xFFF7A8D0),
+      _ => const Color(0xFFF4EFE2),
+    },
+  };
+
+  static const _leaf = Color(0xFF4E8F5E);
+  static const _leafLight = Color(0xFF7DBF6E);
+  static const _leafDark = Color(0xFF2B4F38);
 
   static Map<String, Color> _colors(BusColor color) => {
     'k': spriteOutline,
