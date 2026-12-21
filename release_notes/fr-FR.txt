@@ -4,4 +4,4 @@
 • Flèches : où va chaque bus ; le nombre : les places libres.
 • Bonus : Grue, +1 place et Changer les couleurs.
 • Jouez en 15 langues ; choisissez dans Paramètres ou suivez le téléphone.
-• Nouvel écran d'accueil avec Boutique et Paramètres (son, vibration, langue).
+• Écran d'accueil et fenêtres en pixel art, avec Boutique et Paramètres.

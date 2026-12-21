@@ -46,6 +46,13 @@ final class PathTrack {
     return Pose(a + step * t, math.atan2(step.dx, -step.dy));
   }
 
+  /// Poses every [step] along the path from [from] to its end, the end
+  /// included.
+  List<Pose> posesFrom(double from, double step) => [
+    for (var d = from; d < length; d += step) poseAt(d),
+    poseAt(length),
+  ];
+
   static List<Offset> _withoutRepeats(List<Offset> points, double gap) {
     final kept = <Offset>[points.first];
     for (final point in points.skip(1)) {

@@ -268,6 +268,7 @@ lib/
     painters/           Vẽ nền, khách, xe, hiệu ứng (chỉ vẽ)
     sprites/            Bản đồ pixel (khách, xe 1×2 / 1×3) + nướng thành ảnh
   screens/              home, play (HUD + GameWidget + booster), win, jam, settings
+  widgets/              nút và bảng pixel dùng chung (mục 6.2)
   ads/ premium/ data/ analytics/ remote/ firebase/ l10n/
 assets/
   levels/               seeds.json (seed đã kiểm của từng màn) + màn vẽ tay
@@ -359,7 +360,14 @@ Chỉ xe trong bãi chạm được. Khi người chơi chạm một xe:
    xe khác thì xe đó là **xe chắn (`blocker`)** đầu tiên. Xe không đi; hoạt
    cảnh xe rung về phía trước, xe chắn nháy đỏ. Không tính là một nước đi.
 2. **Trạm đầy**: không chỗ đỗ nào trống. Xe không đi; trạm nháy đỏ kèm chữ
-   "Trạm đầy". Không tính là một nước đi.
+   "Trạm đầy". Không tính là một nước đi. **Trạm trên màn hình cũng tính**
+   (11d-5): engine trả chỗ ngay khi xe đầy, nhưng nếu trên màn hình mọi
+   khung còn xe đang tới, đang đón khách hay còn khách đang nhảy lên thì
+   chạm cũng bị từ chối như trạm đầy (Cẩu Xe cũng vậy, không trừ booster).
+   Chỉ khi một khung trống hẳn, hoặc xe trong khung đã đầy, đủ khách và sắp
+   / đang chạy đi, thì mới chạm được. Vì vậy không bao giờ có hai xe cùng
+   nhắm một khung, và xe không phải xếp hàng chờ quá lâu. Không đổi kết quả
+   màn: các chạm vẫn đi vào engine theo đúng thứ tự, chỉ chậm lại chút.
 3. **Đi được**: xe rời bãi ngay (ô của nó trống ngay cho các xe khác), đỗ vào
    **chỗ đỗ trống có số nhỏ nhất** (trái sang phải), nhận **số thứ tự tới
    trạm (`arrival`)** tăng dần. Sau đó engine chạy đón khách (4.3) và kiểm
@@ -393,7 +401,7 @@ Xe chỉ chạy thẳng theo hướng đầu xe, không lùi, không rẽ trong 
   có thời gian chờ.
 - Còn chỗ đỗ trống thì không bao giờ kẹt: luôn có ít nhất một xe trong bãi
   đi được (mục 8.1).
-- Kẹt thì hiện thẻ: hồi sinh, dùng booster ở thanh dưới, hoặc chơi lại. Thẻ
+- Kẹt thì hiện bảng: hồi sinh, dùng booster ở thanh dưới, hoặc chơi lại. Bảng
   nói rõ: "Trạm đầy, không xe nào đón được khách đang đứng sát lề".
 
 ### 4.5. Cảnh báo
@@ -437,26 +445,45 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   T thì đi đủ cả vòng). **Khung 1 thẳng hàng với L**: xe lên hết L chạy
   thẳng vào khung 1; khung khác thì rẽ sang Đ, chạy sang phải rồi rẽ lên.
   Không quay đầu. T là đoạn đường riêng (rộng 1,2 tile) giữa bãi và Đ.
+  **Hàng rào** (11d-5) chạy ngang màn hình ở mép Đ giáp T, chỉ chừa **một
+  lối** đúng bằng làn L: nhìn là hiểu xe phải đi vòng T → R → B → L mới ra
+  được Đ.
   Làn L, R nằm thẳng dưới khung 1, khung 7; khoảng cách giữa hai khung
   `max(1,75 tile, (rộng bãi + 1,2) / 6)` để vòng luôn bao quanh bãi (bãi
-  hẹp thì vòng rộng hơn bãi). Cổng: khung 1 ở đỉnh làn L (xe hướng lên),
-  khung khác cách tâm khung 0,9 tile trên nửa gần bãi của Đ. Bán kính cua
-  0,6 tile trên vòng, 0,8 tile khi rẽ vào khung. Đường dài thì xe chạy
-  nhanh hơn, mỗi chuyến tới cổng tối đa 2,2 giây.
+  hẹp thì vòng rộng hơn bãi). **Cổng chung** (11d-5): đỉnh làn L, mũi xe
+  sát lối mở của hàng rào, ngoài đường Đ. Mọi xe xếp hàng ở đó và chỉ ra
+  Đ khi khung của mình trống và cả đoạn đường từ cổng vào khung không vướng
+  xe nào; xe vào khung theo thứ tự tới cổng. Bán kính cua 0,6 tile trên
+  vòng, 0,8 tile khi rẽ vào khung. Đường dài thì xe chạy nhanh hơn
+  (khoảng 11,5 tile/giây, đường vòng xa tới cổng tối đa khoảng 2,2 giây
+  khi đường trống).
 - **Xe rời bãi**: tăng tốc theo hướng đầu xe ra **đường vòng quanh bãi**,
   chạy một chiều theo mục trên, **vào cua mượt**, rồi **phanh dần** và đỗ vào chỗ đỗ, mũi xe hướng về vùng
   khách. Thời gian khoảng 0,8–2 giây tuỳ quãng đường (bản thử:
   `0,45 s + quãng đường / 300 px/s`, tăng tốc và phanh dạng ease-in-out).
-- **Xe chạy ngay khi chạm**: các xe xuất phát cách nhau 0,26 giây. Nếu
-  đường phía trước đang có xe khác chạy tới trạm thì xe mới chờ trong bãi
-  tối đa 0,6 giây cho khỏi đè nhau, quá thì vẫn chạy. Xe đã rời bãi trong
-  engine nhưng chưa xuất phát vẫn vẽ ở chỗ cũ.
+- **Xe chạy ngay khi chạm, như giao thông thật** (11d-5; trước là lịch
+  thời gian cố định, xe chạy xuyên qua nhau): các xe xuất phát cách nhau
+  0,26 giây, mỗi xe tăng tốc (0,3 giây) tới tốc độ tối đa và phanh khi
+  phía trước có xe, **không bao giờ đè lên xe khác** (`RoadDriver`):
+  - xe nhìn trước 3 tile (xe còn trong bãi 6 tile) và dừng cách xe phía
+    trước 0,2 tile;
+  - xe trên đường đi trước xe đang từ bãi ra: xe trong bãi chỉ nhập làn khi
+    phía trước xe trên làn trống ít nhất 2,5 tile (hoặc quãng xe đó chạy
+    trong 0,6 giây); nếu phải chờ thì chờ hẳn trong bãi, không thò đầu ra
+    đường (như không vào ngã tư khi chưa qua được);
+  - xe giữ trống 2 tile phía trước xe **đi trước nó** trên đường (chỗ đuôi
+    xe dài quét qua khi vào cua);
+  - trong bãi, **xe chạm trước đi trước**: xe chạm sau giữ trống 2 tile
+    phía trước xe đó, còn xe chạm trước đi qua xe chạm sau (và xe trên
+    đường đi qua xe chưa rời chỗ) như đi qua xe đang đỗ trong bãi; nhờ
+    vậy hai xe không bao giờ chờ nhau mãi;
+  - xe đang rẽ vào khung và xe đầy đang chạy đi được **giữ trọn đường còn
+    lại**: xe khác dừng trước đường đó. Xe đầy chỉ bắt đầu lùi ra khi không
+    xe đang rẽ vào nào nằm trên đường ra của nó.
+  Xe đã rời bãi trong engine nhưng chưa xuất phát vẫn vẽ ở chỗ cũ.
 - **Đường ngang hai nửa**: xe tới trạm chạy ở nửa dưới (gần bãi), xe đầy
-  chạy đi ở nửa trên (gần trạm). Xe tới dừng ở **cổng** cạnh chỗ đỗ của
-  mình (cách 1,4 tile) rồi mới rẽ vào (0,55 giây). Xe chỉ rẽ vào khi xe
-  trước của chỗ đỗ đó đã lùi ra hẳn và không xe nào đang rẽ vào / lùi ra
-  sẽ cắt ngang đường của nó; xe đầy cũng chỉ lùi ra khi không cắt ngang
-  xe đang rẽ vào. Xe được cẩu chờ trong bãi tới khi chỗ đỗ trống.
+  chạy đi ở nửa trên (gần trạm). Xe chỉ rời cổng khi xe trước của khung đó
+  đã lùi ra hẳn. Xe được cẩu chờ trong bãi tới khi chỗ đỗ trống.
 - **Khách lên xe**: nhảy theo đường vòng cung từ ô lề vào xe (0,3 giây),
   khách lên lần lượt cách nhau khoảng 0,11 giây; số trên nóc xe tăng dần.
   Khách chỉ bắt đầu nhảy khi xe đã đỗ xong; mỗi cột giữ đúng thứ tự, xe
@@ -465,8 +492,8 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   trên màn hình**, không theo thứ tự engine, để không hiện x3 trước x2),
   lùi ra khỏi chỗ đỗ, quay đầu sang
   phải rồi tăng tốc chạy khỏi màn hình (khoảng 1,3 giây). Chỗ đỗ trống trong
-  engine ngay; xe mới được đưa vào khung khác đang trống trên màn hình, chỉ
-  chờ ở cổng khi mọi khung đều có xe.
+  engine ngay; trên màn hình xe mới nhận khung trống hẳn (trái sang phải),
+  không có thì khung có xe chạy đi sớm nhất (mục 4.2).
 - **Cột tụt xuống** khi khách ở lề rời đi.
 - Thẻ kết quả (thắng / kẹt) chỉ hiện khi mọi hoạt cảnh đã xong.
 - Không còn nút **1x / 2x**: lối chơi theo lượt không cần.
@@ -544,7 +571,7 @@ app; nút âm thanh trên HUD đổi cùng giá trị đó.
 | Đường ngang | ~6% | Đường rộng 2 tile có vạch giữa: nửa dưới cho xe tới, nửa trên cho xe đầy chạy đi; nối trạm với đường vòng quanh bãi |
 | Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng một chiều T, R, B, L quanh cả bốn phía (T nằm giữa bãi và đường ngang) |
 | Thanh booster | ~8% | 3 booster: số đang có (`x2`), hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N` |
-| Thẻ trên màn chơi | — | Mở khoá booster (kèm quà), thắng (xu + "Nhân đôi xu" bằng quảng cáo + "Màn tiếp"), kẹt (hồi sinh, gợi ý booster, "Chơi lại"). Thẻ không che thanh booster |
+| Bảng trên màn chơi | — | Bảng trượt lên từ đáy vùng chơi (dễ bấm khi cầm máy một tay): mở khoá booster (kèm quà); thắng (xu; hàng 1 "Nhân đôi xu" bằng quảng cáo + "Màn tiếp" cạnh nhau, hàng 2 link "Trang chủ"); kẹt (hồi sinh, gợi ý booster, link "Chơi lại"). Bảng không che thanh booster |
 
 Máy dài hơn 9:16 thì phần thừa nới cho bãi xe, không kéo giãn hình. Bãi
 11 × 11 trên máy rộng 360 dp: ô khoảng 28 dp, đủ để chạm chính xác (chạm
@@ -620,6 +647,19 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   font hệ thống (`TitleFont` trong `lib/core/`). Đã thử Pixelify Sans,
   Press Start 2P, VT323, Silkscreen, Jersey: thiếu dấu tiếng Việt hoặc
   chữ Nga.
+- **Hàng rào** giữa Đ và vòng quanh bãi (11d-5): thanh ngang be `#D9C9A0`
+  cao 2 px, cọc gỗ `#6B5A3E` 2 × 4 px cách nhau khoảng 8 px, bóng tối 1 px
+  dưới chân; hở đúng làn L (`FencePainter`).
+- **Nút và bảng (11d-5)**: một kiểu chung cho cả app, trong `lib/widgets/`.
+  `PixelButtonWidget`: hộp pixel viền `#1E2128` dày 3 dp, góc khuyết một
+  pixel, vệt sáng mép trên, bóng cứng 2 pixel phía dưới, bấm thì lún xuống;
+  kiểu `primary` vàng `#F2C94C` (hành động chính), `secondary` xanh
+  `#4F8EDB` (quảng cáo, phụ), `neutral` xám đậm (nút trên nền tối), `link`
+  chữ gạch chân (lối ra ít nổi bật). `PixelSheetWidget`: bảng nền giấy
+  `#F4EFE2` viền pixel, sát đáy màn hình, tiêu đề Handjet. Mọi popup là
+  bảng từ dưới lên: thắng / kẹt / mở khoá (trong vùng chơi), Cửa hàng, chọn
+  ngôn ngữ (`PixelSheetWidget.show`). Không dùng `AlertDialog`, `Card` hay
+  nút Material mặc định cho popup mới.
 - **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari),
   pixel art: xe buýt vàng nhìn thẳng mặt đỗ ở trạm (biển trạm tròn xanh,
   lề đường), hai khách áo vàng (cùng màu xe) đứng chờ trên lề, nền trời
@@ -1035,6 +1075,15 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        (mục 4.8), thêm đoạn T giữa bãi và Đ, làn L / R thẳng dưới khung 1 /
        khung 7, xe tới khung 1 chạy thẳng lên từ L; đường dài chạy nhanh
        hơn (tối đa 2,2 giây). Test: không xoay tại chỗ, đúng thứ tự vòng.
+     - 🟡 11d-5 (`feat/pixel-sheets-fence`): popup thành bảng từ dưới lên,
+       một kiểu pixel chung cho nút và bảng (mục 6.2); bảng thắng rộng hết
+       màn hình, hàng 1 "Nhân đôi xu" + "Màn tiếp", hàng 2 link "Trang chủ"
+       (có quảng cáo xen kẽ như "Màn tiếp"); Cửa hàng, chọn ngôn ngữ, nút màn
+       hình chính cùng kiểu; hàng rào giữa Đ và vòng, chỉ hở làn L (mục 4.8).
+       Sửa lỗi hàng chờ: trạm trên màn hình đầy thì chạm bị từ chối (mục
+       4.2), xe chạy như giao thông, xếp hàng ở cổng chung đầu làn L, không
+       còn hai xe đè nhau (mục 4.8). Test chạy ngẫu nhiên nhiều màn, hai cỡ
+       màn hình: không xe nào đè nhau, không kẹt.
      - ⬜ 11d-2: chạm chỗ khoá để mở (booster, xu, quảng cáo), chỗ VIP, giá.
        Chờ chủ dự án chốt tiền tệ, hình đồng xu và các booster.
   5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
@@ -1102,6 +1151,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Chốt mockup 11d: **4 chỗ mặc định + 2 khoá + 1 VIP = 7** (bỏ "5 chỗ đỗ"); chỗ khoá mở tối đa 2 lần mỗi màn; khung chỗ đỗ hẹp, cách xa, **bao trọn xe dài**, **xe sát mép trên**. **Xe rộng 15 px, kính tối**, mũi tên kiểu B (đầu tam giác đặc). **Số trên xe = chỗ còn trống**, hiện cả trong bãi, 0 thì ẩn |
 | 2026-12-21 | 11d chia hai: **11d-1** phần vẽ (xe, mũi tên, số, 7 khung, 4 chỗ, sinh lại màn); **11d-2** chạm chỗ khoá, VIP, giá, làm sau khi chốt tiền tệ, đồng xu, booster. Cột neo tính theo 7 vị trí cố định (`C × (2i + 1) ~/ 14`), mở chỗ không làm xe trượt. Zoom bãi giảm nếu cần để đủ chỗ cho 7 khung |
 | 2026-12-21 | Theo góp ý chơi thử 0.3.0 (10): **đón khách quét từng hàng, từ trái sang phải**, mỗi cột một khách mỗi lượt, xe cùng màu tới trước được ưu tiên; **bỏ cột neo** (vị trí chỗ đỗ không được ảnh hưởng kết quả: khó đoán, tối kị trong game giải đố). Cảnh tự chọn khung trống trên màn hình (hết cảnh xe chờ ở cổng khi còn khung trống). Combo đếm theo thứ tự xe chạy đi trên màn hình. **Đường đi một chiều T → R → B → L → Đ**, khung 1 thẳng hàng với L (11d-4). Khách đổi sang cột trống: ý tưởng, chốt sau |
+| 2026-12-21 | Theo góp ý chơi thử 0.3.0 (12): **popup chuẩn hoá thành bảng trượt từ đáy** (dễ bấm một tay), nút **kiểu pixel** chung cho cả app; bảng thắng có thêm link **Trang chủ** dưới hàng "Nhân đôi xu" + "Màn tiếp". Vẽ **hàng rào** giữa đường Đ và vòng quanh bãi, chỉ một lối ra ở làn L, để đường một chiều T → R → B → L dễ hiểu (11d-5) |
+| 2026-12-21 | Lỗi hàng chờ (góp ý chơi thử 0.3.0 (12)): chọn liền 3 xe khi trạm đầy thì xe vào chỗ không theo thứ tự và hai xe đè nhau. Nguyên nhân: engine trả chỗ ngay khi xe đầy nên nhiều xe được rời bãi hơn số khung trống trên màn hình, và xe chạy theo lịch thời gian nên xuyên qua nhau. **Chặn chạm khi trạm trên màn hình đầy** (như trạm đầy, kể cả Cẩu Xe), **xe chạy như giao thông** (giữ khoảng cách, nhường xe trên đường, giữ đường xe đang vào / ra), **cổng chung ở đầu làn L**, ngay lối mở hàng rào (11d-5) |
 
 ## 13. Còn cần chốt
 

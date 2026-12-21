@@ -6,7 +6,7 @@ import 'jam_widget.dart';
 import 'unlock_widget.dart';
 import 'win_widget.dart';
 
-/// The card over the arena for [state]: unlock, win or jam; nothing while
+/// The sheet over the arena for [state]: unlock, win or jam; nothing while
 /// playing.
 class PlayOverlayWidget extends StatelessWidget {
   const PlayOverlayWidget({
@@ -14,6 +14,7 @@ class PlayOverlayWidget extends StatelessWidget {
     required this.state,
     required this.cubit,
     required this.onNext,
+    required this.onHome,
     required this.onDouble,
     required this.onRevive,
     required this.onRestart,
@@ -23,6 +24,7 @@ class PlayOverlayWidget extends StatelessWidget {
   final PlayState state;
   final PlayCubit cubit;
   final VoidCallback onNext;
+  final VoidCallback onHome;
   final VoidCallback onDouble;
 
   /// Called with whether the revive is paid by an ad.
@@ -48,6 +50,7 @@ class PlayOverlayWidget extends StatelessWidget {
         canDouble: !state.coinsDoubled,
         onDouble: onDouble,
         onNext: onNext,
+        onHome: onHome,
       ),
       PlayPhase.jammed => JamWidget(
         canRevive: canRevive,

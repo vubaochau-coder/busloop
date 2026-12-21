@@ -1,4 +1,3 @@
-import '../motion/easing.dart';
 import '../motion/pose.dart';
 import '../motion/route_planner.dart';
 import 'bus_phase.dart';
@@ -15,14 +14,11 @@ final class BusPoser {
       case BusPhase.waiting:
         return bus.from;
       case BusPhase.driving:
-        final k = (t / bus.driveSeconds).clamp(0.0, 1.0);
-        return bus.drive.poseAt(bus.drive.length * Easing.inOut(k));
+        return bus.drive.poseAt(bus.travelled);
       case BusPhase.atGate:
         return bus.drive.poseAt(bus.drive.length);
       case BusPhase.entering:
-        final enter = bus.enter!;
-        final k = (t / RoutePlanner.enterSeconds).clamp(0.0, 1.0);
-        return enter.poseAt(enter.length * Easing.inOut(k));
+        return bus.enter!.poseAt(bus.travelled);
       case BusPhase.lifting:
         final k = t / RoutePlanner.craneSeconds;
         return planner.cranePose(bus.from, park(bus), k);

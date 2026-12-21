@@ -110,28 +110,43 @@ class LotGame extends FlameGame {
     _send(bus.id);
   }
 
+  /// Whether a bus may leave the lot now: a bay place shows free. While
+  /// the station looks full the tap is refused like a full station, even
+  /// if the engine already freed a bay (roadmap 4.2, 4.8).
+  bool get canSendNow => scene.hasFreePlace;
+
   void _send(int busId) {
-    switch (board.tapBus(busId)) {
+    final bus = board.lot.busById(busId)!;
+    final result = board.lot.blockerOf(bus) == null && !canSendNow
+        ? const TapStationFull()
+        : board.tapBus(busId);
+    switch (result) {
       case TapBlocked(:final blocker):
         scene.effects.blocked(busId, blocker.id, scene.clock);
         onCue?.call(LotCue.refused);
       case TapStationFull():
-        final l = layout!;
-        scene.effects
-          ..stationAlarmAt = scene.clock
-          ..say(
-            texts.stationFull,
-            Offset(l.size.width / 2, (l.stationTop + l.stationBottom) / 2),
-            scene.clock,
-            color: const Color(0xFFFF8A7A),
-            fontSize: 18,
-          );
-        onCue?.call(LotCue.refused);
+        refuseStationFull();
       case TapAccepted(:final events):
         taps++;
         onCue?.call(LotCue.tap);
         play(events);
     }
+  }
+
+  /// Shows that the station has no bay for one more bus.
+  void refuseStationFull() {
+    final l = layout;
+    if (l == null) return;
+    scene.effects
+      ..stationAlarmAt = scene.clock
+      ..say(
+        texts.stationFull,
+        Offset(l.size.width / 2, (l.stationTop + l.stationBottom) / 2),
+        scene.clock,
+        color: const Color(0xFFFF8A7A),
+        fontSize: 18,
+      );
+    onCue?.call(LotCue.refused);
   }
 
   @override

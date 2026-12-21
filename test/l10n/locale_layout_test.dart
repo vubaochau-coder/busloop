@@ -84,6 +84,7 @@ void main() {
           canDouble: true,
           onDouble: _noop,
           onNext: _noop,
+          onHome: _noop,
         ),
         for (final kind in BoosterKind.values)
           UnlockWidget(kind: kind, gift: 2, onDone: _noop),

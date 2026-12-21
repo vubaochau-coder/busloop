@@ -4,4 +4,4 @@
 • Flechas: hacia dónde va cada autobús; el número: asientos libres.
 • Potenciadores: Grúa, +1 plaza y Cambiar colores.
 • Juega en 15 idiomas; elige uno en Ajustes o usa el del teléfono.
-• Nueva pantalla de inicio con Tienda y Ajustes (sonido, vibración, idioma).
+• Inicio y ventanas con estilo pixel, con Tienda y Ajustes.

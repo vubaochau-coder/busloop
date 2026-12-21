@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../engine/commands/booster_kind.dart';
-import '../booster_labels.dart';
-import 'card_overlay_widget.dart';
 import '../../../core/l10n_ext.dart';
+import '../../../engine/commands/booster_kind.dart';
+import '../../../widgets/pixel_button_widget.dart';
+import '../booster_labels.dart';
+import 'sheet_overlay_widget.dart';
 
 /// Announces a booster unlocked by reaching this level, with its gift.
 class UnlockWidget extends StatelessWidget {
@@ -21,21 +22,18 @@ class UnlockWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return CardOverlayWidget(
+    return SheetOverlayWidget(
+      leading: Icon(kind.icon, size: 48, color: const Color(0xFF4F8EDB)),
+      title: l10n.unlockTitle(kind.titleIn(l10n)),
       children: [
-        Icon(kind.icon, size: 48),
+        Text(kind.helpIn(l10n)),
         const SizedBox(height: 8),
         Text(
-          l10n.unlockTitle(kind.titleIn(l10n)),
-          style: Theme.of(context).textTheme.titleLarge,
-          textAlign: TextAlign.center,
+          l10n.unlockGift(gift),
+          style: const TextStyle(fontWeight: FontWeight.w800),
         ),
-        const SizedBox(height: 8),
-        Text(kind.helpIn(l10n), textAlign: TextAlign.center),
-        const SizedBox(height: 8),
-        Text(l10n.unlockGift(gift)),
         const SizedBox(height: 16),
-        FilledButton(onPressed: onDone, child: Text(l10n.unlockPlay)),
+        PixelButtonWidget(label: l10n.unlockPlay, onPressed: onDone),
       ],
     );
   }

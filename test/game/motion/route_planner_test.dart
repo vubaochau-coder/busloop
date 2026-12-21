@@ -56,7 +56,7 @@ void main() {
       final planner = RoutePlanner(l);
       for (final heading in Heading.values) {
         for (var bay = 0; bay < Station.maxBays; bay++) {
-          final drive = planner.drive(_bus(heading), bay);
+          final drive = planner.drive(_bus(heading));
           final end = drive.poseAt(drive.length).center;
           final enter = planner.enter(end, bay, 2);
           for (final track in [drive, enter]) {
@@ -71,25 +71,33 @@ void main() {
     }
   });
 
-  test('one way round: T → R → B → L, then right along the road', () {
+  test('one way round: T → R → B → L, up to the gate, then right along '
+      'the road into the bay', () {
     final l = _layout(9);
     final planner = RoutePlanner(l);
-    final up = planner.drive(_bus(Heading.up), 3);
+    final up = planner.drive(_bus(Heading.up));
     var reachedRight = false;
     var reachedBottom = false;
-    var x = double.negativeInfinity;
     for (var d = 0.0; d <= up.length; d += l.tile / 4) {
       final at = up.poseAt(d).center;
       reachedRight |= at.dx > l.ringRightX - 1;
       reachedBottom |= reachedRight && at.dy > l.ringBottomY - 1;
-      if (at.dy < l.roadBottom) {
-        expect(reachedBottom, isTrue, reason: 'went round before the road');
+      expect(at.dy, greaterThan(l.roadBottom), reason: 'off the road');
+    }
+    expect(reachedRight && reachedBottom, isTrue);
+    final gate = up.poseAt(up.length);
+    expect(gate.center, planner.gate(2));
+    expect(gate.angle.abs(), lessThan(1e-6), reason: 'facing up');
+    final enter = planner.enter(gate.center, 3, 2);
+    var x = double.negativeInfinity;
+    for (var d = 0.0; d <= enter.length; d += l.tile / 4) {
+      final at = enter.poseAt(d).center;
+      if (at.dy < l.roadBottom && at.dy > l.roadTop) {
         expect(at.dx, greaterThanOrEqualTo(x - 1e-6), reason: 'rightwards');
         x = at.dx;
       }
     }
-    expect(reachedRight && reachedBottom, isTrue);
-    final left = planner.drive(_bus(Heading.left), 0);
+    final left = planner.drive(_bus(Heading.left));
     expect(left.poseAt(left.length).center.dx, closeTo(l.bayX(0), 1e-6));
   });
 }

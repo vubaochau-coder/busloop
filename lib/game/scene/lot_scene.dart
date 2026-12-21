@@ -7,12 +7,12 @@ import '../../engine/rules/board.dart';
 import '../../engine/rules/board_event.dart';
 import '../bus_palette.dart';
 import '../lot_cue.dart';
-import '../motion/easing.dart';
 import '../motion/pose.dart';
 import '../motion/route_planner.dart';
 import 'bus_phase.dart';
 import 'bay_places.dart';
 import 'bus_poser.dart';
+import 'road_driver.dart';
 import 'hop.dart';
 import 'scene_effects.dart';
 import 'traffic_guard.dart';
@@ -21,8 +21,9 @@ import '../lot_texts.dart';
 
 /// What the screen shows of a level: the engine has already resolved every
 /// command, and the scene plays its events out in time. A tapped bus starts
-/// off at once; it waits at the gate beside its bay only while another bus
-/// is still in the way (roadmap 3.4, 4.8).
+/// off at once and drives like traffic, queueing behind buses in its way;
+/// buses wait at the gate, the opening in the fence, until their bay is
+/// clear, and so park in the order they reach it (roadmap 3.4, 4.8).
 final class LotScene {
   LotScene({required Board board, required this.planner, this.onCue})
     : columns = [
@@ -36,9 +37,6 @@ final class LotScene {
   /// Seconds between two buses starting off, between two passengers.
   static const double launchGap = 0.26;
   static const double boardGap = 0.11;
-
-  /// Longest a tapped bus waits in the lot for the road to clear.
-  static const double maxHold = 0.6;
 
   /// Pause between the last passenger and a full bus leaving.
   static const double leaveDelay = 0.22;
@@ -73,6 +71,18 @@ final class LotScene {
 
   TrafficGuard get _guard =>
       TrafficGuard(tile: planner.layout.tile, ahead: _ahead);
+
+  RoadDriver get _driver => RoadDriver(
+    tile: planner.layout.tile,
+    // Where a bus stands; for a bus driving off, all its way out.
+    footprint: (bus) => bus.phase == BusPhase.leaving
+        ? planner.leaveWay(bus.bay, bus.bus.length, _leaveShare(bus))
+        : [poseOf(bus)],
+    inLotAt: (bus, pose) => planner.layout.lotHolds(pose, bus.bus.length),
+  );
+
+  double _leaveShare(VisualBus bus) =>
+      bus.elapsed(clock) / RoutePlanner.leaveSeconds;
 
   /// Passengers not seated yet, as shown.
   int get passengersLeft =>
@@ -112,18 +122,22 @@ final class LotScene {
     }
   }
 
+  /// Whether a bay place shows free for one more bus (taps and Crane wait
+  /// for one, even when the engine already freed a bay).
+  bool get hasFreePlace => BayPlaces.free(buses, bayCount) != null;
+
   void _park(Bus bus, bool craned) {
-    final bay = BayPlaces.free(buses, bayCount);
+    final bay = BayPlaces.free(buses, bayCount) ?? 0;
     final launch = math.max(clock, _lastLaunch + launchGap);
     _lastLaunch = launch;
-    final drive = planner.drive(bus, bay);
+    final drive = planner.drive(bus);
     buses.add(
       VisualBus(
         bus: bus,
         bay: bay,
         from: planner.lotPose(bus),
         drive: drive,
-        driveSeconds: planner.driveSeconds(drive),
+        cruise: planner.cruiseSpeed(drive),
         craned: craned,
         launchAt: launch,
       ),
@@ -140,18 +154,15 @@ final class LotScene {
   /// Where a bus turning in or driving off will be in [seconds].
   Pose? _ahead(VisualBus bus, double seconds) {
     final t = bus.elapsed(clock) + seconds;
-    final limit = switch (bus.phase) {
-      BusPhase.driving => bus.driveSeconds,
-      BusPhase.entering => RoutePlanner.enterSeconds,
-      BusPhase.leaving => RoutePlanner.leaveSeconds,
-      _ => 0.0,
-    };
-    return t < limit ? _poser.at(bus, t) : null;
+    if (bus.phase != BusPhase.leaving) return null;
+    return t < RoutePlanner.leaveSeconds ? _poser.at(bus, t) : null;
   }
 
   void update(double dt) {
     clock += dt;
+    final driver = _driver;
     for (final bus in buses) {
+      _move(driver, bus, dt);
       _advance(bus);
     }
     buses.removeWhere((bus) => bus.phase == BusPhase.gone);
@@ -166,14 +177,25 @@ final class LotScene {
     effects.update(dt, clock, planner.layout.tile * 30);
   }
 
+  void _move(RoadDriver driver, VisualBus bus, double dt) {
+    if (bus.phase == BusPhase.driving) {
+      final stop = !_bayClear(bus);
+      driver.move(bus, buses, dt, top: bus.cruise, stop: stop);
+    } else if (bus.phase == BusPhase.entering) {
+      driver.move(bus, buses, dt, top: planner.enterSpeed, stop: true);
+    }
+  }
+
   void _advance(VisualBus bus) {
     final t = bus.elapsed(clock);
     final next = switch (bus.phase) {
       BusPhase.waiting when clock >= bus.launchAt =>
-        bus.craned ? _liftIfClear(bus) : _driveIfClear(bus),
-      BusPhase.driving when t >= bus.driveSeconds => BusPhase.atGate,
+        bus.craned ? _liftIfClear(bus) : BusPhase.driving,
+      BusPhase.driving when bus.travelled >= bus.drive.length =>
+        BusPhase.atGate,
       BusPhase.atGate => _enterIfClear(bus),
-      BusPhase.entering when t >= RoutePlanner.enterSeconds => BusPhase.parked,
+      BusPhase.entering when bus.travelled >= bus.track.length =>
+        BusPhase.parked,
       BusPhase.lifting when t >= RoutePlanner.craneSeconds => BusPhase.parked,
       BusPhase.parked => _leaveIfReady(bus),
       BusPhase.leaving when t >= RoutePlanner.leaveSeconds => BusPhase.gone,
@@ -187,41 +209,20 @@ final class LotScene {
     if (next == BusPhase.atGate) _advance(bus);
   }
 
-  /// Starts [bus] off unless it would run into a bus already on the road;
-  /// it never waits more than [maxHold] seconds for that.
-  BusPhase _driveIfClear(VisualBus bus) {
-    if (clock - bus.launchAt >= maxHold) return BusPhase.driving;
-    Pose path(double t) {
-      final k = (t / bus.driveSeconds).clamp(0.0, 1.0);
-      return bus.drive.poseAt(bus.drive.length * Easing.inOut(k));
-    }
-
-    final clash = _guard.clashes(
-      bus,
-      path,
-      bus.driveSeconds,
-      buses,
-      watch: TrafficGuard.driving,
-    );
-    return clash ? BusPhase.waiting : BusPhase.driving;
-  }
-
   BusPhase _liftIfClear(VisualBus bus) =>
       _bayClear(bus) ? BusPhase.lifting : BusPhase.waiting;
 
+  /// Turns [bus] from the gate towards its bay once the bay is clear,
+  /// going on at the speed it has.
   BusPhase _enterIfClear(VisualBus bus) {
     if (!_bayClear(bus)) return BusPhase.atGate;
     final gate = bus.drive.poseAt(bus.drive.length).center;
     final enter = planner.enter(gate, bus.bay, bus.bus.length);
-    Pose path(double t) {
-      final k = (t / RoutePlanner.enterSeconds).clamp(0.0, 1.0);
-      return enter.poseAt(enter.length * Easing.inOut(k));
-    }
-
-    if (_guard.clashes(bus, path, RoutePlanner.enterSeconds, buses)) {
-      return BusPhase.atGate;
-    }
-    bus.enter = enter;
+    final way = enter.posesFrom(0, planner.layout.tile / 8);
+    if (!_driver.clear(bus, way, buses, ways: true)) return BusPhase.atGate;
+    bus
+      ..enter = enter
+      ..travelled = 0;
     return BusPhase.entering;
   }
 
@@ -235,7 +236,10 @@ final class LotScene {
       t / RoutePlanner.leaveSeconds,
     );
     final clash = _guard.clashes(bus, path, RoutePlanner.leaveSeconds, buses);
-    return clash ? BusPhase.parked : BusPhase.leaving;
+    if (clash) return BusPhase.parked;
+    final way = planner.leaveWay(bus.bay, bus.bus.length, 0);
+    final coming = buses.where((other) => other.phase == BusPhase.entering);
+    return _driver.clear(bus, way, coming) ? BusPhase.leaving : BusPhase.parked;
   }
 
   /// Whether every bus sent earlier to [bus]'s bay has backed out of it.

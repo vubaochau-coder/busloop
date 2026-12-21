@@ -40,11 +40,8 @@ final class TrafficGuard {
     return false;
   }
 
-  /// Buses turning into or backing out of a bay.
-  static const turning = {BusPhase.entering, BusPhase.leaving};
-
-  /// Buses on the road towards the station.
-  static const driving = {BusPhase.driving, BusPhase.entering};
+  /// Buses backing out of a bay and driving off.
+  static const turning = {BusPhase.leaving};
 
   static double _gap(Offset a, Offset b) => (a - b).distance;
 }
