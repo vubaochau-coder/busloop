@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/title_font.dart';
 import 'card_overlay_widget.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
@@ -25,7 +26,11 @@ class WinWidget extends StatelessWidget {
       children: [
         Text(
           context.l10n.winTitle,
-          style: Theme.of(context).textTheme.headlineMedium,
+          style: TitleFont.of(
+            context,
+            size: 48,
+            color: const Color(0xFF2E7D32),
+          ),
         ),
         const SizedBox(height: 8),
         Text(context.l10n.winSubtitle),

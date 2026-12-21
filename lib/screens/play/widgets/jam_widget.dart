@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/title_font.dart';
 import 'card_overlay_widget.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
@@ -34,7 +35,14 @@ class JamWidget extends StatelessWidget {
     final l10n = context.l10n;
     return CardOverlayWidget(
       children: [
-        Text(l10n.jamTitle, style: Theme.of(context).textTheme.headlineMedium),
+        Text(
+          l10n.jamTitle,
+          style: TitleFont.of(
+            context,
+            size: 48,
+            color: const Color(0xFFC62828),
+          ),
+        ),
         const SizedBox(height: 8),
         Text(l10n.jamBody, textAlign: TextAlign.center),
         const SizedBox(height: 16),

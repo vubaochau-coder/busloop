@@ -233,7 +233,7 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 | State app (menu, HUD, tiến độ) | `flutter_bloc`, `equatable` | ✅ |
 | Lưu trữ | `hive_flutter`, chia box theo nhóm dữ liệu (mục 3.3), giá trị là chuỗi JSON có `"v"` | ✅ |
 | Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ✅ (giai đoạn 11a) |
-| Giao diện ngoài màn chơi | HUD, thanh booster, màn hình chính, cài đặt là widget Flutter (Nunito); font pixel chỉ cho tiêu đề lớn (11c) | 🟡 |
+| Giao diện ngoài màn chơi | HUD, thanh booster, màn hình chính, cài đặt là widget Flutter (Nunito); font pixel Handjet chỉ cho tiêu đề lớn | ✅ |
 | Âm thanh, rung | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`), haptic | ✅ |
 | Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ✅ |
 | Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ✅ |
@@ -272,8 +272,10 @@ lib/
   ads/ premium/ data/ analytics/ remote/ firebase/ l10n/
 assets/
   levels/               seeds.json (seed đã kiểm của từng màn) + màn vẽ tay
-  sounds/ fonts/
+  sounds/ fonts/         Nunito (chữ), Handjet (tiêu đề lớn), kèm giấy phép OFL
+  branding/             Logo (sinh bằng tools/generate_icons.py)
 tools/
+  generate_icons.py     Icon, splash, logo (Pillow)
   build_seeds.dart      Sinh + kiểm tra + chấm độ khó, ghi assets/levels/seeds.json
   check_conventions.dart
 test/
@@ -542,6 +544,18 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
 - **Nền**: vùng khách màu cỏ `#3D6B4F` có sọc cột mờ, vạch lề be `#C9B98F`;
   trạm xám `#4A4F57` vạch vàng `#F2C94C`; đường `#30343B` vạch giữa be; bãi
   `#3A3F47` vạch ô trắng mờ.
+- **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** (tên game ở màn hình
+  chính, "Thắng!", "Kẹt!") dùng font pixel **Handjet** đậm 700 (OFL, bản
+  tĩnh cắt từ font biến thiên, `assets/fonts/Handjet-Bold.ttf`), vì có đủ
+  dấu tiếng Việt, chữ Nga, Thổ. Tiếng Nhật, Hàn, Trung, Thái giữ Nunito /
+  font hệ thống (`TitleFont` trong `lib/core/`). Đã thử Pixelify Sans,
+  Press Start 2P, VT323, Silkscreen, Jersey: thiếu dấu tiếng Việt hoặc
+  chữ Nga.
+- **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari) vẽ
+  bằng chính sprite của game, đọc bản đồ pixel từ `lib/game/sprites/`: ba
+  khách trên lề, ba xe đỏ / vàng / xanh trong bãi, xe vàng nhô lên lề tới
+  khách của nó, trên nền tối `#2A2F36`. Sinh icon Android (kèm adaptive
+  icon), splash Android ≤ 11 và 12+, logo `assets/branding/`.
 
 ## 7. Bố cục màn (layout)
 
@@ -727,7 +741,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 8 | ✅ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
 | 9 | ✅ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
 | 10 | 🟡 **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
-| 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung, ngôn ngữ) (🟡 11b), font pixel, icon, splash, trang store | Sẵn sàng close testing |
+| 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung, ngôn ngữ) (✅ 11b), font pixel, icon, splash (🟡 11c), trang store | Sẵn sàng close testing |
 | 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
 | 13+ | ⬜ Mở rộng | Ô bê tông, khách / xe "?", xe dài 4, skin xe… | Theo số liệu phân tích |
 
@@ -908,13 +922,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   5. ⬜ Trên Play Console (cần app đã tạo và một bản đã tải lên): sản phẩm
      `remove_ads` (một lần) và `booster_pack` (tiêu thụ được).
 - Giai đoạn 11, chia 4 PR nhỏ, mỗi PR merge và `Distribute` riêng:
-  1. 🟡 11a (`feat/l10n`): 15 ngôn ngữ bằng `gen-l10n` (`lib/l10n/`), mọi chữ
+  1. ✅ 11a (`feat/l10n`): 15 ngôn ngữ bằng `gen-l10n` (`lib/l10n/`), mọi chữ
      trên HUD, thanh booster, thẻ, cửa hàng và chữ bay trong màn chơi
      (`LotTexts`); ngôn ngữ theo máy (`resolveAppLocale`, zh TW/HK/MO dùng
      chữ phồn thể); test mọi ngôn ngữ cùng khoá, có ghi chú phát hành, và
      không tràn chữ ở 360 × 640. Thẻ cuộn được khi bãi thấp. Phiên bản 0.3.0.
      ✅ busloop#18.
-  2. 🟡 11b (`feat/home-settings`): màn hình chính (`HomeScreen`: tên game,
+  2. ✅ 11b (`feat/home-settings`): màn hình chính (`HomeScreen`: tên game,
      cảnh bãi xe pixel nhỏ `HomeScenePainter`, nút lớn "Chơi · Màn N", hàng
      nút Cửa hàng, Cài đặt) và cài đặt (`SettingsScreen`: âm thanh, rung,
      chọn ngôn ngữ, quyền riêng tư quảng cáo). `SettingsCubit` dùng chung cả
@@ -922,7 +936,11 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      (đọc được dữ liệu cũ). Nút nhà trên HUD. Cửa hàng chuyển sang
      `lib/screens/shop/`. Test bố cục 15 ngôn ngữ thêm màn hình chính và
      cài đặt. Vẫn 0.3.0 (đã nâng bậc minor từ bản store gần nhất).
-  3. ⬜ 11c: font pixel có dấu tiếng Việt cho tiêu đề lớn, icon, splash.
+     ✅ busloop#19.
+  3. 🟡 11c (`feat/title-font-icon`): font pixel Handjet cho tiêu đề lớn
+     (mục 6.2), icon, splash, logo `assets/branding/` sinh bằng
+     `tools/generate_icons.py`. Ghi chú phát hành không thêm ý (bản store
+     đầu tiên, các file đã sát 500 ký tự).
   4. ⬜ 11d: nội dung trang store 15 ngôn ngữ.
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
@@ -981,6 +999,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-20 | **ID AdMob thật** cho bản release (app `~3068320226`, đơn vị `revive_double`, `level_complete`); bản debug vẫn dùng ID mẫu. Máy thử phải đăng ký trong AdMob vì bản `Distribute` là bản release |
 | 2026-12-20 | Giai đoạn 11 **chia 4 PR nhỏ** (11a 15 ngôn ngữ, 11b màn hình chính + cài đặt, 11c font + icon + splash, 11d trang store), mỗi PR `Distribute` riêng. **Font pixel chỉ cho tiêu đề lớn** (tên game, "Thắng!", "Kẹt!"; phải có dấu tiếng Việt; JA/KO/ZH/TH giữ Nunito / font hệ thống), chữ còn lại Nunito. **Màn hình chính gọn**, vào chơi nhanh. Ngôn ngữ mặc định theo máy, chọn tay ở 11b |
 | 2026-12-21 | Màn hình chính và cài đặt (11b): ngôn ngữ chọn tay lưu trong `busloop_settings_v1` (trường `language`, không có thì theo điện thoại); cài đặt do một `SettingsCubit` chung giữ. Gói booster mua ở cửa hàng vẫn được cộng khi vào màn chơi (xu trên màn hình chính cập nhật sau lần chơi kế tiếp) |
+| 2026-12-21 | Font tiêu đề lớn là **Handjet** đậm (chỉ font pixel OFL tìm được có đủ dấu tiếng Việt và chữ Nga). **Icon vẽ bằng sprite của game** (khách trên lề, ba xe, xe vàng ra đón) trên nền tối `#2A2F36`; splash cùng nền tối ở cả chế độ sáng / tối |
 
 ## 13. Còn cần chốt
 
