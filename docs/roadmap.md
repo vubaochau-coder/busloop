@@ -670,6 +670,17 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   bảng từ dưới lên: thắng / kẹt / mở khoá (trong vùng chơi), Cửa hàng, chọn
   ngôn ngữ (`PixelSheetWidget.show`). Không dùng `AlertDialog`, `Card` hay
   nút Material mặc định cho popup mới.
+- **Biểu tượng trong app (11d-6)**: pixel art 16 × 16, bản đồ chữ cái trong
+  code như sprite (`PixelIcon`, `lib/widgets/pixel_icon_pixels.dart`), vẽ
+  bằng `PixelIconWidget` không làm mịn; mọi biểu tượng có viền tối `#1E2128`
+  để đọc được cả trên bảng giấy lẫn nền tối, màu lấy từ bảng màu xe. Bộ hiện
+  có: xu (đồng vàng), Trang chủ (nhà mái đỏ), Cài đặt (bánh răng), âm thanh
+  bật / tắt (loa trắng, sóng / dấu X đỏ), Cẩu Xe (cần cẩu vàng nhấc xe đỏ),
+  +1 Chỗ Đỗ (biển P xanh, dấu cộng xanh lá), Xáo Màu (mũi tên đỏ và xanh
+  đuổi nhau), quảng cáo (màn hình có nút phát), premium (vương miện), khoá
+  (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng). Thay icon Material ở HUD,
+  thanh booster, banner chọn xe, bảng mở khoá / thắng / kẹt, màn hình chính,
+  Cài đặt. Biểu tượng mới vẽ cùng cách, không dùng icon Material.
 - **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari),
   pixel art: xe buýt vàng nhìn thẳng mặt đỗ ở trạm (biển trạm tròn xanh,
   lề đường), hai khách áo vàng (cùng màu xe) đứng chờ trên lề, nền trời
@@ -1096,11 +1107,15 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        còn hai xe đè nhau (mục 4.8). Test chạy ngẫu nhiên nhiều màn, hai cỡ
        màn hình: không xe nào đè nhau, không kẹt. Kèm busloop#28 bật lint
        `unawaited_futures` như Tents.
-     - ⬜ 11d-6 **Nâng cấp giao diện** (chủ dự án ưu tiên làm tiếp, trước
+     - 🟡 11d-6 **Nâng cấp giao diện** (chủ dự án ưu tiên làm tiếp, trước
        11d-2 và 11e): đưa phần còn dùng widget Material mặc định sang bộ
        pixel `lib/widgets/` (cài đặt, HUD, thanh booster, banner chọn xe),
        chia nhiều PR nhỏ theo góp ý của chủ dự án. Xem
        [`dev_notes.md`](dev_notes.md) mục 3 (chụp ảnh bản web) và mục 6.
+       - ✅ Bộ biểu tượng pixel (`feat/pixel-icons`): xu, Trang chủ, Cài
+         đặt, âm thanh, ba booster, quảng cáo, vương miện, khoá, Cửa hàng
+         (mục 6.2), thay icon Material ở mọi chỗ đang dùng (trừ nút phát và
+         vài icon trong Cài đặt).
        - 🟡 Cảnh nhà ga trên vùng khách (khách bước ra từ cửa), cỏ hoa
          động hai bên cột, bãi cỏ thay nền đen quanh vòng và giữa vòng với
          bãi; chiều cao dư dồn lên nhà ga (mục 5, 6.2).
@@ -1175,6 +1190,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Theo góp ý chơi thử 0.3.0 (10): **đón khách quét từng hàng, từ trái sang phải**, mỗi cột một khách mỗi lượt, xe cùng màu tới trước được ưu tiên; **bỏ cột neo** (vị trí chỗ đỗ không được ảnh hưởng kết quả: khó đoán, tối kị trong game giải đố). Cảnh tự chọn khung trống trên màn hình (hết cảnh xe chờ ở cổng khi còn khung trống). Combo đếm theo thứ tự xe chạy đi trên màn hình. **Đường đi một chiều T → R → B → L → Đ**, khung 1 thẳng hàng với L (11d-4). Khách đổi sang cột trống: ý tưởng, chốt sau |
 | 2026-12-21 | Theo góp ý chơi thử 0.3.0 (12): **popup chuẩn hoá thành bảng trượt từ đáy** (dễ bấm một tay), nút **kiểu pixel** chung cho cả app; bảng thắng có thêm link **Trang chủ** dưới hàng "Nhân đôi xu" + "Màn tiếp". Vẽ **hàng rào** giữa đường Đ và vòng quanh bãi, chỉ một lối ra ở làn L, để đường một chiều T → R → B → L dễ hiểu (11d-5) |
 | 2026-12-21 | Lỗi hàng chờ (góp ý chơi thử 0.3.0 (12)): chọn liền 3 xe khi trạm đầy thì xe vào chỗ không theo thứ tự và hai xe đè nhau. Nguyên nhân: engine trả chỗ ngay khi xe đầy nên nhiều xe được rời bãi hơn số khung trống trên màn hình, và xe chạy theo lịch thời gian nên xuyên qua nhau. **Chặn chạm khi trạm trên màn hình đầy** (như trạm đầy, kể cả Cẩu Xe), **xe chạy như giao thông** (giữ khoảng cách, nhường xe trên đường, giữ đường xe đang vào / ra), **cổng chung ở đầu làn L**, ngay lối mở hàng rào (11d-5) |
+| 2026-12-21 | **Biểu tượng trong app là pixel art 16 × 16 vẽ trong code** (`PixelIcon`), cùng cách với sprite, có viền tối để dùng trên mọi nền; bỏ icon Material ở HUD, booster, xu, Trang chủ, Cài đặt, âm thanh, quảng cáo, Cửa hàng (11d-6) |
 | 2026-12-21 | Nâng cấp giao diện (11d-6): **nhà ga trên vùng khách**, mỗi cột một cửa, hàng khách mờ đứng trong cửa; cảnh lấy thêm 0,5 ô khách (bãi nhỏ đi khoảng 2% khi màn hình thấp) và chiều cao dư dồn lên nhà ga trước (trước đây chia đều trên dưới, để lại dải đen dưới bãi). **Nền đen quanh vòng thành bãi cỏ** có cây cỏ động. Không kéo làn L, R sát bãi vì khung 1 phải thẳng hàng với L (11d-4) |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 

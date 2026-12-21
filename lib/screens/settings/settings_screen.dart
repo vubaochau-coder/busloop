@@ -6,6 +6,8 @@ import '../../core/app_locale.dart';
 import '../../core/l10n_ext.dart';
 import '../../data/settings.dart';
 import '../../settings/settings_cubit.dart';
+import '../../widgets/pixel_icon.dart';
+import '../../widgets/pixel_icon_widget.dart';
 import 'widgets/language_dialog_widget.dart';
 
 /// Settings (roadmap 5): sound, vibration, language and, where consent
@@ -40,8 +42,8 @@ class SettingsScreen extends StatelessWidget {
           children: [
             SwitchListTile(
               key: const ValueKey('settings-sound'),
-              secondary: Icon(
-                settings.sound ? Icons.volume_up : Icons.volume_off,
+              secondary: PixelIconWidget(
+                settings.sound ? PixelIcon.soundOn : PixelIcon.soundOff,
               ),
               title: Text(l10n.settingsSound),
               value: settings.sound,

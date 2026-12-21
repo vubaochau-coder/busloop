@@ -4,5 +4,5 @@
 • Panah menunjukkan arah bus; angkanya menunjukkan kursi yang masih kosong.
 • Booster: Derek, +1 Tempat Parkir, dan Acak Warna.
 • 15 bahasa, pilih di Pengaturan.
-• Layar utama, jendela, Toko dan Pengaturan bergaya piksel.
+• Layar utama, jendela, ikon, Toko dan Pengaturan bergaya piksel.
 • Penumpang keluar dari stasiun; bunga bergoyang.

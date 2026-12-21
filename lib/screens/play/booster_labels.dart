@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
-
 import '../../engine/commands/booster_kind.dart';
 import '../../l10n/app_localizations.dart';
+import '../../widgets/pixel_icon.dart';
 
 /// Names, icons and help of the boosters, in the language of [l10n].
 extension BoosterLabels on BoosterKind {
@@ -17,9 +16,9 @@ extension BoosterLabels on BoosterKind {
     BoosterKind.recolor => l10n.boosterRecolorHelp,
   };
 
-  IconData get icon => switch (this) {
-    BoosterKind.crane => Icons.precision_manufacturing,
-    BoosterKind.extraBay => Icons.local_parking,
-    BoosterKind.recolor => Icons.shuffle,
+  PixelIcon get icon => switch (this) {
+    BoosterKind.crane => PixelIcon.crane,
+    BoosterKind.extraBay => PixelIcon.extraBay,
+    BoosterKind.recolor => PixelIcon.recolor,
   };
 }

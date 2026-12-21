@@ -4,5 +4,5 @@
 • Frecce: dove va ogni autobus; il numero: i posti liberi.
 • Potenziamenti: Gru, +1 posto e Cambia colori.
 • 15 lingue, da scegliere in Impostazioni.
-• Home, finestre, Negozio e Impostazioni in stile pixel.
+• Home, finestre, icone, Negozio e Impostazioni in stile pixel.
 • I passeggeri escono dalla stazione; i fiori ondeggiano.

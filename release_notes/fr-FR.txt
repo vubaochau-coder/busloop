@@ -4,5 +4,5 @@
 • Flèches : où va chaque bus ; le nombre : les places libres.
 • Bonus : Grue, +1 place et Changer les couleurs.
 • 15 langues, au choix dans Paramètres.
-• Accueil, fenêtres, Boutique et Paramètres en pixel art.
+• Accueil, fenêtres, icônes, Boutique et Paramètres en pixel art.
 • Les passagers sortent de la gare ; les fleurs se balancent.

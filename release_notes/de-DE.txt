@@ -4,5 +4,5 @@
 • Pfeile zeigen, wohin ein Bus fährt; die Zahl zeigt freie Plätze.
 • Booster: Kran, +1 Stellplatz und Farben tauschen.
 • 15 Sprachen, wählbar in den Einstellungen.
-• Startbildschirm, Fenster, Shop, Einstellungen im Pixel-Stil.
+• Start, Fenster, Symbole, Shop, Einstellungen im Pixel-Stil.
 • Fahrgäste verlassen den Bahnhof, Blumen wiegen sich.
