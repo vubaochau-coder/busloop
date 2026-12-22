@@ -1,8 +1,8 @@
 • La primera versión de Pixel Bus Loop.
-• Despeja el aparcamiento atascado: toca un autobús con el camino libre y irá a la parada.
+• Despeja el aparcamiento: toca un autobús con el camino libre y irá a la parada.
 • Los pasajeros junto al bordillo suben al autobús de su color; los llenos se van.
-• Flechas: hacia dónde va cada autobús; el número: asientos libres.
+• Flechas: adónde va cada autobús; el número: asientos libres.
 • Potenciadores: Grúa y Cambiar colores; toca plazas bloqueadas.
 • Música suave; volumen y 15 idiomas.
-• Estilo pixel: buses que rebotan, confeti; día, noche, lluvia, nieve.
+• Todo pixel, hasta los botones: buses que rebotan, confeti; día, noche, lluvia, nieve.
 • Premio diario: monedas y potenciadores.

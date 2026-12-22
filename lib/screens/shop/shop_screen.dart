@@ -12,6 +12,7 @@ import '../../premium/shop_offer_status.dart';
 import '../../premium/shop_product.dart';
 import '../../premium/shop_state.dart';
 import '../../widgets/pixel_icon.dart';
+import '../../widgets/pixel_icon_button_widget.dart';
 import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_palette.dart';
 import '../play/booster_labels.dart';
@@ -80,13 +81,14 @@ class _ShopScreenState extends State<ShopScreen> {
       padding: const EdgeInsets.fromLTRB(4, 8, 16, 4),
       child: Row(
         children: [
-          IconButton(
+          const SizedBox(width: 8),
+          PixelIconButtonWidget(
             key: const ValueKey('shop-back'),
-            onPressed: () => Navigator.maybePop(context),
+            icon: PixelIcon.back,
             tooltip: l10n.shopBack,
-            icon: const PixelIconWidget(PixelIcon.back, size: 32),
+            onPressed: () => Navigator.maybePop(context),
           ),
-          const SizedBox(width: 4),
+          const SizedBox(width: 10),
           const PixelIconWidget(PixelIcon.shop, size: 32),
           const SizedBox(width: 10),
           Expanded(

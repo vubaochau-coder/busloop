@@ -1,8 +1,8 @@
 • La prima versione di Pixel Bus Loop.
-• Libera il parcheggio bloccato: tocca un autobus con la strada libera e andrà alla fermata.
+• Libera il parcheggio: tocca un autobus con la strada libera e andrà alla fermata.
 • I passeggeri sul marciapiede salgono sul bus del loro colore; quelli pieni partono.
 • Frecce: dove va ogni autobus; il numero: i posti liberi.
 • Potenziamenti: Gru, Cambia colori; tocca posti chiusi.
 • Musica soft; volume e 15 lingue.
-• Stile pixel: bus che rimbalzano, coriandoli; giorno, notte, pioggia, neve.
+• Tutto pixel, anche i pulsanti: bus che rimbalzano, coriandoli; giorno, notte, pioggia, neve.
 • Premio giornaliero: monete e potenziamenti.

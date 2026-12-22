@@ -28,7 +28,8 @@ import '../settings/settings_sheet_widget.dart';
 import 'widgets/booster_bar_widget.dart';
 import 'widgets/booster_help_widget.dart';
 import 'widgets/hud_widget.dart';
-import 'widgets/pick_banner_widget.dart';
+import '../../widgets/pixel_loading_widget.dart';
+import '../../widgets/pixel_toast_widget.dart';
 import 'widgets/play_overlay_widget.dart';
 import '../../core/l10n_ext.dart';
 
@@ -215,11 +216,8 @@ class _PlayScreenState extends State<PlayScreen> {
   }
 
   void _tell(String text) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(text), duration: const Duration(seconds: 2)),
-      );
+    // Over the booster bar, which stays in sight.
+    PixelToastWidget.show(ScaffoldMessenger.of(context), text, bottom: 96);
   }
 
   @override
@@ -229,7 +227,7 @@ class _PlayScreenState extends State<PlayScreen> {
       backgroundColor: const Color(0xFF2A2F36),
       body: SafeArea(
         child: game == null
-            ? const Center(child: CircularProgressIndicator())
+            ? const Center(child: PixelLoadingWidget())
             : BlocBuilder<PlayCubit, PlayState>(
                 bloc: _cubit,
                 builder: (context, state) => _playing(context, game, state),
@@ -268,7 +266,6 @@ class _PlayScreenState extends State<PlayScreen> {
           child: Stack(
             children: [
               GameWidget(game: game),
-              if (_picking) PickBannerWidget(onCancel: _boosters.cancelPick),
               PlayOverlayWidget(
                 state: state,
                 cubit: _cubit,
@@ -286,6 +283,7 @@ class _PlayScreenState extends State<PlayScreen> {
         ),
         BoosterBarWidget(
           countOf: state.inventory.countOf,
+          picking: _picking ? BoosterKind.crane : null,
           unlockLevelOf: _lockedUntil,
           price: economy.boosterPrice,
           onUse: _boosters.use,
