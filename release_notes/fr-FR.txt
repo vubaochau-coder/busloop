@@ -3,6 +3,6 @@
 • Les passagers du trottoir montent dans le bus de leur couleur ; les pleins partent.
 • Flèches : où va le bus ; le nombre : places libres.
 • Bonus : Grue, Changer les couleurs ; places fermées à toucher.
-• 15 langues, au choix dans Paramètres.
+• Musique douce ; volumes, 15 langues.
 • Style pixel : bus qui rebondissent, confettis et pièces à la victoire.
 • Cadeau du jour : pièces et bonus chaque jour.

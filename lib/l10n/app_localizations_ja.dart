@@ -17,12 +17,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => '音を消す';
-
-  @override
-  String get hudSoundOn => '音を出す';
-
-  @override
   String get boosterCrane => 'クレーン';
 
   @override
@@ -155,7 +149,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsTitle => '設定';
 
   @override
-  String get settingsSound => 'サウンド';
+  String get settingsSound => '効果音';
+
+  @override
+  String get settingsSoundOff => '効果音をオフ';
+
+  @override
+  String get settingsSoundOn => '効果音をオン';
+
+  @override
+  String get settingsMusic => 'BGM';
+
+  @override
+  String get settingsMusicOff => 'BGMをオフ';
+
+  @override
+  String get settingsMusicOn => 'BGMをオン';
+
+  @override
+  String get settingsDone => '完了';
 
   @override
   String get settingsHaptics => 'バイブ';

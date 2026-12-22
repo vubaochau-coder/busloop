@@ -5,9 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 class RecordingEngine implements GameSoundEngine {
   final played = <GameSound>[];
+  final gains = <double>[];
 
   @override
-  void play(GameSound sound) => played.add(sound);
+  void play(GameSound sound, {double gain = 1}) {
+    played.add(sound);
+    gains.add(gain);
+  }
 
   @override
   void dispose() {}
@@ -16,15 +20,15 @@ class RecordingEngine implements GameSoundEngine {
 void main() {
   late RecordingEngine engine;
   late DateTime now;
-  var enabled = true;
+  var volume = 100;
 
   SoundPlayer player() =>
-      SoundPlayer(isEnabled: () => enabled, engine: engine, clock: () => now);
+      SoundPlayer(volume: () => volume, engine: engine, clock: () => now);
 
   setUp(() {
     engine = RecordingEngine();
     now = DateTime(2026);
-    enabled = true;
+    volume = 100;
   });
 
   void wait(int ms) => now = now.add(Duration(milliseconds: ms));
@@ -64,8 +68,14 @@ void main() {
     expect(engine.played, [GameSound.tap, GameSound.tap]);
   });
 
+  test('sounds play at the squared volume', () {
+    volume = 50;
+    player().play(GameSound.win);
+    expect(engine.gains, [0.25]);
+  });
+
   test('nothing plays with sound off', () {
-    enabled = false;
+    volume = 0;
     player()
       ..play(GameSound.win)
       ..board();

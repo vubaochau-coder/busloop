@@ -23,6 +23,7 @@ import 'play_cubit.dart';
 import 'play_feedback.dart';
 import 'play_state.dart';
 import '../../widgets/pixel_sheet_widget.dart';
+import '../settings/settings_sheet_widget.dart';
 import 'widgets/booster_bar_widget.dart';
 import 'widgets/booster_help_widget.dart';
 import 'widgets/hud_widget.dart';
@@ -208,11 +209,6 @@ class _PlayScreenState extends State<PlayScreen> {
     _services.analytics.revive(_cubit.state.levelNumber, byAd: byAd);
   }
 
-  Future<void> _toggleSound() async {
-    await _services.settings.toggleSound();
-    if (mounted) setState(() {});
-  }
-
   void _tell(String text) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -258,8 +254,7 @@ class _PlayScreenState extends State<PlayScreen> {
             levelNumber: state.levelNumber,
             coins: _celebration.shownCoins(state),
             walletKey: _celebration.walletKey,
-            sound: _services.settings.state.sound,
-            onSoundToggle: _toggleSound,
+            onSettings: () => SettingsSheetWidget.show(context, _services),
             onHome: () => Navigator.maybePop(context),
             onShop: () => _shop.openShop(context),
           ),

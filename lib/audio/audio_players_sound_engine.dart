@@ -26,6 +26,7 @@ final gameAudioContext = AudioContext(
 class AudioPlayersSoundEngine implements GameSoundEngine {
   final _players = <GameSound, List<AudioPlayer>>{};
   final _next = <GameSound, int>{};
+  final _gains = <AudioPlayer, double>{};
   Future<void>? _ready;
 
   static bool get _lowLatency =>
@@ -59,20 +60,25 @@ class AudioPlayersSoundEngine implements GameSoundEngine {
   void warmUp() => _ready ??= _prepare();
 
   @override
-  void play(GameSound sound) {
+  void play(GameSound sound, {double gain = 1}) {
     warmUp();
-    unawaited(_play(sound));
+    unawaited(_play(sound, gain));
   }
 
-  Future<void> _play(GameSound sound) async {
+  Future<void> _play(GameSound sound, double gain) async {
     try {
       await _ready;
       final list = _players[sound];
       if (list == null || list.isEmpty) return;
       final i = (_next[sound] ?? 0) % list.length;
       _next[sound] = i + 1;
-      await list[i].stop();
-      await list[i].resume();
+      final player = list[i];
+      await player.stop();
+      if (_gains[player] != gain) {
+        _gains[player] = gain;
+        await player.setVolume(gain);
+      }
+      await player.resume();
     } catch (_) {}
   }
 
@@ -84,5 +90,6 @@ class AudioPlayersSoundEngine implements GameSoundEngine {
       }
     }
     _players.clear();
+    _gains.clear();
   }
 }

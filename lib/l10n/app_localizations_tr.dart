@@ -17,12 +17,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => 'Sesi kapat';
-
-  @override
-  String get hudSoundOn => 'Sesi aç';
-
-  @override
   String get boosterCrane => 'Vinç';
 
   @override
@@ -161,7 +155,25 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsTitle => 'Ayarlar';
 
   @override
-  String get settingsSound => 'Ses';
+  String get settingsSound => 'Ses efektleri';
+
+  @override
+  String get settingsSoundOff => 'Efektleri kapat';
+
+  @override
+  String get settingsSoundOn => 'Efektleri aç';
+
+  @override
+  String get settingsMusic => 'Müzik';
+
+  @override
+  String get settingsMusicOff => 'Müziği kapat';
+
+  @override
+  String get settingsMusicOn => 'Müziği aç';
+
+  @override
+  String get settingsDone => 'Tamam';
 
   @override
   String get settingsHaptics => 'Titreşim';

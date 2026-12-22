@@ -39,4 +39,16 @@ enum PixelIcon {
 
   /// A green tick: done, such as a daily reward claimed.
   check,
+
+  /// Two white notes: music is on.
+  musicOn,
+
+  /// A white note with a red cross: music is off.
+  musicOff,
+
+  /// A phone shaking: vibration.
+  vibrate,
+
+  /// A blue globe: the language.
+  language,
 }

@@ -10,7 +10,7 @@ class _Engine implements GameSoundEngine {
   final played = <GameSound>[];
 
   @override
-  void play(GameSound sound) => played.add(sound);
+  void play(GameSound sound, {double gain = 1}) => played.add(sound);
 
   @override
   void dispose() {}

@@ -17,12 +17,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => 'Couper le son';
-
-  @override
-  String get hudSoundOn => 'Activer le son';
-
-  @override
   String get boosterCrane => 'Grue';
 
   @override
@@ -163,7 +157,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsTitle => 'Paramètres';
 
   @override
-  String get settingsSound => 'Son';
+  String get settingsSound => 'Effets sonores';
+
+  @override
+  String get settingsSoundOff => 'Couper les effets';
+
+  @override
+  String get settingsSoundOn => 'Activer les effets';
+
+  @override
+  String get settingsMusic => 'Musique';
+
+  @override
+  String get settingsMusicOff => 'Couper la musique';
+
+  @override
+  String get settingsMusicOn => 'Activer la musique';
+
+  @override
+  String get settingsDone => 'OK';
 
   @override
   String get settingsHaptics => 'Vibration';

@@ -3,6 +3,6 @@
 • Fahrgäste am Bordstein steigen in Busse ihrer Farbe; volle Busse fahren los.
 • Pfeile zeigen, wohin ein Bus fährt; Zahl = freie Plätze.
 • Booster: Kran, Farben tauschen; Sperrplätze antippen.
-• 15 Sprachen, wählbar in den Einstellungen.
+• Sanfte Musik; Lautstärke, 15 Sprachen.
 • Pixel-Look: Busse federn, Konfetti und Münzen fliegen beim Sieg.
 • Tagesbonus: täglich Münzen und Booster.

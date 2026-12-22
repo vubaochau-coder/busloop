@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'pixel_icon.dart';
+import 'pixel_icon_settings_pixels.dart';
 import 'pixel_palette.dart';
 
 /// The 16×16 pixel map of each [PixelIcon], one string per row and one
@@ -12,8 +13,8 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.coin => _coin,
     PixelIcon.home => _home,
     PixelIcon.settings => _settings,
-    PixelIcon.soundOn => _soundOn,
-    PixelIcon.soundOff => _soundOff,
+    PixelIcon.soundOn => soundOnPixels,
+    PixelIcon.soundOff => soundOffPixels,
     PixelIcon.crane => _crane,
     PixelIcon.recolor => _recolor,
     PixelIcon.ad => _ad,
@@ -22,6 +23,10 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.shop => _shop,
     PixelIcon.gift => _gift,
     PixelIcon.check => _check,
+    PixelIcon.musicOn => musicOnPixels,
+    PixelIcon.musicOff => musicOffPixels,
+    PixelIcon.vibrate => vibratePixels,
+    PixelIcon.language => languagePixels,
   };
 }
 
@@ -104,44 +109,6 @@ const _settings = [
   '..kakkaaaakkak..',
   '..kk..kaak..kk..',
   '......kkkk......',
-];
-
-const _soundOn = [
-  '................',
-  '................',
-  '.....kk.....kk..',
-  '....kwk.....kwk.',
-  '...kwwk..kk..kwk',
-  'kkkwwwk..kwk.kwk',
-  'kwwwwwk..kwk.kwk',
-  'kwwwwwk..kwk.kwk',
-  'kwwwwwk..kwk.kwk',
-  'kwwwwwk..kwk.kwk',
-  'kkkwwwk..kwk.kwk',
-  '...kwwk..kk..kwk',
-  '....kwk.....kwk.',
-  '.....kk.....kk..',
-  '................',
-  '................',
-];
-
-const _soundOff = [
-  '................',
-  '................',
-  '.....kk.........',
-  '....kwk.........',
-  '...kwwk.........',
-  'kkkwwwk..kk...kk',
-  'kwwwwwk..krk.krk',
-  'kwwwwwk...krkrk.',
-  'kwwwwwk....krk..',
-  'kwwwwwk...krkrk.',
-  'kkkwwwk..krk.krk',
-  '...kwwk..kk...kk',
-  '....kwk.........',
-  '.....kk.........',
-  '................',
-  '................',
 ];
 
 const _crane = [
