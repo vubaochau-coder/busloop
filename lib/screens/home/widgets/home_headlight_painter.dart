@@ -20,8 +20,9 @@ final class HomeHeadlightPainter {
   static const _rows = [-5.0, 5.0];
 
   /// Light and tail glow of a bus at [center], [long] pixels long, driving
-  /// east when [east]: each headlamp casts a faint beam to its own oval
-  /// of light on the road, [reach] pixels ahead.
+  /// east when [east]: each headlamp casts a widening beam to its own
+  /// oval of light on the road, [reach] pixels ahead; the two beams and
+  /// ovals meet in front of the bus.
   void paintBeams(Canvas canvas, Offset center, double long, bool east) {
     final dir = east ? 1.0 : -1.0;
     final nose = center.dx + dir * long / 2 * unit;
@@ -30,19 +31,19 @@ final class HomeHeadlightPainter {
       final y = center.dy + row * unit;
       final beam = Path()
         ..moveTo(nose, y - unit)
-        ..lineTo(spot, y - 3 * unit)
-        ..lineTo(spot, y + 3 * unit)
+        ..lineTo(spot, y - 7 * unit)
+        ..lineTo(spot, y + 7 * unit)
         ..lineTo(nose, y + unit)
         ..close();
       canvas.drawPath(
         beam,
         Paint()
           ..shader = Gradient.linear(Offset(nose, y), Offset(spot, y), [
-            _beam.withValues(alpha: 0.35),
-            _beam.withValues(alpha: 0.12),
+            _beam.withValues(alpha: 0.3),
+            _beam.withValues(alpha: 0),
           ]),
       );
-      _oval(canvas, Offset(spot, y), 9 * unit);
+      _oval(canvas, Offset(spot, y), 13 * unit);
     }
     final tail = Offset(center.dx - dir * long / 2 * unit, center.dy);
     canvas.drawCircle(
@@ -61,7 +62,7 @@ final class HomeHeadlightPainter {
     canvas
       ..save()
       ..translate(at.dx, at.dy)
-      ..scale(1, 0.45)
+      ..scale(1, 0.6)
       ..drawCircle(
         Offset.zero,
         radius,
@@ -70,8 +71,8 @@ final class HomeHeadlightPainter {
             Offset.zero,
             radius,
             [
-              _beam.withValues(alpha: 0.65),
-              _beam.withValues(alpha: 0.35),
+              _beam.withValues(alpha: 0.5),
+              _beam.withValues(alpha: 0.25),
               _beam.withValues(alpha: 0),
             ],
             [0, 0.6, 1],
