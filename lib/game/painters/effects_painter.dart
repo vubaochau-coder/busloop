@@ -1,9 +1,11 @@
+import 'package:flutter/animation.dart';
 import 'package:flutter/painting.dart';
 
 import '../scene/floating_text.dart';
+import '../scene/pop.dart';
 import '../scene/scene_effects.dart';
 
-/// Draws bursts of pixels and floating words (roadmap 4.8).
+/// Draws bursts of pixels, pops and floating words (roadmap 4.8).
 final class EffectsPainter {
   const EffectsPainter();
 
@@ -22,9 +24,28 @@ final class EffectsPainter {
         paint,
       );
     }
+    for (final pop in effects.pops) {
+      _pop(canvas, pop, now);
+    }
     for (final text in effects.texts) {
       _text(canvas, text, now);
     }
+  }
+
+  /// A square ring of pixels growing out of the landing point, thinner
+  /// as it fades.
+  void _pop(Canvas canvas, Pop pop, double now) {
+    final k = pop.progressAt(now).clamp(0.0, 1.0);
+    final half = pop.size * (0.35 + 0.65 * Curves.easeOut.transform(k));
+    final width = (3 * (1 - k)).ceilToDouble().clamp(1.0, 3.0);
+    canvas.drawRect(
+      Rect.fromCenter(center: pop.position, width: half * 2, height: half * 2),
+      Paint()
+        ..isAntiAlias = false
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = width
+        ..color = pop.color.withValues(alpha: 1 - k * k),
+    );
   }
 
   void _text(Canvas canvas, FloatingText text, double now) {

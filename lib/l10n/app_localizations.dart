@@ -135,18 +135,6 @@ abstract class AppLocalizations {
   /// **'Level {level}'**
   String hudLevel(int level);
 
-  /// No description provided for @hudSoundOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Mute sound'**
-  String get hudSoundOff;
-
-  /// No description provided for @hudSoundOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn sound on'**
-  String get hudSoundOn;
-
   /// Booster: lifts any bus from the parking lot to the station
   ///
   /// In en, this message translates to:
@@ -387,11 +375,47 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settingsTitle;
 
-  /// No description provided for @settingsSound.
+  /// Settings: the sound effects (taps, passengers, wins), not the music
   ///
   /// In en, this message translates to:
-  /// **'Sound'**
+  /// **'Sound effects'**
   String get settingsSound;
+
+  /// No description provided for @settingsSoundOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute sound effects'**
+  String get settingsSoundOff;
+
+  /// No description provided for @settingsSoundOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn sound effects on'**
+  String get settingsSoundOn;
+
+  /// Settings: the background music
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get settingsMusic;
+
+  /// No description provided for @settingsMusicOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute music'**
+  String get settingsMusicOff;
+
+  /// No description provided for @settingsMusicOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn music on'**
+  String get settingsMusicOn;
+
+  /// Button closing the settings sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get settingsDone;
 
   /// No description provided for @settingsHaptics.
   ///

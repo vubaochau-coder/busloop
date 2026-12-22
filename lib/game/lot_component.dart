@@ -58,6 +58,7 @@ class LotComponent extends PositionComponent
     for (final bus in game.board.lot.buses) {
       _lotBus(canvas, buses, bus);
     }
+    final effects = scene.effects;
     for (final waiting in scene.waiting) {
       buses.paint(
         canvas,
@@ -66,6 +67,7 @@ class LotComponent extends PositionComponent
         waiting.bus.length,
         waiting.bus.capacity,
         arrow: true,
+        squash: effects.squashOf(waiting.bus.id, scene.clock),
       );
     }
     final passengers = PassengerPainter(layout)..paintColumns(canvas, scene);
@@ -87,6 +89,7 @@ class LotComponent extends PositionComponent
           bus.bus.color,
           bus.bus.length,
           left,
+          squash: effects.squashOf(bus.bus.id, scene.clock),
         );
       }
     }
@@ -102,10 +105,12 @@ class LotComponent extends PositionComponent
     final shake = SceneEffects.activeOf(effects.shakes, bus.id, now);
     if (shake != null) {
       final k = shake.progressAt(now);
-      final push =
-          math.sin(k * math.pi * 3) * (1 - k) * game.layout!.tile * 0.15;
+      final swing = math.sin(k * math.pi * 3) * (1 - k);
+      final push = swing * game.layout!.tile * 0.15;
       final step = Offset(bus.heading.dx.toDouble(), bus.heading.dy.toDouble());
-      pose = Pose(pose.center + step * push, pose.angle);
+      // Bumps towards its front and rocks side to side.
+      final rock = math.sin(k * math.pi * 5) * (1 - k) * 0.12;
+      pose = Pose(pose.center + step * push, pose.angle + rock);
     }
     Color? outline;
     final flash = SceneEffects.activeOf(effects.flashes, bus.id, now);

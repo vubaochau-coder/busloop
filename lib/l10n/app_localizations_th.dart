@@ -17,12 +17,6 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => 'ปิดเสียง';
-
-  @override
-  String get hudSoundOn => 'เปิดเสียง';
-
-  @override
   String get boosterCrane => 'เครน';
 
   @override
@@ -158,7 +152,25 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsTitle => 'การตั้งค่า';
 
   @override
-  String get settingsSound => 'เสียง';
+  String get settingsSound => 'เสียงประกอบ';
+
+  @override
+  String get settingsSoundOff => 'ปิดเสียงประกอบ';
+
+  @override
+  String get settingsSoundOn => 'เปิดเสียงประกอบ';
+
+  @override
+  String get settingsMusic => 'เพลง';
+
+  @override
+  String get settingsMusicOff => 'ปิดเพลง';
+
+  @override
+  String get settingsMusicOn => 'เปิดเพลง';
+
+  @override
+  String get settingsDone => 'เสร็จ';
 
   @override
   String get settingsHaptics => 'การสั่น';

@@ -9,7 +9,7 @@ import '../../economy/daily_rewards.dart';
 import '../../game/ambience/ambience.dart';
 import '../play/play_screen.dart';
 import '../play/widgets/coin_label_widget.dart';
-import '../settings/settings_screen.dart';
+import '../settings/settings_sheet_widget.dart';
 import '../shop/shop_sheet_widget.dart';
 import '../../widgets/pixel_button_variant.dart';
 import '../../widgets/pixel_button_widget.dart';
@@ -271,7 +271,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: _menuButton(
             PixelIcon.settings,
             l10n.settingsTitle,
-            () => _open(SettingsScreen(services: _services)),
+            () => SettingsSheetWidget.show(context, _services),
           ),
         ),
       ],

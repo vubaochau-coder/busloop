@@ -23,7 +23,26 @@ void main() {
     );
   });
 
+  test('volumes and music survive JSON', () {
+    const settings = Settings(soundVolume: 35, music: false, musicVolume: 80);
+    expect(Settings.fromJson(settings.toJson()), settings);
+    expect(settings.musicLevel, 0);
+    expect(settings.soundLevel, 35);
+  });
+
+  test('settings from before the settings sheet play music quietly', () {
+    final settings = Settings.fromJson({'v': 1, 'sound': false})!;
+    expect(settings.music, isTrue);
+    expect(settings.musicLevel, Settings.defaultMusicVolume);
+    expect(settings.soundVolume, Settings.maxVolume);
+    expect(settings.soundLevel, 0);
+  });
+
   test('unreadable settings are refused', () {
+    expect(Settings.fromJson({'v': 1, 'music': 'on'}), isNull);
+    expect(Settings.fromJson({'v': 1, 'musicVolume': 101}), isNull);
+    expect(Settings.fromJson({'v': 1, 'soundVolume': -1}), isNull);
+    expect(Settings.fromJson({'v': 1, 'soundVolume': 0.5}), isNull);
     expect(Settings.fromJson({'v': 2}), isNull);
     expect(Settings.fromJson({'v': 1, 'sound': 'on'}), isNull);
     expect(Settings.fromJson({'v': 1, 'language': 3}), isNull);

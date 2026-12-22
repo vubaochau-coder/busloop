@@ -17,12 +17,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => 'Ton aus';
-
-  @override
-  String get hudSoundOn => 'Ton an';
-
-  @override
   String get boosterCrane => 'Kran';
 
   @override
@@ -166,7 +160,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsTitle => 'Einstellungen';
 
   @override
-  String get settingsSound => 'Ton';
+  String get settingsSound => 'Soundeffekte';
+
+  @override
+  String get settingsSoundOff => 'Soundeffekte aus';
+
+  @override
+  String get settingsSoundOn => 'Soundeffekte an';
+
+  @override
+  String get settingsMusic => 'Musik';
+
+  @override
+  String get settingsMusicOff => 'Musik aus';
+
+  @override
+  String get settingsMusicOn => 'Musik an';
+
+  @override
+  String get settingsDone => 'Fertig';
 
   @override
   String get settingsHaptics => 'Vibration';

@@ -14,7 +14,9 @@ import 'analytics/firebase_analytics_sink.dart';
 import 'analytics/game_analytics.dart';
 import 'analytics/no_analytics_sink.dart';
 import 'app_services.dart';
+import 'audio/audio_players_music_engine.dart';
 import 'audio/audio_players_sound_engine.dart';
+import 'audio/background_music.dart';
 import 'data/hive_game_store.dart';
 import 'firebase/firebase_boot.dart';
 import 'premium/no_purchase_gateway.dart';
@@ -74,6 +76,10 @@ Future<void> main() async {
     update: update,
   );
   await services.settings.load();
+  BackgroundMusic(
+    engine: AudioPlayersMusicEngine(),
+    settings: services.settings,
+  ).start();
   runApp(BusLoopApp(services: services));
   // Store prices, consent and the first ad loads come after the first
   // frame (the saved purchases are read first).

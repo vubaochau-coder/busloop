@@ -333,6 +333,32 @@ void main() {
     expect(scene.poseOf(scene.buses.first).center.dx, closeTo(before, 1e-6));
   });
 
+  test('a bus squashes once it parks, and again as each passenger lands '
+      'with a pop', () {
+    final board = Board.fromLevel(generated.level);
+    final scene = _scene(board);
+    final busId = generated.solution.first;
+    _tap(board, scene, busId);
+    final bus = scene.buses.single;
+    var parkedAt = -1.0;
+    var pops = 0;
+    var squashedParked = false;
+    for (var i = 0; i < 60 * 20 && bus.seats == 0; i++) {
+      scene.update(1 / 60);
+      if (parkedAt < 0 && bus.phase == BusPhase.parked) parkedAt = scene.clock;
+      pops = scene.effects.pops.length;
+    }
+    expect(parkedAt, greaterThan(0));
+    for (var t = 0.0; t < 0.4; t += 1 / 60) {
+      squashedParked |= scene.effects.squashOf(busId, parkedAt + t) != 0;
+    }
+    expect(squashedParked, isTrue);
+    expect(pops, 1, reason: 'one ring for the first passenger');
+    expect(scene.effects.bounces.where((p) => p.busId == busId), isNotEmpty);
+    _run(scene, 2);
+    expect(scene.effects.pops, isEmpty, reason: 'rings fade out');
+  });
+
   test('the generated level is winnable (sanity)', () {
     expect(
       const SolutionCheck().wins(generated.level, generated.solution),

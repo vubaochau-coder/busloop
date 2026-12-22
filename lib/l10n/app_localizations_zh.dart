@@ -17,12 +17,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => '关闭声音';
-
-  @override
-  String get hudSoundOn => '开启声音';
-
-  @override
   String get boosterCrane => '吊车';
 
   @override
@@ -155,7 +149,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsTitle => '设置';
 
   @override
-  String get settingsSound => '声音';
+  String get settingsSound => '音效';
+
+  @override
+  String get settingsSoundOff => '关闭音效';
+
+  @override
+  String get settingsSoundOn => '开启音效';
+
+  @override
+  String get settingsMusic => '背景音乐';
+
+  @override
+  String get settingsMusicOff => '关闭音乐';
+
+  @override
+  String get settingsMusicOn => '开启音乐';
+
+  @override
+  String get settingsDone => '完成';
 
   @override
   String get settingsHaptics => '振动';
@@ -240,12 +252,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String hudLevel(int level) {
     return '第 $level 關';
   }
-
-  @override
-  String get hudSoundOff => '關閉聲音';
-
-  @override
-  String get hudSoundOn => '開啟聲音';
 
   @override
   String get boosterCrane => '吊車';
@@ -380,7 +386,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get settingsTitle => '設定';
 
   @override
-  String get settingsSound => '聲音';
+  String get settingsSound => '音效';
+
+  @override
+  String get settingsSoundOff => '關閉音效';
+
+  @override
+  String get settingsSoundOn => '開啟音效';
+
+  @override
+  String get settingsMusic => '背景音樂';
+
+  @override
+  String get settingsMusicOff => '關閉音樂';
+
+  @override
+  String get settingsMusicOn => '開啟音樂';
+
+  @override
+  String get settingsDone => '完成';
 
   @override
   String get settingsHaptics => '震動';

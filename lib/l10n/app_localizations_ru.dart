@@ -17,12 +17,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => 'Выключить звук';
-
-  @override
-  String get hudSoundOn => 'Включить звук';
-
-  @override
   String get boosterCrane => 'Кран';
 
   @override
@@ -162,7 +156,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsTitle => 'Настройки';
 
   @override
-  String get settingsSound => 'Звук';
+  String get settingsSound => 'Звуковые эффекты';
+
+  @override
+  String get settingsSoundOff => 'Выключить эффекты';
+
+  @override
+  String get settingsSoundOn => 'Включить эффекты';
+
+  @override
+  String get settingsMusic => 'Музыка';
+
+  @override
+  String get settingsMusicOff => 'Выключить музыку';
+
+  @override
+  String get settingsMusicOn => 'Включить музыку';
+
+  @override
+  String get settingsDone => 'Готово';
 
   @override
   String get settingsHaptics => 'Вибрация';

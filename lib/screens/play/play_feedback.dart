@@ -9,7 +9,10 @@ import '../../game/lot_cue.dart';
 /// settings at the moment they play.
 class PlayFeedback {
   PlayFeedback({required Settings Function() settings, GameSoundEngine? engine})
-    : _sounds = SoundPlayer(isEnabled: () => settings().sound, engine: engine),
+    : _sounds = SoundPlayer(
+        volume: () => settings().soundLevel,
+        engine: engine,
+      ),
       _haptics = AppHaptics(isEnabled: () => settings().haptics);
 
   final SoundPlayer _sounds;
@@ -26,6 +29,7 @@ class PlayFeedback {
         _haptics.knock();
       case LotCue.board:
         _sounds.board();
+        _haptics.tick();
       case LotCue.busFull:
         _sounds.play(GameSound.full);
         _haptics.tap();
@@ -43,6 +47,12 @@ class PlayFeedback {
   }
 
   void coins() => _sounds.play(GameSound.coin);
+
+  /// A coin won flew into the wallet: a ding and a light tick.
+  void coinLanded() {
+    _sounds.play(GameSound.coin);
+    _haptics.tick();
+  }
 
   void booster() => _sounds.play(GameSound.booster);
 }

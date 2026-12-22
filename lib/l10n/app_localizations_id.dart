@@ -17,12 +17,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => 'Matikan suara';
-
-  @override
-  String get hudSoundOn => 'Nyalakan suara';
-
-  @override
   String get boosterCrane => 'Derek';
 
   @override
@@ -161,7 +155,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsTitle => 'Pengaturan';
 
   @override
-  String get settingsSound => 'Suara';
+  String get settingsSound => 'Efek suara';
+
+  @override
+  String get settingsSoundOff => 'Matikan efek suara';
+
+  @override
+  String get settingsSoundOn => 'Nyalakan efek suara';
+
+  @override
+  String get settingsMusic => 'Musik';
+
+  @override
+  String get settingsMusicOff => 'Matikan musik';
+
+  @override
+  String get settingsMusicOn => 'Nyalakan musik';
+
+  @override
+  String get settingsDone => 'Selesai';
 
   @override
   String get settingsHaptics => 'Getar';

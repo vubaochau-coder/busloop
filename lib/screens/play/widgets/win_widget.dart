@@ -18,6 +18,7 @@ class WinWidget extends StatelessWidget {
     required this.onDouble,
     required this.onNext,
     required this.onHome,
+    this.coinKey,
   });
 
   final int coins;
@@ -25,6 +26,9 @@ class WinWidget extends StatelessWidget {
   final VoidCallback onDouble;
   final VoidCallback onNext;
   final VoidCallback onHome;
+
+  /// On the coin amount, where the won coins fly from.
+  final Key? coinKey;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +39,9 @@ class WinWidget extends StatelessWidget {
       children: [
         Text(l10n.winSubtitle),
         const SizedBox(height: 8),
-        Center(child: CoinLabelWidget(coins: coins, size: 26)),
+        Center(
+          child: CoinLabelWidget(key: coinKey, coins: coins, size: 26),
+        ),
         const SizedBox(height: 16),
         Row(
           children: [

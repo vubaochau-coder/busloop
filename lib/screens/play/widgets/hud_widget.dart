@@ -5,29 +5,33 @@ import '../../../widgets/pixel_icon_widget.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
 
-/// Top bar: home, level number, coins and sound
+/// Top bar: home, level number, coins and settings
 /// (roadmap 5). Playing again is on the jam card only.
 class HudWidget extends StatelessWidget {
   const HudWidget({
     super.key,
     required this.levelNumber,
     required this.coins,
-    required this.sound,
-    required this.onSoundToggle,
+    required this.onSettings,
     required this.onShop,
     required this.onHome,
+    this.walletKey,
   });
 
   final int levelNumber;
   final int coins;
-  final bool sound;
-  final VoidCallback onSoundToggle;
+
+  /// Opens the settings sheet (music, sound effects, language...).
+  final VoidCallback onSettings;
 
   /// Tapping the coins opens the shop.
   final VoidCallback onShop;
 
   /// Back to the home screen.
   final VoidCallback onHome;
+
+  /// On the coins, where coins won fly to.
+  final Key? walletKey;
 
   @override
   Widget build(BuildContext context) {
@@ -64,14 +68,15 @@ class HudWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           child: Padding(
             padding: const EdgeInsets.all(4),
-            child: CoinLabelWidget(coins: coins),
+            child: CoinLabelWidget(key: walletKey, coins: coins),
           ),
         ),
         IconButton(
-          onPressed: onSoundToggle,
+          key: const ValueKey('hud-settings'),
+          onPressed: onSettings,
           visualDensity: VisualDensity.compact,
-          tooltip: sound ? context.l10n.hudSoundOff : context.l10n.hudSoundOn,
-          icon: PixelIconWidget(sound ? PixelIcon.soundOn : PixelIcon.soundOff),
+          tooltip: context.l10n.settingsTitle,
+          icon: const PixelIconWidget(PixelIcon.settings),
         ),
       ],
     );

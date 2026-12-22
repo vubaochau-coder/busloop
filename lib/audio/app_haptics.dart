@@ -12,6 +12,11 @@ class AppHaptics {
     if (isEnabled()) HapticFeedback.lightImpact();
   }
 
+  /// A passenger lands on a bus: the lightest tick.
+  void tick() {
+    if (isEnabled()) HapticFeedback.selectionClick();
+  }
+
   /// A refused tap, a full bus: a firmer knock.
   void knock() {
     if (isEnabled()) HapticFeedback.mediumImpact();

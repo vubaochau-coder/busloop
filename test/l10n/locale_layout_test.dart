@@ -11,7 +11,7 @@ import 'package:busloop/main.dart';
 import 'package:busloop/screens/home/home_screen.dart';
 import 'package:busloop/screens/home/widgets/daily_reward_sheet_widget.dart';
 import 'package:busloop/screens/play/widgets/hud_widget.dart';
-import 'package:busloop/screens/settings/settings_screen.dart';
+import 'package:busloop/screens/settings/settings_sheet_widget.dart';
 import 'package:busloop/screens/update/update_ready_sheet_widget.dart';
 import 'package:busloop/screens/play/widgets/jam_widget.dart';
 import 'package:busloop/screens/play/widgets/unlock_widget.dart';
@@ -65,15 +65,19 @@ void main() {
           (w) => w is PixelIconWidget && w.icon == PixelIcon.settings,
         ),
       );
-      await tester.pumpAndSettle();
-      expect(find.byType(SettingsScreen), findsOneWidget);
+      await pumpHome(tester);
+      expect(find.byType(SettingsSheetWidget), findsOneWidget);
       expect(tester.takeException(), isNull);
-      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.tap(find.byKey(const ValueKey('settings-done')));
       await pumpHome(tester);
       // The level loads with real file reads: start it outside the fake clock.
       await tester.runAsync(() => tester.tap(play));
       await pumpUntil(tester, find.byType(HudWidget, skipOffstage: false));
       expect(find.byType(HudWidget), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const ValueKey('hud-settings')));
+      await pumpHome(tester);
+      expect(find.byType(SettingsSheetWidget), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 

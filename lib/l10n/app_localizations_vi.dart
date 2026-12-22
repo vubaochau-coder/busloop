@@ -17,12 +17,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => 'Tắt âm thanh';
-
-  @override
-  String get hudSoundOn => 'Bật âm thanh';
-
-  @override
   String get boosterCrane => 'Cẩu Xe';
 
   @override
@@ -159,7 +153,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsTitle => 'Cài đặt';
 
   @override
-  String get settingsSound => 'Âm thanh';
+  String get settingsSound => 'Hiệu ứng âm thanh';
+
+  @override
+  String get settingsSoundOff => 'Tắt hiệu ứng âm thanh';
+
+  @override
+  String get settingsSoundOn => 'Bật hiệu ứng âm thanh';
+
+  @override
+  String get settingsMusic => 'Nhạc nền';
+
+  @override
+  String get settingsMusicOff => 'Tắt nhạc nền';
+
+  @override
+  String get settingsMusicOn => 'Bật nhạc nền';
+
+  @override
+  String get settingsDone => 'Xong';
 
   @override
   String get settingsHaptics => 'Rung';

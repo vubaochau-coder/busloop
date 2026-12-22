@@ -3,6 +3,6 @@
 • Fahrgäste am Bordstein steigen in Busse ihrer Farbe; volle Busse fahren los.
 • Pfeile zeigen, wohin ein Bus fährt; Zahl = freie Plätze.
 • Booster: Kran, Farben tauschen; Sperrplätze antippen.
-• 15 Sprachen, wählbar in den Einstellungen.
-• Pixel-Menüs; der Bahnhof bei Tag und Nacht, mit Regen und Schnee.
+• Sanfte Musik; Lautstärke, 15 Sprachen.
+• Pixel-Look: Busse federn, Konfetti beim Sieg; Tag, Nacht, Regen, Schnee.
 • Tagesbonus: täglich Münzen und Booster.

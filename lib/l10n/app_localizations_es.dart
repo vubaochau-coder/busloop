@@ -17,12 +17,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => 'Silenciar';
-
-  @override
-  String get hudSoundOn => 'Activar sonido';
-
-  @override
   String get boosterCrane => 'Grúa';
 
   @override
@@ -163,7 +157,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsTitle => 'Ajustes';
 
   @override
-  String get settingsSound => 'Sonido';
+  String get settingsSound => 'Efectos de sonido';
+
+  @override
+  String get settingsSoundOff => 'Silenciar efectos';
+
+  @override
+  String get settingsSoundOn => 'Activar efectos';
+
+  @override
+  String get settingsMusic => 'Música';
+
+  @override
+  String get settingsMusicOff => 'Silenciar música';
+
+  @override
+  String get settingsMusicOn => 'Activar música';
+
+  @override
+  String get settingsDone => 'Listo';
 
   @override
   String get settingsHaptics => 'Vibración';
