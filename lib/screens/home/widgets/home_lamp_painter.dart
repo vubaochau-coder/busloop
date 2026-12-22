@@ -69,7 +69,7 @@ final class HomeLampPainter {
     for (final x in xs) {
       final shade = x + _side(x) * 7 * unit;
       _cone(canvas, shade);
-      _pool(canvas, Offset(shade, foot - 1.5 * unit));
+      _pool(canvas, Offset((x + shade) / 2, foot - 1.5 * unit));
       final bulb = Offset(shade, foot - _bulbUp * unit);
       canvas
         ..drawCircle(

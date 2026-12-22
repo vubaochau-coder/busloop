@@ -719,9 +719,10 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   (cách giữa ±32 và ±80 pixel, đúng mép ô cửa, không đè khách), vươn lên
   quá mái nhà ga, cần đèn chìa vào giữa, chụp đèn treo; ban đêm hắt vòng
   sáng elip xuống vỉa hè ngay dưới đèn. Xe chạy ở trang chủ bật đèn pha khi
-  về đêm: mỗi bóng đèn chiếu một hình quạt vàng ấm (mở khoảng 64°, dài
-  khoảng 1,5 lần bề ngang xe, cộng sáng `plus`), sáng nhất sát bóng và mờ
-  dần về 0 ở cung xa, hai quạt giao nhau ngay trước mũi xe, gọn trong làn;
+  về đêm (theo ảnh mẫu của chủ dự án): mỗi bóng đèn chiếu một búp sáng
+  vàng ấm viền nhòe (dài khoảng 1,7 lần bề ngang xe, cộng sáng `plus`),
+  sáng nhất sát bóng và mờ dần về 0 ở đầu bo tròn, hai búp chạy song song
+  chạm nhau phía trước mũi xe, gọn trong làn;
   đèn hậu là quầng đỏ nhỏ trên từng đèn (màn chơi không có đèn xe). Tâm
   vòng sáng của đèn đường ngang chân cột; màn chơi:
   đèn nhìn từ trên (cột tròn 7 × 7 pixel) trên bãi cỏ cạnh cột khách gần
