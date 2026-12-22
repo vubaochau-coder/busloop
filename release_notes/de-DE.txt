@@ -4,5 +4,5 @@
 • Pfeile zeigen, wohin ein Bus fährt; Zahl = freie Plätze.
 • Booster: Kran, Farben tauschen; Sperrplätze antippen.
 • Sanfte Musik; Lautstärke, 15 Sprachen.
-• Pixel-Look: Busse federn, Konfetti und Münzen fliegen beim Sieg.
+• Pixel-Look: Busse federn, Konfetti beim Sieg; Tag, Nacht, Regen, Schnee.
 • Tagesbonus: täglich Münzen und Booster.

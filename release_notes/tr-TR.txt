@@ -4,5 +4,5 @@
 • Oklar otobüsün gideceği yönü, sayı ise boş koltukları gösterir.
 • Güçlendiriciler: Vinç, Renk Karıştır; kilitli yerlere dokun.
 • Sakin müzik; Ayarlar'da müzik ve ses seviyesi, 15 dil.
-• Piksel stil: zıplayan otobüsler, kazanınca konfeti ve uçan altın.
+• Piksel stil: zıplayan otobüsler, konfeti; gece, gündüz, yağmur, kar.
 • Günlük ödül: her gün altın ve güçlendirici.

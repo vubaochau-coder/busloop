@@ -4,7 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 
 import '../../../engine/model/bus_color.dart';
+import '../../../game/ambience/ambience.dart';
+import '../../../game/ambience/day_phase.dart';
 import '../../../game/motion/pose.dart';
+import '../../../game/painters/ambience_painter.dart';
 import '../../../game/painters/bus_sprite_painter.dart';
 import '../../../game/painters/terminal_painter.dart';
 import '../../../game/sprites/sprite_sheet.dart';
@@ -14,13 +17,18 @@ import 'home_terminal_painter.dart';
 /// sky with drifting clouds (the logo goes there), the terminal with
 /// passengers in every color waiting at its doors, and the road at the
 /// bottom, buses driving by both ways. [unit] is one sprite pixel; the
-/// picture moves with [clock], in seconds.
+/// picture moves with [clock], in seconds, in the light and weather of
+/// [ambience]; passengers and buses keep their colors.
 class HomeScenePainter extends CustomPainter {
-  HomeScenePainter({required this.unit, required this.clock})
-    : super(repaint: clock);
+  HomeScenePainter({
+    required this.unit,
+    required this.clock,
+    this.ambience = Ambience.clearDay,
+  }) : super(repaint: clock);
 
   final double unit;
   final ValueListenable<double> clock;
+  final Ambience ambience;
 
   /// Height of the terminal, sidewalk and road, in pixels: the rest of the
   /// picture is sky.
@@ -81,9 +89,18 @@ class HomeScenePainter extends CustomPainter {
         Rect.fromLTWH(0, base, size.width, unit),
         fill..color = _pavingLight,
       );
-    _passengers(canvas, terminal, roadTop - unit, time);
     _roadway(canvas, size, roadTop, fill);
+    final air = AmbiencePainter(ambience, pixel: unit)
+      ..paintLight(canvas, Offset.zero & size);
+    air.paintSky(
+      canvas,
+      Rect.fromLTRB(0, 0, size.width, base - HomeTerminalPainter.height * unit),
+      time,
+    );
+    if (ambience.phase == DayPhase.night) terminal.paintLights(canvas, time);
+    _passengers(canvas, terminal, roadTop - unit, time);
     _traffic(canvas, size, roadTop, time);
+    air.paintWeather(canvas, Offset.zero & size, time);
   }
 
   /// Three clouds drifting right, coming back in from the left.
@@ -180,5 +197,5 @@ class HomeScenePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(HomeScenePainter old) =>
-      old.unit != unit || old.clock != clock;
+      old.unit != unit || old.clock != clock || old.ambience != ambience;
 }

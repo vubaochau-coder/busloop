@@ -4,5 +4,5 @@
 • Flechas: hacia dónde va cada autobús; el número: asientos libres.
 • Potenciadores: Grúa y Cambiar colores; toca plazas bloqueadas.
 • Música suave; volumen y 15 idiomas.
-• Estilo pixel: autobuses que rebotan, confeti y monedas al ganar.
+• Estilo pixel: buses que rebotan, confeti; día, noche, lluvia, nieve.
 • Premio diario: monedas y potenciadores.

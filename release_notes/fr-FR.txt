@@ -4,5 +4,5 @@
 • Flèches : où va le bus ; le nombre : places libres.
 • Bonus : Grue, Changer les couleurs ; places fermées à toucher.
 • Musique douce ; volumes, 15 langues.
-• Style pixel : bus qui rebondissent, confettis et pièces à la victoire.
+• Style pixel : bus qui rebondissent, confettis ; jour, nuit, pluie, neige.
 • Cadeau du jour : pièces et bonus chaque jour.

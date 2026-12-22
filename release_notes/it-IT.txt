@@ -4,5 +4,5 @@
 • Frecce: dove va ogni autobus; il numero: i posti liberi.
 • Potenziamenti: Gru, Cambia colori; tocca posti chiusi.
 • Musica soft; volume e 15 lingue.
-• Stile pixel: bus che rimbalzano, coriandoli e monete alla vittoria.
+• Stile pixel: bus che rimbalzano, coriandoli; giorno, notte, pioggia, neve.
 • Premio giornaliero: monete e potenziamenti.

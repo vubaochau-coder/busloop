@@ -8,6 +8,7 @@ import '../engine/rules/board.dart';
 import '../engine/rules/board_event.dart';
 import '../engine/rules/board_status.dart';
 import '../engine/rules/tap_result.dart';
+import 'ambience/ambience.dart';
 import 'layout/scene_layout.dart';
 import 'lot_component.dart';
 import 'lot_cue.dart';
@@ -27,6 +28,7 @@ class LotGame extends FlameGame {
     this.onCue,
     this.onSettled,
     this.onBayTap,
+    this.ambience = Ambience.clearDay,
   }) : board = Board.fromLevel(level, vip: vip),
        _level = level {
     scene = _newScene();
@@ -41,6 +43,9 @@ class LotGame extends FlameGame {
 
   /// Called when the player taps a locked or VIP bay place (roadmap 4.10).
   void Function(BayLock lock)? onBayTap;
+
+  /// The time of day and weather the level is drawn in (roadmap 6.2).
+  Ambience ambience;
 
   /// Whether the player owns the VIP bay: levels start with it open.
   bool vip;

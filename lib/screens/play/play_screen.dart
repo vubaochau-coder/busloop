@@ -12,6 +12,7 @@ import '../../engine/commands/booster_kind.dart';
 import '../../engine/commands/revive_command.dart';
 import '../../engine/level/level_source.dart';
 import '../../engine/rules/board_status.dart';
+import '../../game/ambience/ambience.dart';
 import '../../game/lot_game.dart';
 import 'level_assets.dart';
 import 'lot_texts_l10n.dart';
@@ -114,6 +115,7 @@ class _PlayScreenState extends State<PlayScreen> {
     setState(() {
       _picking = false;
       final game = _game;
+      final ambience = Ambience.at(DateTime.now());
       if (game == null) {
         _game = LotGame(
           level: level,
@@ -121,9 +123,12 @@ class _PlayScreenState extends State<PlayScreen> {
           onCue: _feedback.cue,
           onSettled: _onSettled,
           onBayTap: _bays.tap,
+          ambience: ambience,
         );
       } else {
-        game.start(level);
+        game
+          ..ambience = ambience
+          ..start(level);
       }
     });
     _started(levelNumber);

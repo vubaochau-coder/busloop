@@ -1,18 +1,25 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 
+import '../../../game/ambience/ambience.dart';
+import '../../../game/painters/ambience_painter.dart';
 import '../../../game/scene/scenery_kind.dart';
 import '../../../game/sprites/sprite_sheet.dart';
 
 /// The lawn under the home screen's road, behind the buttons: grass with
 /// a few tufts and flowers from the game, swaying with [clock], below a
-/// wooden fence along the road. [unit] is one sprite pixel.
+/// wooden fence along the road, in the light and weather of [ambience].
+/// [unit] is one sprite pixel.
 class HomeLawnPainter extends CustomPainter {
-  HomeLawnPainter({required this.unit, required this.clock})
-    : super(repaint: clock);
+  HomeLawnPainter({
+    required this.unit,
+    required this.clock,
+    this.ambience = Ambience.clearDay,
+  }) : super(repaint: clock);
 
   final double unit;
   final ValueListenable<double> clock;
+  final Ambience ambience;
 
   static const _grass = Color(0xFF3D6B4F);
   static const _lawn = Color(0xFF2F5640);
@@ -42,6 +49,9 @@ class HomeLawnPainter extends CustomPainter {
       );
     _plantsAt(canvas, size, clock.value);
     _fence(canvas, size, fill);
+    AmbiencePainter(ambience, pixel: unit)
+      ..paintLight(canvas, Offset.zero & size)
+      ..paintWeather(canvas, Offset.zero & size, clock.value);
   }
 
   void _plantsAt(Canvas canvas, Size size, double time) {
@@ -94,5 +104,5 @@ class HomeLawnPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(HomeLawnPainter old) =>
-      old.unit != unit || old.clock != clock;
+      old.unit != unit || old.clock != clock || old.ambience != ambience;
 }
