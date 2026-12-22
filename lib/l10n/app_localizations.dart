@@ -267,6 +267,24 @@ abstract class AppLocalizations {
   /// **'The shop isn\'t ready yet.'**
   String get shopNotReady;
 
+  /// No description provided for @shopComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get shopComingSoon;
+
+  /// No description provided for @shopComingSoonNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Some items aren\'t on sale yet. Check back later!'**
+  String get shopComingSoonNote;
+
+  /// No description provided for @shopBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get shopBack;
+
   /// No description provided for @winTitle.
   ///
   /// In en, this message translates to:

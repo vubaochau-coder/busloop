@@ -88,6 +88,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shopNotReady => 'Cửa hàng chưa sẵn sàng.';
 
   @override
+  String get shopComingSoon => 'Sắp có';
+
+  @override
+  String get shopComingSoonNote =>
+      'Một số gói chưa mở bán, hãy quay lại sau nhé!';
+
+  @override
+  String get shopBack => 'Quay lại';
+
+  @override
   String get winTitle => 'Thắng!';
 
   @override

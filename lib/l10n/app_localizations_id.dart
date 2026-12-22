@@ -90,6 +90,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get shopNotReady => 'Toko belum siap.';
 
   @override
+  String get shopComingSoon => 'Segera hadir';
+
+  @override
+  String get shopComingSoonNote =>
+      'Beberapa item belum dijual. Kembali lagi nanti ya!';
+
+  @override
+  String get shopBack => 'Kembali';
+
+  @override
   String get winTitle => 'Menang!';
 
   @override

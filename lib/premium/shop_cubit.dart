@@ -7,26 +7,23 @@ import '../data/game_store.dart';
 import '../data/premium.dart';
 import 'purchase_gateway.dart';
 import 'purchase_outcome.dart';
+import 'shop_product.dart';
 import 'shop_state.dart';
 
-/// The two Google Play products (roadmap 10):
+/// The Google Play products of [ShopProduct] (roadmap 10):
 ///
-/// - [removeAdsId], one-time: no interstitials (rewarded ads stay, since the
-///   player chooses them). Saved on the device, checked against the store
-///   on every start (restored after a reinstall, taken back after a
-///   refund).
-/// - [boosterPackId], consumable: boosters and coins. Each pack paid for is
-///   saved as unclaimed first, then handed to the play screen
+/// - [ShopProduct.premium], one-time: no interstitials (rewarded ads stay,
+///   since the player chooses them). Saved on the device, checked against
+///   the store on every start (restored after a reinstall, taken back
+///   after a refund).
+/// - [ShopProduct.boosterPack], consumable: boosters and coins. Each pack
+///   paid for is saved as unclaimed first, then handed to the play screen
 ///   ([claimPacks]), so it is never lost if the app closes in between.
 class ShopCubit extends Cubit<ShopState> implements AdEntitlements {
   ShopCubit({required GameStore store, required PurchaseGateway gateway})
     : _store = store,
       _gateway = gateway,
       super(const ShopState());
-
-  /// Product ids on the Play Console.
-  static const removeAdsId = 'remove_ads';
-  static const boosterPackId = 'booster_pack';
 
   final GameStore _store;
   final PurchaseGateway _gateway;
@@ -44,38 +41,37 @@ class ShopCubit extends Cubit<ShopState> implements AdEntitlements {
     await refresh();
   }
 
-  /// Asks the store again for prices and owned products.
+  /// Asks the store again for prices and owned products (also when the
+  /// shop screen opens, so a price added on the Play Console shows up).
   Future<void> refresh() async {
+    if (state.checking || isClosed) return;
+    emit(state.copyWith(checking: true));
     final available = await _gateway.isAvailable();
-    final removeAds = available ? await _gateway.priceOf(removeAdsId) : null;
-    final pack = available ? await _gateway.priceOf(boosterPackId) : null;
+    final prices = <String, String>{
+      if (available)
+        for (final product in ShopProduct.values)
+          product.id: ?await _gateway.priceOf(product.id),
+    };
     if (isClosed) return;
-    emit(
-      state.copyWith(
-        available: available,
-        removeAdsPrice: () => removeAds,
-        boosterPackPrice: () => pack,
-      ),
-    );
+    emit(state.copyWith(available: available, prices: prices, checking: false));
     if (!available) return;
     final owned = await _gateway.ownedProducts();
     if (owned == null) return;
     await _save(
-      state.premium.copyWith(adsRemoved: owned.contains(removeAdsId)),
+      state.premium.copyWith(
+        adsRemoved: owned.contains(ShopProduct.premium.id),
+      ),
     );
   }
 
-  /// Buys [productId]. Delivery comes through the store's purchase stream
+  /// Buys [product]. Delivery comes through the store's purchase stream
   /// (also for payments that clear later).
-  Future<PurchaseOutcome> buy(String productId) async {
+  Future<PurchaseOutcome> buy(ShopProduct product) async {
     if (state.busy) return PurchaseOutcome.failed;
     if (!state.available) return PurchaseOutcome.unavailable;
     emit(state.copyWith(busy: true));
     try {
-      return await _gateway.buy(
-        productId,
-        consumable: productId == boosterPackId,
-      );
+      return await _gateway.buy(product.id, consumable: product.consumable);
     } finally {
       if (!isClosed) emit(state.copyWith(busy: false));
     }
@@ -90,8 +86,10 @@ class ShopCubit extends Cubit<ShopState> implements AdEntitlements {
 
   Future<void> _delivered(String id) async {
     final premium = state.premium;
-    if (id == removeAdsId) await _save(premium.copyWith(adsRemoved: true));
-    if (id == boosterPackId) {
+    if (id == ShopProduct.premium.id) {
+      await _save(premium.copyWith(adsRemoved: true));
+    }
+    if (id == ShopProduct.boosterPack.id) {
       await _save(premium.copyWith(unclaimedPacks: premium.unclaimedPacks + 1));
     }
   }

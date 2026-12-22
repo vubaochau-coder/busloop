@@ -27,6 +27,7 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.musicOff => musicOffPixels,
     PixelIcon.vibrate => vibratePixels,
     PixelIcon.language => languagePixels,
+    PixelIcon.back => _back,
   };
 }
 
@@ -259,6 +260,25 @@ const _check = [
   '....kgk.........',
   '.....k..........',
   '................',
+  '................',
+  '................',
+];
+
+const _back = [
+  '................',
+  '................',
+  '.......kk.......',
+  '......kwk.......',
+  '.....kwwk.......',
+  '....kwwwkkkkkkk.',
+  '...kwwwwwwwwwwk.',
+  '..kwwwwwwwwwwwk.',
+  '..kwwwwwwwwwwwk.',
+  '...kwwwwwwwwwwk.',
+  '....kwwwkkkkkkk.',
+  '.....kwwk.......',
+  '......kwk.......',
+  '.......kk.......',
   '................',
   '................',
 ];

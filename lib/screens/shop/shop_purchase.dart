@@ -3,17 +3,18 @@ import 'package:flutter/material.dart';
 import '../../core/l10n_ext.dart';
 import '../../premium/purchase_outcome.dart';
 import '../../premium/shop_cubit.dart';
+import '../../premium/shop_product.dart';
 
 /// Buys a product of the shop and tells the player how it went.
 abstract final class ShopPurchase {
   static Future<void> buy(
     BuildContext context,
     ShopCubit shop,
-    String productId,
+    ShopProduct product,
   ) async {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
-    final outcome = await shop.buy(productId);
+    final outcome = await shop.buy(product);
     final text = switch (outcome) {
       PurchaseOutcome.purchased => l10n.shopThanks,
       PurchaseOutcome.pending => l10n.shopPending,

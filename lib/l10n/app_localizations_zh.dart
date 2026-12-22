@@ -85,6 +85,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopNotReady => '商店还没准备好。';
 
   @override
+  String get shopComingSoon => '即将推出';
+
+  @override
+  String get shopComingSoonNote => '部分商品尚未开售,请稍后再来!';
+
+  @override
+  String get shopBack => '返回';
+
+  @override
   String get winTitle => '过关！';
 
   @override
@@ -320,6 +329,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shopNotReady => '商店還沒準備好。';
+
+  @override
+  String get shopComingSoon => '即將推出';
+
+  @override
+  String get shopComingSoonNote => '部分商品尚未開賣,請稍後再來!';
+
+  @override
+  String get shopBack => '返回';
 
   @override
   String get winTitle => '過關！';

@@ -739,8 +739,9 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   `#4F8EDB` (quảng cáo, phụ), `neutral` xám đậm (nút trên nền tối), `link`
   chữ gạch chân (lối ra ít nổi bật). `PixelSheetWidget`: bảng nền giấy
   `#F4EFE2` viền pixel, sát đáy màn hình, tiêu đề Handjet. Mọi popup là
-  bảng từ dưới lên: thắng / kẹt / mở khoá (trong vùng chơi), Cửa hàng, chọn
-  ngôn ngữ, Cài đặt (`PixelSheetWidget.show`). Không dùng `AlertDialog`, `Card` hay
+  bảng từ dưới lên: thắng / kẹt / mở khoá (trong vùng chơi), Premium, chọn
+  ngôn ngữ, Cài đặt (`PixelSheetWidget.show`). Cửa hàng là màn hình riêng
+  (`ShopScreen`, mục 10). Không dùng `AlertDialog`, `Card` hay
   nút Material mặc định cho popup mới.
 - **Biểu tượng trong app (11d-6)**: pixel art 16 × 16, bản đồ chữ cái trong
   code như sprite (`PixelIcon`, `lib/widgets/pixel_icon_pixels.dart`), vẽ
@@ -751,7 +752,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   Xáo Màu (mũi tên đỏ và xanh
   đuổi nhau), quảng cáo (màn hình có nút phát), premium (vương miện), khoá
   (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng), nhạc bật / tắt (nốt
-  nhạc trắng / dấu X đỏ), rung (điện thoại rung), ngôn ngữ (quả địa cầu). Thay icon Material ở HUD,
+  nhạc trắng / dấu X đỏ), rung (điện thoại rung), ngôn ngữ (quả địa cầu), quay lại (mũi tên trắng). Thay icon Material ở HUD,
   thanh booster, banner chọn xe, bảng mở khoá / thắng / kẹt, màn hình chính,
   Cài đặt. Biểu tượng mới vẽ cùng cách, không dùng icon Material.
 - **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari),
@@ -925,7 +926,19 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   giây** (tính từ lúc mở app với lần đầu). Quảng cáo có thưởng không tính.
   Cả ba con số đặt qua Remote Config. Gói không quảng cáo tắt quảng cáo xen
   kẽ, giữ quảng cáo có thưởng (người chơi tự chọn xem).
-- **IAP** (Google Play, mở từ nút xu trên HUD): `remove_ads`, hiện tên
+- **Cửa hàng là màn hình riêng** (`ShopScreen`, mở từ nút Cửa hàng ở màn
+  hình chính và nút xu trên HUD; nút mũi tên / Back quay lại): nền tối,
+  mỗi sản phẩm một thẻ pixel (icon, tên, mô tả, thứ có trong gói, nút giá
+  rộng hết thẻ), Premium đầu tiên trên thẻ vàng. Sản phẩm là enum
+  `ShopProduct` (mã Play, mua nhiều lần hay không); thêm sản phẩm = thêm
+  một giá trị enum + chữ trong `shop_product_labels.dart` + mã trên Play
+  Console. Nút giá theo `ShopOfferStatus`: có giá thì hiện giá; đang hỏi
+  store thì `…`; store không có giá (chưa khai báo trên Play Console, hoặc
+  không bán ở nước đó) hay máy không có store thì nút xám **"Sắp có"**,
+  kèm một dòng giải thích trên đầu; đã mua Premium thì dấu tích "Đã mua".
+  Mở màn hình là hỏi lại giá. Chạm chỗ VIP trong màn chơi vẫn mở bảng
+  Premium.
+- **IAP** (Google Play): `remove_ads`, hiện tên
   **Premium** (một lần, bỏ quảng cáo xen kẽ + chỗ đỗ VIP vĩnh viễn, mục
   4.10; mở cả từ chỗ VIP trên trạm; khôi phục khi cài lại, thu hồi khi
   hoàn tiền) và
@@ -1297,6 +1310,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   nhạc, rung, ngôn ngữ. Test: đọc / lưu cài đặt cũ và mới, chạm icon, kéo
   thanh, nhạc dừng khi vào nền, mức âm lượng hiệu ứng, bố cục 15 ngôn ngữ ở
   360 × 640. Chưa nghe trên máy thật.
+- 🟡 Cửa hàng thành màn hình riêng (`feat/shop-screen`, mục 10): thẻ pixel
+  cho từng sản phẩm, Premium trên thẻ vàng, gói booster hiện icon Cẩu Xe,
+  Xáo Màu, xu; nút "Sắp có" khi chưa có giá; icon pixel mũi tên quay lại.
+  `ShopProduct` / `ShopOfferStatus` thay hai mã cố định trong `ShopCubit`.
+  Test: trạng thái nút, mua, "Sắp có", không có store, đã mua, mở từ màn
+  hình chính và quay lại, bố cục 15 ngôn ngữ ở 360 × 640. Chưa xem trên
+  máy thật.
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định
@@ -1375,6 +1395,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | **Hiệu ứng chạm xe và thắng màn** (chủ dự án chọn từ gợi ý): xe nhún khi chạm, lắc khi bị chặn, khách lên xe có vòng pop, tiếng pop và rung nhẹ; thắng màn có pháo giấy pixel và xu bay về ví. Chỉ là hình, không đổi luật; ví trên HUD tăng theo xu đáp dù xu đã lưu ngay |
 | 2026-12-22 | **Thông báo cập nhật bằng Play In-App Updates** (chủ dự án yêu cầu trước khi lên store): mặc định linh hoạt (tải ngầm, màn hình chính mời khởi động lại, không chen giữa màn chơi); bắt buộc chỉ khi bản phát hành có độ ưu tiên ≥ 4, đặt bằng `IN_APP_UPDATE_PRIORITY` lúc tải lên (Play Console không có ô này); từ chối thì 3 ngày sau mới hỏi lại bản đó. Dùng `in_app_update` 4.2.x vì 5.x cần Flutter 3.44. Lưu lần từ chối ở box riêng `busloop_update_v1` thay vì thêm vào `GameStore` |
 | 2026-12-22 | **Ngày đêm và thời tiết theo giờ trên máy** (chủ dự án yêu cầu): ngày / chạng vạng / đêm theo giờ địa phương, mưa / tuyết gieo mỗi 3 giờ từ ngày giờ (không ngẫu nhiên thật, để không nhảy kiểu trời khi đổi màn hình), tuyết chỉ tháng 12–2. Ánh sáng chỉ làm tối nền, vẽ trước xe và khách, nên 6 màu xe không đổi và vẫn tách rõ; khung chỗ đỗ vẽ sau ánh sáng để giữ màu cảnh báo |
+| 2026-12-22 | **Cửa hàng thành màn hình riêng** (chủ dự án yêu cầu, để sau này bán thêm booster hay sản phẩm khác): một thẻ mỗi sản phẩm, sản phẩm khai báo trong enum `ShopProduct`. Chưa có giá trên Play thì nút ghi **"Sắp có"** (thay `…` khó hiểu). Bảng Premium giữ cho chỗ VIP; quyền riêng tư quảng cáo chỉ còn ở Cài đặt |
 
 ## 13. Còn cần chốt
 

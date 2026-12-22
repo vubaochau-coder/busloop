@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/l10n_ext.dart';
 import '../../premium/shop_cubit.dart';
+import '../../premium/shop_offer_status.dart';
+import '../../premium/shop_product.dart';
 import '../../premium/shop_state.dart';
 import '../../widgets/pixel_button_variant.dart';
 import '../../widgets/pixel_button_widget.dart';
@@ -82,13 +84,17 @@ class _PremiumSheetWidgetState extends State<PremiumSheetWidget> {
       );
     }
     if (!state.available) return Text(l10n.shopNotAvailableHere);
-    final price = state.removeAdsPrice;
+    const product = ShopProduct.premium;
+    final status = state.statusOf(product);
     return PixelButtonWidget(
       key: const ValueKey('premium-buy'),
-      label: price ?? '…',
-      onPressed: price == null || state.busy
-          ? null
-          : () => ShopPurchase.buy(context, widget.shop, ShopCubit.removeAdsId),
+      label: switch (status) {
+        ShopOfferStatus.notOnSale => l10n.shopComingSoon,
+        _ => state.priceOf(product) ?? '…',
+      },
+      onPressed: status == ShopOfferStatus.forSale
+          ? () => ShopPurchase.buy(context, widget.shop, product)
+          : null,
     );
   }
 }
