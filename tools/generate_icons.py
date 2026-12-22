@@ -3,12 +3,12 @@ icon), the Android splash (11 and below, 12+) and the store / Firebase logo.
 
 Run: python3 tools/generate_icons.py   (needs Pillow)
 
-Adapted from Pixel Akari's generator. The picture is kept as plain as
-possible so that it stays sharp at 48 × 48 on a home screen: one big
-yellow bus seen from above (windshield, side windows, tail lights), a bold
-white arrow on its roof as on the game's buses, driving up a blue road between two dashed lane lines, with a hard shadow.
-The gameplay (jammed lot, passengers by color) is left to the store's
-feature graphic and screenshots.
+Adapted from Pixel Akari's generator. The picture is kept plain so that
+it stays sharp at 48 × 48 on a home screen: one big yellow bus in pixel
+art, seen three-quarters from the front (a row of side windows, so it
+reads as a bus and not a car), on a bright blue ground with a lighter
+halo and a hard shadow. The gameplay (jammed lot, passengers by color) is
+left to the store's feature graphic and screenshots.
 """
 from pathlib import Path
 
@@ -16,110 +16,98 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 
-ROAD = (40, 86, 158)
-LANE = (112, 152, 208)
-SHADOW = (24, 54, 108)
+BACKGROUND = (64, 150, 240)
+HALO = (110, 180, 250)
+SHADOW = (36, 96, 180)
 SPLASH_BG = "#2A2F36"  # the app's dark gray
 
-PALETTE = {
-    "k": (30, 33, 40),  # outline
-    "c": (246, 197, 49),  # yellow body
-    "l": (255, 228, 120),  # light edge, roof shine
-    "d": (214, 150, 30),  # shaded edge
-    "D": (178, 118, 18),  # arrow shadow, bumper
-    "g": (44, 56, 76),  # glass
-    "G": (120, 150, 184),  # glass shine
-    "w": (255, 255, 255),  # arrow
-    "y": (255, 243, 176),  # headlights
-    "r": (227, 60, 50),  # tail lights
-}
+OUTLINE = (30, 33, 40)
+BODY = (246, 197, 49)
+SHINE = (255, 228, 120)
+SHADE = (214, 150, 30)
+GLASS = (150, 214, 240)
+GLASS_SHINE = (235, 248, 255)
+GLASS_SHADE = (96, 150, 190)
+SIGN_TEXT = (255, 214, 90)
+HEADLIGHT = (255, 246, 200)
+BUMPER = (240, 240, 240)
+TAIL_LIGHT = (227, 60, 50)
+TIRE = (34, 36, 44)
+HUB = (150, 156, 166)
 
 # The picture is drawn on a grid of SIZE × SIZE pixels, plus a margin of
-# road around it when a launcher crops the edges.
-SIZE = 40
-BUS_W, BUS_H = 20, 34
-BUS_X, BUS_Y = 10, 2
-LANE_EVERY = 31  # pixels between two lane lines
-LANE_X = 4  # the first lane line, left of the bus
+# ground around it when a launcher crops the edges.
+SIZE = 44
 
-
-def bus_rows():
-    """The bus from above, front at the top, BUS_W × BUS_H letters."""
-    g = [["."] * BUS_W for _ in range(BUS_H)]
-
-    def box(x0, y0, x1, y1, ch):
-        for y in range(y0, y1 + 1):
-            for x in range(x0, x1 + 1):
-                g[y][x] = ch
-
-    box(1, 0, 18, BUS_H - 1, "k")
-    box(2, 1, 17, BUS_H - 2, "c")
-    for x, y in [(1, 0), (2, 0), (1, 1), (17, 0), (18, 0), (18, 1),
-                 (1, BUS_H - 1), (18, BUS_H - 1)]:
-        g[y][x] = "."
-    g[1][2] = g[1][17] = "k"
-    box(2, 2, 2, BUS_H - 3, "l")  # light left edge
-    box(17, 2, 17, BUS_H - 3, "d")  # shaded right edge
-    box(3, 1, 16, 1, "l")  # front cap shine
-    box(3, 2, 4, 3, "y")  # headlights
-    box(15, 2, 16, 3, "y")
-    box(0, 6, 1, 8, "k")  # mirrors
-    box(18, 6, 19, 8, "k")
-    g[7][0] = g[7][19] = "c"
-    box(3, 5, 16, 11, "k")  # windshield
-    box(4, 6, 15, 10, "g")
-    for i in range(3):
-        g[6 + i][5 + i] = g[6 + i][6 + i] = "G"
-    for y in range(13, 29, 4):  # side windows
-        box(2, y, 2, y + 2, "g")
-        box(17, y, 17, y + 2, "g")
-    box(4, 13, 15, 13, "l")  # roof shine
-    _arrow(g)
-    box(3, 28, 16, 31, "k")  # rear window
-    box(4, 29, 15, 30, "g")
-    box(2, 32, 17, 32, "D")  # bumper
-    box(2, 31, 3, 32, "r")  # tail lights
-    box(16, 31, 17, 32, "r")
-    return ["".join(row) for row in g]
-
-
-def _arrow(g):
-    """A bold white arrow on the roof, with a dark gold shadow."""
-    cells = []
-    for i, half in enumerate(range(1, 6)):
-        cells += [(9.5 + dx, 15 + i) for dx in range(-half, half)]
-    cells += [(x, y) for y in range(20, 27) for x in (7.5, 8.5, 9.5, 10.5)]
-    cells = [(int(x + 0.5), y) for x, y in cells]
-    for x, y in cells:
-        if (x + 1, y + 1) not in cells:
-            g[y + 1][x + 1] = "D"
-    for x, y in cells:
-        g[y][x] = "w"
-
-
-def stamp(img, rows, x0, y0, palette):
-    px = img.load()
-    for y, row in enumerate(rows):
-        for x, ch in enumerate(row):
-            if ch in palette:
-                px[x0 + x, y0 + y] = palette[ch] + (255,)
+# The side of the bus in three flat steps, the far end a little lower:
+# left, right, top and bottom of each step.
+SIDE_STEPS = [(5, 11, 12, 34), (12, 19, 11, 35), (20, 27, 10, 36)]
 
 
 def draw_scene(margin=0):
-    """The picture on a (SIZE + 2 margin) grid: road, lanes, shadow, bus."""
+    """The picture on a (SIZE + 2 margin) grid: ground, halo, shadow, bus."""
     n = SIZE + 2 * margin
-    o = margin
-    img = Image.new("RGBA", (n, n), ROAD + (255,))
+    img = Image.new("RGBA", (n, n), BACKGROUND + (255,))
     d = ImageDraw.Draw(img)
-    first = o + LANE_X - LANE_EVERY * ((o + LANE_X) // LANE_EVERY)
-    for x in range(first, n, LANE_EVERY):
-        for y in range((o - 1) % 7 - 7, n, 7):
-            d.rectangle([x, y, x + 1, y + 3], fill=LANE + (255,))
-    bus = bus_rows()
-    shadow = {ch: SHADOW for ch in PALETTE}
-    stamp(img, bus, o + BUS_X + 2, o + BUS_Y + 2, shadow)
-    stamp(img, bus, o + BUS_X, o + BUS_Y, PALETTE)
+
+    def fill(x0, y0, x1, y1, color):
+        d.rectangle([x0 + margin, y0 + margin, x1 + margin, y1 + margin],
+                    fill=color + (255,))
+
+    def oval(x0, y0, x1, y1, color):
+        d.ellipse([x0 + margin, y0 + margin, x1 + margin, y1 + margin],
+                  fill=color + (255,))
+
+    oval(4, 4, 40, 40, HALO)
+    oval(3, 34, 42, 41, SHADOW)
+    _side(fill)
+    _front(fill)
+    for x, y in [(10, 34), (22, 36)]:
+        oval(x - 3, y - 3, x + 3, y + 3, TIRE)
+        fill(x - 1, y - 1, x, y, HUB)
     return img
+
+
+def _side(fill):
+    """Window over window along the side, a stripe, a tail light."""
+    for x0, x1, top, bottom in SIDE_STEPS:
+        fill(x0, top, x1, bottom, OUTLINE)
+    for i, (x0, x1, top, bottom) in enumerate(SIDE_STEPS):
+        left = x0 + 1 if i == 0 else x0
+        if i > 0:  # the pillar between two steps, below the windows
+            fill(x0 - 1, top + 12, x0 - 1, bottom - 1, SHADE)
+        fill(left, top + 1, x1, bottom - 1, BODY)
+        fill(left, top + 1, x1, top + 1, SHINE)
+        fill(left, top + 3, x1, top + 11, OUTLINE)
+        fill(left + 1, top + 4, x1 - 1, top + 10, GLASS)
+        fill(left + 1, top + 4, left + 2, top + 4, GLASS_SHINE)
+        fill(left + 1, top + 5, left + 1, top + 5, GLASS_SHINE)
+        fill(left, top + 15, x1, top + 15, SHADE)
+        fill(left, bottom - 1, x1, bottom - 1, SHADE)
+    fill(6, 29, 6, 31, TAIL_LIGHT)
+
+
+def _front(fill):
+    """Destination sign, wide windshield, headlights, bumper, mirror."""
+    fill(27, 9, 40, 37, OUTLINE)
+    fill(28, 10, 39, 36, BODY)
+    fill(28, 10, 39, 10, SHINE)
+    fill(39, 11, 39, 36, SHADE)
+    fill(29, 11, 38, 13, OUTLINE)
+    fill(30, 12, 37, 12, SIGN_TEXT)
+    fill(28, 15, 39, 25, OUTLINE)
+    fill(29, 16, 38, 24, GLASS)
+    fill(30, 17, 31, 17, GLASS_SHINE)
+    fill(30, 18, 30, 18, GLASS_SHINE)
+    fill(29, 24, 38, 24, GLASS_SHADE)
+    for x in (29, 36):
+        fill(x, 29, x + 2, 31, OUTLINE)
+        fill(x + 1, 30, x + 1, 30, HEADLIGHT)
+    fill(33, 30, 34, 31, OUTLINE)
+    fill(27, 34, 41, 36, OUTLINE)
+    fill(28, 35, 40, 35, BUMPER)
+    fill(41, 14, 42, 19, OUTLINE)
+    fill(42, 15, 42, 15, BODY)
 
 
 def scaled(scene, size):
@@ -151,12 +139,12 @@ def save(img, rel, rgb=False):
 
 def android(res):
     # The adaptive icon shows the middle 72/108 and keeps 66/108 safe:
-    # SIZE / (SIZE + 2 margin) = 66 / 108 gives a margin of 13.
-    adaptive_scene = draw_scene(margin=13)
+    # SIZE / (SIZE + 2 margin) = 66 / 108 gives a margin of 14.
+    adaptive_scene = draw_scene(margin=14)
     for density, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
         save(icon(px), f"{res}/mipmap-{density}/ic_launcher.png", rgb=True)
         adaptive = px * 108 // 48
-        save(Image.new("RGB", (adaptive, adaptive), ROAD),
+        save(Image.new("RGB", (adaptive, adaptive), BACKGROUND),
              f"{res}/mipmap-{density}/ic_launcher_background.png")
         save(scaled(adaptive_scene, adaptive), f"{res}/mipmap-{density}/ic_launcher_foreground.png")
     for density, px in {"mdpi": 160, "hdpi": 240, "xhdpi": 320, "xxhdpi": 480, "xxxhdpi": 640}.items():
