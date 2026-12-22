@@ -14,6 +14,7 @@ import 'painters/passenger_painter.dart';
 import 'layout/scene_layout.dart';
 import 'scene/bus_phase.dart';
 import 'scene/scene_effects.dart';
+import 'scene/lamp_planner.dart';
 import 'scene/scenery_planner.dart';
 import 'scene/scenery_spot.dart';
 
@@ -28,12 +29,14 @@ class LotComponent extends PositionComponent
 
   SceneLayout? _sceneryLayout;
   List<ScenerySpot> _scenery = const [];
+  List<({Offset at, double pixel})> _lamps = const [];
 
-  /// The scenery of [layout], planned once per layout.
+  /// The scenery and street lamps of [layout], planned once per layout.
   List<ScenerySpot> _sceneryOf(SceneLayout layout) {
     if (!identical(layout, _sceneryLayout)) {
       _sceneryLayout = layout;
       _scenery = SceneryPlanner(layout).plan();
+      _lamps = LampPlanner(layout).plan();
     }
     return _scenery;
   }
@@ -53,6 +56,7 @@ class LotComponent extends PositionComponent
       _bayLine(),
       clock: scene.clock,
       scenery: _sceneryOf(layout),
+      lamps: _lamps,
       ambience: game.ambience,
     );
     for (final bus in game.board.lot.buses) {
