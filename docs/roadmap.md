@@ -717,9 +717,10 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   ban ngày tắt (kính xám `#AEB6C2`), ban đêm kính sáng `#FFE7A0` và hắt
   vũng sáng vàng ấm lên nền. Trang chủ: cột đèn cao nhìn ngang trên vỉa hè
   (cách giữa ±32 và ±80 pixel, đúng mép ô cửa, không đè khách), vươn lên
-  quá mái nhà ga, cần đèn chìa vào giữa, chụp đèn treo; ban đêm hắt luồng
-  sáng hình nón xuống mặt đường. Xe chạy ở trang chủ bật đèn pha (luồng
-  sáng trước mũi) và đèn hậu đỏ khi về đêm (màn chơi không có); màn chơi:
+  quá mái nhà ga, cần đèn chìa vào giữa, chụp đèn treo; ban đêm hắt vòng
+  sáng elip xuống vỉa hè ngay dưới đèn. Xe chạy ở trang chủ bật đèn pha khi
+  về đêm: mỗi đèn chiếu một vòng elip riêng trên mặt đường, cách mũi xe một
+  khoảng cố định, kèm đèn hậu đỏ (màn chơi không có); màn chơi:
   đèn nhìn từ trên (cột tròn 7 × 7 pixel) trên bãi cỏ cạnh cột khách gần
   lề, hai bên vòng đường, giữa vòng và bãi, dưới vòng (`LampPlanner`,
   `StreetLampPainter`, `HomeLampPainter`). Ánh đèn vẽ sau ánh sáng giờ và

@@ -4,8 +4,8 @@ import '../../../game/painters/street_lamp_painter.dart';
 
 /// Tall street lamps on the home screen's sidewalk, seen from the front
 /// (roadmap 6.2): a dark pole rising past the roof, an arm, and a shade
-/// hanging from it, grey by day. At night the bulb glows and a cone of
-/// light falls to a bright pool on the road. [paintPosts] goes before the
+/// hanging from it, grey by day. At night the bulb glows and a faint cone
+/// of light falls to a bright oval on the sidewalk under it. [paintPosts] goes before the
 /// light of the hour, [paintGlow] after it and before passengers and
 /// buses. [unit] is one sprite pixel; each lamp stands at x in [xs], foot
 /// at y = [foot], its arm reaching toward the middle of [width].
@@ -69,7 +69,7 @@ final class HomeLampPainter {
     for (final x in xs) {
       final shade = x + _side(x) * 7 * unit;
       _cone(canvas, shade);
-      _pool(canvas, Offset(shade, foot + 14 * unit));
+      _pool(canvas, Offset(shade, foot - 3 * unit));
       final bulb = Offset(shade, foot - _bulbUp * unit);
       canvas
         ..drawCircle(
@@ -90,15 +90,15 @@ final class HomeLampPainter {
     }
   }
 
-  /// A widening beam from the shade at [x] down to the road.
+  /// A faint widening beam from the shade at [x] down to the sidewalk.
   void _cone(Canvas canvas, double x) {
     final top = foot - _bulbUp * unit;
-    final bottom = foot + 22 * unit;
+    final bottom = foot - 3 * unit;
     final beam = Path()
       ..moveTo(x - 3 * unit, top)
       ..lineTo(x + 3 * unit, top)
-      ..lineTo(x + 20 * unit, bottom)
-      ..lineTo(x - 20 * unit, bottom)
+      ..lineTo(x + 16 * unit, bottom)
+      ..lineTo(x - 16 * unit, bottom)
       ..close();
     canvas.drawPath(
       beam,
@@ -116,21 +116,27 @@ final class HomeLampPainter {
     );
   }
 
-  /// A flat oval of light on the ground at [at].
+  /// A flat oval of light on the sidewalk at [at].
   void _pool(Canvas canvas, Offset at) {
-    final radius = 24 * unit;
+    final radius = 18 * unit;
     canvas
       ..save()
       ..translate(at.dx, at.dy)
-      ..scale(1, 0.4)
+      ..scale(1, 0.25)
       ..drawCircle(
         Offset.zero,
         radius,
         Paint()
-          ..shader = Gradient.radial(Offset.zero, radius, [
-            _beam.withValues(alpha: 0.45),
-            _beam.withValues(alpha: 0),
-          ]),
+          ..shader = Gradient.radial(
+            Offset.zero,
+            radius,
+            [
+              _beam.withValues(alpha: 0.7),
+              _beam.withValues(alpha: 0.4),
+              _beam.withValues(alpha: 0),
+            ],
+            [0, 0.6, 1],
+          ),
       )
       ..restore();
   }
