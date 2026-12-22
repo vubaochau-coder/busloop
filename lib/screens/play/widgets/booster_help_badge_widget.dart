@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/title_font.dart';
 import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_frame_painter.dart';
 import '../../../widgets/pixel_palette.dart';
 
-/// The small gold "!" square on the corner of a booster button: opens
+/// The small gold "i" square on the corner of a booster button: opens
 /// what the boosters do.
 class BoosterHelpBadgeWidget extends StatelessWidget {
   const BoosterHelpBadgeWidget({super.key, required this.onTap});
@@ -33,10 +34,10 @@ class BoosterHelpBadgeWidget extends StatelessWidget {
               padding: EdgeInsets.only(bottom: PixelPalette.unit),
               child: Center(
                 child: Text(
-                  '!',
+                  'i',
                   style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w900,
+                    fontFamily: TitleFont.family,
+                    fontSize: 18,
                     color: PixelPalette.outline,
                     height: 1,
                   ),

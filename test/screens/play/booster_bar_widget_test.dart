@@ -59,11 +59,11 @@ void main() {
     expect(log, ['crane']);
   });
 
-  testWidgets('each "!" opens the booster help', (tester) async {
+  testWidgets('each "i" opens the booster help', (tester) async {
     final log = <String>[];
     await tester.pumpWidget(_bar(counts: const {}, log: log));
-    await tester.tap(find.text('!').first);
-    await tester.tap(find.text('!').last);
+    await tester.tap(find.text('i').first);
+    await tester.tap(find.text('i').last);
     expect(log, ['help', 'help']);
   });
 }

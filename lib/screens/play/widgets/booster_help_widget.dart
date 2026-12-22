@@ -8,7 +8,7 @@ import '../../../widgets/pixel_palette.dart';
 import '../../../widgets/pixel_sheet_widget.dart';
 import '../booster_labels.dart';
 
-/// What each booster does, opened from the "!" on the booster bar
+/// What each booster does, opened from the "i" on the booster bar
 /// (roadmap 4.7).
 class BoosterHelpWidget extends StatelessWidget {
   const BoosterHelpWidget({super.key, required this.unlockLevelOf});

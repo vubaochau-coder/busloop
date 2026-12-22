@@ -630,7 +630,7 @@ không vào nền), và mờ dần vào khi phát lại.
 | Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
 | Đường ngang | ~6% | Đường rộng 2 tile có vạch giữa: nửa dưới cho xe tới, nửa trên cho xe đầy chạy đi; nối trạm với đường vòng quanh bãi |
 | Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng một chiều T, R, B, L quanh cả bốn phía (T nằm giữa bãi và đường ngang). Đất trống quanh vòng và giữa vòng với bãi (bãi hẹp hơn khoảng giữa khung 1 và 7) là bãi cỏ tối có cỏ, hoa, bụi cây, không còn nền đen |
-| Thanh booster | ~8% | 2 booster, mỗi nút **xếp ngang**: icon, tên, rồi số đang có (`x3`) ở cuối hàng; hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N`. Nút pixel nền giấy kem (khung, góc khuyết, bóng cứng như nút Xong), số lượt và giá trong ô tối; chưa mở thì nền xám. Góc trên mỗi nút có ô vuông vàng **"!"** mở bảng mô tả cả hai booster. Cẩu Xe đang chờ chọn xe thì nút chuyển vàng, ghi `Huỷ` (chạm để huỷ), lời nhắc "Chạm một xe trong bãi để cẩu" hiện thành thông báo nhanh (bỏ băng chỉ dẫn vàng trên bãi) |
+| Thanh booster | ~8% | 2 booster, mỗi nút **xếp ngang**: icon, tên, rồi số đang có (`x3`) ở cuối hàng; hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N`. Nút pixel nền giấy kem (khung, góc khuyết, bóng cứng như nút Xong), số lượt và giá trong ô tối; chưa mở thì nền xám. Góc trên mỗi nút có ô vuông vàng **"i"** (thông tin; trước 2026-12-22 là "!") mở bảng mô tả cả hai booster. Cẩu Xe đang chờ chọn xe thì nút chuyển vàng, ghi `Huỷ` (chạm để huỷ), lời nhắc "Chạm một xe trong bãi để cẩu" hiện thành thông báo nhanh (bỏ băng chỉ dẫn vàng trên bãi) |
 | Bảng trên màn chơi | — | Bảng trượt lên từ đáy vùng chơi (dễ bấm khi cầm máy một tay): mở khoá booster (kèm quà); thắng (xu; hàng 1 "Nhân đôi xu" bằng quảng cáo + "Màn tiếp" cạnh nhau, hàng 2 link "Trang chủ"); kẹt (hồi sinh, gợi ý booster, link "Chơi lại"). Bảng không che thanh booster |
 
 Máy dài hơn 9:16 thì phần thừa nới cho bãi xe, không kéo giãn hình. Bãi
@@ -775,7 +775,9 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   mặc định (`Slider`, `Switch`, `IconButton`, `ListTile`, `InkWell`,
   `SnackBar` trơn, vòng xoay). `PixelSliderWidget`: rãnh be `#D8CFBA`, phần
   đã kéo vàng `#E0A800`, vạch 25 / 50 / 75%, núm vuông kem có bóng, bước
-  5%; khi kéo núm lún và bong bóng tối hiện `%`. `PixelToggleWidget`: hộp
+  5%; ngón tay chạm đâu thì núm nhảy tới đó và lún xuống ngay, bong bóng
+  tối hiện `%`, nhấc tay thì lưu. Hàng âm lượng: icon và tên cùng hàng,
+  thẳng cột với Rung, Ngôn ngữ; thanh nằm dưới tên. `PixelToggleWidget`: hộp
   xanh `#3BAA50` có dấu ✓ khi bật, xám `#9EA2A8` có ✗ khi tắt, núm vuông
   trượt. `PixelIconButtonWidget`: nút vuông xám đậm một icon (HUD, Cửa
   hàng). `PixelPressableWidget`: hàng bấm được, nền be `#E9E1CC` vuông góc
@@ -784,7 +786,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   `PixelToastWidget`: thông báo nhanh nền giấy có khung (màn chơi: nổi trên
   thanh booster). `PixelLoadingWidget`: 8 khối pixel sáng lần lượt. Nút
   booster: `BoosterButtonWidget`, ô số lượt / giá `BoosterChipWidget`, ô
-  "!" `BoosterHelpBadgeWidget`. Bản thiết kế:
+  "i" `BoosterHelpBadgeWidget`. Bản thiết kế:
   `pixel-ui-components/` trong thư mục dự án.
 - **Biểu tượng trong app (11d-6)**: pixel art 16 × 16, bản đồ chữ cái trong
   code như sprite (`PixelIcon`, `lib/widgets/pixel_icon_pixels.dart`), vẽ
@@ -1383,6 +1385,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   dẫn). Test: thanh kéo (chạm, kéo bước 5, hành động trợ năng), toggle, nút
   icon, hàng bấm, thông báo, thanh booster (số lượt, giá, khoá, huỷ, "!").
   Chưa xem trên máy thật.
+  - 🟡 Sửa sau khi thử máy (`fix/booster-info-badge`): ô "!" thành "i";
+    thanh âm lượng phản hồi ngay khi chạm (trước chỉ nhảy khi nhấc tay);
+    icon và tên âm lượng thẳng cột với các hàng khác. Test: núm nhảy khi
+    chạm, lưu khi nhấc tay.
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định

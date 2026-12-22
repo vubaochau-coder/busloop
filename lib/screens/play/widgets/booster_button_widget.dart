@@ -11,7 +11,7 @@ import 'booster_help_badge_widget.dart';
 /// paper face with its [icon] and [label], then [badge] (count, price or
 /// the level that unlocks it) at the end. Grey and not pressable while
 /// locked ([onPressed] null), gold while [active] (Crane waiting for a
-/// bus, a tap cancels). The "!" on its corner runs [onHelp].
+/// bus, a tap cancels). The "i" on its corner runs [onHelp].
 class BoosterButtonWidget extends StatefulWidget {
   const BoosterButtonWidget({
     super.key,
