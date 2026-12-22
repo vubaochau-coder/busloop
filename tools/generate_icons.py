@@ -16,57 +16,85 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 
-ROAD = (46, 92, 160)
+ROAD = (40, 86, 158)
 LANE = (112, 152, 208)
-SHADOW = (30, 62, 115)
+SHADOW = (24, 54, 108)
 SPLASH_BG = "#2A2F36"  # the app's dark gray
 
 PALETTE = {
     "k": (30, 33, 40),  # outline
     "c": (246, 197, 49),  # yellow body
-    "l": (255, 228, 120),  # light edge
+    "l": (255, 228, 120),  # light edge, roof shine
     "d": (214, 150, 30),  # shaded edge
-    "g": (52, 66, 86),  # glass
-    "G": (106, 136, 168),  # glass shine
+    "D": (178, 118, 18),  # arrow shadow, bumper
+    "g": (44, 56, 76),  # glass
+    "G": (120, 150, 184),  # glass shine
     "w": (255, 255, 255),  # arrow
     "y": (255, 243, 176),  # headlights
     "r": (227, 60, 50),  # tail lights
 }
 
-# The bus from above, front at the top: 14 × 24, mirrors on rows 4–6.
-BUS = [
-    "..kkkkkkkkkk..",
-    ".kyllllllllyk.",
-    ".klccccccccdk.",
-    ".klkkkkkkkkdk.",
-    "kklkGGggggkdkk",
-    "cklkGgggggkdkc",
-    "kklkkkkkkkkdkk",
-    ".klccccccccdk.",
-    ".klcccwwcccdk.",
-    ".klccwwwwccdk.",
-    ".klcwwwwwwcdk.",
-    ".klwwwwwwwwdk.",
-    ".klcccwwcccdk.",
-    ".klcccwwcccdk.",
-    ".klcccwwcccdk.",
-    ".klcccwwcccdk.",
-    ".klccccccccdk.",
-    ".klccccccccdk.",
-    ".klccccccccdk.",
-    ".klkkkkkkkkdk.",
-    ".klkggggggkdk.",
-    ".kddddddddddk.",
-    ".krddddddddrk.",
-    "..kkkkkkkkkk..",
-]
-
 # The picture is drawn on a grid of SIZE × SIZE pixels, plus a margin of
 # road around it when a launcher crops the edges.
-SIZE = 32
-BUS_X, BUS_Y = 9, 4
-LANE_EVERY = 21  # pixels between two lane lines
-LANE_X = 5  # the first lane line, left of the bus
+SIZE = 40
+BUS_W, BUS_H = 20, 34
+BUS_X, BUS_Y = 10, 2
+LANE_EVERY = 31  # pixels between two lane lines
+LANE_X = 4  # the first lane line, left of the bus
+
+
+def bus_rows():
+    """The bus from above, front at the top, BUS_W × BUS_H letters."""
+    g = [["."] * BUS_W for _ in range(BUS_H)]
+
+    def box(x0, y0, x1, y1, ch):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                g[y][x] = ch
+
+    box(1, 0, 18, BUS_H - 1, "k")
+    box(2, 1, 17, BUS_H - 2, "c")
+    for x, y in [(1, 0), (2, 0), (1, 1), (17, 0), (18, 0), (18, 1),
+                 (1, BUS_H - 1), (18, BUS_H - 1)]:
+        g[y][x] = "."
+    g[1][2] = g[1][17] = "k"
+    box(2, 2, 2, BUS_H - 3, "l")  # light left edge
+    box(17, 2, 17, BUS_H - 3, "d")  # shaded right edge
+    box(3, 1, 16, 1, "l")  # front cap shine
+    box(3, 2, 4, 3, "y")  # headlights
+    box(15, 2, 16, 3, "y")
+    box(0, 6, 1, 8, "k")  # mirrors
+    box(18, 6, 19, 8, "k")
+    g[7][0] = g[7][19] = "c"
+    box(3, 5, 16, 11, "k")  # windshield
+    box(4, 6, 15, 10, "g")
+    for i in range(3):
+        g[6 + i][5 + i] = g[6 + i][6 + i] = "G"
+    for y in range(13, 29, 4):  # side windows
+        box(2, y, 2, y + 2, "g")
+        box(17, y, 17, y + 2, "g")
+    box(4, 13, 15, 13, "l")  # roof shine
+    _arrow(g)
+    box(3, 28, 16, 31, "k")  # rear window
+    box(4, 29, 15, 30, "g")
+    box(2, 32, 17, 32, "D")  # bumper
+    box(2, 31, 3, 32, "r")  # tail lights
+    box(16, 31, 17, 32, "r")
+    return ["".join(row) for row in g]
+
+
+def _arrow(g):
+    """A bold white arrow on the roof, with a dark gold shadow."""
+    cells = []
+    for i, half in enumerate(range(1, 6)):
+        cells += [(9.5 + dx, 15 + i) for dx in range(-half, half)]
+    cells += [(x, y) for y in range(20, 27) for x in (7.5, 8.5, 9.5, 10.5)]
+    cells = [(int(x + 0.5), y) for x, y in cells]
+    for x, y in cells:
+        if (x + 1, y + 1) not in cells:
+            g[y + 1][x + 1] = "D"
+    for x, y in cells:
+        g[y][x] = "w"
 
 
 def stamp(img, rows, x0, y0, palette):
@@ -85,11 +113,12 @@ def draw_scene(margin=0):
     d = ImageDraw.Draw(img)
     first = o + LANE_X - LANE_EVERY * ((o + LANE_X) // LANE_EVERY)
     for x in range(first, n, LANE_EVERY):
-        for y in range((o - 1) % 6 - 6, n, 6):
-            d.rectangle([x, y, x, y + 2], fill=LANE + (255,))
+        for y in range((o - 1) % 7 - 7, n, 7):
+            d.rectangle([x, y, x + 1, y + 3], fill=LANE + (255,))
+    bus = bus_rows()
     shadow = {ch: SHADOW for ch in PALETTE}
-    stamp(img, BUS, o + BUS_X + 1, o + BUS_Y + 1, shadow)
-    stamp(img, BUS, o + BUS_X, o + BUS_Y, PALETTE)
+    stamp(img, bus, o + BUS_X + 2, o + BUS_Y + 2, shadow)
+    stamp(img, bus, o + BUS_X, o + BUS_Y, PALETTE)
     return img
 
 
@@ -122,8 +151,8 @@ def save(img, rel, rgb=False):
 
 def android(res):
     # The adaptive icon shows the middle 72/108 and keeps 66/108 safe:
-    # SIZE / (SIZE + 2 margin) = 66 / 108 gives a margin of 10.
-    adaptive_scene = draw_scene(margin=10)
+    # SIZE / (SIZE + 2 margin) = 66 / 108 gives a margin of 13.
+    adaptive_scene = draw_scene(margin=13)
     for density, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
         save(icon(px), f"{res}/mipmap-{density}/ic_launcher.png", rgb=True)
         adaptive = px * 108 // 48
