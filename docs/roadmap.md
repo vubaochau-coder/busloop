@@ -496,7 +496,14 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
     vậy hai xe không bao giờ chờ nhau mãi;
   - xe đang rẽ vào khung và xe đầy đang chạy đi được **giữ trọn đường còn
     lại**: xe khác dừng trước đường đó. Xe đầy chỉ bắt đầu lùi ra khi không
-    xe đang rẽ vào nào nằm trên đường ra của nó.
+    xe đang rẽ vào nào nằm trên đường ra của nó;
+  - **xe chạy sau bám theo xe trước** (chủ dự án chốt 2026-12-22): xe chờ ở
+    cổng hoặc trong bãi mà xe đang rẽ vào khung đã ở phía trước trên chính
+    đường của nó (cùng chiều) thì xuất phát luôn, không chờ xe đó vào khung
+    xong. Xe trước chỉ giữ chỗ xe sau nhập vào đường của nó và đoạn nó rẽ
+    khỏi đường đó, tính tới chỗ nó đang đứng; trên đoạn đi chung, xe sau
+    giữ khoảng cách như mục trên. Xe chạm sau còn đứng ở chỗ trong bãi
+    không chặn xe chạm trước xuất phát.
   Xe đã rời bãi trong engine nhưng chưa xuất phát vẫn vẽ ở chỗ cũ.
 - **Đường ngang hai nửa**: xe tới trạm chạy ở nửa dưới (gần bãi), xe đầy
   chạy đi ở nửa trên (gần trạm). Xe chỉ rời cổng khi xe trước của khung đó
@@ -1321,6 +1328,12 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        booster xếp ngang có nút "!" mô tả, bỏ thanh tiến độ trên HUD. Test
        chạy ngẫu nhiên 130 màn, hai cỡ màn hình: không kẹt; đè nhau chỉ
        còn lỗi đuôi quét đã biết. Chưa kiểm trên máy thật.
+     - 🟡 Xe chạm sau bám theo xe trước (`fix/bus-follow-traffic`, mục
+       4.8, góp ý 2026-12-22): trước đây xe chạm sau đứng ở cổng / trong
+       bãi chờ xe trước vào khung xong dù còn chỗ. Test: hai xe chạm liên
+       tiếp ở màn 25 cùng chạy; chạy ngẫu nhiên 50 màn, ba cỡ màn hình:
+       tổng thời gian hoạt cảnh giảm khoảng 12 %, không kẹt; đè nhau chỉ
+       còn lỗi đuôi quét đã biết (thêm màn 85). Chưa kiểm trên máy thật.
   5. ✅ 11f (`feat/home-logo-redesign`): thiết kế lại trước khi lên store
      (mục 5, 6.2). Icon app tối giản, chủ dự án chọn trong 3 phương án:
      xe buýt vàng nhìn thẳng mặt trước, nền xanh sáng (thay
@@ -1478,6 +1491,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | **Ngày đêm và thời tiết theo giờ trên máy** (chủ dự án yêu cầu): ngày / chạng vạng / đêm theo giờ địa phương, mưa / tuyết gieo mỗi 3 giờ từ ngày giờ (không ngẫu nhiên thật, để không nhảy kiểu trời khi đổi màn hình), tuyết chỉ tháng 12–2. Ánh sáng chỉ làm tối nền, vẽ trước xe và khách, nên 6 màu xe không đổi và vẫn tách rõ; khung chỗ đỗ vẽ sau ánh sáng để giữ màu cảnh báo |
 | 2026-12-22 | **Cửa hàng thành màn hình riêng** (chủ dự án yêu cầu, để sau này bán thêm booster hay sản phẩm khác): một thẻ mỗi sản phẩm, sản phẩm khai báo trong enum `ShopProduct`. Chưa có giá trên Play thì nút ghi **"Sắp có"** (thay `…` khó hiểu). Bảng Premium giữ cho chỗ VIP; quyền riêng tư quảng cáo chỉ còn ở Cài đặt |
 | 2026-12-22 | **Font tiêu đề pixel đổi sang Pixel Bus Sans** (chủ dự án chọn trong 4 mẫu: Handjet hiện tại, Handjet Black, Pixel Bus Sans, Galmuri11): Handjet nét gầy, dấu tiếng Việt dính vào chữ. Pixel Bus Sans là Pixelify Sans tự thêm chữ tiếng Việt; tiếng Nhật, Hàn, Trung dùng Fusion Pixel (cắt theo chuỗi trong app), tiếng Thái giữ Nunito. Mọi font OFL |
+| 2026-12-22 | **Xe chạy sau bám theo xe đang rẽ vào khung** (chủ dự án chọn, sau góp ý "chạm lần lượt 2 xe, xe sau đứng im chờ xe đầu vào ô"): trước là xe đang rẽ vào giữ trọn đường còn lại với mọi xe, nên xe sau chỉ chạy khi xe đầu gần vào khung. Nay xe sau đi cùng chiều trên cùng đường thì bám theo như giao thông; chỗ cắt ngang vẫn giữ như cũ (mục 4.8) |
 
 ## 13. Còn cần chốt
 
