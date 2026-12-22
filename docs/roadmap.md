@@ -1367,6 +1367,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
     báo khi quảng cáo toàn màn hình (thưởng và xen kẽ) đang hiện,
     `BackgroundMusic` tạm dừng theo đó. Test: `AdManager` bật / tắt cờ
     quanh lúc hiện, nhạc dừng và phát lại.
+- 🟡 Cân lại âm thanh (`feat/sound-balance`, góp ý 2026-12-22): nhạc nền
+  nhỏ đi 6 dB (đỉnh 0,35), hiệu ứng to lên ~5,6 dB (`LOUDER` trong
+  `generate_sounds.py`) để ở cùng mức âm lượng hiệu ứng luôn nổi hơn nhạc;
+  tiếng chạm xe làm lại (cũ 120 Hz, loa điện thoại không phát được; mới
+  330–520 Hz kèm tiếng tách); tiếng "tích" nhẹ `click` khi bấm nút, công
+  tắc, hàng chạm được (`PixelClick`, theo mức hiệu ứng). Test: nút và công
+  tắc kêu, nút tắt không kêu.
 - 🟡 Cửa hàng thành màn hình riêng (`feat/shop-screen`, mục 10): thẻ pixel
   cho từng sản phẩm, Premium trên thẻ vàng, gói booster hiện icon Cẩu Xe,
   Xáo Màu, xu; nút "Sắp có" khi chưa có giá; icon pixel mũi tên quay lại.
@@ -1464,6 +1471,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | Theo yêu cầu chủ dự án trước khi lên store: **icon vẽ lại tối giản**: **một xe buýt vàng nhìn thẳng mặt trước trên nền xanh sáng** (chủ dự án chọn trong 3 phương án: nhìn thẳng, có mặt cười, nhìn ngang có khách màu), ít chi tiết để sắc nét ở 48 × 48; bối cảnh lối chơi để cho Feature Graphic và ảnh chụp store. Đã thử và bỏ: nhà ga + khách (quá nhiều chi tiết), xe nhìn từ trên có mũi tên (trông như taxi), xe nhìn chéo ba phần tư (kém đẹp). **Màn hình chính là một cảnh pixel động** (trời, nhà ga, khách chờ, xe chạy trên đường, bãi cỏ) với **logo chữ pixel** `PIXEL` / `BUS LOOP` vẽ trong code thay chữ Handjet; tên game trên logo giữ tiếng Anh ở mọi ngôn ngữ |
 | 2026-12-22 | **Bỏ chữ "Khách còn x / y" trên HUD** (chủ dự án, trước bản store đầu tiên): HUD chỉ còn nút về màn hình chính, số màn, xu, âm thanh; cột khách đã cho thấy còn bao nhiêu khách |
 | 2026-12-22 | Theo yêu cầu chủ dự án: **nhạc nền êm, tự tổng hợp bằng numpy** (như hiệu ứng âm thanh, không mẫu bên thứ ba vì sắp lên store), tách khỏi hiệu ứng, mỗi thứ một mức âm lượng; **nút âm thanh trên HUD thành nút Cài đặt** mở cùng một bảng với màn hình chính (bỏ màn `SettingsScreen` riêng): hai thanh chỉnh, chạm icon tắt / mở hẳn, rung, ngôn ngữ. Nhạc trộn với nhạc của người chơi (không giành audio focus), dừng khi app vào nền |
+| 2026-12-22 | Theo góp ý chủ dự án: **hiệu ứng luôn to hơn nhạc nền ở cùng mức** (nhạc -6 dB, hiệu ứng +5,6 dB); **tiếng chạm xe trên 300 Hz** để loa điện thoại phát được; **tiếng "tích" nhẹ khi bấm nút** pixel, công tắc và hàng chạm được (không kêu khi kéo thanh âm lượng) |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 | 2026-12-22 | **Hiệu ứng chạm xe và thắng màn** (chủ dự án chọn từ gợi ý): xe nhún khi chạm, lắc khi bị chặn, khách lên xe có vòng pop, tiếng pop và rung nhẹ; thắng màn có pháo giấy pixel và xu bay về ví. Chỉ là hình, không đổi luật; ví trên HUD tăng theo xu đáp dù xu đã lưu ngay |
 | 2026-12-22 | **Thông báo cập nhật bằng Play In-App Updates** (chủ dự án yêu cầu trước khi lên store): mặc định linh hoạt (tải ngầm, màn hình chính mời khởi động lại, không chen giữa màn chơi); bắt buộc chỉ khi bản phát hành có độ ưu tiên ≥ 4, đặt bằng `IN_APP_UPDATE_PRIORITY` lúc tải lên (Play Console không có ô này); từ chối thì 3 ngày sau mới hỏi lại bản đó. Dùng `in_app_update` 4.2.x vì 5.x cần Flutter 3.44. Lưu lần từ chối ở box riêng `busloop_update_v1` thay vì thêm vào `GameStore` |

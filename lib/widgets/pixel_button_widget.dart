@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'pixel_button_variant.dart';
+import 'pixel_click.dart';
 import 'pixel_frame_painter.dart';
 import 'pixel_palette.dart';
 
@@ -59,7 +60,12 @@ class _PixelButtonWidgetState extends State<PixelButtonWidget> {
           onTapDown: (_) => _press(true),
           onTapUp: (_) => _press(false),
           onTapCancel: () => _press(false),
-          onTap: widget.onPressed,
+          onTap: _enabled
+              ? () {
+                  PixelClick.play();
+                  widget.onPressed!();
+                }
+              : null,
           child: widget.variant == PixelButtonVariant.link ? _link() : _box(),
         ),
       ),

@@ -30,7 +30,10 @@ enum GameSound {
   booster('booster'),
 
   /// Coins are added.
-  coin('coin');
+  coin('coin'),
+
+  /// A pixel button, toggle or row is tapped: a soft tick.
+  click('click', voices: 2);
 
   const GameSound(this.file, {this.voices = 1});
 
