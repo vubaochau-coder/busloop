@@ -616,7 +616,9 @@ khoảng 107 giây, **tự tổng hợp bằng numpy** (`tools/generate_music.py
 dùng mẫu của bên thứ ba, dùng thương mại thoải mái), Ogg Vorbis để lặp không
 khựng trên Android. Phát suốt app (màn hình chính và màn chơi), tách khỏi
 hiệu ứng âm thanh, trộn chung với nhạc của người chơi; tạm dừng khi app vào
-nền (nút Home, quảng cáo toàn màn hình) và mờ dần vào khi phát lại.
+nền (nút Home) hoặc khi quảng cáo toàn màn hình đang hiện (theo
+`AdService.showingFullScreen`, vì màn quảng cáo AdMob trong suốt nên app
+không vào nền), và mờ dần vào khi phát lại.
 
 **Màn chơi**, từ trên xuống, giống bản thử:
 
@@ -1349,14 +1351,20 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   chính ở trên cùng, bố cục 15 ngôn ngữ. Chưa thử qua Play (app chưa lên
   store), cách thử ở [`dev_notes.md`](dev_notes.md) mục 7. Ghi chú phát hành
   không thêm ý (bản store đầu tiên chưa có gì để cập nhật).
-- 🟡 Nhạc nền và bảng cài đặt (`feat/music-settings-sheet`, mục 5): bản
+- ✅ Nhạc nền và bảng cài đặt (busloop#38, `feat/music-settings-sheet`, mục 5): bản
   nhạc lặp tự tổng hợp (`tools/generate_music.py`, `assets/music/`),
   `BackgroundMusic` (theo cài đặt và vòng đời app), hiệu ứng âm thanh có
   mức âm lượng; bảng Cài đặt dùng chung cho màn hình chính và màn chơi (bỏ
   `SettingsScreen`), nút âm thanh trên HUD thành nút Cài đặt; icon pixel
   nhạc, rung, ngôn ngữ. Test: đọc / lưu cài đặt cũ và mới, chạm icon, kéo
   thanh, nhạc dừng khi vào nền, mức âm lượng hiệu ứng, bố cục 15 ngôn ngữ ở
-  360 × 640. Chưa nghe trên máy thật.
+  360 × 640.
+  - 🟡 Sửa nhạc vẫn phát khi xem quảng cáo (`fix/music-during-ads`, chủ
+    dự án báo trên máy Android): màn quảng cáo AdMob trong suốt nên app
+    chỉ chuyển `inactive`, không vào nền. `AdService.showingFullScreen`
+    báo khi quảng cáo toàn màn hình (thưởng và xen kẽ) đang hiện,
+    `BackgroundMusic` tạm dừng theo đó. Test: `AdManager` bật / tắt cờ
+    quanh lúc hiện, nhạc dừng và phát lại.
 - 🟡 Cửa hàng thành màn hình riêng (`feat/shop-screen`, mục 10): thẻ pixel
   cho từng sản phẩm, Premium trên thẻ vàng, gói booster hiện icon Cẩu Xe,
   Xáo Màu, xu; nút "Sắp có" khi chưa có giá; icon pixel mũi tên quay lại.

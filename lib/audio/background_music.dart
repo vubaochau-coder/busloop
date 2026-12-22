@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../data/settings.dart';
@@ -9,16 +10,22 @@ import 'music_engine.dart';
 
 /// Plays the background music while the app is on screen and the player
 /// has it on, at their music volume. It stops when the app goes to the
-/// background (home button, a full-screen ad) and comes back with it.
+/// background (home button) or a full-screen ad shows, and comes back
+/// with it.
 class BackgroundMusic {
   BackgroundMusic({
     required MusicEngine engine,
     required SettingsCubit settings,
+    ValueListenable<bool>? adShowing,
   }) : _engine = engine,
-       _settings = settings;
+       _settings = settings,
+       _adShowing = adShowing;
 
   final MusicEngine _engine;
   final SettingsCubit _settings;
+
+  /// True while a full-screen ad is up (it has its own sound).
+  final ValueListenable<bool>? _adShowing;
   StreamSubscription<Settings>? _changes;
   AppLifecycleListener? _lifecycle;
   bool _onScreen = true;
@@ -29,6 +36,7 @@ class BackgroundMusic {
   void start() {
     _changes = _settings.stream.listen((_) => _sync());
     _lifecycle = AppLifecycleListener(onStateChange: onLifecycle);
+    _adShowing?.addListener(_sync);
     _sync();
   }
 
@@ -51,7 +59,8 @@ class BackgroundMusic {
 
   void _sync() {
     final level = _settings.state.musicLevel;
-    if (_onScreen && level > 0) {
+    final adShowing = _adShowing?.value ?? false;
+    if (_onScreen && !adShowing && level > 0) {
       final gain = audioGain(level);
       if (!_playing) {
         _engine.play(gain);
@@ -68,6 +77,7 @@ class BackgroundMusic {
 
   Future<void> dispose() async {
     await _changes?.cancel();
+    _adShowing?.removeListener(_sync);
     _lifecycle?.dispose();
     _engine.dispose();
   }

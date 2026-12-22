@@ -26,11 +26,17 @@ void main() {
   late RecordingMusicEngine engine;
   late SettingsCubit settings;
   late BackgroundMusic music;
+  late ValueNotifier<bool> adShowing;
 
   setUp(() {
     engine = RecordingMusicEngine();
     settings = SettingsCubit(MemoryGameStore());
-    music = BackgroundMusic(engine: engine, settings: settings)..start();
+    adShowing = ValueNotifier(false);
+    music = BackgroundMusic(
+      engine: engine,
+      settings: settings,
+      adShowing: adShowing,
+    )..start();
   });
 
   tearDown(() => music.dispose());
@@ -58,6 +64,14 @@ void main() {
       ..onLifecycle(AppLifecycleState.hidden)
       ..onLifecycle(AppLifecycleState.paused)
       ..onLifecycle(AppLifecycleState.resumed);
+    expect(engine.calls, ['play 0.36', 'pause', 'play 0.36']);
+  });
+
+  test('the music pauses while a full-screen ad shows', () {
+    // AdMob's ad screen is translucent: the app only turns inactive.
+    music.onLifecycle(AppLifecycleState.inactive);
+    adShowing.value = true;
+    adShowing.value = false;
     expect(engine.calls, ['play 0.36', 'pause', 'play 0.36']);
   });
 

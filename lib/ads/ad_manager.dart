@@ -40,10 +40,13 @@ class AdManager extends AdService {
   final _privacyOptionsRequired = ValueNotifier(false);
   final Map<AdFormat, FullScreenAdSlot> _slots = {};
   bool _started = false;
-  bool _showing = false;
+  final _showingFullScreen = ValueNotifier(false);
 
   @override
   bool get isEnabled => true;
+
+  @override
+  ValueListenable<bool> get showingFullScreen => _showingFullScreen;
 
   @override
   bool isReady(AdPlacement placement) =>
@@ -101,8 +104,8 @@ class AdManager extends AdService {
 
   Future<AdShowResult> _show(AdPlacement placement) async {
     final slot = _slots[placement.format];
-    if (slot == null || _showing) return AdShowResult.notShown;
-    _showing = true;
+    if (slot == null || _showingFullScreen.value) return AdShowResult.notShown;
+    _showingFullScreen.value = true;
     try {
       final result = await slot.show(placement);
       // Only interstitials restart the interval; rewarded ads (chosen by
@@ -112,7 +115,7 @@ class AdManager extends AdService {
       }
       return result;
     } finally {
-      _showing = false;
+      _showingFullScreen.value = false;
     }
   }
 }
