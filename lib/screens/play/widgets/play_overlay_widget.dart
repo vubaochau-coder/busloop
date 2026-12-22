@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../play_celebration.dart';
 import '../play_cubit.dart';
 import '../play_state.dart';
 import 'jam_widget.dart';
 import 'unlock_widget.dart';
+import 'win_celebration_widget.dart';
 import 'win_widget.dart';
 
 /// The sheet over the arena for [state]: unlock, win or jam; nothing while
@@ -20,6 +22,7 @@ class PlayOverlayWidget extends StatelessWidget {
     required this.onRestart,
     required this.canRevive,
     required this.bayCount,
+    required this.celebration,
   });
 
   final PlayState state;
@@ -38,6 +41,9 @@ class PlayOverlayWidget extends StatelessWidget {
   /// Bays of the station now.
   final int bayCount;
 
+  /// The coins flying to the wallet after a win.
+  final PlayCelebration celebration;
+
   @override
   Widget build(BuildContext context) {
     final unlocked = state.unlocked;
@@ -49,12 +55,17 @@ class PlayOverlayWidget extends StatelessWidget {
       );
     }
     return switch (state.phase) {
-      PlayPhase.won => WinWidget(
+      PlayPhase.won => WinCelebrationWidget(
         coins: state.winCoins,
-        canDouble: !state.coinsDoubled,
-        onDouble: onDouble,
-        onNext: onNext,
-        onHome: onHome,
+        celebration: celebration,
+        child: WinWidget(
+          coins: state.winCoins,
+          coinKey: celebration.coinKey,
+          canDouble: !state.coinsDoubled,
+          onDouble: onDouble,
+          onNext: onNext,
+          onHome: onHome,
+        ),
       ),
       PlayPhase.jammed => JamWidget(
         canRevive: canRevive,

@@ -1,8 +1,11 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../bus_palette.dart';
 import 'floating_text.dart';
+import 'hop.dart';
 import 'particle.dart';
+import 'pop.dart';
 import 'pulse.dart';
 
 /// Short-lived effects of the scene (roadmap 4.8). Only pictures: they never
@@ -24,6 +27,17 @@ final class SceneEffects {
   /// Buses just recolored.
   final List<Pulse> sparkles = [];
 
+  /// Buses squashing and springing back: tapped, parked, taking a
+  /// passenger.
+  final List<Pulse> bounces = [];
+
+  /// Rings where passengers land.
+  final List<Pop> pops = [];
+
+  /// How far a bounce squashes a bus at its strongest: a share of its
+  /// size.
+  static const double squashDepth = 0.16;
+
   /// When the station last refused a bus (its border flashes).
   double stationAlarmAt = -10;
 
@@ -31,6 +45,43 @@ final class SceneEffects {
     shakes.add(Pulse(busId: busId, startAt: now, seconds: 0.38));
     flashes.add(Pulse(busId: blockerId, startAt: now, seconds: 0.56));
   }
+
+  /// [busId] squashes and springs back; [strength] 1 for a tap.
+  void bounce(
+    int busId,
+    double now, {
+    double strength = 1,
+    double seconds = 0.32,
+  }) => bounces.add(
+    Pulse(busId: busId, startAt: now, seconds: seconds, strength: strength),
+  );
+
+  void pop(Offset at, Color color, double size, double now) =>
+      pops.add(Pop(position: at, color: color, size: size, startAt: now));
+
+  /// How much [busId] is squashed at [now]: above 0 it is wider and
+  /// shorter, below 0 longer and thinner, 0 at rest.
+  double squashOf(int busId, double now) {
+    var squash = 0.0;
+    for (final pulse in bounces) {
+      final k = pulse.progressAt(now);
+      if (pulse.busId != busId || k < 0 || k >= 1) continue;
+      squash += math.sin(k * math.pi * 3) * (1 - k) * pulse.strength;
+    }
+    return squash.clamp(-1.0, 1.0) * squashDepth;
+  }
+
+  /// The passenger of [hop] landed on its bus at [at]: a pop of its
+  /// color, a few pixels and a small squash; [tile] sizes them.
+  void landed(Hop hop, Offset at, double tile, double now) {
+    pop(at, hop.color.fill, tile * 0.55, now);
+    burst(at, const Color(0xFFFFF3D6), 3, tile * 2);
+    bounce(hop.bus.bus.id, now, strength: 0.45, seconds: 0.22);
+  }
+
+  /// [busId] settled in its bay: a softer squash than a tap.
+  void parked(int busId, double now) =>
+      bounce(busId, now, strength: 0.6, seconds: 0.3);
 
   void sparkle(int busId, double now) =>
       sparkles.add(Pulse(busId: busId, startAt: now, seconds: 0.6));
@@ -86,9 +137,10 @@ final class SceneEffects {
     }
     particles.removeWhere((particle) => particle.life <= 0);
     texts.removeWhere((text) => now - text.startAt > FloatingText.seconds);
-    for (final list in [shakes, flashes, sparkles]) {
+    for (final list in [shakes, flashes, sparkles, bounces]) {
       list.removeWhere((pulse) => pulse.progressAt(now) >= 1);
     }
+    pops.removeWhere((pop) => pop.progressAt(now) >= 1);
   }
 
   void clear() {
@@ -97,6 +149,8 @@ final class SceneEffects {
     shakes.clear();
     flashes.clear();
     sparkles.clear();
+    bounces.clear();
+    pops.clear();
     stationAlarmAt = -10;
   }
 }
