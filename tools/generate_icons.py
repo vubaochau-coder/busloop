@@ -5,10 +5,10 @@ Run: python3 tools/generate_icons.py   (needs Pillow)
 
 Adapted from Pixel Akari's generator. The picture is kept plain so that
 it stays sharp at 48 × 48 on a home screen: one big yellow bus in pixel
-art, seen three-quarters from the front (a row of side windows, so it
-reads as a bus and not a car), on a bright blue ground with a lighter
-halo and a hard shadow. The gameplay (jammed lot, passengers by color) is
-left to the store's feature graphic and screenshots.
+art, seen from the front (destination sign, two-pane windshield,
+mirrors, headlights, bumper), on a bright blue ground with a lighter halo
+and a shadow under the wheels. The gameplay (jammed lot, passengers by
+color) is left to the store's feature graphic and screenshots.
 """
 from pathlib import Path
 
@@ -16,98 +16,93 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 
-BACKGROUND = (64, 150, 240)
-HALO = (110, 180, 250)
-SHADOW = (36, 96, 180)
+BACKGROUND = (58, 140, 235)
+HALO = (115, 185, 250)
+SHADOW = (34, 92, 175)
 SPLASH_BG = "#2A2F36"  # the app's dark gray
 
-OUTLINE = (30, 33, 40)
-BODY = (246, 197, 49)
-SHINE = (255, 228, 120)
-SHADE = (214, 150, 30)
-GLASS = (150, 214, 240)
-GLASS_SHINE = (235, 248, 255)
-GLASS_SHADE = (96, 150, 190)
-SIGN_TEXT = (255, 214, 90)
-HEADLIGHT = (255, 246, 200)
-BUMPER = (240, 240, 240)
-TAIL_LIGHT = (227, 60, 50)
-TIRE = (34, 36, 44)
-HUB = (150, 156, 166)
+PALETTE = {
+    "k": (30, 33, 40),  # outline
+    "c": (255, 200, 40),  # yellow body
+    "l": (255, 232, 130),  # roof shine
+    "d": (222, 150, 20),  # dark body
+    "g": (120, 200, 240),  # glass
+    "G": (80, 150, 205),  # glass shade
+    "w": (240, 250, 255),  # glass shine
+    "y": (255, 250, 210),  # headlights
+    "m": (150, 156, 168),  # mirrors, grille
+    "n": (44, 52, 72),  # destination sign
+    "e": (255, 214, 90),  # sign text
+    "q": (245, 245, 245),  # bumper
+    "Q": (190, 195, 205),  # bumper shade
+    "b": (40, 42, 50),  # tires
+    "B": (90, 94, 104),  # tire shine
+}
+
+# The left half of the bus front (16 × 33), mirrored for the right half.
+BUS_FRONT_HALF = [
+ "......kkkkkkkkkk",
+ "....kkllllllllll",
+ "...klllccccccccc",
+ "..klcckkkkkkkkkk",
+ "..klcckneeeeeeee",
+ "..klcckkkkkkkkkk",
+ "..klcccccccccccc",
+ "kkklckkkkkkkkkkk",
+ "kmkckgwwgggggggk",
+ "kmkckgwggggggggk",
+ "kmkckgggggggggGk",
+ "kkkckggggggggGGk",
+ "..kckgggggggGGGk",
+ "..kckggggggGGGGk",
+ "..kckgggggGGGGGk",
+ "..kckGGGGGGGGGGk",
+ "..kckkkkkkkkkkkk",
+ "..kccccccccccccc",
+ "..kcclllcccccccc",
+ "..kckkkkkcckkkkk",
+ "..kckyyykckmmmmm",
+ "..kckyyykckkkkkk",
+ "..kckkkkkckmmmmm",
+ "..kccccccckkkkkk",
+ "..kccccccccccccc",
+ "..kddddddddddddd",
+ "..kkkkkkkkkkkkkk",
+ "..kqqqqqqqqqqqqq",
+ "..kQQQQQQQQQQQQQ",
+ "..kkkkkkkkkkkkkk",
+ "...kbbbBk.......",
+ "...kbbbbk.......",
+ "....kkkk........",
+]
 
 # The picture is drawn on a grid of SIZE × SIZE pixels, plus a margin of
 # ground around it when a launcher crops the edges.
 SIZE = 44
 
-# The side of the bus in three flat steps, the far end a little lower:
-# left, right, top and bottom of each step.
-SIDE_STEPS = [(5, 11, 12, 34), (12, 19, 11, 35), (20, 27, 10, 36)]
+
+def stamp(img, rows, x0, y0, palette):
+    px = img.load()
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in palette:
+                px[x0 + x, y0 + y] = palette[ch] + (255,)
 
 
 def draw_scene(margin=0):
     """The picture on a (SIZE + 2 margin) grid: ground, halo, shadow, bus."""
     n = SIZE + 2 * margin
+    m = margin
     img = Image.new("RGBA", (n, n), BACKGROUND + (255,))
     d = ImageDraw.Draw(img)
-
-    def fill(x0, y0, x1, y1, color):
-        d.rectangle([x0 + margin, y0 + margin, x1 + margin, y1 + margin],
-                    fill=color + (255,))
-
-    def oval(x0, y0, x1, y1, color):
-        d.ellipse([x0 + margin, y0 + margin, x1 + margin, y1 + margin],
-                  fill=color + (255,))
-
-    oval(4, 4, 40, 40, HALO)
-    oval(3, 34, 42, 41, SHADOW)
-    _side(fill)
-    _front(fill)
-    for x, y in [(10, 34), (22, 36)]:
-        oval(x - 3, y - 3, x + 3, y + 3, TIRE)
-        fill(x - 1, y - 1, x, y, HUB)
+    d.ellipse([m + 3, m + 3, m + SIZE - 4, m + SIZE - 4], fill=HALO + (255,))
+    bus = [half + half[::-1] for half in BUS_FRONT_HALF]
+    w, h = len(bus[0]), len(bus)
+    x0 = m + (SIZE - w) // 2
+    y0 = m + (SIZE - h) // 2 + 1
+    d.ellipse([x0 - 2, y0 + h - 4, x0 + w + 1, y0 + h + 2], fill=SHADOW + (255,))
+    stamp(img, bus, x0, y0, PALETTE)
     return img
-
-
-def _side(fill):
-    """Window over window along the side, a stripe, a tail light."""
-    for x0, x1, top, bottom in SIDE_STEPS:
-        fill(x0, top, x1, bottom, OUTLINE)
-    for i, (x0, x1, top, bottom) in enumerate(SIDE_STEPS):
-        left = x0 + 1 if i == 0 else x0
-        if i > 0:  # the pillar between two steps, below the windows
-            fill(x0 - 1, top + 12, x0 - 1, bottom - 1, SHADE)
-        fill(left, top + 1, x1, bottom - 1, BODY)
-        fill(left, top + 1, x1, top + 1, SHINE)
-        fill(left, top + 3, x1, top + 11, OUTLINE)
-        fill(left + 1, top + 4, x1 - 1, top + 10, GLASS)
-        fill(left + 1, top + 4, left + 2, top + 4, GLASS_SHINE)
-        fill(left + 1, top + 5, left + 1, top + 5, GLASS_SHINE)
-        fill(left, top + 15, x1, top + 15, SHADE)
-        fill(left, bottom - 1, x1, bottom - 1, SHADE)
-    fill(6, 29, 6, 31, TAIL_LIGHT)
-
-
-def _front(fill):
-    """Destination sign, wide windshield, headlights, bumper, mirror."""
-    fill(27, 9, 40, 37, OUTLINE)
-    fill(28, 10, 39, 36, BODY)
-    fill(28, 10, 39, 10, SHINE)
-    fill(39, 11, 39, 36, SHADE)
-    fill(29, 11, 38, 13, OUTLINE)
-    fill(30, 12, 37, 12, SIGN_TEXT)
-    fill(28, 15, 39, 25, OUTLINE)
-    fill(29, 16, 38, 24, GLASS)
-    fill(30, 17, 31, 17, GLASS_SHINE)
-    fill(30, 18, 30, 18, GLASS_SHINE)
-    fill(29, 24, 38, 24, GLASS_SHADE)
-    for x in (29, 36):
-        fill(x, 29, x + 2, 31, OUTLINE)
-        fill(x + 1, 30, x + 1, 30, HEADLIGHT)
-    fill(33, 30, 34, 31, OUTLINE)
-    fill(27, 34, 41, 36, OUTLINE)
-    fill(28, 35, 40, 35, BUMPER)
-    fill(41, 14, 42, 19, OUTLINE)
-    fill(42, 15, 42, 15, BODY)
 
 
 def scaled(scene, size):
