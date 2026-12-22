@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'pixel_slider_painter.dart';
 
-/// The volume slider of the app (roadmap 6.3), drawn in pixels: tap or
+/// The volume slider of the app (roadmap 6.3), drawn in pixels: touch or
 /// drag anywhere on it to pick a value from `0` to `100` in steps of
-/// [step]; [onChanged] runs while dragging, [onChangeEnd] once let go.
+/// [step]. The knob follows the finger from the first touch;
+/// [onChanged] runs as it moves, [onChangeEnd] once the finger lifts.
 class PixelSliderWidget extends StatefulWidget {
   const PixelSliderWidget({
     super.key,
@@ -44,7 +45,8 @@ class _PixelSliderWidgetState extends State<PixelSliderWidget> {
   }
 
   void _end() {
-    if (_dragging) setState(() => _dragging = false);
+    if (!_dragging) return;
+    setState(() => _dragging = false);
     widget.onChangeEnd(_last ?? widget.value);
     _last = null;
   }
@@ -72,20 +74,18 @@ class _PixelSliderWidgetState extends State<PixelSliderWidget> {
   }
 
   Widget _gestures(double width) {
+    // The knob jumps under the finger and sinks as soon as it touches;
+    // dragging moves it and lifting the finger saves the value.
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTapDown: (details) => _moveTo(details.localPosition.dx, width),
-      onTapUp: (_) => _end(),
-      onHorizontalDragStart: (details) {
+      onHorizontalDragDown: (details) {
         setState(() => _dragging = true);
         _moveTo(details.localPosition.dx, width);
       },
       onHorizontalDragUpdate: (details) =>
           _moveTo(details.localPosition.dx, width),
       onHorizontalDragEnd: (_) => _end(),
-      onHorizontalDragCancel: () {
-        if (_dragging) _end();
-      },
+      onHorizontalDragCancel: _end,
       child: SizedBox(
         width: width,
         height: PixelSliderWidget.height,

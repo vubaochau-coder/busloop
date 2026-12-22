@@ -9,7 +9,7 @@ import 'booster_chip_widget.dart';
 
 /// The boosters under the lot (roadmap 4.7), each a pixel button in one
 /// row: icon, name, then the count, the price when none is left, or the
-/// level that unlocks it. The "!" on each button explains the boosters;
+/// level that unlocks it. The "i" on each button explains the boosters;
 /// the booster [picking] a bus turns gold and a tap on it cancels.
 class BoosterBarWidget extends StatelessWidget {
   const BoosterBarWidget({

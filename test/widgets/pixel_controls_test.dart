@@ -57,6 +57,23 @@ void main() {
       expect(ends, [100, 0]);
     });
 
+    testWidgets('the knob jumps on touch, the value saves on lift', (
+      tester,
+    ) async {
+      final changes = <int>[], ends = <int>[];
+      await tester.pumpWidget(_app(_Volume(changes, ends)));
+      final rect = tester.getRect(find.byKey(const ValueKey('slider')));
+      final finger = await tester.startGesture(
+        rect.centerRight - const Offset(1, 0),
+      );
+      await tester.pump();
+      expect(changes, [100], reason: 'moves before the finger lifts');
+      expect(ends, isEmpty);
+      await finger.up();
+      await tester.pump();
+      expect(ends, [100]);
+    });
+
     testWidgets('dragging moves in steps of 5 and ends on the last one', (
       tester,
     ) async {

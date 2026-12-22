@@ -43,45 +43,48 @@ class VolumeRowWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final on = level > 0;
-    return Row(
+    // Icon and name sit where the other settings rows put theirs; the
+    // slider runs under the name, to the right edge of the toggle.
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Tooltip(
-          message: on ? tooltipOff : tooltipOn,
-          child: PixelPressableWidget(
-            key: ValueKey('$id-icon'),
-            onTap: onToggle,
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: PixelIconWidget(on ? iconOn : iconOff, size: 32),
-            ),
-          ),
-        ),
-        const SizedBox(width: 4),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 4),
-                child: Text(
-                  label,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
+        Row(
+          children: [
+            Tooltip(
+              message: on ? tooltipOff : tooltipOn,
+              child: PixelPressableWidget(
+                key: ValueKey('$id-icon'),
+                onTap: onToggle,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
                   ),
+                  child: PixelIconWidget(on ? iconOn : iconOff, size: 32),
                 ),
               ),
-              _slider(context),
-            ],
-          ),
+            ),
+            const SizedBox(width: 4),
+            Expanded(
+              child: Text(
+                label,
+                textAlign: TextAlign.start,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+          ],
         ),
+        _slider(context),
       ],
     );
   }
 
   Widget _slider(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 2, 8, 2),
+      padding: const EdgeInsets.fromLTRB(52, 0, 6, 4),
       child: PixelSliderWidget(
         key: ValueKey('$id-slider'),
         value: level,
