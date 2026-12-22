@@ -12,11 +12,14 @@ import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_widget.dart';
 import '../../../widgets/pixel_palette.dart';
 import '../../../widgets/pixel_sheet_widget.dart';
+import 'daily_coin_flight_widget.dart';
 import 'daily_prize_tile_widget.dart';
 
 /// The daily reward (roadmap 10): the seven days of the round, the ones
 /// claimed with a tick, today's in gold; claim it, or watch an ad to claim
-/// it twice over. Closing the sheet keeps today's prize for later. Once
+/// it twice over. Claiming ticks the day off and sends its coins flying to
+/// the wallet ([walletKey], counted by [onCoinsLanded]); the sheet stays
+/// open. Closing it before claiming keeps today's prize for later. Once
 /// claimed, the sheet still opens from the home screen to look at the
 /// round, with a note to come back tomorrow.
 class DailyRewardSheetWidget extends StatefulWidget {
@@ -26,6 +29,9 @@ class DailyRewardSheetWidget extends StatefulWidget {
     required this.ads,
     required this.claimed,
     required this.canClaim,
+    this.walletKey,
+    this.onCoinsLanded,
+    this.onClaimed,
   });
 
   final DailyRewards rewards;
@@ -37,12 +43,24 @@ class DailyRewardSheetWidget extends StatefulWidget {
   /// Today's prize (day [claimed] + 1) is still to claim.
   final bool canClaim;
 
+  /// The wallet the coins fly to; `null` lands them at once.
+  final GlobalKey? walletKey;
+
+  /// Called with the coins of each flight that reaches the wallet.
+  final ValueChanged<int>? onCoinsLanded;
+
+  /// Called once today's prize is given, with whether an ad doubled it.
+  final ValueChanged<bool>? onClaimed;
+
   /// Shows the sheet, only when today's prize is still to claim unless
   /// [always]; logs the claim and returns whether anything was given.
+  /// The coins fly to [walletKey] and [onCoinsLanded] counts them.
   static Future<bool> offer(
     BuildContext context,
     AppServices services, {
     bool always = false,
+    GlobalKey? walletKey,
+    ValueChanged<int>? onCoinsLanded,
     DateTime Function()? clock,
   }) async {
     final rewards = DailyRewards(
@@ -53,18 +71,23 @@ class DailyRewardSheetWidget extends StatefulWidget {
     final round = await rewards.round();
     if (round == null || !context.mounted) return false;
     if (!round.canClaim && !always) return false;
-    final doubled = await PixelSheetWidget.show<bool>(
+    var given = false;
+    await PixelSheetWidget.show<void>(
       context,
       (_) => DailyRewardSheetWidget(
         rewards: rewards,
         ads: services.ads,
         claimed: round.claimed,
         canClaim: round.canClaim,
+        walletKey: walletKey,
+        onCoinsLanded: onCoinsLanded,
+        onClaimed: (doubled) {
+          given = true;
+          services.analytics.dailyReward(round.claimed + 1, doubled: doubled);
+        },
       ),
     );
-    if (doubled == null) return false;
-    services.analytics.dailyReward(round.claimed + 1, doubled: doubled);
-    return true;
+    return given;
   }
 
   @override
@@ -72,8 +95,18 @@ class DailyRewardSheetWidget extends StatefulWidget {
 }
 
 class _DailyRewardSheetState extends State<DailyRewardSheetWidget> {
+  final GlobalKey _todayKey = GlobalKey();
   bool _busy = false;
   bool _adMissing = false;
+
+  /// Today's prize was given while the sheet is open.
+  bool _justClaimed = false;
+
+  /// Coins sent flying to the wallet.
+  int _coinsSent = 0;
+
+  int get _claimed => widget.claimed + (_justClaimed ? 1 : 0);
+  bool get _canClaim => widget.canClaim && !_justClaimed;
 
   List<DailyPrize> get _prizes => widget.rewards.economy.dailyPrizes;
 
@@ -90,14 +123,21 @@ class _DailyRewardSheetState extends State<DailyRewardSheetWidget> {
       }
       return;
     }
-    await widget.rewards.claim(factor: doubled ? 2 : 1);
-    if (mounted) Navigator.pop(context, doubled);
+    final prize = await widget.rewards.claim(factor: doubled ? 2 : 1);
+    if (prize != null) widget.onClaimed?.call(doubled);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _adMissing = false;
+      _justClaimed = prize != null;
+      _coinsSent = prize?.coins ?? 0;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return PixelSheetWidget(
+    final sheet = PixelSheetWidget(
       title: l10n.dailyTitle,
       children: [
         Text(l10n.dailySubtitle),
@@ -113,8 +153,15 @@ class _DailyRewardSheetState extends State<DailyRewardSheetWidget> {
           ),
         ],
         const SizedBox(height: 16),
-        if (widget.canClaim) _buttons(context) else ..._comeBack(context),
+        if (_canClaim) _buttons(context) else ..._comeBack(context),
       ],
+    );
+    return DailyCoinFlightWidget(
+      coins: _coinsSent,
+      fromKey: _todayKey,
+      toKey: widget.walletKey,
+      onLand: (coins) => widget.onCoinsLanded?.call(coins),
+      child: sheet,
     );
   }
 
@@ -127,11 +174,15 @@ class _DailyRewardSheetState extends State<DailyRewardSheetWidget> {
           Expanded(
             // The last day, the big prize, is twice as wide.
             flex: i == _prizes.length - 1 ? 2 : 1,
-            child: DailyPrizeTileWidget(
-              key: ValueKey('daily-day-${i + 1}'),
-              day: i + 1,
-              prize: _prizes[i],
-              state: _stateOf(i),
+            child: KeyedSubtree(
+              key: i == widget.claimed ? _todayKey : null,
+              child: DailyPrizeTileWidget(
+                key: ValueKey('daily-day-${i + 1}'),
+                day: i + 1,
+                prize: _prizes[i],
+                state: _stateOf(i),
+                justClaimed: _justClaimed && i == widget.claimed,
+              ),
             ),
           ),
         ],
@@ -140,8 +191,8 @@ class _DailyRewardSheetState extends State<DailyRewardSheetWidget> {
   }
 
   DailyTileState _stateOf(int index) {
-    if (index < widget.claimed) return DailyTileState.claimed;
-    if (index == widget.claimed && widget.canClaim) {
+    if (index < _claimed) return DailyTileState.claimed;
+    if (index == _claimed && _canClaim) {
       return DailyTileState.today;
     }
     return DailyTileState.coming;

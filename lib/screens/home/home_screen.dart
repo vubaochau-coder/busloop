@@ -4,24 +4,25 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_services.dart';
+import '../../audio/game_sound.dart';
+import '../../audio/sound_player.dart';
 import '../../core/l10n_ext.dart';
 import '../../economy/daily_rewards.dart';
 import '../../game/ambience/ambience.dart';
 import '../play/play_screen.dart';
-import '../play/widgets/coin_label_widget.dart';
 import '../settings/settings_sheet_widget.dart';
 import '../shop/shop_screen.dart';
 import '../../widgets/pixel_button_variant.dart';
 import '../../widgets/pixel_button_widget.dart';
 import '../../widgets/pixel_icon.dart';
 import '../../widgets/pixel_icon_widget.dart';
-import '../../widgets/pixel_palette.dart';
 import 'widgets/daily_reward_button_widget.dart';
 import 'widgets/daily_reward_sheet_widget.dart';
 import 'widgets/home_clock_widget.dart';
 import 'widgets/home_lawn_painter.dart';
 import 'widgets/home_logo_widget.dart';
 import 'widgets/home_scene_painter.dart';
+import 'widgets/home_wallet_widget.dart';
 
 /// The home screen (roadmap 5): the pixel logo in the sky over the game's
 /// terminal, passengers waiting and buses driving by, then on the lawn a
@@ -40,6 +41,13 @@ class _HomeScreenState extends State<HomeScreen> {
   int? _levelNumber;
   int _coins = 0;
 
+  /// The coins label, where daily reward coins fly to.
+  final GlobalKey _walletKey = GlobalKey();
+  late final SoundPlayer _sounds = SoundPlayer(
+    volume: () => _services.settings.state.soundLevel,
+    engine: _services.sound,
+  );
+
   /// The time of day and weather of the picture, read again on return
   /// from another screen (roadmap 6.2).
   Ambience _ambience = Ambience.at(DateTime.now());
@@ -50,7 +58,6 @@ class _HomeScreenState extends State<HomeScreen> {
 
   /// The lawn behind the buttons, also under the system navigation bar.
   static const _lawn = Color(0xFF3D6B4F);
-  static const _ink = Color(0xFFF4EFE2);
 
   /// Room kept for the buttons on the lawn when sizing the picture.
   static const double _buttonsHeight = 200;
@@ -92,8 +99,21 @@ class _HomeScreenState extends State<HomeScreen> {
   /// claimed yet, or [always] from its button.
   Future<void> _offerDailyReward({bool always = false}) async {
     if (!mounted) return;
-    await DailyRewardSheetWidget.offer(context, _services, always: always);
+    await DailyRewardSheetWidget.offer(
+      context,
+      _services,
+      always: always,
+      walletKey: _walletKey,
+      onCoinsLanded: _coinsLanded,
+    );
     await _refresh();
+  }
+
+  /// Daily reward coins reached the wallet: count them in.
+  void _coinsLanded(int coins) {
+    if (!mounted) return;
+    _sounds.play(GameSound.coin);
+    setState(() => _coins += coins);
   }
 
   Future<void> _openShop() => _open(ShopScreen(services: _services));
@@ -192,24 +212,8 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed: () => _offerDailyReward(always: true),
             ),
           const Spacer(),
-          _coinsLabel(),
+          HomeWalletWidget(key: _walletKey, coins: _coins),
         ],
-      ),
-    );
-  }
-
-  Widget _coinsLabel() {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: PixelPalette.outline.withValues(alpha: 0.75),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
-        child: DefaultTextStyle.merge(
-          style: const TextStyle(color: _ink),
-          child: CoinLabelWidget(coins: _coins, size: 20),
-        ),
       ),
     );
   }
