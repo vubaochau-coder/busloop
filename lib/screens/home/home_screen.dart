@@ -1,8 +1,10 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../app_services.dart';
 import '../../core/l10n_ext.dart';
-import '../../core/title_font.dart';
 import '../../economy/daily_rewards.dart';
 import '../play/play_screen.dart';
 import '../play/widgets/coin_label_widget.dart';
@@ -12,13 +14,18 @@ import '../../widgets/pixel_button_variant.dart';
 import '../../widgets/pixel_button_widget.dart';
 import '../../widgets/pixel_icon.dart';
 import '../../widgets/pixel_icon_widget.dart';
+import '../../widgets/pixel_palette.dart';
 import '../../widgets/pixel_sheet_widget.dart';
 import 'widgets/daily_reward_button_widget.dart';
 import 'widgets/daily_reward_sheet_widget.dart';
+import 'widgets/home_clock_widget.dart';
+import 'widgets/home_lawn_painter.dart';
+import 'widgets/home_logo_widget.dart';
 import 'widgets/home_scene_painter.dart';
 
-/// The home screen (roadmap 5): the game name, a small jammed lot, a big
-/// "Play · Level N" button, then the shop and the settings.
+/// The home screen (roadmap 5): the pixel logo in the sky over the game's
+/// terminal, passengers waiting and buses driving by, then on the lawn a
+/// big "Play · Level N" button, the shop and the settings.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.services});
 
@@ -37,8 +44,12 @@ class _HomeScreenState extends State<HomeScreen> {
   /// (no daily reward button yet).
   bool? _dailyReady;
 
-  static const _background = Color(0xFF2A2F36);
+  /// The lawn behind the buttons, also under the system navigation bar.
+  static const _lawn = Color(0xFF3D6B4F);
   static const _ink = Color(0xFFF4EFE2);
+
+  /// Room kept for the buttons on the lawn when sizing the picture.
+  static const double _buttonsHeight = 200;
 
   @override
   void initState() {
@@ -97,66 +108,128 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _background,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  if (_dailyReady case final ready?)
-                    DailyRewardButtonWidget(
-                      ready: ready,
-                      onPressed: () => _offerDailyReward(always: true),
+      backgroundColor: _lawn,
+      body: HomeClockWidget(
+        builder: (context, clock) => LayoutBuilder(
+          builder: (context, box) {
+            final unit = _unit(context, box);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _scene(context, unit, clock)),
+                CustomPaint(
+                  painter: HomeLawnPainter(unit: unit, clock: clock),
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(24, 6 * unit + 14, 24, 20),
+                      child: _buttons(context),
                     ),
-                  const Spacer(),
-                  DefaultTextStyle.merge(
-                    style: const TextStyle(color: _ink),
-                    child: CoinLabelWidget(coins: _coins, size: 20),
                   ),
-                ],
-              ),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    _title(context),
-                    const SizedBox(height: 24),
-                    const Flexible(
-                      child: AspectRatio(
-                        aspectRatio: 1,
-                        child: CustomPaint(painter: HomeScenePainter()),
-                      ),
-                    ),
-                  ],
                 ),
-              ),
-              const SizedBox(height: 24),
-              _play(context),
-              const SizedBox(height: 12),
-              _menu(context),
-            ],
-          ),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _title(BuildContext context) {
-    return Text(
-      context.l10n.appTitle,
-      textAlign: TextAlign.center,
-      // The name is Latin in every language: always the pixel font.
-      style: const TextStyle(
-        fontFamily: TitleFont.family,
-        color: Color(0xFFF2C94C),
-        fontSize: 60,
-        fontWeight: FontWeight.w700,
-        height: 1,
-        shadows: [Shadow(color: Color(0xFF8A5A00), offset: Offset(0, 4))],
+  /// One sprite pixel of the picture: the width holds 96, and the terminal
+  /// and road take at most about half of the room over the buttons; whole
+  /// device pixels, so that the art stays sharp.
+  double _unit(BuildContext context, BoxConstraints box) {
+    final ratio = MediaQuery.devicePixelRatioOf(context);
+    final room = box.maxHeight - _buttonsHeight;
+    final fit = math.min(
+      box.maxWidth / 96,
+      room * 0.55 / HomeScenePainter.groundHeight,
+    );
+    return math.max(1, (fit * ratio).floorToDouble()) / ratio;
+  }
+
+  /// The picture, with the coins and the logo in its sky.
+  Widget _scene(
+    BuildContext context,
+    double unit,
+    ValueListenable<double> clock,
+  ) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        CustomPaint(
+          painter: HomeScenePainter(unit: unit, clock: clock),
+        ),
+        Padding(
+          padding: EdgeInsets.only(
+            bottom: HomeScenePainter.groundHeight * unit,
+          ),
+          child: SafeArea(
+            bottom: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _wallet(),
+                Expanded(child: _logo(context)),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// The daily reward gift on the left, the coins on the right.
+  Widget _wallet() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Row(
+        children: [
+          if (_dailyReady case final ready?)
+            DailyRewardButtonWidget(
+              ready: ready,
+              onPressed: () => _offerDailyReward(always: true),
+            ),
+          const Spacer(),
+          _coinsLabel(),
+        ],
       ),
+    );
+  }
+
+  Widget _coinsLabel() {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: PixelPalette.outline.withValues(alpha: 0.75),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
+        child: DefaultTextStyle.merge(
+          style: const TextStyle(color: _ink),
+          child: CoinLabelWidget(coins: _coins, size: 20),
+        ),
+      ),
+    );
+  }
+
+  Widget _logo(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: HomeLogoWidget(label: context.l10n.appTitle),
+        ),
+      ),
+    );
+  }
+
+  Widget _buttons(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [_play(context), const SizedBox(height: 12), _menu(context)],
     );
   }
 

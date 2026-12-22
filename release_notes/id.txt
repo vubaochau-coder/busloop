@@ -4,5 +4,5 @@
 • Panah menunjukkan arah bus; angkanya menunjukkan kursi yang masih kosong.
 • Booster: Derek, Acak Warna; ketuk tempat terkunci.
 • 15 bahasa, pilih di Pengaturan.
-• Gaya piksel; penumpang keluar dari stasiun, bunga bergoyang.
+• Logo dan menu bergaya piksel; penumpang keluar dari stasiun.
 • Hadiah harian: koin dan booster tiap hari.

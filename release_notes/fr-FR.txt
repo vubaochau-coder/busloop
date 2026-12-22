@@ -4,5 +4,5 @@
 • Flèches : où va le bus ; le nombre : places libres.
 • Bonus : Grue, Changer les couleurs ; places fermées à toucher.
 • 15 langues, au choix dans Paramètres.
-• Style pixel ; les passagers sortent de la gare, les fleurs dansent.
+• Logo et menus en pixel art ; les passagers sortent de la gare.
 • Cadeau du jour : pièces et bonus chaque jour.

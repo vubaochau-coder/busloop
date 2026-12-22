@@ -4,5 +4,5 @@
 • Mũi tên chỉ hướng xe chạy; con số là số chỗ còn trống.
 • Booster: Cẩu Xe, Xáo Màu; chạm chỗ đỗ khoá để mở.
 • Chơi bằng 15 ngôn ngữ; chọn trong Cài đặt hoặc theo điện thoại.
-• Giao diện kiểu pixel; khách bước ra từ nhà ga, hoa cỏ đung đưa.
+• Logo và giao diện kiểu pixel; khách bước ra từ nhà ga, hoa cỏ đung đưa.
 • Quà hằng ngày: vào mỗi ngày nhận xu và booster.

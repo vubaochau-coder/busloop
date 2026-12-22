@@ -4,5 +4,5 @@
 • Oklar otobüsün gideceği yönü, sayı ise boş koltukları gösterir.
 • Güçlendiriciler: Vinç, Renk Karıştır; kilitli yerlere dokun.
 • 15 dilde oyna; Ayarlar'dan seç ya da telefonun dilini kullan.
-• Piksel tarzı; yolcular istasyondan çıkıyor, çiçekler sallanıyor.
+• Piksel logo ve menüler; yolcular istasyondan çıkıyor.
 • Günlük ödül: her gün altın ve güçlendirici.

@@ -4,5 +4,5 @@
 • Frecce: dove va ogni autobus; il numero: i posti liberi.
 • Potenziamenti: Gru, Cambia colori; tocca posti chiusi.
 • 15 lingue, da scegliere in Impostazioni.
-• Stile pixel; i passeggeri escono dalla stazione, fiori al vento.
+• Logo e menu in pixel; i passeggeri escono dalla stazione.
 • Premio giornaliero: monete e potenziamenti.

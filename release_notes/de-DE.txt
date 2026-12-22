@@ -4,5 +4,5 @@
 • Pfeile zeigen, wohin ein Bus fährt; Zahl = freie Plätze.
 • Booster: Kran, Farben tauschen; Sperrplätze antippen.
 • 15 Sprachen, wählbar in den Einstellungen.
-• Pixel-Stil; Fahrgäste verlassen den Bahnhof, Blumen wiegen sich.
+• Pixel-Logo und -Menüs; Fahrgäste verlassen den Bahnhof, Blumen wiegen sich.
 • Tagesbonus: täglich Münzen und Booster.
