@@ -79,6 +79,7 @@ Future<void> main() async {
   BackgroundMusic(
     engine: AudioPlayersMusicEngine(),
     settings: services.settings,
+    adShowing: ads.showingFullScreen,
   ).start();
   runApp(BusLoopApp(services: services));
   // Store prices, consent and the first ad loads come after the first
