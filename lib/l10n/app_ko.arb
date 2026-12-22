@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "레벨 사이 광고 없음",
   "premiumBenefitRewarded": "보상 광고는 원할 때만",
   "boosterHelpTitle": "부스터",
-  "boosterHelpOk": "확인"
+  "boosterHelpOk": "확인",
+  "dailyTitle": "일일 보상",
+  "dailySubtitle": "매일 돌아와서 새 선물을 받으세요.",
+  "dailyDay": "{day}일차",
+  "dailyClaim": "받기",
+  "dailyDouble": "2배 받기"
 }

@@ -34,6 +34,10 @@ class GameAnalytics {
   void boosterUse(int levelNumber, BoosterKind kind) =>
       sink.log('booster_use', {..._level(levelNumber), 'booster': kind.name});
 
+  /// The daily reward of [day] (1–7) was claimed, [doubled] by an ad.
+  void dailyReward(int day, {required bool doubled}) =>
+      sink.log('daily_reward', {'day': day, 'doubled': doubled ? 1 : 0});
+
   Map<String, Object> _level(int levelNumber) => {
     'level_number': levelNumber,
     'generator_version': LevelGenerator.version,

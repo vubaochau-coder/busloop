@@ -12,6 +12,7 @@ import '../../widgets/pixel_button_widget.dart';
 import '../../widgets/pixel_icon.dart';
 import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_sheet_widget.dart';
+import 'widgets/daily_reward_sheet_widget.dart';
 import 'widgets/home_scene_painter.dart';
 
 /// The home screen (roadmap 5): the game name, a small jammed lot, a big
@@ -37,6 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _refresh();
+    _offerDailyReward();
   }
 
   /// Reads the saved level and coins (again after playing or buying).
@@ -56,6 +58,15 @@ class _HomeScreenState extends State<HomeScreen> {
       MaterialPageRoute<void>(builder: (_) => screen),
     );
     await _refresh();
+    await _offerDailyReward();
+  }
+
+  /// Today's daily reward, if not claimed yet (roadmap 10).
+  Future<void> _offerDailyReward() async {
+    if (!mounted) return;
+    if (await DailyRewardSheetWidget.offer(context, _services)) {
+      await _refresh();
+    }
   }
 
   Future<void> _openShop() async {

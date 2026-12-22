@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Không còn quảng cáo xen giữa các màn",
   "premiumBenefitRewarded": "Quảng cáo có thưởng chỉ khi bạn muốn xem",
   "boosterHelpTitle": "Booster",
-  "boosterHelpOk": "Đã hiểu"
+  "boosterHelpOk": "Đã hiểu",
+  "dailyTitle": "Quà hằng ngày",
+  "dailySubtitle": "Quay lại mỗi ngày để nhận quà mới.",
+  "dailyDay": "Ngày {day}",
+  "dailyClaim": "Nhận",
+  "dailyDouble": "Nhận x2"
 }

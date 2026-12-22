@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "ไม่มีโฆษณาระหว่างด่าน",
   "premiumBenefitRewarded": "โฆษณารับรางวัลเฉพาะเมื่อคุณต้องการ",
   "boosterHelpTitle": "บูสเตอร์",
-  "boosterHelpOk": "เข้าใจแล้ว"
+  "boosterHelpOk": "เข้าใจแล้ว",
+  "dailyTitle": "รางวัลประจำวัน",
+  "dailySubtitle": "กลับมาทุกวันเพื่อรับของขวัญใหม่",
+  "dailyDay": "วันที่ {day}",
+  "dailyClaim": "รับ",
+  "dailyDouble": "รับ x2"
 }

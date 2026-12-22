@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Niente pubblicità tra i livelli",
   "premiumBenefitRewarded": "Pubblicità bonus solo se vuoi tu",
   "boosterHelpTitle": "Potenziamenti",
-  "boosterHelpOk": "Ho capito"
+  "boosterHelpOk": "Ho capito",
+  "dailyTitle": "Premio giornaliero",
+  "dailySubtitle": "Torna ogni giorno per un nuovo regalo.",
+  "dailyDay": "Giorno {day}",
+  "dailyClaim": "Ritira",
+  "dailyDouble": "Ritira x2"
 }

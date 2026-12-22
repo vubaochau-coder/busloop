@@ -15,4 +15,7 @@ abstract final class HiveBoxes {
 
   /// The "no ads" pack and booster packs bought but not given yet.
   static const premium = 'busloop_premium_v1';
+
+  /// The last daily reward claimed and how many so far.
+  static const daily = 'busloop_daily_v1';
 }

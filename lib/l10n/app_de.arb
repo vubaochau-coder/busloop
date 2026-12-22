@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Keine Werbung zwischen den Levels",
   "premiumBenefitRewarded": "Bonus-Werbung nur, wenn du willst",
   "boosterHelpTitle": "Booster",
-  "boosterHelpOk": "Verstanden"
+  "boosterHelpOk": "Verstanden",
+  "dailyTitle": "Tagesbonus",
+  "dailySubtitle": "Komm jeden Tag wieder für ein neues Geschenk.",
+  "dailyDay": "Tag {day}",
+  "dailyClaim": "Abholen",
+  "dailyDouble": "Abholen x2"
 }

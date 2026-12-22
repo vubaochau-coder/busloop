@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Bölümler arasında reklam yok",
   "premiumBenefitRewarded": "Ödüllü reklamlar yalnızca istediğinde",
   "boosterHelpTitle": "Güçlendiriciler",
-  "boosterHelpOk": "Anladım"
+  "boosterHelpOk": "Anladım",
+  "dailyTitle": "Günlük ödül",
+  "dailySubtitle": "Her gün yeni bir hediye için geri gel.",
+  "dailyDay": "{day}. gün",
+  "dailyClaim": "Al",
+  "dailyDouble": "2x al"
 }

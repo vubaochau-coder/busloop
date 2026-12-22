@@ -197,4 +197,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'OK';
+
+  @override
+  String get dailyTitle => 'デイリーボーナス';
+
+  @override
+  String get dailySubtitle => '毎日来て新しいプレゼントをもらおう。';
+
+  @override
+  String dailyDay(int day) {
+    return '$day日目';
+  }
+
+  @override
+  String get dailyClaim => '受け取る';
+
+  @override
+  String get dailyDouble => '2倍で受け取る';
 }

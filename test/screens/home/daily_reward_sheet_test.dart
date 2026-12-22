@@ -1,0 +1,88 @@
+import 'package:busloop/analytics/game_analytics.dart';
+import 'package:busloop/app_services.dart';
+import 'package:busloop/data/daily_reward.dart';
+import 'package:busloop/data/memory_game_store.dart';
+import 'package:busloop/data/progress.dart';
+import 'package:busloop/economy/daily_rewards.dart';
+import 'package:busloop/l10n/app_localizations.dart';
+import 'package:busloop/screens/home/widgets/daily_reward_sheet_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../analytics/game_analytics_test.dart' show RecordingSink;
+
+void main() {
+  late MemoryGameStore store;
+  late RecordingSink sink;
+  late AppServices services;
+  bool? given;
+
+  setUp(() {
+    store = MemoryGameStore(
+      savedProgress: const Progress(levelNumber: 4, levelsWon: 3),
+    );
+    sink = RecordingSink();
+    services = AppServices(store: store, analytics: GameAnalytics(sink));
+    given = null;
+  });
+
+  Future<void> open(WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () async =>
+                given = await DailyRewardSheetWidget.offer(context, services),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('claiming gives day 1 and closes the sheet', (tester) async {
+    await open(tester);
+    expect(find.text('Daily reward'), findsOneWidget);
+    expect(find.byKey(const ValueKey('daily-day-7')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('daily-claim')));
+    await tester.pumpAndSettle();
+    expect(find.text('Daily reward'), findsNothing);
+    expect(given, isTrue);
+    expect(store.savedInventory.coins, 20);
+    expect(sink.events.single.$1, 'daily_reward');
+    expect(sink.events.single.$2, {'day': 1, 'doubled': 0});
+  });
+
+  testWidgets('without ads in the build, doubling is free', (tester) async {
+    store.savedDailyReward = const DailyReward(lastDay: 0, claims: 1);
+    await open(tester);
+    await tester.tap(find.byKey(const ValueKey('daily-double')));
+    await tester.pumpAndSettle();
+    expect(store.savedInventory.coins, 60);
+    expect(sink.events.single.$2, {'day': 2, 'doubled': 1});
+  });
+
+  testWidgets('closing the sheet keeps the prize for later', (tester) async {
+    await open(tester);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    expect(given, isFalse);
+    expect(store.savedDailyReward, const DailyReward());
+    expect(sink.events, isEmpty);
+  });
+
+  testWidgets('no sheet once today is claimed', (tester) async {
+    store.savedDailyReward = DailyReward(
+      lastDay: DailyRewards.dayOf(DateTime.now()),
+      claims: 1,
+    );
+    await open(tester);
+    expect(find.text('Daily reward'), findsNothing);
+    expect(given, isFalse);
+  });
+}

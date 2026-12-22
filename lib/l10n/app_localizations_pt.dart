@@ -207,4 +207,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'Entendi';
+
+  @override
+  String get dailyTitle => 'Prêmio diário';
+
+  @override
+  String get dailySubtitle => 'Volte todo dia para ganhar um presente novo.';
+
+  @override
+  String dailyDay(int day) {
+    return 'Dia $day';
+  }
+
+  @override
+  String get dailyClaim => 'Pegar';
+
+  @override
+  String get dailyDouble => 'Pegar x2';
 }

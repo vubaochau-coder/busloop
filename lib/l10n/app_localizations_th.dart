@@ -200,4 +200,21 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'เข้าใจแล้ว';
+
+  @override
+  String get dailyTitle => 'รางวัลประจำวัน';
+
+  @override
+  String get dailySubtitle => 'กลับมาทุกวันเพื่อรับของขวัญใหม่';
+
+  @override
+  String dailyDay(int day) {
+    return 'วันที่ $day';
+  }
+
+  @override
+  String get dailyClaim => 'รับ';
+
+  @override
+  String get dailyDouble => 'รับ x2';
 }

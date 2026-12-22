@@ -1,4 +1,5 @@
 import '../engine/commands/booster_kind.dart';
+import 'daily_prize.dart';
 
 /// Prices and rewards (roadmap 10). Defaults packaged in the app; Remote
 /// Config may override the numbers (`RemoteEconomy`). Never the difficulty
@@ -14,7 +15,23 @@ final class EconomyConfig {
     this.packBoosters = 3,
     this.packCoins = 300,
     this.unlockLevels = const {BoosterKind.crane: 3, BoosterKind.recolor: 7},
+    this.dailyPrizes = defaultDailyPrizes,
   });
+
+  /// The seven days of the daily reward (roadmap 10): coins growing through
+  /// the week, a booster on days 3 and 5, a big prize on day 7.
+  static const defaultDailyPrizes = [
+    DailyPrize(coins: 20),
+    DailyPrize(coins: 30),
+    DailyPrize(boosters: {BoosterKind.crane: 1}),
+    DailyPrize(coins: 40),
+    DailyPrize(boosters: {BoosterKind.recolor: 1}),
+    DailyPrize(coins: 60),
+    DailyPrize(
+      coins: 100,
+      boosters: {BoosterKind.crane: 1, BoosterKind.recolor: 1},
+    ),
+  ];
 
   /// Coins for winning a level.
   final int winCoins;
@@ -42,6 +59,10 @@ final class EconomyConfig {
 
   /// The level from which each booster can be used.
   final Map<BoosterKind, int> unlockLevels;
+
+  /// The prizes of the daily reward, one per day, going round (packaged in
+  /// the app; Remote Config does not change them).
+  final List<DailyPrize> dailyPrizes;
 
   bool isUnlocked(BoosterKind kind, int levelNumber) =>
       levelNumber >= (unlockLevels[kind] ?? 1);

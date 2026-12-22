@@ -203,4 +203,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'Got it';
+
+  @override
+  String get dailyTitle => 'Daily reward';
+
+  @override
+  String get dailySubtitle => 'Come back every day for a new gift.';
+
+  @override
+  String dailyDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get dailyClaim => 'Claim';
+
+  @override
+  String get dailyDouble => 'Claim x2';
 }

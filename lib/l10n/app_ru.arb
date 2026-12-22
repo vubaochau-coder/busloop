@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Без рекламы между уровнями",
   "premiumBenefitRewarded": "Реклама за бонусы — только по желанию",
   "boosterHelpTitle": "Бустеры",
-  "boosterHelpOk": "Понятно"
+  "boosterHelpOk": "Понятно",
+  "dailyTitle": "Ежедневный подарок",
+  "dailySubtitle": "Заходи каждый день за новым подарком.",
+  "dailyDay": "День {day}",
+  "dailyClaim": "Забрать",
+  "dailyDouble": "Забрать x2"
 }

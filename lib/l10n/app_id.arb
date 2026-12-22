@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Tanpa iklan di antara level",
   "premiumBenefitRewarded": "Iklan berhadiah hanya jika kamu mau",
   "boosterHelpTitle": "Booster",
-  "boosterHelpOk": "Mengerti"
+  "boosterHelpOk": "Mengerti",
+  "dailyTitle": "Hadiah harian",
+  "dailySubtitle": "Kembali setiap hari untuk hadiah baru.",
+  "dailyDay": "Hari {day}",
+  "dailyClaim": "Ambil",
+  "dailyDouble": "Ambil x2"
 }

@@ -197,6 +197,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get boosterHelpOk => '知道了';
+
+  @override
+  String get dailyTitle => '每日奖励';
+
+  @override
+  String get dailySubtitle => '每天回来领取新礼物。';
+
+  @override
+  String dailyDay(int day) {
+    return '第$day天';
+  }
+
+  @override
+  String get dailyClaim => '领取';
+
+  @override
+  String get dailyDouble => '双倍领取';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -392,4 +409,21 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get boosterHelpOk => '知道了';
+
+  @override
+  String get dailyTitle => '每日獎勵';
+
+  @override
+  String get dailySubtitle => '每天回來領取新禮物。';
+
+  @override
+  String dailyDay(int day) {
+    return '第$day天';
+  }
+
+  @override
+  String get dailyClaim => '領取';
+
+  @override
+  String get dailyDouble => '雙倍領取';
 }

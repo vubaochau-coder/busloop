@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "關卡之間無廣告",
   "premiumBenefitRewarded": "獎勵廣告只在你想看時播放",
   "boosterHelpTitle": "道具",
-  "boosterHelpOk": "知道了"
+  "boosterHelpOk": "知道了",
+  "dailyTitle": "每日獎勵",
+  "dailySubtitle": "每天回來領取新禮物。",
+  "dailyDay": "第{day}天",
+  "dailyClaim": "領取",
+  "dailyDouble": "雙倍領取"
 }

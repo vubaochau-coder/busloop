@@ -1,0 +1,108 @@
+import 'package:busloop/data/daily_reward.dart';
+import 'package:busloop/data/inventory.dart';
+import 'package:busloop/data/memory_game_store.dart';
+import 'package:busloop/data/progress.dart';
+import 'package:busloop/economy/daily_prize.dart';
+import 'package:busloop/economy/daily_rewards.dart';
+import 'package:busloop/economy/economy_config.dart';
+import 'package:busloop/engine/commands/booster_kind.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  late MemoryGameStore store;
+  late DateTime now;
+  late DailyRewards rewards;
+
+  setUp(() {
+    store = MemoryGameStore(
+      savedProgress: const Progress(levelNumber: 2, levelsWon: 1),
+      savedInventory: const Inventory(coins: 5),
+    );
+    now = DateTime(2026, 12, 22, 9);
+    rewards = DailyRewards(
+      store: store,
+      economy: const EconomyConfig(),
+      clock: () => now,
+    );
+  });
+
+  test('the round has seven days, a big prize on the last', () {
+    const prizes = EconomyConfig.defaultDailyPrizes;
+    expect(prizes, hasLength(7));
+    expect(prizes.last.coins, greaterThan(prizes.first.coins));
+    expect(prizes.last.boosters.keys, BoosterKind.values);
+  });
+
+  test('nothing is offered before level 1 is won', () async {
+    store.savedProgress = const Progress();
+    expect(await rewards.todayIndex(), isNull);
+    expect(await rewards.claim(), isNull);
+    expect(store.savedInventory.coins, 5);
+  });
+
+  test('day 1 gives its coins once a day', () async {
+    expect(await rewards.todayIndex(), 0);
+    expect(await rewards.claim(), const DailyPrize(coins: 20));
+    expect(store.savedInventory.coins, 25);
+    expect(store.savedDailyReward.claims, 1);
+    now = DateTime(2026, 12, 22, 23, 59);
+    expect(await rewards.todayIndex(), isNull);
+    expect(await rewards.claim(), isNull);
+    expect(store.savedInventory.coins, 25);
+  });
+
+  test(
+    'the next calendar day gives the next prize, even after midnight',
+    () async {
+      await rewards.claim();
+      now = DateTime(2026, 12, 23, 0, 1);
+      expect(await rewards.todayIndex(), 1);
+      await rewards.claim();
+      expect(store.savedInventory.coins, 5 + 20 + 30);
+    },
+  );
+
+  test('a missed day does not reset the round', () async {
+    await rewards.claim();
+    now = DateTime(2027, 1, 5);
+    expect(await rewards.todayIndex(), 1);
+  });
+
+  test('a date set back before the last claim gives nothing', () async {
+    await rewards.claim();
+    now = DateTime(2026, 12, 20);
+    expect(await rewards.todayIndex(), isNull);
+  });
+
+  test('a booster day adds boosters', () async {
+    store.savedDailyReward = const DailyReward(lastDay: 0, claims: 2);
+    await rewards.claim();
+    expect(store.savedInventory.countOf(BoosterKind.crane), 1);
+    expect(store.savedInventory.coins, 5);
+  });
+
+  test('watching an ad gives the prize twice over', () async {
+    store.savedDailyReward = const DailyReward(lastDay: 0, claims: 6);
+    expect(
+      await rewards.claim(factor: 2),
+      const DailyPrize(
+        coins: 200,
+        boosters: {BoosterKind.crane: 2, BoosterKind.recolor: 2},
+      ),
+    );
+    expect(store.savedInventory.coins, 205);
+    expect(store.savedInventory.countOf(BoosterKind.recolor), 2);
+  });
+
+  test('after day 7 the round starts again at day 1', () async {
+    store.savedDailyReward = const DailyReward(lastDay: 0, claims: 7);
+    expect(await rewards.todayIndex(), 0);
+  });
+
+  test('the calendar day follows the local date', () {
+    final day = DailyRewards.dayOf(DateTime(2026, 12, 22));
+    expect(DailyRewards.dayOf(DateTime(2026, 12, 22, 23, 59)), day);
+    expect(DailyRewards.dayOf(DateTime(2026, 12, 23)), day + 1);
+    expect(DailyRewards.dayOf(DateTime(2027, 3, 1)), day + 69);
+  });
+}

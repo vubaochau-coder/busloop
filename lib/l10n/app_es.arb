@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Sin anuncios entre niveles",
   "premiumBenefitRewarded": "Anuncios con premio solo si tú quieres",
   "boosterHelpTitle": "Potenciadores",
-  "boosterHelpOk": "Entendido"
+  "boosterHelpOk": "Entendido",
+  "dailyTitle": "Premio diario",
+  "dailySubtitle": "Vuelve cada día por un regalo nuevo.",
+  "dailyDay": "Día {day}",
+  "dailyClaim": "Recoger",
+  "dailyDouble": "Recoger x2"
 }

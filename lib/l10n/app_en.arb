@@ -142,5 +142,27 @@
   "premiumBenefitNoAds": "No ads between levels",
   "premiumBenefitRewarded": "Bonus ads only when you choose to watch",
   "boosterHelpTitle": "Boosters",
-  "boosterHelpOk": "Got it"
+  "boosterHelpOk": "Got it",
+  "dailyTitle": "Daily reward",
+  "dailySubtitle": "Come back every day for a new gift.",
+  "dailyDay": "Day {day}",
+  "dailyClaim": "Claim",
+  "dailyDouble": "Claim x2",
+  "@dailyTitle": {
+    "description": "Title of the daily reward sheet, shown once a day on the home screen"
+  },
+  "@dailyDay": {
+    "description": "One day of the 7-day daily reward round",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "@dailyClaim": {
+    "description": "Button: take today's daily reward"
+  },
+  "@dailyDouble": {
+    "description": "Button: watch an ad to take today's daily reward twice over"
+  }
 }

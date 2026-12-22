@@ -470,6 +470,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it'**
   String get boosterHelpOk;
+
+  /// Title of the daily reward sheet, shown once a day on the home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reward'**
+  String get dailyTitle;
+
+  /// No description provided for @dailySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back every day for a new gift.'**
+  String get dailySubtitle;
+
+  /// One day of the 7-day daily reward round
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String dailyDay(int day);
+
+  /// Button: take today's daily reward
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get dailyClaim;
+
+  /// Button: watch an ad to take today's daily reward twice over
+  ///
+  /// In en, this message translates to:
+  /// **'Claim x2'**
+  String get dailyDouble;
 }
 
 class _AppLocalizationsDelegate

@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "レベル間の広告なし",
   "premiumBenefitRewarded": "ボーナス広告は見たいときだけ",
   "boosterHelpTitle": "ブースター",
-  "boosterHelpOk": "OK"
+  "boosterHelpOk": "OK",
+  "dailyTitle": "デイリーボーナス",
+  "dailySubtitle": "毎日来て新しいプレゼントをもらおう。",
+  "dailyDay": "{day}日目",
+  "dailyClaim": "受け取る",
+  "dailyDouble": "2倍で受け取る"
 }

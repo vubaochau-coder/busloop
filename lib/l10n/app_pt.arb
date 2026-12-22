@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Sem anúncios entre os níveis",
   "premiumBenefitRewarded": "Anúncios com prêmio só quando você quiser",
   "boosterHelpTitle": "Reforços",
-  "boosterHelpOk": "Entendi"
+  "boosterHelpOk": "Entendi",
+  "dailyTitle": "Prêmio diário",
+  "dailySubtitle": "Volte todo dia para ganhar um presente novo.",
+  "dailyDay": "Dia {day}",
+  "dailyClaim": "Pegar",
+  "dailyDouble": "Pegar x2"
 }

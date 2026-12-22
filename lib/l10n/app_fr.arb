@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Plus de pubs entre les niveaux",
   "premiumBenefitRewarded": "Pubs bonus seulement si tu le veux",
   "boosterHelpTitle": "Bonus",
-  "boosterHelpOk": "Compris"
+  "boosterHelpOk": "Compris",
+  "dailyTitle": "Cadeau du jour",
+  "dailySubtitle": "Reviens chaque jour pour un nouveau cadeau.",
+  "dailyDay": "Jour {day}",
+  "dailyClaim": "Prendre",
+  "dailyDouble": "Prendre x2"
 }

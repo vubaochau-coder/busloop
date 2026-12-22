@@ -198,4 +198,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get boosterHelpOk => '확인';
+
+  @override
+  String get dailyTitle => '일일 보상';
+
+  @override
+  String get dailySubtitle => '매일 돌아와서 새 선물을 받으세요.';
+
+  @override
+  String dailyDay(int day) {
+    return '$day일차';
+  }
+
+  @override
+  String get dailyClaim => '받기';
+
+  @override
+  String get dailyDouble => '2배 받기';
 }
