@@ -715,8 +715,11 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   19:00–5:00 (ánh xanh đêm `#5A6AA0`, sao nhấp nháy, trăng pixel, cửa sổ và
   cửa nhà ga sáng đèn vàng `#FFD98A`, đèn đường bật sáng). **Đèn đường**:
   ban ngày tắt (kính xám `#AEB6C2`), ban đêm kính sáng `#FFE7A0` và hắt
-  vũng sáng vàng ấm lên nền. Trang chủ: 4 cột đèn nhìn ngang trên vỉa hè
-  (cách giữa ±32 và ±80 pixel, đúng mép ô cửa, không đè khách); màn chơi:
+  vũng sáng vàng ấm lên nền. Trang chủ: cột đèn cao nhìn ngang trên vỉa hè
+  (cách giữa ±32 và ±80 pixel, đúng mép ô cửa, không đè khách), vươn lên
+  quá mái nhà ga, cần đèn chìa vào giữa, chụp đèn treo; ban đêm hắt luồng
+  sáng hình nón xuống mặt đường. Xe chạy ở trang chủ bật đèn pha (luồng
+  sáng trước mũi) và đèn hậu đỏ khi về đêm (màn chơi không có); màn chơi:
   đèn nhìn từ trên (cột tròn 7 × 7 pixel) trên bãi cỏ cạnh cột khách gần
   lề, hai bên vòng đường, giữa vòng và bãi, dưới vòng (`LampPlanner`,
   `StreetLampPainter`, `HomeLampPainter`). Ánh đèn vẽ sau ánh sáng giờ và
@@ -1244,7 +1247,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
          chỗ đỗ giữ màu cảnh báo ban đêm, xe nổi trên bãi ít nhất như
          ban ngày ở mọi kiểu trời. Chưa kiểm trên máy thật.
        - 🟡 Đèn đường ban đêm (`feat/night-street-lamps`, góp ý
-         2026-12-22 sau bản build 17): cột đèn ở trang chủ và màn chơi,
+         2026-12-22 sau bản build 17): cột đèn ở trang chủ và màn chơi, đèn
+         pha xe ở trang chủ,
          tắt ban ngày, bật sáng khi về đêm (mục 6.2). Test: đèn chỉ đứng
          trên nền trống (không đè đường, bãi, trạm, cột khách), mọi cỡ bãi
          và màn hình đều có đèn. Chưa kiểm trên máy thật.

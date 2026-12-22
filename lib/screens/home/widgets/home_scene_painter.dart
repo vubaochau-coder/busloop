@@ -10,7 +10,9 @@ import '../../../game/motion/pose.dart';
 import '../../../game/painters/ambience_painter.dart';
 import '../../../game/painters/bus_sprite_painter.dart';
 import '../../../game/painters/terminal_painter.dart';
+import '../../../game/sprites/bus_pixels.dart';
 import '../../../game/sprites/sprite_sheet.dart';
+import 'home_headlight_painter.dart';
 import 'home_lamp_painter.dart';
 import 'home_terminal_painter.dart';
 
@@ -97,6 +99,7 @@ class HomeScenePainter extends CustomPainter {
       ],
       foot: roadTop - unit,
       unit: unit,
+      width: size.width,
     )..paintPosts(canvas);
     final air = AmbiencePainter(ambience, pixel: unit)
       ..paintLight(canvas, Offset.zero & size);
@@ -182,29 +185,53 @@ class HomeScenePainter extends CustomPainter {
   }
 
   /// Buses driving east on the lower lane, west on the upper one, evenly
-  /// spaced, each lane at its own speed.
+  /// spaced, each lane at its own speed; at night with their lights on.
   void _traffic(Canvas canvas, Size size, double roadTop, double time) {
-    final bus = BusSpritePainter(16 * unit);
     final span = size.width + 120 * unit;
-    for (final (lane, east, speed) in [
-      (_westbound, false, 9.0),
-      (_eastbound, true, 13.0),
-    ]) {
-      final y = roadTop + (east ? 26 : 9) * unit;
-      for (var i = 0; i < lane.length; i++) {
-        final (color, length) = lane[i];
-        final run = (i / lane.length * span + time * speed * unit) % span;
-        final x = east ? run - 60 * unit : size.width + 60 * unit - run;
-        bus.paint(
-          canvas,
-          Pose(Offset(x, y), east ? math.pi / 2 : -math.pi / 2),
-          color,
-          length,
-          0,
-        );
+    final buses = [
+      for (final (lane, east, speed) in [
+        (_westbound, false, 9.0),
+        (_eastbound, true, 13.0),
+      ])
+        for (var i = 0; i < lane.length; i++)
+          (
+            lane[i],
+            east,
+            Offset(
+              _laneX(
+                size,
+                east,
+                (i / lane.length * span + time * speed * unit) % span,
+              ),
+              roadTop + (east ? 26 : 9) * unit,
+            ),
+          ),
+    ];
+    final night = ambience.phase == DayPhase.night;
+    final lights = HomeHeadlightPainter(unit);
+    if (night) {
+      for (final ((_, length), east, at) in buses) {
+        lights.paintBeams(canvas, at, busPixelLength(length) + 0.0, east);
+      }
+    }
+    final painter = BusSpritePainter(16 * unit);
+    for (final ((color, length), east, at) in buses) {
+      painter.paint(
+        canvas,
+        Pose(at, east ? math.pi / 2 : -math.pi / 2),
+        color,
+        length,
+        0,
+      );
+      if (night) {
+        lights.paintLamps(canvas, at, busPixelLength(length) + 0.0, east);
       }
     }
   }
+
+  /// Where a bus [run] pixels along its lane is across the screen.
+  double _laneX(Size size, bool east, double run) =>
+      east ? run - 60 * unit : size.width + 60 * unit - run;
 
   @override
   bool shouldRepaint(HomeScenePainter old) =>
