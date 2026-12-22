@@ -15,6 +15,7 @@ class HudWidget extends StatelessWidget {
     required this.onSettings,
     required this.onShop,
     required this.onHome,
+    this.walletKey,
   });
 
   final int levelNumber;
@@ -28,6 +29,9 @@ class HudWidget extends StatelessWidget {
 
   /// Back to the home screen.
   final VoidCallback onHome;
+
+  /// On the coins, where coins won fly to.
+  final Key? walletKey;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +68,7 @@ class HudWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           child: Padding(
             padding: const EdgeInsets.all(4),
-            child: CoinLabelWidget(coins: coins),
+            child: CoinLabelWidget(key: walletKey, coins: coins),
           ),
         ),
         IconButton(

@@ -9,7 +9,8 @@ import 'seat_label_painter.dart';
 
 /// Draws a bus at a pose, with the seats it still has free on its roof,
 /// upright whichever way the bus turns, and hidden once it is full
-/// (roadmap 6.2). Buses still in the lot also show their arrow.
+/// (roadmap 6.2). Buses still in the lot also show their arrow. A [squash]
+/// above 0 draws it wider and shorter, below 0 longer and thinner.
 final class BusSpritePainter {
   const BusSpritePainter(this.tile);
 
@@ -26,6 +27,7 @@ final class BusSpritePainter {
     int seatsLeft, {
     bool arrow = false,
     Color? outline,
+    double squash = 0,
   }) {
     final pixel = tile / 16 * pose.scale;
     final long = busPixelLength(length).toDouble();
@@ -39,7 +41,7 @@ final class BusSpritePainter {
       ..save()
       ..translate(pose.center.dx, pose.center.dy)
       ..rotate(pose.angle)
-      ..scale(pixel);
+      ..scale(pixel * (1 + squash), pixel * (1 - squash));
     final lift = 1 + (pose.scale - 1) * 12;
     canvas.drawRect(
       body.shift(Offset(lift, lift * 1.5)),

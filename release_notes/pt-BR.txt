@@ -4,5 +4,5 @@
 • Setas: para onde cada ônibus vai; o número: assentos livres.
 • Reforços: Guindaste, Trocar cores; toque em vagas fechadas.
 • Música suave; volume e 15 idiomas.
-• Logo e menus em pixel; passageiros saem da estação.
+• Estilo pixel: ônibus saltitantes, confete e moedas ao vencer.
 • Prêmio diário: moedas e reforços todo dia.

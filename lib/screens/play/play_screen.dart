@@ -14,8 +14,10 @@ import '../../engine/level/level_source.dart';
 import '../../engine/rules/board_status.dart';
 import '../../game/lot_game.dart';
 import 'level_assets.dart';
+import 'lot_texts_l10n.dart';
 import 'play_bays.dart';
 import 'play_boosters.dart';
+import 'play_celebration.dart';
 import 'play_shop.dart';
 import 'play_cubit.dart';
 import 'play_feedback.dart';
@@ -28,7 +30,6 @@ import 'widgets/hud_widget.dart';
 import 'widgets/pick_banner_widget.dart';
 import 'widgets/play_overlay_widget.dart';
 import '../../core/l10n_ext.dart';
-import '../../game/lot_texts.dart';
 
 /// The play screen (roadmap 5): HUD, the Flame scene, the booster bar and
 /// the cards for unlocks, wins and jams. Levels follow the saved progress.
@@ -76,6 +77,9 @@ class _PlayScreenState extends State<PlayScreen> {
     feedback: _feedback,
     game: () => _game,
   );
+  late final PlayCelebration _celebration = PlayCelebration(
+    onLand: _feedback.coinLanded,
+  );
   final Stopwatch _clock = Stopwatch();
   LevelSource? _source;
   LotGame? _game;
@@ -90,6 +94,7 @@ class _PlayScreenState extends State<PlayScreen> {
   @override
   void dispose() {
     _shop.dispose();
+    _celebration.dispose();
     _cubit.close();
     super.dispose();
   }
@@ -140,6 +145,7 @@ class _PlayScreenState extends State<PlayScreen> {
     switch (game.board.status) {
       case BoardStatus.won:
         _feedback.won();
+        _celebration.expect(_cubit.state.inventory.coins);
         _services.analytics.levelWin(
           levelNumber,
           seconds: seconds,
@@ -166,7 +172,8 @@ class _PlayScreenState extends State<PlayScreen> {
 
   Future<void> _doubleCoins() async {
     if (!_adReady(AdPlacement.doubleCoins)) return;
-    if (await _cubit.doubleCoins()) _feedback.coins();
+    _celebration.expect(_cubit.state.inventory.coins);
+    if (!await _cubit.doubleCoins()) _celebration.settle();
   }
 
   void _restart() {
@@ -233,11 +240,7 @@ class _PlayScreenState extends State<PlayScreen> {
   Widget _playing(BuildContext context, LotGame game, PlayState state) {
     final l10n = context.l10n;
     game
-      ..texts = LotTexts(
-        full: l10n.gameFull,
-        stationFull: l10n.gameStationFull,
-        combo: l10n.gameCombo,
-      )
+      ..texts = l10n.lotTexts
       ..devicePixelRatio = MediaQuery.devicePixelRatioOf(context)
       ..bayPrice = _cubit.economy.bayPrice
       ..bayByAd = _cubit.bayByAd
@@ -245,12 +248,16 @@ class _PlayScreenState extends State<PlayScreen> {
     final economy = _cubit.economy;
     return Column(
       children: [
-        HudWidget(
-          levelNumber: state.levelNumber,
-          coins: state.inventory.coins,
-          onSettings: () => SettingsSheetWidget.show(context, _services),
-          onHome: () => Navigator.maybePop(context),
-          onShop: () => _shop.openShop(context),
+        ListenableBuilder(
+          listenable: _celebration,
+          builder: (context, _) => HudWidget(
+            levelNumber: state.levelNumber,
+            coins: _celebration.shownCoins(state),
+            walletKey: _celebration.walletKey,
+            onSettings: () => SettingsSheetWidget.show(context, _services),
+            onHome: () => Navigator.maybePop(context),
+            onShop: () => _shop.openShop(context),
+          ),
         ),
         Expanded(
           child: Stack(
@@ -267,6 +274,7 @@ class _PlayScreenState extends State<PlayScreen> {
                 onDouble: _doubleCoins,
                 onRevive: _revive,
                 onRestart: _restart,
+                celebration: _celebration,
               ),
             ],
           ),
