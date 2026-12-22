@@ -1274,6 +1274,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   đọc, nhận một lần mỗi ngày, qua nửa đêm, lỡ ngày về ngày 1, lùi ngày,
   ngày có booster, nhân đôi, hết vòng, bảng nhận / nhân đôi / đóng / xem
   lại, không tràn chữ 15 ngôn ngữ. Chưa kiểm trên máy thật.
+- 🟡 Hiệu ứng nhận quà hằng ngày (`feat/daily-reward-animation`, góp ý
+  chủ dự án 2026-12-22): bấm Nhận thì ô ngày nảy lên, chuyển sang đã nhận,
+  dấu tick bật ra; xu bay từ ô ngày lên ví góc trên phải màn hình chính
+  (dùng lại hiệu ứng xu bay của bảng thắng, busloop#37), ví đếm dần kèm
+  tiếng xu; bảng **không tự đóng**, hiện "Quay lại vào ngày mai" và nút
+  Đã hiểu. Tắt hiệu ứng thì xu vào ví ngay. Test: bảng ở lại sau khi
+  nhận, xu bay rồi mới vào ví, tổng xu đúng.
 - 🟡 Thông báo cập nhật của Google Play (`feat/play-in-app-update`, mục
   10): `in_app_update`, `AppUpdateCubit` (linh hoạt, bắt buộc khi độ ưu tiên
   ≥ 4, từ chối thì 3 ngày sau mới hỏi lại bản đó), bảng "Có bản mới!" trên
