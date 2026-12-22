@@ -2,7 +2,6 @@
   "@@locale": "id",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Level {level}",
-  "hudPassengersLeft": "Sisa penumpang {left} / {total}",
   "hudSoundOff": "Matikan suara",
   "hudSoundOn": "Nyalakan suara",
   "boosterCrane": "Derek",
@@ -63,5 +62,10 @@
   "dailyDay": "Hari {day}",
   "dailyClaim": "Ambil",
   "dailyDouble": "Ambil x2",
-  "dailyComeBack": "Kembali besok untuk hadiah berikutnya."
+  "dailyComeBack": "Kembali besok untuk hadiah berikutnya.",
+  "updateReadyTitle": "Versi baru!",
+  "updateReadyBody": "Versi baru sudah diunduh.",
+  "updateReadyNote": "Mulai ulang game untuk memasangnya. Progresmu tetap tersimpan.",
+  "updateRestart": "Mulai ulang",
+  "updateLater": "Nanti"
 }

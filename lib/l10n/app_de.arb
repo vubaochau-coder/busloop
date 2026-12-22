@@ -2,7 +2,6 @@
   "@@locale": "de",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Level {level}",
-  "hudPassengersLeft": "Fahrgäste übrig: {left} / {total}",
   "hudSoundOff": "Ton aus",
   "hudSoundOn": "Ton an",
   "boosterCrane": "Kran",
@@ -63,5 +62,10 @@
   "dailyDay": "Tag {day}",
   "dailyClaim": "Abholen",
   "dailyDouble": "Abholen x2",
-  "dailyComeBack": "Komm morgen wieder für das nächste Geschenk."
+  "dailyComeBack": "Komm morgen wieder für das nächste Geschenk.",
+  "updateReadyTitle": "Neue Version!",
+  "updateReadyBody": "Die neue Version ist heruntergeladen.",
+  "updateReadyNote": "Starte das Spiel neu, um sie zu installieren. Dein Fortschritt bleibt erhalten.",
+  "updateRestart": "Neu starten",
+  "updateLater": "Später"
 }

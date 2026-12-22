@@ -78,7 +78,6 @@ class _PlayScreenState extends State<PlayScreen> {
   final Stopwatch _clock = Stopwatch();
   LevelSource? _source;
   LotGame? _game;
-  int _total = 0;
   bool _picking = false;
 
   @override
@@ -107,7 +106,6 @@ class _PlayScreenState extends State<PlayScreen> {
     final level = await compute(_source!.specFor, levelNumber);
     if (!mounted) return;
     setState(() {
-      _total = level.passengerCount;
       _picking = false;
       final game = _game;
       if (game == null) {
@@ -252,8 +250,6 @@ class _PlayScreenState extends State<PlayScreen> {
     return Column(
       children: [
         HudWidget(
-          game: game,
-          total: _total,
           levelNumber: state.levelNumber,
           coins: state.inventory.coins,
           sound: _services.settings.state.sound,

@@ -17,11 +17,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String hudPassengersLeft(int left, int total) {
-    return 'Fahrgäste übrig: $left / $total';
-  }
-
-  @override
   String get hudSoundOff => 'Ton aus';
 
   @override
@@ -230,4 +225,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dailyComeBack => 'Komm morgen wieder für das nächste Geschenk.';
+
+  @override
+  String get updateReadyTitle => 'Neue Version!';
+
+  @override
+  String get updateReadyBody => 'Die neue Version ist heruntergeladen.';
+
+  @override
+  String get updateReadyNote =>
+      'Starte das Spiel neu, um sie zu installieren. Dein Fortschritt bleibt erhalten.';
+
+  @override
+  String get updateRestart => 'Neu starten';
+
+  @override
+  String get updateLater => 'Später';
 }

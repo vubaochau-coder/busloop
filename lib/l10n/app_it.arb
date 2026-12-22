@@ -2,7 +2,6 @@
   "@@locale": "it",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Livello {level}",
-  "hudPassengersLeft": "Passeggeri: {left} / {total}",
   "hudSoundOff": "Disattiva audio",
   "hudSoundOn": "Attiva audio",
   "boosterCrane": "Gru",
@@ -63,5 +62,10 @@
   "dailyDay": "Giorno {day}",
   "dailyClaim": "Ritira",
   "dailyDouble": "Ritira x2",
-  "dailyComeBack": "Torna domani per il prossimo regalo."
+  "dailyComeBack": "Torna domani per il prossimo regalo.",
+  "updateReadyTitle": "Nuova versione!",
+  "updateReadyBody": "La nuova versione è stata scaricata.",
+  "updateReadyNote": "Riavvia il gioco per installarla. I tuoi progressi restano salvati.",
+  "updateRestart": "Riavvia",
+  "updateLater": "Più tardi"
 }

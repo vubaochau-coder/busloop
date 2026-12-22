@@ -2,7 +2,6 @@
   "@@locale": "vi",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Màn {level}",
-  "hudPassengersLeft": "Khách còn {left} / {total}",
   "hudSoundOff": "Tắt âm thanh",
   "hudSoundOn": "Bật âm thanh",
   "boosterCrane": "Cẩu Xe",
@@ -63,5 +62,10 @@
   "dailyDay": "Ngày {day}",
   "dailyClaim": "Nhận",
   "dailyDouble": "Nhận x2",
-  "dailyComeBack": "Quay lại vào ngày mai để nhận quà tiếp theo."
+  "dailyComeBack": "Quay lại vào ngày mai để nhận quà tiếp theo.",
+  "updateReadyTitle": "Có bản mới!",
+  "updateReadyBody": "Bản mới đã tải xong.",
+  "updateReadyNote": "Mở lại game để cài đặt. Tiến độ của bạn vẫn được giữ.",
+  "updateRestart": "Khởi động lại",
+  "updateLater": "Để sau"
 }

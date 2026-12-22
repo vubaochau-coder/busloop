@@ -17,11 +17,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String hudPassengersLeft(int left, int total) {
-    return 'Khách còn $left / $total';
-  }
-
-  @override
   String get hudSoundOff => 'Tắt âm thanh';
 
   @override
@@ -223,4 +218,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dailyComeBack => 'Quay lại vào ngày mai để nhận quà tiếp theo.';
+
+  @override
+  String get updateReadyTitle => 'Có bản mới!';
+
+  @override
+  String get updateReadyBody => 'Bản mới đã tải xong.';
+
+  @override
+  String get updateReadyNote =>
+      'Mở lại game để cài đặt. Tiến độ của bạn vẫn được giữ.';
+
+  @override
+  String get updateRestart => 'Khởi động lại';
+
+  @override
+  String get updateLater => 'Để sau';
 }

@@ -2,7 +2,6 @@
   "@@locale": "ru",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Уровень {level}",
-  "hudPassengersLeft": "Пассажиров: {left} / {total}",
   "hudSoundOff": "Выключить звук",
   "hudSoundOn": "Включить звук",
   "boosterCrane": "Кран",
@@ -63,5 +62,10 @@
   "dailyDay": "День {day}",
   "dailyClaim": "Забрать",
   "dailyDouble": "Забрать x2",
-  "dailyComeBack": "Возвращайся завтра за следующим подарком."
+  "dailyComeBack": "Возвращайся завтра за следующим подарком.",
+  "updateReadyTitle": "Новая версия!",
+  "updateReadyBody": "Новая версия загружена.",
+  "updateReadyNote": "Перезапустите игру, чтобы установить её. Прогресс сохранится.",
+  "updateRestart": "Перезапустить",
+  "updateLater": "Позже"
 }

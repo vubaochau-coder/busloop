@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 
-import '../../../game/lot_game.dart';
 import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_widget.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
 
-/// Top bar: home, level number, passengers left, coins and sound
+/// Top bar: home, level number, coins and sound
 /// (roadmap 5). Playing again is on the jam card only.
 class HudWidget extends StatelessWidget {
   const HudWidget({
     super.key,
-    required this.game,
-    required this.total,
     required this.levelNumber,
     required this.coins,
     required this.sound,
@@ -21,10 +18,6 @@ class HudWidget extends StatelessWidget {
     required this.onHome,
   });
 
-  final LotGame game;
-
-  /// Passengers at the start of the level.
-  final int total;
   final int levelNumber;
   final int coins;
   final bool sound;
@@ -65,14 +58,7 @@ class HudWidget extends StatelessWidget {
           context.l10n.hudLevel(levelNumber),
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
         ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: ValueListenableBuilder(
-            valueListenable: game.revision,
-            builder: (context, _, _) => _progress(context),
-          ),
-        ),
-        const SizedBox(width: 12),
+        const Spacer(),
         InkWell(
           onTap: onShop,
           borderRadius: BorderRadius.circular(8),
@@ -88,14 +74,6 @@ class HudWidget extends StatelessWidget {
           icon: PixelIconWidget(sound ? PixelIcon.soundOn : PixelIcon.soundOff),
         ),
       ],
-    );
-  }
-
-  Widget _progress(BuildContext context) {
-    final left = game.scene.passengersLeft;
-    return Text(
-      context.l10n.hudPassengersLeft(left, total),
-      style: const TextStyle(fontSize: 13, color: _ink),
     );
   }
 }

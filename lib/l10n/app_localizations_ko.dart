@@ -17,11 +17,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String hudPassengersLeft(int left, int total) {
-    return '남은 승객 $left / $total';
-  }
-
-  @override
   String get hudSoundOff => '소리 끄기';
 
   @override
@@ -218,4 +213,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dailyComeBack => '다음 선물은 내일 받으세요.';
+
+  @override
+  String get updateReadyTitle => '새 버전!';
+
+  @override
+  String get updateReadyBody => '새 버전을 다운로드했습니다.';
+
+  @override
+  String get updateReadyNote => '게임을 다시 시작하면 설치됩니다. 진행 상황은 그대로 유지됩니다.';
+
+  @override
+  String get updateRestart => '다시 시작';
+
+  @override
+  String get updateLater => '나중에';
 }

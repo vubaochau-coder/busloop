@@ -2,7 +2,6 @@
   "@@locale": "th",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "ด่าน {level}",
-  "hudPassengersLeft": "ผู้โดยสารเหลือ {left} / {total}",
   "hudSoundOff": "ปิดเสียง",
   "hudSoundOn": "เปิดเสียง",
   "boosterCrane": "เครน",
@@ -63,5 +62,10 @@
   "dailyDay": "วันที่ {day}",
   "dailyClaim": "รับ",
   "dailyDouble": "รับ x2",
-  "dailyComeBack": "กลับมาพรุ่งนี้เพื่อรับของขวัญถัดไป"
+  "dailyComeBack": "กลับมาพรุ่งนี้เพื่อรับของขวัญถัดไป",
+  "updateReadyTitle": "เวอร์ชันใหม่!",
+  "updateReadyBody": "ดาวน์โหลดเวอร์ชันใหม่เสร็จแล้ว",
+  "updateReadyNote": "เริ่มเกมใหม่เพื่อติดตั้ง ความคืบหน้าของคุณยังอยู่ครบ",
+  "updateRestart": "เริ่มใหม่",
+  "updateLater": "ไว้ทีหลัง"
 }

@@ -17,11 +17,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String hudPassengersLeft(int left, int total) {
-    return '剩余乘客 $left / $total';
-  }
-
-  @override
   String get hudSoundOff => '关闭声音';
 
   @override
@@ -217,6 +212,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dailyComeBack => '明天再来领取下一份礼物。';
+
+  @override
+  String get updateReadyTitle => '新版本！';
+
+  @override
+  String get updateReadyBody => '新版本已下载完成。';
+
+  @override
+  String get updateReadyNote => '重启游戏即可安装，进度会保留。';
+
+  @override
+  String get updateRestart => '重启';
+
+  @override
+  String get updateLater => '稍后';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -229,11 +239,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String hudLevel(int level) {
     return '第 $level 關';
-  }
-
-  @override
-  String hudPassengersLeft(int left, int total) {
-    return '剩餘乘客 $left / $total';
   }
 
   @override
@@ -432,4 +437,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get dailyComeBack => '明天再來領取下一份禮物。';
+
+  @override
+  String get updateReadyTitle => '新版本！';
+
+  @override
+  String get updateReadyBody => '新版本已下載完成。';
+
+  @override
+  String get updateReadyNote => '重新啟動遊戲即可安裝，進度會保留。';
+
+  @override
+  String get updateRestart => '重新啟動';
+
+  @override
+  String get updateLater => '稍後';
 }

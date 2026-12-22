@@ -112,3 +112,27 @@ Cảnh xe (`lib/game/scene/`) chạy được trong test, không cần vẽ:
   `pick_banner_widget.dart` (`IconButton` / nút Material). Đây là chỗ bắt
   đầu hợp lý cho việc nâng cấp giao diện.
 - Ảnh chụp store (11e) cần giao diện cuối, nên làm giao diện trước 11e.
+
+## 7. Thử thông báo cập nhật của Google Play
+
+Play chỉ trả lời cho app **cài từ Play**: bản debug, bản cài bằng APK hay
+bản Firebase App Distribution luôn coi như không có bản mới (không lỗi,
+không hiện gì). Mã ở `lib/update/`, luật ở roadmap mục 10.
+
+Cách thử khi app đã có trên Play Console (cần ít nhất một bản đã tải lên):
+
+1. Bật **Chia sẻ ứng dụng nội bộ** (Internal app sharing) trong Play
+   Console, thêm tài khoản Google của máy thử. Trên máy thử mở Play Store →
+   Cài đặt → Giới thiệu, chạm 7 lần vào "Phiên bản Play Store" để bật
+   "Chia sẻ ứng dụng nội bộ".
+2. Tải lên bản A (ví dụ build 10), mở link chia sẻ trên máy thử và cài.
+3. Tải lên bản B có số build lớn hơn (11), mở link của B nhưng **đừng bấm
+   cập nhật** trong Play Store. Mở game (bản A): hộp thoại của Play hiện ra.
+4. Đồng ý → chơi tiếp, tải xong thì về màn hình chính sẽ thấy "Có bản mới!"
+   → "Khởi động lại" mở bản B.
+5. Từ chối → mở lại game không hỏi nữa (3 ngày). Muốn thử lại ngay thì xoá
+   dữ liệu app.
+
+Độ ưu tiên (cập nhật bắt buộc) không thử được qua chia sẻ nội bộ; tin vào
+test `test/update/` và thử khi phát hành thật bằng
+`IN_APP_UPDATE_PRIORITY=4`.

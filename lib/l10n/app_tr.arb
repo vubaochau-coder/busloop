@@ -2,7 +2,6 @@
   "@@locale": "tr",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Bölüm {level}",
-  "hudPassengersLeft": "Kalan yolcu: {left} / {total}",
   "hudSoundOff": "Sesi kapat",
   "hudSoundOn": "Sesi aç",
   "boosterCrane": "Vinç",
@@ -63,5 +62,10 @@
   "dailyDay": "{day}. gün",
   "dailyClaim": "Al",
   "dailyDouble": "2x al",
-  "dailyComeBack": "Sonraki hediye için yarın gel."
+  "dailyComeBack": "Sonraki hediye için yarın gel.",
+  "updateReadyTitle": "Yeni sürüm!",
+  "updateReadyBody": "Yeni sürüm indirildi.",
+  "updateReadyNote": "Yüklemek için oyunu yeniden başlat. İlerlemen korunur.",
+  "updateRestart": "Yeniden başlat",
+  "updateLater": "Sonra"
 }

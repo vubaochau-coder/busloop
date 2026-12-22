@@ -17,11 +17,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String hudPassengersLeft(int left, int total) {
-    return '残りの乗客 $left / $total';
-  }
-
-  @override
   String get hudSoundOff => '音を消す';
 
   @override
@@ -217,4 +212,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dailyComeBack => '次のプレゼントはまた明日。';
+
+  @override
+  String get updateReadyTitle => '新しいバージョン！';
+
+  @override
+  String get updateReadyBody => '新しいバージョンをダウンロードしました。';
+
+  @override
+  String get updateReadyNote => 'ゲームを再起動するとインストールされます。進行状況はそのまま残ります。';
+
+  @override
+  String get updateRestart => '再起動';
+
+  @override
+  String get updateLater => 'あとで';
 }

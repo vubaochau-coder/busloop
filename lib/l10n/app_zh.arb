@@ -2,7 +2,6 @@
   "@@locale": "zh",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "第 {level} 关",
-  "hudPassengersLeft": "剩余乘客 {left} / {total}",
   "hudSoundOff": "关闭声音",
   "hudSoundOn": "开启声音",
   "boosterCrane": "吊车",
@@ -63,5 +62,10 @@
   "dailyDay": "第{day}天",
   "dailyClaim": "领取",
   "dailyDouble": "双倍领取",
-  "dailyComeBack": "明天再来领取下一份礼物。"
+  "dailyComeBack": "明天再来领取下一份礼物。",
+  "updateReadyTitle": "新版本！",
+  "updateReadyBody": "新版本已下载完成。",
+  "updateReadyNote": "重启游戏即可安装，进度会保留。",
+  "updateRestart": "重启",
+  "updateLater": "稍后"
 }
