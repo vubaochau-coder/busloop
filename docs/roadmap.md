@@ -573,10 +573,16 @@ lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
 
 ## 5. Bố cục màn hình (dọc)
 
-**Màn hình chính** (mở app vào đây): xu ở góc phải, tên game, một cảnh bãi
-xe pixel nhỏ vẽ bằng chính sprite của game (khách trên lề, xe đỗ ngang dọc),
-nút lớn `Chơi · Màn N`, dưới là hàng nút Cửa hàng, Cài đặt. Từ màn chơi về
-màn hình chính bằng nút nhà trên HUD (hoặc nút Back).
+**Màn hình chính** (mở app vào đây): một cảnh pixel kín màn hình, vẽ bằng
+màu và sprite của game. Trên cùng là trời có mây trôi, xu ở góc phải (nền
+tối mờ), **logo chữ pixel** ở giữa trời: chữ `BUS LOOP` vàng viền tối có
+bóng, trên là bảng đỏ chữ trắng `PIXEL` (`wordmark_pixels.dart`, không phụ
+thuộc ngôn ngữ). Dưới trời là nhà ga như trong màn chơi (mái, tường gạch,
+cửa sổ, đồng hồ, mái hiên sọc xanh kem, cửa mở), khách đủ màu đứng chờ ở
+cửa và thỉnh thoảng nhún; rồi đường hai làn, xe đủ màu chạy qua hai chiều.
+Dưới đường là hàng rào và bãi cỏ có hoa, trên đó nút lớn `Chơi · Màn N`
+và hàng nút Cửa hàng, Cài đặt. Cảnh đứng yên khi máy tắt hiệu ứng chuyển
+động. Từ màn chơi về màn hình chính bằng nút nhà trên HUD (hoặc nút Back).
 
 **Cài đặt**: âm thanh, rung, ngôn ngữ (16 lựa chọn: theo điện thoại hoặc một
 trong 15 ngôn ngữ, đổi là cả app đổi ngay), quyền riêng tư quảng cáo (chỉ
@@ -675,8 +681,8 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   lệch nhịp), bụi cây, bướm là bản đồ pixel trong
   `lib/game/sprites/scenery_pixels.dart`; chỗ đặt chọn bằng hàm băm theo ô
   (`SceneryPlanner`), không bao giờ đè lên đường, bãi, trạm hay cột khách.
-- **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** (tên game ở màn hình
-  chính, "Thắng!", "Kẹt!") dùng font pixel **Handjet** đậm 700 (OFL, bản
+- **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** ("Thắng!", "Kẹt!",
+  tiêu đề bảng; tên game ở màn hình chính là logo chữ pixel vẽ trong code) dùng font pixel **Handjet** đậm 700 (OFL, bản
   tĩnh cắt từ font biến thiên, `assets/fonts/Handjet-Bold.ttf`), vì có đủ
   dấu tiếng Việt, chữ Nga, Thổ. Tiếng Nhật, Hàn, Trung, Thái giữ Nunito /
   font hệ thống (`TitleFont` trong `lib/core/`). Đã thử Pixelify Sans,
@@ -707,13 +713,16 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   thanh booster, banner chọn xe, bảng mở khoá / thắng / kẹt, màn hình chính,
   Cài đặt. Biểu tượng mới vẽ cùng cách, không dùng icon Material.
 - **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari),
-  pixel art: xe buýt vàng nhìn thẳng mặt đỗ ở trạm (biển trạm tròn xanh,
-  lề đường), hai khách áo vàng (cùng màu xe) đứng chờ trên lề, nền trời
-  xanh một dải màu, không mây, không vạch đường. Mặt xe vẽ trong script;
-  khách là sprite của game (đọc từ `lib/game/sprites/`). Ưu tiên đẹp, bắt
+  pixel art: xe buýt vàng nhìn thẳng mặt đỗ trước **nhà ga của game**
+  (dải trời có mây, mái, tường gạch, cửa sổ, mái hiên sọc xanh kem, cửa
+  mở), một khách áo đỏ và một khách áo xanh đứng chờ ở cửa hai bên xe,
+  vỉa hè lát gạch, đường tối, không vạch đường. Mặt xe và nhà ga vẽ trong
+  script bằng màu của `TerminalPainter`; khách là sprite của game (đọc từ
+  `lib/game/sprites/`). Adaptive icon kéo dài trời, tường, cửa và đường ra
+  lề. Ưu tiên đẹp, bắt
   mắt hơn là giải thích lối chơi (tên game đã nói lên cách chơi). Sinh icon
   Android (kèm adaptive icon), splash Android ≤ 11 và 12+ (nền tối
-  `#2A2F36` như màn hình chính), logo `assets/branding/`.
+  `#2A2F36`, màu tối của app), logo `assets/branding/`.
 
 ## 7. Bố cục màn (layout)
 
@@ -1163,7 +1172,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        booster xếp ngang có nút "!" mô tả, bỏ thanh tiến độ trên HUD. Test
        chạy ngẫu nhiên 130 màn, hai cỡ màn hình: không kẹt; đè nhau chỉ
        còn lỗi đuôi quét đã biết. Chưa kiểm trên máy thật.
-  5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
+  5. ✅ 11f (`feat/home-logo-redesign`): thiết kế lại trước khi lên store
+     (mục 5, 6.2). Icon app: xe vàng trước nhà ga gạch của game, khách áo
+     đỏ và xanh (thay xe ở biển trạm trên nền trời). Màn hình chính: logo
+     chữ pixel `PIXEL` / `BUS LOOP` thay chữ Handjet, cảnh nhà ga, khách
+     chờ, xe chạy hai chiều trên đường, bãi cỏ dưới các nút (thay cảnh bãi
+     xe nhỏ trên nền tối). Test: logo, đồng hồ cảnh (đứng yên khi tắt
+     hiệu ứng), bố cục 15 ngôn ngữ ở 360 × 640.
+  6. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định
@@ -1234,6 +1250,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Nâng cấp giao diện (11d-6): **nhà ga trên vùng khách**, mỗi cột một cửa, hàng khách mờ đứng trong cửa; cảnh lấy thêm 0,5 ô khách (bãi nhỏ đi khoảng 2% khi màn hình thấp) và chiều cao dư dồn lên nhà ga trước (trước đây chia đều trên dưới, để lại dải đen dưới bãi). **Nền đen quanh vòng thành bãi cỏ** có cây cỏ động. Không kéo làn L, R sát bãi vì khung 1 phải thẳng hàng với L (11d-4) |
 | 2026-12-21 | 11d-2 theo góp ý chủ dự án: **bỏ nút chơi lại trên HUD** (chỉ còn ở bảng kẹt); **bỏ booster +1 Chỗ Đỗ**, chạm chỗ khoá để mở (**100 xu**, không đủ thì **xem quảng cáo**), tối đa 2 chỗ khoá mỗi màn tính cả hồi sinh; **gói `remove_ads` thành Premium** (bỏ quảng cáo xen kẽ + chỗ VIP vĩnh viễn), chỗ VIP chưa mua hiện vương miện, chạm mở bảng Premium kèm link lợi ích; **xe chạy đều 8 tile/giây**, không tăng tốc trên đường dài. Analytics thêm `bay_open` (`paid_with`) và `vip` ở `level_start` |
 | 2026-12-22 | Theo góp ý chủ dự án (11d-2): **xe ra khỏi bãi đi đường ngắn nhất tới lối ra** thay đường một chiều T → R → B → L (đi vòng xa, khó hiểu); xe ra T / R không có chỗ chờ ở cổng nên chờ trong bãi và chạy một mạch vào khung; T rộng 1,5 tile. **Tốc độ đều 8 tile/giây** cả khi vào khung. **"Trạm đầy" hiện trên xe vừa chạm** (mắt đang nhìn bãi). **Vùng khách lát gạch, có lan can** ngăn với cỏ. **Thanh booster xếp ngang**, số lượng cuối hàng, nút "!" mở bảng mô tả. **Bỏ thanh tiến độ trên HUD** (đã có chữ `Khách còn`) |
+| 2026-12-22 | Theo yêu cầu chủ dự án trước khi lên store: **icon vẽ lại** với xe vàng nhìn thẳng mặt trước **nhà ga gạch của game** (mái hiên sọc, cửa mở), khách áo đỏ và xanh, để icon cùng phong cách với màn chơi mới. **Màn hình chính là một cảnh pixel động** (trời, nhà ga, khách chờ, xe chạy trên đường, bãi cỏ) với **logo chữ pixel** `PIXEL` / `BUS LOOP` vẽ trong code thay chữ Handjet; tên game trên logo giữ tiếng Anh ở mọi ngôn ngữ |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 
 ## 13. Còn cần chốt

@@ -4,10 +4,12 @@ icon), the Android splash (11 and below, 12+) and the store / Firebase logo.
 Run: python3 tools/generate_icons.py   (needs Pillow)
 
 Adapted from Pixel Akari's generator. The picture, in pixel art: a yellow
-bus seen from the front, stopped at a bus stop under a plain blue sky, two
-passengers in yellow (the bus's color) waiting on the sidewalk by the stop
-sign. The passengers are the game's own sprite, read from
-lib/game/sprites/passenger_pixels.dart; the bus front is drawn here.
+bus seen from the front, stopped at the game's terminal (brick front,
+blue and cream awning, open doors) under a strip of sky, a passenger in
+red and one in blue waiting by the doors. The passengers are the game's
+own sprite, read from lib/game/sprites/passenger_pixels.dart; the bus
+front and the terminal are drawn here, in the terminal's colors
+(lib/game/painters/terminal_painter.dart).
 """
 import re
 from pathlib import Path
@@ -17,15 +19,21 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 SPRITES = ROOT / "lib/game/sprites"
 
-SKY_TOP = (96, 180, 246)
-SKY_BOTTOM = (190, 230, 255)
-ROAD = (64, 70, 82)
-SIDEWALK = (196, 190, 176)
-SIDEWALK_TOP = (222, 216, 202)
-CURB_SIDE = (150, 144, 132)
-POLE = (110, 116, 128)
-SIGN = (84, 142, 231)
-SPLASH_BG = "#2A2F36"  # the home screen
+SKY = (143, 198, 232)  # the game's sky (terminal_painter.dart)
+CLOUD = (244, 248, 251)
+ROOF = (74, 79, 87)
+TRIM = (233, 221, 190)
+BRICK = (181, 101, 63)
+MORTAR = (148, 80, 47)
+FRAME = (110, 58, 38)
+INSIDE = (43, 37, 51)
+INSIDE_LIGHT = (61, 53, 71)
+GLASS = (127, 168, 201)
+AWNING = (79, 142, 219)
+PAVING = (205, 209, 214)
+PAVING_LIGHT = (218, 221, 225)
+ROAD = (48, 52, 59)
+SPLASH_BG = "#2A2F36"  # the app's dark gray
 
 PALETTE = {
     "k": (30, 33, 40),  # outline
@@ -43,8 +51,8 @@ PALETTE = {
     "h": (90, 58, 34),  # hair
     "s": (242, 201, 160),  # skin
 }
-SHIRT = (246, 197, 49)
-SHIRT_DARK = (184, 138, 18)
+# Shirts of the passengers waiting by the bus: the game's red and blue.
+SHIRTS = [((227, 60, 50), (160, 40, 34)), ((84, 142, 231), (39, 88, 176))]
 
 # The left half of the bus front (28 × 30), mirrored for the right half.
 BUS_FRONT_HALF = [
@@ -83,7 +91,10 @@ BUS_FRONT_HALF = [
 # The picture is drawn on a grid of SIZE × SIZE pixels, plus a margin of
 # sky and ground around it when a launcher crops the edges.
 SIZE = 54
-GROUND = 46  # top of the road
+GROUND = 48  # top of the road
+ROOF_TOP = 5
+AWNING_TOP = 24
+PAVING_TOP = 42  # the sidewalk in front of the doors
 
 
 def passenger_rows():
@@ -101,44 +112,81 @@ def stamp(img, rows, x0, y0, palette):
                 px[x0 + x, y0 + y] = palette[ch] + (255,)
 
 
-def lerp(a, b, t):
-    return tuple(round(p + (q - p) * t) for p, q in zip(a, b))
-
-
 def draw_scene(margin=0):
-    """The picture on a (SIZE + 2 margin) grid, sky and ground filling it."""
+    """The picture on a (SIZE + 2 margin) grid: the game's terminal (brick
+    front, striped awning, doors) under a strip of sky, a yellow bus seen
+    from the front at the curb, a passenger in red and one in blue waiting
+    by the doors. Margins carry the sky, the wall and the road outwards."""
     n = SIZE + 2 * margin
-    img = Image.new("RGBA", (n, n))
-    d = ImageDraw.Draw(img)
-    for y in range(n):
-        d.line([0, y, n, y], fill=lerp(SKY_TOP, SKY_BOTTOM, y / (n - 1)) + (255,))
     o = margin
-    ground = o + GROUND
-    curb = o + 31
-    d.rectangle([0, ground, n, n], fill=ROAD + (255,))
-    d.rectangle([curb, ground - 2, n, n], fill=SIDEWALK + (255,))
-    d.rectangle([curb, ground - 2, n, ground - 1], fill=SIDEWALK_TOP + (255,))
-    d.rectangle([curb - 1, ground - 2, curb - 1, n], fill=CURB_SIDE + (255,))
-    _stop_sign(d, o)
-    d.rectangle([o + 2, ground, o + 29, ground + 1], fill=lerp(ROAD, (0, 0, 0), 0.4) + (255,))
-    bus = [half + half[::-1] for half in BUS_FRONT_HALF]
-    stamp(img, bus, o + 2, ground + 1 - len(bus), PALETTE)
-    people = {**PALETTE, "c": SHIRT, "d": SHIRT_DARK}
+    img = Image.new("RGBA", (n, n), SKY + (255,))
+    d = ImageDraw.Draw(img)
+    _cloud(d, o + 3, o + 2)
+    _cloud(d, o + 38, o - 3)
+    d.rectangle([0, o + ROOF_TOP, n, o + ROOF_TOP + 3], fill=ROOF + (255,))
+    d.rectangle([0, o + ROOF_TOP + 4, n, o + ROOF_TOP + 4], fill=TRIM + (255,))
+    d.rectangle([0, o + ROOF_TOP + 5, n, o + PAVING_TOP - 1], fill=BRICK + (255,))
+    _bricks(d, n, o)
+    # A door every 42 pixels, a window over it; margins repeat them.
+    for x in range(o + 1 - 42 * ((o + 41) // 42), n, 42):
+        _window(d, x, o + ROOF_TOP + 8)
+        _door(d, x - 2, o + AWNING_TOP + 5, o + PAVING_TOP - 1)
+    _awning(d, n, o)
+    d.rectangle([0, o + PAVING_TOP, n, o + GROUND - 1], fill=PAVING + (255,))
+    d.rectangle([0, o + PAVING_TOP, n, o + PAVING_TOP], fill=PAVING_LIGHT + (255,))
+    d.rectangle([0, o + GROUND, n, n], fill=ROAD + (255,))
+    d.rectangle([0, o + GROUND, n, o + GROUND], fill=TRIM + (255,))
     rows = passenger_rows()
-    stamp(img, rows, o + 40, ground - 2 - len(rows), people)
-    stamp(img, rows, o + 32, ground - 2 - len(rows), people)
+    for (shirt, dark), x in zip(SHIRTS, (o - 1, o + 41)):
+        people = {**PALETTE, "c": shirt, "d": dark}
+        stamp(img, rows, x, o + GROUND - 1 - len(rows), people)
+    d.rectangle([o + 13, o + GROUND + 1, o + 40, o + GROUND + 2], fill=(28, 30, 36, 255))
+    bus = [half + half[::-1] for half in BUS_FRONT_HALF]
+    stamp(img, bus, o + 13, o + GROUND + 2 - len(bus), PALETTE)
     return img
 
 
-def _stop_sign(d, o):
-    """A round blue bus stop sign on a pole, at the curb."""
-    white = (255, 255, 255, 255)
-    d.rectangle([o + 33, o + 18, o + 34, o + GROUND - 2], fill=POLE + (255,))
-    d.ellipse([o + 29, o + 9, o + 38, o + 18], fill=PALETTE["k"] + (255,))
-    d.ellipse([o + 30, o + 10, o + 37, o + 17], fill=SIGN + (255,))
-    d.rectangle([o + 32, o + 12, o + 35, o + 14], fill=white)
-    d.point((o + 32, o + 15), fill=white)
-    d.point((o + 35, o + 15), fill=white)
+def _cloud(d, x, y):
+    white = CLOUD + (255,)
+    d.rectangle([x + 3, y, x + 9, y + 1], fill=white)
+    d.rectangle([x, y + 2, x + 13, y + 3], fill=white)
+
+
+def _bricks(d, n, o):
+    """Mortar lines every 4 rows, joints every 8 pixels, staggered."""
+    mortar = MORTAR + (255,)
+    for i, y in enumerate(range(o + ROOF_TOP + 9, o + PAVING_TOP, 4)):
+        d.line([0, y, n, y], fill=mortar)
+        shift = (o + 4 * (i % 2)) % 8
+        for x in range(shift, n, 8):
+            d.line([x, y - 3, x, y - 1], fill=mortar)
+
+
+def _window(d, x, y):
+    d.rectangle([x, y, x + 9, y + 7], fill=FRAME + (255,))
+    d.rectangle([x + 1, y + 1, x + 8, y + 6], fill=GLASS + (255,))
+    d.rectangle([x + 2, y + 2, x + 3, y + 2], fill=CLOUD + (255,))
+    d.rectangle([x, y + 8, x + 9, y + 8], fill=TRIM + (255,))
+
+
+def _door(d, x, top, bottom):
+    """An open door with glass panes at both sides, as in the game."""
+    d.rectangle([x, top, x + 13, bottom], fill=FRAME + (255,))
+    d.rectangle([x + 1, top + 1, x + 12, bottom], fill=INSIDE + (255,))
+    d.rectangle([x + 1, top + 1, x + 12, top + 3], fill=INSIDE_LIGHT + (255,))
+    d.rectangle([x + 1, top + 1, x + 2, bottom], fill=GLASS + (255,))
+    d.rectangle([x + 11, top + 1, x + 12, bottom], fill=GLASS + (255,))
+
+
+def _awning(d, n, o):
+    """Blue and cream stripes, 4 pixels each, scalloped, with a shadow."""
+    top = o + AWNING_TOP
+    d.rectangle([0, top, n, top + 3], fill=TRIM + (255,))
+    for x in range((o % 8) - 8, n, 8):
+        d.rectangle([x, top, x + 3, top + 3], fill=AWNING + (255,))
+        d.rectangle([x + 1, top + 4, x + 2, top + 4], fill=AWNING + (255,))
+        d.rectangle([x + 5, top + 4, x + 6, top + 4], fill=TRIM + (255,))
+    d.line([0, top + 5, n, top + 5], fill=MORTAR + (255,))
 
 
 def scaled(scene, size):
@@ -175,7 +223,7 @@ def android(res):
     for density, px in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():
         save(icon(px), f"{res}/mipmap-{density}/ic_launcher.png", rgb=True)
         adaptive = px * 108 // 48
-        save(Image.new("RGB", (adaptive, adaptive), SKY_TOP),
+        save(Image.new("RGB", (adaptive, adaptive), SKY),
              f"{res}/mipmap-{density}/ic_launcher_background.png")
         save(scaled(adaptive_scene, adaptive), f"{res}/mipmap-{density}/ic_launcher_foreground.png")
     for density, px in {"mdpi": 160, "hdpi": 240, "xhdpi": 320, "xxhdpi": 480, "xxxhdpi": 640}.items():

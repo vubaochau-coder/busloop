@@ -1,120 +1,184 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 
 import '../../../engine/model/bus_color.dart';
 import '../../../game/motion/pose.dart';
 import '../../../game/painters/bus_sprite_painter.dart';
+import '../../../game/painters/terminal_painter.dart';
 import '../../../game/sprites/sprite_sheet.dart';
+import 'home_terminal_painter.dart';
 
-/// A small still picture of a jammed lot for the home screen: passengers at
-/// the curb on top, buses parked every which way below. Drawn on a grid of
-/// [columns] × [rows] tiles, with the same sprites as the game.
+/// The home screen's picture, in the game's pixel art (roadmap 5, 6.2):
+/// sky with drifting clouds (the logo goes there), the terminal with
+/// passengers in every color waiting at its doors, and the road at the
+/// bottom, buses driving by both ways. [unit] is one sprite pixel; the
+/// picture moves with [clock], in seconds.
 class HomeScenePainter extends CustomPainter {
-  const HomeScenePainter();
+  HomeScenePainter({required this.unit, required this.clock})
+    : super(repaint: clock);
 
-  static const columns = 6;
-  static const rows = 6;
+  final double unit;
+  final ValueListenable<double> clock;
 
-  static const _asphalt = Color(0xFF3A4048);
-  static const _curb = Color(0xFFB8B2A3);
-  static const _line = Color(0xFF5B626B);
+  /// Height of the terminal, sidewalk and road, in pixels: the rest of the
+  /// picture is sky.
+  static const double groundHeight = HomeTerminalPainter.height + 8 + 34;
 
-  /// Buses: column, row of the top-left tile, length, faces right, color.
-  static const _buses = [
-    (0, 2, 3, false, BusColor.red),
-    (1, 2, 2, false, BusColor.blue),
-    (2, 2, 3, true, BusColor.yellow),
-    (2, 3, 2, true, BusColor.green),
-    (4, 3, 3, false, BusColor.purple),
-    (5, 3, 2, false, BusColor.orange),
-    (1, 4, 3, true, BusColor.blue),
-    (0, 5, 3, true, BusColor.yellow),
+  static const _paving = Color(0xFFCDD1D6);
+  static const _pavingLight = Color(0xFFDADDE1);
+  static const _curb = Color(0xFFC9B98F);
+  static const _road = Color(0xFF30343B);
+  static const _dash = Color(0x8CE8E2CF);
+
+  /// Passengers at the doors, from the middle out (null: nobody there).
+  static const _waiting = [
+    BusColor.red,
+    BusColor.blue,
+    BusColor.yellow,
+    null,
+    BusColor.green,
+    BusColor.purple,
+    BusColor.orange,
+    null,
   ];
 
-  static const _passengers = [
-    BusColor.red,
-    BusColor.yellow,
-    BusColor.blue,
-    BusColor.purple,
-    BusColor.green,
-    BusColor.orange,
+  /// Buses on each lane: color and length in tiles.
+  static const _eastbound = [
+    (BusColor.yellow, 3),
+    (BusColor.red, 2),
+    (BusColor.green, 2),
+  ];
+  static const _westbound = [
+    (BusColor.blue, 2),
+    (BusColor.purple, 3),
+    (BusColor.orange, 2),
   ];
 
   @override
   void paint(Canvas canvas, Size size) {
-    final tile = math.min(size.width / columns, size.height / rows);
-    final origin = Offset(
-      (size.width - tile * columns) / 2,
-      (size.height - tile * rows) / 2,
-    );
-    canvas
-      ..save()
-      ..translate(origin.dx, origin.dy);
-    _ground(canvas, tile);
-    _curbRow(canvas, tile);
-    final painter = BusSpritePainter(tile);
-    for (final (column, row, length, right, color) in _buses) {
-      final across = right ? length : 1;
-      final down = right ? 1 : length;
-      final center = Offset(
-        (column + across / 2) * tile,
-        (row + down / 2) * tile,
-      );
-      final angle = right ? math.pi / 2 : 0.0;
-      painter.paint(
-        canvas,
-        Pose(center, angle),
-        color,
-        length,
-        2 * length,
-        arrow: true,
-      );
-    }
-    canvas.restore();
-  }
-
-  void _ground(Canvas canvas, double tile) {
-    final lot = Rect.fromLTWH(0, tile * 2, tile * columns, tile * (rows - 2));
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(lot, Radius.circular(tile / 4)),
-      Paint()..color = _asphalt,
-    );
-    final road = Rect.fromLTWH(0, tile * 1.2, tile * columns, tile * 0.6);
-    canvas.drawRect(road, Paint()..color = _asphalt);
-    final dash = Paint()
-      ..color = _line
-      ..strokeWidth = tile / 16;
-    for (var x = tile / 4; x < tile * columns; x += tile / 2) {
-      canvas.drawLine(
-        Offset(x, tile * 1.5),
-        Offset(x + tile / 4, tile * 1.5),
-        dash,
-      );
-    }
-  }
-
-  void _curbRow(Canvas canvas, double tile) {
+    final time = clock.value;
+    final roadTop = size.height - 34 * unit;
+    final base = roadTop - 8 * unit;
+    final fill = Paint()..isAntiAlias = false;
     canvas.drawRect(
-      Rect.fromLTWH(0, tile * 1.05, tile * columns, tile * 0.15),
-      Paint()..color = _curb,
+      Rect.fromLTRB(0, 0, size.width, base),
+      fill..color = TerminalPainter.sky,
     );
+    _clouds(canvas, size, base, time, fill);
+    final terminal = HomeTerminalPainter(
+      width: size.width,
+      base: base,
+      unit: unit,
+    )..paint(canvas, time);
+    canvas
+      ..drawRect(
+        Rect.fromLTRB(0, base, size.width, roadTop),
+        fill..color = _paving,
+      )
+      ..drawRect(
+        Rect.fromLTWH(0, base, size.width, unit),
+        fill..color = _pavingLight,
+      );
+    _passengers(canvas, terminal, roadTop - unit, time);
+    _roadway(canvas, size, roadTop, fill);
+    _traffic(canvas, size, roadTop, time);
+  }
+
+  /// Three clouds drifting right, coming back in from the left.
+  void _clouds(Canvas canvas, Size size, double base, double time, Paint fill) {
+    final span = size.width + 32 * unit;
+    fill.color = TerminalPainter.cloud;
+    for (final (start, rise, speed) in [
+      (0.05, 0.25, 5.0),
+      (0.55, 0.55, 3.0),
+      (0.8, 0.85, 4.0),
+    ]) {
+      final x = (start * span + time * speed * unit) % span - 24 * unit;
+      final y = (base - HomeTerminalPainter.height * unit) * rise;
+      canvas
+        ..drawRect(Rect.fromLTWH(x + 4 * unit, y, 14 * unit, 3 * unit), fill)
+        ..drawRect(
+          Rect.fromLTWH(x + 8 * unit, y - 2 * unit, 7 * unit, 2 * unit),
+          fill,
+        )
+        ..drawRect(Rect.fromLTWH(x, y + 3 * unit, 22 * unit, 2 * unit), fill);
+    }
+  }
+
+  /// A passenger at most doors, feet on [feet], hopping now and then.
+  void _passengers(
+    Canvas canvas,
+    HomeTerminalPainter terminal,
+    double feet,
+    double time,
+  ) {
     final sheet = SpriteSheet.instance;
-    for (var i = 0; i < _passengers.length; i++) {
+    final paint = SpriteSheet.paintFor();
+    for (final cell in terminal.cells) {
+      final turn = cell < 0 ? -cell * 2 - 1 : cell * 2;
+      final color = _waiting[turn % _waiting.length];
+      if (color == null) continue;
+      final beat = (time * 1.5 + turn * 0.37) % 4;
+      final hop = beat < 0.25 ? unit : 0.0;
       canvas.drawImageRect(
-        sheet.passengers[_passengers[i]]!,
+        sheet.passengers[color]!,
         const Rect.fromLTWH(0, 0, 16, 16),
         Rect.fromLTWH(
-          i * tile + tile * 0.1,
-          tile * 0.25,
-          tile * 0.8,
-          tile * 0.8,
+          terminal.cellLeft(cell),
+          feet - 16 * unit - hop,
+          16 * unit,
+          16 * unit,
         ),
-        SpriteSheet.paintFor(),
+        paint,
       );
+    }
+  }
+
+  void _roadway(Canvas canvas, Size size, double roadTop, Paint fill) {
+    canvas
+      ..drawRect(
+        Rect.fromLTRB(0, roadTop, size.width, size.height),
+        fill..color = _road,
+      )
+      ..drawRect(
+        Rect.fromLTWH(0, roadTop, size.width, unit),
+        fill..color = _curb,
+      );
+    fill.color = _dash;
+    final y = roadTop + 17 * unit;
+    for (var x = 2 * unit; x < size.width; x += 10 * unit) {
+      canvas.drawRect(Rect.fromLTWH(x, y, 6 * unit, unit), fill);
+    }
+  }
+
+  /// Buses driving east on the lower lane, west on the upper one, evenly
+  /// spaced, each lane at its own speed.
+  void _traffic(Canvas canvas, Size size, double roadTop, double time) {
+    final bus = BusSpritePainter(16 * unit);
+    final span = size.width + 120 * unit;
+    for (final (lane, east, speed) in [
+      (_westbound, false, 9.0),
+      (_eastbound, true, 13.0),
+    ]) {
+      final y = roadTop + (east ? 26 : 9) * unit;
+      for (var i = 0; i < lane.length; i++) {
+        final (color, length) = lane[i];
+        final run = (i / lane.length * span + time * speed * unit) % span;
+        final x = east ? run - 60 * unit : size.width + 60 * unit - run;
+        bus.paint(
+          canvas,
+          Pose(Offset(x, y), east ? math.pi / 2 : -math.pi / 2),
+          color,
+          length,
+          0,
+        );
+      }
     }
   }
 
   @override
-  bool shouldRepaint(HomeScenePainter oldDelegate) => false;
+  bool shouldRepaint(HomeScenePainter old) =>
+      old.unit != unit || old.clock != clock;
 }

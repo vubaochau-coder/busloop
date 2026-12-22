@@ -17,7 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../widget_test.dart' show pumpUntil;
+import '../widget_test.dart' show pumpHome, pumpUntil;
 
 Widget _card(Locale locale, Widget child) => MaterialApp(
   locale: locale,
@@ -64,7 +64,7 @@ void main() {
       expect(find.byType(SettingsScreen), findsOneWidget);
       expect(tester.takeException(), isNull);
       tester.state<NavigatorState>(find.byType(Navigator)).pop();
-      await tester.pumpAndSettle();
+      await pumpHome(tester);
       // The level loads with real file reads: start it outside the fake clock.
       await tester.runAsync(() => tester.tap(play));
       await pumpUntil(tester, find.byType(HudWidget, skipOffstage: false));
