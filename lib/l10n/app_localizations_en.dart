@@ -197,4 +197,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get premiumBenefitRewarded =>
       'Bonus ads only when you choose to watch';
+
+  @override
+  String get boosterHelpTitle => 'Boosters';
+
+  @override
+  String get boosterHelpOk => 'Got it';
 }

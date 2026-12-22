@@ -191,6 +191,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get premiumBenefitRewarded => '奖励广告只在你想看时播放';
+
+  @override
+  String get boosterHelpTitle => '道具';
+
+  @override
+  String get boosterHelpOk => '知道了';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -380,4 +386,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get premiumBenefitRewarded => '獎勵廣告只在你想看時播放';
+
+  @override
+  String get boosterHelpTitle => '道具';
+
+  @override
+  String get boosterHelpOk => '知道了';
 }

@@ -194,4 +194,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get premiumBenefitRewarded => 'โฆษณารับรางวัลเฉพาะเมื่อคุณต้องการ';
+
+  @override
+  String get boosterHelpTitle => 'บูสเตอร์';
+
+  @override
+  String get boosterHelpOk => 'เข้าใจแล้ว';
 }

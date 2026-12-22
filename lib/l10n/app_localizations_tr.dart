@@ -198,4 +198,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get premiumBenefitRewarded => 'Ödüllü reklamlar yalnızca istediğinde';
+
+  @override
+  String get boosterHelpTitle => 'Güçlendiriciler';
+
+  @override
+  String get boosterHelpOk => 'Anladım';
 }

@@ -458,6 +458,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bonus ads only when you choose to watch'**
   String get premiumBenefitRewarded;
+
+  /// No description provided for @boosterHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Boosters'**
+  String get boosterHelpTitle;
+
+  /// No description provided for @boosterHelpOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get boosterHelpOk;
 }
 
 class _AppLocalizationsDelegate

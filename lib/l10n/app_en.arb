@@ -140,5 +140,7 @@
   "premiumBenefitsLink": "What do I get?",
   "premiumBenefitVip": "VIP bay: one more bay in every level",
   "premiumBenefitNoAds": "No ads between levels",
-  "premiumBenefitRewarded": "Bonus ads only when you choose to watch"
+  "premiumBenefitRewarded": "Bonus ads only when you choose to watch",
+  "boosterHelpTitle": "Boosters",
+  "boosterHelpOk": "Got it"
 }

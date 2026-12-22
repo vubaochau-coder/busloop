@@ -93,23 +93,9 @@ class HudWidget extends StatelessWidget {
 
   Widget _progress(BuildContext context) {
     final left = game.scene.passengersLeft;
-    final boarded = total - left;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        LinearProgressIndicator(
-          value: total == 0 ? 0 : boarded / total,
-          color: const Color(0xFFF2C94C),
-          backgroundColor: const Color(0xFF4A4F57),
-          minHeight: 10,
-          borderRadius: BorderRadius.circular(5),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          context.l10n.hudPassengersLeft(left, total),
-          style: const TextStyle(fontSize: 12, color: _ink),
-        ),
-      ],
+    return Text(
+      context.l10n.hudPassengersLeft(left, total),
+      style: const TextStyle(fontSize: 13, color: _ink),
     );
   }
 }

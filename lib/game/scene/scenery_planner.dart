@@ -20,10 +20,10 @@ final class SceneryPlanner {
   /// Free ground beside the passenger columns, scaled to zone tiles.
   List<Rect> get zoneSides {
     final l = layout;
-    final right = l.zoneLeft + l.zoneWidth;
+    final floor = l.zoneFloor;
     return [
-      Rect.fromLTRB(0, l.doorstepY, l.zoneLeft, l.curbY),
-      Rect.fromLTRB(right, l.doorstepY, l.size.width, l.curbY),
+      Rect.fromLTRB(0, l.doorstepY, floor.left, l.curbY),
+      Rect.fromLTRB(floor.right, l.doorstepY, l.size.width, l.curbY),
     ];
   }
 

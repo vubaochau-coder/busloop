@@ -31,6 +31,27 @@ void main() {
     }
   });
 
+  test('the passenger floor wraps every column, railings on screen', () {
+    for (final columns in [3, 8, 12]) {
+      final layout = SceneLayout.fit(
+        size: const Size(360, 640),
+        pixelRatio: 3,
+        lotWidth: 11,
+        lotHeight: 11,
+        columnCount: columns,
+      );
+      final floor = layout.zoneFloor;
+      expect(floor.left, lessThanOrEqualTo(layout.zoneLeft));
+      expect(
+        floor.right,
+        greaterThanOrEqualTo(layout.zoneLeft + layout.zoneWidth),
+      );
+      expect(floor.left, greaterThanOrEqualTo(0));
+      expect(floor.right, lessThanOrEqualTo(layout.size.width));
+      expect(floor.bottom, layout.curbY);
+    }
+  });
+
   test('passengers are never drawn bigger than lot tiles', () {
     for (final height in [520.0, 640.0, 900.0]) {
       final layout = _layout(height: height);

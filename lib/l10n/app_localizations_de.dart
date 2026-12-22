@@ -203,4 +203,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get premiumBenefitRewarded => 'Bonus-Werbung nur, wenn du willst';
+
+  @override
+  String get boosterHelpTitle => 'Booster';
+
+  @override
+  String get boosterHelpOk => 'Verstanden';
 }

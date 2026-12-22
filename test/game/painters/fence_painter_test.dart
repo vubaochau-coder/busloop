@@ -34,7 +34,7 @@ void main() {
         );
         for (var bay = 0; bay < Station.maxBays; bay++) {
           final drive = planner.drive(bus);
-          final end = drive.poseAt(drive.length).center;
+          final end = drive.poseAt(drive.length);
           final enter = planner.enter(end, bay, bus.length);
           Offset at(double d) => d <= drive.length
               ? drive.poseAt(d).center

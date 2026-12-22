@@ -55,5 +55,7 @@
   "premiumBenefitsLink": "Was ist enthalten?",
   "premiumBenefitVip": "VIP-Stellplatz: ein Stellplatz mehr in jedem Level",
   "premiumBenefitNoAds": "Keine Werbung zwischen den Levels",
-  "premiumBenefitRewarded": "Bonus-Werbung nur, wenn du willst"
+  "premiumBenefitRewarded": "Bonus-Werbung nur, wenn du willst",
+  "boosterHelpTitle": "Booster",
+  "boosterHelpOk": "Verstanden"
 }

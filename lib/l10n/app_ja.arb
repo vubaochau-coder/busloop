@@ -55,5 +55,7 @@
   "premiumBenefitsLink": "内容を見る",
   "premiumBenefitVip": "VIP乗り場：すべてのレベルで乗り場が1つ増える",
   "premiumBenefitNoAds": "レベル間の広告なし",
-  "premiumBenefitRewarded": "ボーナス広告は見たいときだけ"
+  "premiumBenefitRewarded": "ボーナス広告は見たいときだけ",
+  "boosterHelpTitle": "ブースター",
+  "boosterHelpOk": "OK"
 }

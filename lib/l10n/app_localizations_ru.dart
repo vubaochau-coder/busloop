@@ -199,4 +199,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get premiumBenefitRewarded => 'Реклама за бонусы — только по желанию';
+
+  @override
+  String get boosterHelpTitle => 'Бустеры';
+
+  @override
+  String get boosterHelpOk => 'Понятно';
 }

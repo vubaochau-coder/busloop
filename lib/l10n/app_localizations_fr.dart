@@ -200,4 +200,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get premiumBenefitRewarded => 'Pubs bonus seulement si tu le veux';
+
+  @override
+  String get boosterHelpTitle => 'Bonus';
+
+  @override
+  String get boosterHelpOk => 'Compris';
 }

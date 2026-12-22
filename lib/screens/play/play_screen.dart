@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../ads/ad_service.dart';
 import '../../app_services.dart';
+import '../../engine/commands/booster_kind.dart';
 import '../../engine/commands/revive_command.dart';
 import '../../engine/level/level_source.dart';
 import '../../engine/rules/board_status.dart';
@@ -19,7 +20,9 @@ import 'play_shop.dart';
 import 'play_cubit.dart';
 import 'play_feedback.dart';
 import 'play_state.dart';
+import '../../widgets/pixel_sheet_widget.dart';
 import 'widgets/booster_bar_widget.dart';
+import 'widgets/booster_help_widget.dart';
 import 'widgets/hud_widget.dart';
 import 'widgets/pick_banner_widget.dart';
 import 'widgets/play_overlay_widget.dart';
@@ -229,6 +232,10 @@ class _PlayScreenState extends State<PlayScreen> {
     );
   }
 
+  /// The level that unlocks [kind], or null once it is unlocked.
+  int? _lockedUntil(BoosterKind kind) =>
+      _cubit.isUnlocked(kind) ? null : _cubit.economy.unlockLevels[kind];
+
   Widget _playing(BuildContext context, LotGame game, PlayState state) {
     final l10n = context.l10n;
     game
@@ -275,10 +282,13 @@ class _PlayScreenState extends State<PlayScreen> {
         ),
         BoosterBarWidget(
           countOf: state.inventory.countOf,
-          unlockLevelOf: (kind) =>
-              _cubit.isUnlocked(kind) ? null : economy.unlockLevels[kind],
+          unlockLevelOf: _lockedUntil,
           price: economy.boosterPrice,
           onUse: _boosters.use,
+          onHelp: () => PixelSheetWidget.show<void>(
+            context,
+            (_) => BoosterHelpWidget(unlockLevelOf: _lockedUntil),
+          ),
         ),
       ],
     );

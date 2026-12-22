@@ -196,4 +196,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get premiumBenefitRewarded =>
       'Quảng cáo có thưởng chỉ khi bạn muốn xem';
+
+  @override
+  String get boosterHelpTitle => 'Booster';
+
+  @override
+  String get boosterHelpOk => 'Đã hiểu';
 }

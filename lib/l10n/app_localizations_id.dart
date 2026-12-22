@@ -198,4 +198,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get premiumBenefitRewarded => 'Iklan berhadiah hanya jika kamu mau';
+
+  @override
+  String get boosterHelpTitle => 'Booster';
+
+  @override
+  String get boosterHelpOk => 'Mengerti';
 }

@@ -164,7 +164,7 @@ class LotGame extends FlameGame {
         scene.effects.blocked(busId, blocker.id, scene.clock);
         onCue?.call(LotCue.refused);
       case TapStationFull():
-        refuseStationFull();
+        refuseStationFull(busId: busId);
       case TapAccepted(:final events):
         taps++;
         onCue?.call(LotCue.tap);
@@ -172,15 +172,23 @@ class LotGame extends FlameGame {
     }
   }
 
-  /// Shows that the station has no bay for one more bus.
-  void refuseStationFull() {
+  /// Shows that the station has no bay for one more bus: the bays flash,
+  /// and the words show where the player looks, over the tapped bus
+  /// [busId] (or the middle of the lot).
+  void refuseStationFull({int? busId}) {
     final l = layout;
     if (l == null) return;
+    final bus = busId == null ? null : board.lot.busById(busId);
+    final at = bus == null
+        ? Offset(l.size.width / 2, (l.lotTop + l.lotBottom) / 2)
+        : scene.planner.lotPose(bus).center;
+    // Keep the words on screen over a bus at the side of the lot.
+    final x = at.dx.clamp(l.size.width * 0.25, l.size.width * 0.75);
     scene.effects
       ..stationAlarmAt = scene.clock
       ..say(
         texts.stationFull,
-        Offset(l.size.width / 2, (l.stationTop + l.stationBottom) / 2),
+        Offset(x, at.dy),
         scene.clock,
         color: const Color(0xFFFF8A7A),
         fontSize: 18,

@@ -199,4 +199,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get premiumBenefitRewarded => 'Pubblicità bonus solo se vuoi tu';
+
+  @override
+  String get boosterHelpTitle => 'Potenziamenti';
+
+  @override
+  String get boosterHelpOk => 'Ho capito';
 }

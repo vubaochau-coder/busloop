@@ -73,7 +73,7 @@ final class PlayBoosters {
     final lot = game();
     final board = lot.board;
     if (!CraneCommand.canApply(board)) return;
-    if (!lot.canSendNow) return lot.refuseStationFull();
+    if (!lot.canSendNow) return lot.refuseStationFull(busId: busId);
     if (!await cubit.payForBooster(BoosterKind.crane)) return;
     final result = CraneCommand.apply(board, busId);
     if (result is TapAccepted) _played(BoosterKind.crane, result.events);

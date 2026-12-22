@@ -191,4 +191,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get premiumBenefitRewarded => 'ボーナス広告は見たいときだけ';
+
+  @override
+  String get boosterHelpTitle => 'ブースター';
+
+  @override
+  String get boosterHelpOk => 'OK';
 }

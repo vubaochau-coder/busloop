@@ -7,6 +7,7 @@ import 'package:busloop/engine/model/heading.dart';
 import 'package:busloop/engine/model/station.dart';
 import 'package:busloop/game/layout/scene_layout.dart';
 import 'package:busloop/game/motion/path_track.dart';
+import 'package:busloop/game/motion/pose.dart';
 import 'package:busloop/game/motion/route_planner.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -46,7 +47,11 @@ void main() {
       expect(l.ringRightX - l.ring / 2, greaterThanOrEqualTo(lotRight - 1e-9));
       expect(l.bayFrame(0).left, greaterThanOrEqualTo(0));
       expect(l.bayFrame(Station.maxBays - 1).right, lessThanOrEqualTo(390));
-      expect(l.lotTop, closeTo(l.roadBottom + l.ring, 1e-9), reason: 'T lane');
+      expect(
+        l.lotTop,
+        closeTo(l.roadBottom + SceneLayout.tLaneTiles * l.tile, 1e-9),
+        reason: 'T lane',
+      );
     }
   });
 
@@ -57,7 +62,7 @@ void main() {
       for (final heading in Heading.values) {
         for (var bay = 0; bay < Station.maxBays; bay++) {
           final drive = planner.drive(_bus(heading));
-          final end = drive.poseAt(drive.length).center;
+          final end = drive.poseAt(drive.length);
           final enter = planner.enter(end, bay, 2);
           for (final track in [drive, enter]) {
             expect(
@@ -71,24 +76,40 @@ void main() {
     }
   });
 
-  test('one way round: T → R → B → L, up to the gate, then right along '
-      'the road into the bay', () {
+  test('the shortest way out: down and left to the gate on L, up and '
+      'right wait in the lot, then along T, through the opening and right '
+      'along the road into the bay', () {
     final l = _layout(9);
     final planner = RoutePlanner(l);
-    final up = planner.drive(_bus(Heading.up));
-    var reachedRight = false;
-    var reachedBottom = false;
-    for (var d = 0.0; d <= up.length; d += l.tile / 4) {
-      final at = up.poseAt(d).center;
-      reachedRight |= at.dx > l.ringRightX - 1;
-      reachedBottom |= reachedRight && at.dy > l.ringBottomY - 1;
-      expect(at.dy, greaterThan(l.roadBottom), reason: 'off the road');
+    for (final heading in [Heading.down, Heading.left]) {
+      final drive = planner.drive(_bus(heading));
+      final gate = drive.poseAt(drive.length);
+      expect(gate.center, planner.gate(2), reason: '$heading');
+      expect(gate.angle.abs(), lessThan(1e-6), reason: 'facing up');
+      for (var d = 0.0; d <= drive.length; d += l.tile / 4) {
+        final at = drive.poseAt(d).center;
+        expect(at.dx, lessThan(l.ringRightX - l.tile), reason: 'not via R');
+      }
     }
-    expect(reachedRight && reachedBottom, isTrue);
-    final gate = up.poseAt(up.length);
-    expect(gate.center, planner.gate(2));
-    expect(gate.angle.abs(), lessThan(1e-6), reason: 'facing up');
-    final enter = planner.enter(gate.center, 3, 2);
+    for (final heading in [Heading.up, Heading.right]) {
+      final drive = planner.drive(_bus(heading));
+      expect(drive.length, lessThan(2), reason: 'waits in the lot');
+      final enter = planner.enter(drive.poseAt(drive.length), 3, 2);
+      var x = double.infinity;
+      var leftOnT = false;
+      for (var d = 0.0; d <= enter.length; d += l.tile / 4) {
+        final at = enter.poseAt(d).center;
+        expect(at.dy, lessThan(l.ringBottomY - l.tile), reason: 'not via B');
+        if ((at.dy - l.ringTopY).abs() < 1) {
+          expect(at.dx, lessThanOrEqualTo(x + 1e-6), reason: 'leftwards');
+          x = at.dx;
+          leftOnT |= at.dx < l.ringLeftX + l.tile;
+        }
+      }
+      expect(leftOnT, isTrue, reason: '$heading reaches the opening');
+    }
+    final gate = Pose(planner.gate(2), 0);
+    final enter = planner.enter(gate, 3, 2);
     var x = double.negativeInfinity;
     for (var d = 0.0; d <= enter.length; d += l.tile / 4) {
       final at = enter.poseAt(d).center;
@@ -97,7 +118,5 @@ void main() {
         x = at.dx;
       }
     }
-    final left = planner.drive(_bus(Heading.left));
-    expect(left.poseAt(left.length).center.dx, closeTo(l.bayX(0), 1e-6));
   });
 }

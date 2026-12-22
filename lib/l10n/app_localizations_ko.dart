@@ -192,4 +192,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get premiumBenefitRewarded => '보상 광고는 원할 때만';
+
+  @override
+  String get boosterHelpTitle => '부스터';
+
+  @override
+  String get boosterHelpOk => '확인';
 }
