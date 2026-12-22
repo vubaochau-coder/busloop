@@ -167,6 +167,7 @@ class LotGame extends FlameGame {
         refuseStationFull(busId: busId);
       case TapAccepted(:final events):
         taps++;
+        scene.effects.bounce(busId, scene.clock);
         onCue?.call(LotCue.tap);
         play(events);
     }

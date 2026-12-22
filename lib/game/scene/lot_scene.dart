@@ -206,6 +206,7 @@ final class LotScene {
       ..phase = next
       ..phaseAt = clock;
     if (next == BusPhase.leaving) _announceFull(bus);
+    if (next == BusPhase.parked) effects.parked(bus.bus.id, clock);
     if (next == BusPhase.atGate) _advance(bus);
   }
 
@@ -272,12 +273,7 @@ final class LotScene {
     hop.bus
       ..seats += 1
       ..pendingHops -= 1;
-    effects.burst(
-      poseOf(hop.bus).center,
-      const Color(0xFFFFF3D6),
-      3,
-      planner.layout.tile * 2,
-    );
+    effects.landed(hop, poseOf(hop.bus).center, planner.layout.tile, clock);
     onCue?.call(LotCue.board);
   }
 

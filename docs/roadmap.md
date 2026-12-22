@@ -512,6 +512,19 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   không có thì khung có xe chạy đi sớm nhất (mục 4.2).
 - **Cột tụt xuống** khi khách ở lề rời đi.
 - Thẻ kết quả (thắng / kẹt) chỉ hiện khi mọi hoạt cảnh đã xong.
+- **Hiệu ứng "đã tay"** (chủ dự án chọn 2026-12-22): xe **nhún** (bè ra
+  rồi dài ra, khoảng 0,3 giây) khi vừa chạm và nhún nhẹ hơn khi đỗ xong vào
+  chỗ; xe bị chặn vừa xô về trước vừa **lắc** hai bên. Mỗi khách đáp lên xe
+  bật một **vòng vuông màu khách** ("pop"), xe nảy nhẹ, kèm tiếng pop sẵn có
+  (lớp âm thanh hiệu ứng) và **rung rất nhẹ** (`selectionClick`, theo công
+  tắc rung).
+- **Thắng màn**: pháo giấy pixel bắn lên từ hai điểm trên vùng chơi rồi rơi
+  lả tả (khoảng 2,5 giây); khi bảng thắng trượt lên xong (0,42 giây), xu bay
+  từ số xu trên bảng về ví trên HUD, tối đa 10 đồng cách nhau 0,07 giây; số
+  xu trên HUD tăng theo từng đồng đáp, mỗi đồng một tiếng xu và rung nhẹ. Xu
+  nhân đôi bằng quảng cáo cũng bay về như vậy. Xu đã được cộng và lưu ngay,
+  hoạt cảnh chỉ là hình. Tắt hoạt cảnh trong máy thì không có pháo giấy, xu
+  vào ví ngay.
 - Không còn nút **1x / 2x**: lối chơi theo lượt không cần.
 
 ### 4.9. Cơ chế mở rộng (sau MVP, mở khóa dần theo màn)
@@ -1191,6 +1204,11 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
          bãi; chiều cao dư dồn lên nhà ga (mục 5, 6.2).
      - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
        hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
+     - 🟡 Hiệu ứng chạm xe và thắng màn (`feat/tap-win-effects`, mục
+       4.8): xe nhún khi chạm / khi đỗ, lắc khi bị chặn, vòng pop và rung
+       nhẹ khi khách lên xe; pháo giấy pixel và xu bay về ví khi thắng.
+       Test: độ nhún, vòng pop, chia xu, xu đáp dần, ví trên HUD, rung,
+       tắt hoạt cảnh. Chưa kiểm trên máy thật.
      - ✅ Bỏ chữ "Khách còn x / y" trên HUD (`feat/hud-no-passenger-count`,
        góp ý 2026-12-22 trước bản store đầu tiên).
      - 🟡 11d-2 (`feat/locked-bays-premium`): bỏ nút chơi lại trên HUD; bỏ
@@ -1304,6 +1322,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | Theo yêu cầu chủ dự án trước khi lên store: **icon vẽ lại tối giản**: **một xe buýt vàng nhìn thẳng mặt trước trên nền xanh sáng** (chủ dự án chọn trong 3 phương án: nhìn thẳng, có mặt cười, nhìn ngang có khách màu), ít chi tiết để sắc nét ở 48 × 48; bối cảnh lối chơi để cho Feature Graphic và ảnh chụp store. Đã thử và bỏ: nhà ga + khách (quá nhiều chi tiết), xe nhìn từ trên có mũi tên (trông như taxi), xe nhìn chéo ba phần tư (kém đẹp). **Màn hình chính là một cảnh pixel động** (trời, nhà ga, khách chờ, xe chạy trên đường, bãi cỏ) với **logo chữ pixel** `PIXEL` / `BUS LOOP` vẽ trong code thay chữ Handjet; tên game trên logo giữ tiếng Anh ở mọi ngôn ngữ |
 | 2026-12-22 | **Bỏ chữ "Khách còn x / y" trên HUD** (chủ dự án, trước bản store đầu tiên): HUD chỉ còn nút về màn hình chính, số màn, xu, âm thanh; cột khách đã cho thấy còn bao nhiêu khách |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
+| 2026-12-22 | **Hiệu ứng chạm xe và thắng màn** (chủ dự án chọn từ gợi ý): xe nhún khi chạm, lắc khi bị chặn, khách lên xe có vòng pop, tiếng pop và rung nhẹ; thắng màn có pháo giấy pixel và xu bay về ví. Chỉ là hình, không đổi luật; ví trên HUD tăng theo xu đáp dù xu đã lưu ngay |
 | 2026-12-22 | **Thông báo cập nhật bằng Play In-App Updates** (chủ dự án yêu cầu trước khi lên store): mặc định linh hoạt (tải ngầm, màn hình chính mời khởi động lại, không chen giữa màn chơi); bắt buộc chỉ khi bản phát hành có độ ưu tiên ≥ 4, đặt bằng `IN_APP_UPDATE_PRIORITY` lúc tải lên (Play Console không có ô này); từ chối thì 3 ngày sau mới hỏi lại bản đó. Dùng `in_app_update` 4.2.x vì 5.x cần Flutter 3.44. Lưu lần từ chối ở box riêng `busloop_update_v1` thay vì thêm vào `GameStore` |
 
 ## 13. Còn cần chốt
