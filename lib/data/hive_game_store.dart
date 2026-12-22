@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:hive_flutter/hive_flutter.dart';
 
+import 'daily_reward.dart';
 import 'game_store.dart';
 import 'hive_boxes.dart';
 import 'inventory.dart';
@@ -9,11 +10,17 @@ import 'premium.dart';
 import 'progress.dart';
 import 'settings.dart';
 
-/// [GameStore] in four Hive boxes (roadmap 3.3), one JSON string with a
+/// [GameStore] in five Hive boxes (roadmap 3.3), one JSON string with a
 /// `"v"` field per box under the key `data`. An unreadable value counts as
 /// a new player.
 final class HiveGameStore implements GameStore {
-  HiveGameStore(this._settings, this._progress, this._inventory, this._premium);
+  HiveGameStore(
+    this._settings,
+    this._progress,
+    this._inventory,
+    this._premium,
+    this._daily,
+  );
 
   static const key = 'data';
 
@@ -23,12 +30,14 @@ final class HiveGameStore implements GameStore {
     await Hive.openBox<String>(HiveBoxes.progress),
     await Hive.openBox<String>(HiveBoxes.inventory),
     await Hive.openBox<String>(HiveBoxes.premium),
+    await Hive.openBox<String>(HiveBoxes.daily),
   );
 
   final Box<String> _settings;
   final Box<String> _progress;
   final Box<String> _inventory;
   final Box<String> _premium;
+  final Box<String> _daily;
 
   @override
   Future<Progress> progress() async =>
@@ -61,6 +70,14 @@ final class HiveGameStore implements GameStore {
   @override
   Future<void> savePremium(Premium premium) =>
       _premium.put(key, jsonEncode(premium.toJson()));
+
+  @override
+  Future<DailyReward> dailyReward() async =>
+      _read(_daily, DailyReward.fromJson) ?? const DailyReward();
+
+  @override
+  Future<void> saveDailyReward(DailyReward dailyReward) =>
+      _daily.put(key, jsonEncode(dailyReward.toJson()));
 
   static T? _read<T>(Box<String> box, T? Function(Map<String, Object?>) read) {
     final raw = box.get(key);

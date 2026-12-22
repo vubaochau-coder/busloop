@@ -298,6 +298,7 @@ trường `"v"`.
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
 | `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại) |
 | `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho |
+| `busloop_daily_v1` | Quà hằng ngày: ngày lịch của lần nhận gần nhất, số lần đã nhận |
 | `busloop_cosmetics_v1` | Skin xe đã mở và đang dùng (chừa sẵn, làm sau) |
 | `busloop_update_v1` | Lần cuối người chơi từ chối bản cập nhật: số build và hạn không hỏi lại (`lib/update/`, ngoài `GameStore`) |
 
@@ -863,6 +864,20 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   chỗ khoá **100 xu**, không đủ thì xem quảng cáo (mục 4.10). Booster
   **mở dần**: Cẩu Xe từ màn 3, Xáo Màu từ màn 7 (mục 4.7);
   mở ra **tặng 2** cái (người chơi vượt qua mốc mà chưa nhận thì nhận bù).
+- **Quà hằng ngày** (điểm danh, `DailyRewards`): mỗi ngày lịch của điện
+  thoại nhận một lần, vòng **7 ngày**: 20 xu, 30 xu, 1 Cẩu Xe, 40 xu, 1 Xáo
+  Màu, 60 xu, rồi ngày 7 là **100 xu + 1 Cẩu Xe + 1 Xáo Màu**; hết ngày 7
+  quay lại ngày 1. Một vòng khoảng 250 xu + 4 booster, cỡ 25 màn thắng.
+  **Điểm danh theo chuỗi: lỡ một ngày là quay lại ngày 1** (chủ dự án chốt
+  2026-12-22: quà các ngày sau càng giá trị, giữ chuỗi mới được quà lớn).
+  Bảng tự hiện ở màn hình chính khi còn quà hôm nay, từ khi đã thắng màn 1
+  (lần mở app đầu vào thẳng màn chơi); đóng bảng thì để dành quà tới lần
+  sau. Nút hộp quà góc trên trái màn hình chính (chấm đỏ khi còn quà) mở
+  lại bảng bất cứ lúc nào; ngày đã nhận vẫn hiện quà, có dấu tick pixel. Nút **"Nhận x2"** xem quảng cáo có thưởng (vị trí
+  `daily_reward`) để nhân đôi cả xu lẫn booster. Booster chưa mở vẫn được
+  cộng vào kho. Ngày lùi về trước lần nhận gần nhất (chỉnh giờ máy) thì
+  không cho nhận tới khi qua ngày đó. Xu và booster được lưu trước, rồi mới
+  ghi đã nhận, để tắt app giữa chừng không mất quà.
 - Bản không có quảng cáo (web, iOS chưa làm) cho thưởng ngay. Quảng cáo
   có thưởng chưa tải xong thì báo "Quảng cáo chưa sẵn sàng", không cho
   thưởng.
@@ -881,13 +896,14 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   box `busloop_cosmetics_v1`).
 - **Firebase Analytics ngay từ đầu**: `level_start`, `level_win`, `jam`,
   `revive` (`paid_with` ad / coins), `bay_open` (mở chỗ khoá, `paid_with`),
-  `booster_use`, `ad_shown` (theo vị trí),
+  `booster_use`, `daily_reward` (`day` 1–7, `doubled` 0 / 1), `ad_shown`
+  (theo vị trí),
   `ad_impression` (doanh thu từng lượt hiển thị); sự kiện màn kèm
   `level_number`, `generator_version`, `seconds` (thời gian thật trên màn,
   engine không có thời gian) và `taps` (số lần chạm xe đi được);
   `level_start` kèm `vip` (0 / 1).
 - **Remote Config chỉ cho quảng cáo, giá và kinh tế**, không cho bảng độ khó
-  (mục 8.5) và không cho màn mở booster. Khoá: `win_coins`,
+  (mục 8.5), không cho màn mở booster và không cho bảng quà hằng ngày. Khoá: `win_coins`,
   `win_ad_multiplier`, `booster_price`, `revive_price`, `bay_price`, `unlock_gift`,
   `pack_boosters`, `pack_coins`, `interstitial_first_level`,
   `interstitial_every_wins`, `interstitial_min_seconds`; mặc định đóng gói
@@ -1198,6 +1214,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      xe nhỏ trên nền tối). Test: logo, đồng hồ cảnh (đứng yên khi tắt
      hiệu ứng), bố cục 15 ngôn ngữ ở 360 × 640.
   6. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
+- ✅ Quà hằng ngày (busloop#34, `feat/daily-reward`, việc nhỏ trước khi lên store):
+  vòng 7 ngày xu + booster theo chuỗi (lỡ ngày về ngày 1), "Nhận x2" bằng
+  quảng cáo, bảng ở màn hình chính từ khi thắng màn 1, nút hộp quà mở lại
+  bảng (mục 10); icon pixel hộp quà và dấu tick; box `busloop_daily_v1`,
+  sự kiện `daily_reward`, vị trí quảng cáo `daily_reward`. Test: lưu /
+  đọc, nhận một lần mỗi ngày, qua nửa đêm, lỡ ngày về ngày 1, lùi ngày,
+  ngày có booster, nhân đôi, hết vòng, bảng nhận / nhân đôi / đóng / xem
+  lại, không tràn chữ 15 ngôn ngữ. Chưa kiểm trên máy thật.
 - 🟡 Thông báo cập nhật của Google Play (`feat/play-in-app-update`, mục
   10): `in_app_update`, `AppUpdateCubit` (linh hoạt, bắt buộc khi độ ưu tiên
   ≥ 4, từ chối thì 3 ngày sau mới hỏi lại bản đó), bảng "Có bản mới!" trên
@@ -1276,6 +1300,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Nâng cấp giao diện (11d-6): **nhà ga trên vùng khách**, mỗi cột một cửa, hàng khách mờ đứng trong cửa; cảnh lấy thêm 0,5 ô khách (bãi nhỏ đi khoảng 2% khi màn hình thấp) và chiều cao dư dồn lên nhà ga trước (trước đây chia đều trên dưới, để lại dải đen dưới bãi). **Nền đen quanh vòng thành bãi cỏ** có cây cỏ động. Không kéo làn L, R sát bãi vì khung 1 phải thẳng hàng với L (11d-4) |
 | 2026-12-21 | 11d-2 theo góp ý chủ dự án: **bỏ nút chơi lại trên HUD** (chỉ còn ở bảng kẹt); **bỏ booster +1 Chỗ Đỗ**, chạm chỗ khoá để mở (**100 xu**, không đủ thì **xem quảng cáo**), tối đa 2 chỗ khoá mỗi màn tính cả hồi sinh; **gói `remove_ads` thành Premium** (bỏ quảng cáo xen kẽ + chỗ VIP vĩnh viễn), chỗ VIP chưa mua hiện vương miện, chạm mở bảng Premium kèm link lợi ích; **xe chạy đều 8 tile/giây**, không tăng tốc trên đường dài. Analytics thêm `bay_open` (`paid_with`) và `vip` ở `level_start` |
 | 2026-12-22 | Theo góp ý chủ dự án (11d-2): **xe ra khỏi bãi đi đường ngắn nhất tới lối ra** thay đường một chiều T → R → B → L (đi vòng xa, khó hiểu); xe ra T / R không có chỗ chờ ở cổng nên chờ trong bãi và chạy một mạch vào khung; T rộng 1,5 tile. **Tốc độ đều 8 tile/giây** cả khi vào khung. **"Trạm đầy" hiện trên xe vừa chạm** (mắt đang nhìn bãi). **Vùng khách lát gạch, có lan can** ngăn với cỏ. **Thanh booster xếp ngang**, số lượng cuối hàng, nút "!" mở bảng mô tả. **Bỏ thanh tiến độ trên HUD** (đã có chữ `Khách còn`) |
+| 2026-12-22 | **Quà hằng ngày** (số là đề xuất, chủ dự án chưa chốt): vòng 7 ngày 20 / 30 xu, Cẩu Xe, 40 xu, Xáo Màu, 60 xu, ngày 7 100 xu + mỗi booster 1; xem quảng cáo nhân đôi; hiện từ khi thắng màn 1. **Lỡ một ngày là mất chuỗi, quay lại ngày 1** (chủ dự án chốt: quà sau càng giá trị, đi tiếp sau khi lỡ thì người chơi nhận quá nhiều). Số đặt trong `EconomyConfig`, chưa qua Remote Config |
 | 2026-12-22 | Theo yêu cầu chủ dự án trước khi lên store: **icon vẽ lại tối giản**: **một xe buýt vàng nhìn thẳng mặt trước trên nền xanh sáng** (chủ dự án chọn trong 3 phương án: nhìn thẳng, có mặt cười, nhìn ngang có khách màu), ít chi tiết để sắc nét ở 48 × 48; bối cảnh lối chơi để cho Feature Graphic và ảnh chụp store. Đã thử và bỏ: nhà ga + khách (quá nhiều chi tiết), xe nhìn từ trên có mũi tên (trông như taxi), xe nhìn chéo ba phần tư (kém đẹp). **Màn hình chính là một cảnh pixel động** (trời, nhà ga, khách chờ, xe chạy trên đường, bãi cỏ) với **logo chữ pixel** `PIXEL` / `BUS LOOP` vẽ trong code thay chữ Handjet; tên game trên logo giữ tiếng Anh ở mọi ngôn ngữ |
 | 2026-12-22 | **Bỏ chữ "Khách còn x / y" trên HUD** (chủ dự án, trước bản store đầu tiên): HUD chỉ còn nút về màn hình chính, số màn, xu, âm thanh; cột khách đã cho thấy còn bao nhiêu khách |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |

@@ -20,6 +20,8 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.crown => _crown,
     PixelIcon.lock => _lock,
     PixelIcon.shop => _shop,
+    PixelIcon.gift => _gift,
+    PixelIcon.check => _check,
   };
 }
 
@@ -252,6 +254,44 @@ const _shop = [
   '.kckkkkcckNnkck.',
   '.kccccccckNnkck.',
   '.kkkkkkkkkkkkkk.',
+  '................',
+  '................',
+];
+
+const _gift = [
+  '................',
+  '...kkk....kkk...',
+  '..kyyyk..kyyyk..',
+  '...kyykkkkyyk...',
+  '....kkkyykkk....',
+  '.kkkkkkkkkkkkkk.',
+  '.krrrrryyrrrrrk.',
+  '.kRRRRRYYRRRRRk.',
+  '.kkkkkkkkkkkkkk.',
+  '..krrrryyrrrrk..',
+  '..krrrryyrrrrk..',
+  '..krrrryyrrrrk..',
+  '..krrrryyrrrrk..',
+  '..kRRRRYYRRRRk..',
+  '..kkkkkkkkkkkk..',
+  '................',
+];
+
+const _check = [
+  '................',
+  '................',
+  '................',
+  '...........kkk..',
+  '..........kggk..',
+  '.........kggk...',
+  '..kk....kggk....',
+  '.kggk..kggk.....',
+  '.kgggkkggk......',
+  '..kgggggk.......',
+  '...kgggk........',
+  '....kgk.........',
+  '.....k..........',
+  '................',
   '................',
   '................',
 ];

@@ -16,6 +16,9 @@ abstract final class HiveBoxes {
   /// The "no ads" pack and booster packs bought but not given yet.
   static const premium = 'busloop_premium_v1';
 
+  /// The last daily reward claimed and how many so far.
+  static const daily = 'busloop_daily_v1';
+
   /// The last "not now" to a Google Play update (`lib/update/`).
   static const update = 'busloop_update_v1';
 }

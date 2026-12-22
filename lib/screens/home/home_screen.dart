@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_services.dart';
 import '../../core/l10n_ext.dart';
+import '../../economy/daily_rewards.dart';
 import '../play/play_screen.dart';
 import '../play/widgets/coin_label_widget.dart';
 import '../settings/settings_screen.dart';
@@ -15,6 +16,8 @@ import '../../widgets/pixel_icon.dart';
 import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_palette.dart';
 import '../../widgets/pixel_sheet_widget.dart';
+import 'widgets/daily_reward_button_widget.dart';
+import 'widgets/daily_reward_sheet_widget.dart';
 import 'widgets/home_clock_widget.dart';
 import 'widgets/home_lawn_painter.dart';
 import 'widgets/home_logo_widget.dart';
@@ -37,6 +40,10 @@ class _HomeScreenState extends State<HomeScreen> {
   int? _levelNumber;
   int _coins = 0;
 
+  /// Today's daily reward is still to claim; `null` before level 1 is won
+  /// (no daily reward button yet).
+  bool? _dailyReady;
+
   /// The lawn behind the buttons, also under the system navigation bar.
   static const _lawn = Color(0xFF3D6B4F);
   static const _ink = Color(0xFFF4EFE2);
@@ -48,16 +55,22 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _refresh();
+    _offerDailyReward();
   }
 
   /// Reads the saved level and coins (again after playing or buying).
   Future<void> _refresh() async {
     final progress = await _services.store.progress();
     final inventory = await _services.store.inventory();
+    final daily = await DailyRewards(
+      store: _services.store,
+      economy: _services.economy,
+    ).round();
     if (!mounted) return;
     setState(() {
       _levelNumber = progress.levelNumber;
       _coins = inventory.coins;
+      _dailyReady = daily?.canClaim;
     });
   }
 
@@ -66,6 +79,15 @@ class _HomeScreenState extends State<HomeScreen> {
       context,
       MaterialPageRoute<void>(builder: (_) => screen),
     );
+    await _refresh();
+    await _offerDailyReward();
+  }
+
+  /// The daily reward (roadmap 10): by itself when today's prize is not
+  /// claimed yet, or [always] from its button.
+  Future<void> _offerDailyReward({bool always = false}) async {
+    if (!mounted) return;
+    await DailyRewardSheetWidget.offer(context, _services, always: always);
     await _refresh();
   }
 
@@ -157,23 +179,35 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// The daily reward gift on the left, the coins on the right.
   Widget _wallet() {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: PixelPalette.outline.withValues(alpha: 0.75),
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
-            child: DefaultTextStyle.merge(
-              style: const TextStyle(color: _ink),
-              child: CoinLabelWidget(coins: _coins, size: 20),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Row(
+        children: [
+          if (_dailyReady case final ready?)
+            DailyRewardButtonWidget(
+              ready: ready,
+              onPressed: () => _offerDailyReward(always: true),
             ),
-          ),
+          const Spacer(),
+          _coinsLabel(),
+        ],
+      ),
+    );
+  }
+
+  Widget _coinsLabel() {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: PixelPalette.outline.withValues(alpha: 0.75),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 4, 12, 4),
+        child: DefaultTextStyle.merge(
+          style: const TextStyle(color: _ink),
+          child: CoinLabelWidget(coins: _coins, size: 20),
         ),
       ),
     );

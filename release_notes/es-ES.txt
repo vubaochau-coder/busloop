@@ -4,5 +4,5 @@
 • Flechas: hacia dónde va cada autobús; el número: asientos libres.
 • Potenciadores: Grúa y Cambiar colores; toca plazas bloqueadas.
 • 15 idiomas, a elegir en Ajustes.
-• Logo, inicio, ventanas, iconos, Tienda, Ajustes en pixel.
-• Los pasajeros salen de la estación; las flores se mecen.
+• Logo y menús en pixel; los pasajeros salen de la estación.
+• Premio diario: monedas y potenciadores.

@@ -197,6 +197,27 @@ class AppLocalizationsTh extends AppLocalizations {
   String get boosterHelpOk => 'เข้าใจแล้ว';
 
   @override
+  String get dailyTitle => 'รางวัลประจำวัน';
+
+  @override
+  String get dailySubtitle =>
+      'ของขวัญทุกวัน ดีที่สุดในวันที่ 7 พลาดหนึ่งวันจะเริ่มใหม่ที่วันที่ 1';
+
+  @override
+  String dailyDay(int day) {
+    return 'วันที่ $day';
+  }
+
+  @override
+  String get dailyClaim => 'รับ';
+
+  @override
+  String get dailyDouble => 'รับ x2';
+
+  @override
+  String get dailyComeBack => 'กลับมาพรุ่งนี้เพื่อรับของขวัญถัดไป';
+
+  @override
   String get updateReadyTitle => 'เวอร์ชันใหม่!';
 
   @override

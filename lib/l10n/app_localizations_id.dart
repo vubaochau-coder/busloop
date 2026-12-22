@@ -201,6 +201,27 @@ class AppLocalizationsId extends AppLocalizations {
   String get boosterHelpOk => 'Mengerti';
 
   @override
+  String get dailyTitle => 'Hadiah harian';
+
+  @override
+  String get dailySubtitle =>
+      'Hadiah setiap hari, terbaik di hari 7. Terlewat sehari, kembali ke hari 1.';
+
+  @override
+  String dailyDay(int day) {
+    return 'Hari $day';
+  }
+
+  @override
+  String get dailyClaim => 'Ambil';
+
+  @override
+  String get dailyDouble => 'Ambil x2';
+
+  @override
+  String get dailyComeBack => 'Kembali besok untuk hadiah berikutnya.';
+
+  @override
   String get updateReadyTitle => 'Versi baru!';
 
   @override

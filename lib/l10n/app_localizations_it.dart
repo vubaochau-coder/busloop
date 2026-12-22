@@ -202,6 +202,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String get boosterHelpOk => 'Ho capito';
 
   @override
+  String get dailyTitle => 'Premio giornaliero';
+
+  @override
+  String get dailySubtitle =>
+      'Un regalo ogni giorno, il migliore al giorno 7. Salti un giorno e si riparte dal giorno 1.';
+
+  @override
+  String dailyDay(int day) {
+    return 'Giorno $day';
+  }
+
+  @override
+  String get dailyClaim => 'Ritira';
+
+  @override
+  String get dailyDouble => 'Ritira x2';
+
+  @override
+  String get dailyComeBack => 'Torna domani per il prossimo regalo.';
+
+  @override
   String get updateReadyTitle => 'Nuova versione!';
 
   @override

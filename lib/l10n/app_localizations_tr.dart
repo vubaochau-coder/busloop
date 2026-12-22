@@ -201,6 +201,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String get boosterHelpOk => 'Anladım';
 
   @override
+  String get dailyTitle => 'Günlük ödül';
+
+  @override
+  String get dailySubtitle =>
+      'Her gün bir hediye, en iyisi 7. günde. Bir gün kaçırırsan 1. güne dönersin.';
+
+  @override
+  String dailyDay(int day) {
+    return '$day. gün';
+  }
+
+  @override
+  String get dailyClaim => 'Al';
+
+  @override
+  String get dailyDouble => '2x al';
+
+  @override
+  String get dailyComeBack => 'Sonraki hediye için yarın gel.';
+
+  @override
   String get updateReadyTitle => 'Yeni sürüm!';
 
   @override

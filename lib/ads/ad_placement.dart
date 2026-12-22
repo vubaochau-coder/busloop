@@ -14,6 +14,9 @@ enum AdPlacement {
   /// Doubling the coins of a win.
   doubleCoins('double_coins', AdFormat.rewarded),
 
+  /// Doubling the daily reward.
+  dailyReward('daily_reward', AdFormat.rewarded),
+
   /// Leaving the win card for the next level.
   levelComplete('level_complete', AdFormat.interstitial);
 

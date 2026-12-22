@@ -33,4 +33,10 @@ enum PixelIcon {
 
   /// A shop with a striped awning: the shop.
   shop,
+
+  /// A red gift box with a gold ribbon: the daily reward.
+  gift,
+
+  /// A green tick: done, such as a daily reward claimed.
+  check,
 }

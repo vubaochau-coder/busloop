@@ -202,6 +202,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get boosterHelpOk => 'Понятно';
 
   @override
+  String get dailyTitle => 'Ежедневный подарок';
+
+  @override
+  String get dailySubtitle =>
+      'Подарок каждый день, лучший — на 7-й день. Пропустил день — всё с 1-го дня.';
+
+  @override
+  String dailyDay(int day) {
+    return 'День $day';
+  }
+
+  @override
+  String get dailyClaim => 'Забрать';
+
+  @override
+  String get dailyDouble => 'Забрать x2';
+
+  @override
+  String get dailyComeBack => 'Возвращайся завтра за следующим подарком.';
+
+  @override
   String get updateReadyTitle => 'Новая версия!';
 
   @override

@@ -199,6 +199,27 @@ class AppLocalizationsVi extends AppLocalizations {
   String get boosterHelpOk => 'Đã hiểu';
 
   @override
+  String get dailyTitle => 'Quà hằng ngày';
+
+  @override
+  String get dailySubtitle =>
+      'Mỗi ngày một món quà, ngày 7 lớn nhất. Lỡ một ngày là quay lại ngày 1.';
+
+  @override
+  String dailyDay(int day) {
+    return 'Ngày $day';
+  }
+
+  @override
+  String get dailyClaim => 'Nhận';
+
+  @override
+  String get dailyDouble => 'Nhận x2';
+
+  @override
+  String get dailyComeBack => 'Quay lại vào ngày mai để nhận quà tiếp theo.';
+
+  @override
   String get updateReadyTitle => 'Có bản mới!';
 
   @override

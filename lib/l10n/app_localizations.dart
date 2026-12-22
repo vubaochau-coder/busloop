@@ -465,6 +465,42 @@ abstract class AppLocalizations {
   /// **'Got it'**
   String get boosterHelpOk;
 
+  /// Title of the daily reward sheet, shown once a day on the home screen
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reward'**
+  String get dailyTitle;
+
+  /// Under the daily reward title: one gift a day, best on day 7; a missed day restarts the 7-day round at day 1
+  ///
+  /// In en, this message translates to:
+  /// **'A gift every day, the best on day 7. Miss a day and it starts over at day 1.'**
+  String get dailySubtitle;
+
+  /// One day of the 7-day daily reward round
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String dailyDay(int day);
+
+  /// Button: take today's daily reward
+  ///
+  /// In en, this message translates to:
+  /// **'Claim'**
+  String get dailyClaim;
+
+  /// Button: watch an ad to take today's daily reward twice over
+  ///
+  /// In en, this message translates to:
+  /// **'Claim x2'**
+  String get dailyDouble;
+
+  /// Daily reward sheet once today's gift is claimed
+  ///
+  /// In en, this message translates to:
+  /// **'Come back tomorrow for the next gift.'**
+  String get dailyComeBack;
+
   /// Title of the sheet shown when Google Play has downloaded a new version
   ///
   /// In en, this message translates to:

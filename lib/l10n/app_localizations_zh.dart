@@ -194,6 +194,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get boosterHelpOk => '知道了';
 
   @override
+  String get dailyTitle => '每日奖励';
+
+  @override
+  String get dailySubtitle => '每天一份礼物，第7天最丰厚。漏掉一天就从第1天重新开始。';
+
+  @override
+  String dailyDay(int day) {
+    return '第$day天';
+  }
+
+  @override
+  String get dailyClaim => '领取';
+
+  @override
+  String get dailyDouble => '双倍领取';
+
+  @override
+  String get dailyComeBack => '明天再来领取下一份礼物。';
+
+  @override
   String get updateReadyTitle => '新版本！';
 
   @override
@@ -397,6 +417,26 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get boosterHelpOk => '知道了';
+
+  @override
+  String get dailyTitle => '每日獎勵';
+
+  @override
+  String get dailySubtitle => '每天一份禮物，第7天最豐厚。漏掉一天就從第1天重新開始。';
+
+  @override
+  String dailyDay(int day) {
+    return '第$day天';
+  }
+
+  @override
+  String get dailyClaim => '領取';
+
+  @override
+  String get dailyDouble => '雙倍領取';
+
+  @override
+  String get dailyComeBack => '明天再來領取下一份禮物。';
 
   @override
   String get updateReadyTitle => '新版本！';

@@ -1,11 +1,15 @@
 import 'package:busloop/app_services.dart';
 import 'package:busloop/core/app_locale.dart';
 import 'package:busloop/data/memory_game_store.dart';
+import 'package:busloop/ads/no_ad_service.dart';
 import 'package:busloop/data/progress.dart';
+import 'package:busloop/economy/daily_rewards.dart';
+import 'package:busloop/economy/economy_config.dart';
 import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:busloop/l10n/app_localizations.dart';
 import 'package:busloop/main.dart';
 import 'package:busloop/screens/home/home_screen.dart';
+import 'package:busloop/screens/home/widgets/daily_reward_sheet_widget.dart';
 import 'package:busloop/screens/play/widgets/hud_widget.dart';
 import 'package:busloop/screens/settings/settings_screen.dart';
 import 'package:busloop/screens/update/update_ready_sheet_widget.dart';
@@ -96,6 +100,16 @@ void main() {
         ),
         for (final kind in BoosterKind.values)
           UnlockWidget(kind: kind, gift: 2, onDone: _noop),
+        for (final (claimed, canClaim) in [(0, true), (6, true), (7, false)])
+          DailyRewardSheetWidget(
+            rewards: DailyRewards(
+              store: MemoryGameStore(),
+              economy: const EconomyConfig(),
+            ),
+            ads: NoAdService(),
+            claimed: claimed,
+            canClaim: canClaim,
+          ),
         const UpdateReadySheetWidget(onRestart: _noop, onLater: _noop),
       ]) {
         await tester.pumpWidget(_card(language.locale, card));
