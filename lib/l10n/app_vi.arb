@@ -2,7 +2,6 @@
   "@@locale": "vi",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Màn {level}",
-  "hudPassengersLeft": "Khách còn {left} / {total}",
   "hudSoundOff": "Tắt âm thanh",
   "hudSoundOn": "Bật âm thanh",
   "boosterCrane": "Cẩu Xe",
