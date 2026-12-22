@@ -34,6 +34,31 @@ final class HomeTerminalPainter {
   Rect _box(double x, double left, double top, double w, double h) =>
       Rect.fromLTWH(x + left * unit, base - top * unit, w * unit, h * unit);
 
+  /// Lit windows, door panes and clock face, drawn after the night light
+  /// so that they glow (roadmap 6.2).
+  void paintLights(Canvas canvas, double clock) {
+    final fill = Paint()..isAntiAlias = false;
+    for (final cell in cells) {
+      final x = cellLeft(cell);
+      fill.color = TerminalPainter.lampDim;
+      canvas
+        ..drawRect(_box(x, 2, 14, 2, 14), fill)
+        ..drawRect(_box(x, 12, 14, 2, 14), fill);
+      if (cell != -1 && cell != 0) {
+        canvas.drawRect(
+          _box(x, 4, 31, 8, 6),
+          fill..color = TerminalPainter.lamp,
+        );
+      }
+    }
+    final x = width / 2 - 5.5 * unit;
+    fill.color = TerminalPainter.lamp;
+    canvas
+      ..drawRect(_box(x, 2, 33, 7, 9), fill)
+      ..drawRect(_box(x, 1, 32, 9, 7), fill);
+    _hands(canvas, x, clock);
+  }
+
   void paint(Canvas canvas, double clock) {
     final fill = Paint()..isAntiAlias = false;
     canvas.drawRect(
@@ -128,6 +153,10 @@ final class HomeTerminalPainter {
       ..drawRect(_box(x, 0, 33, 11, 9), fill..color = TerminalPainter.frame)
       ..drawRect(_box(x, 2, 33, 7, 9), fill..color = TerminalPainter.trim)
       ..drawRect(_box(x, 1, 32, 9, 7), fill..color = TerminalPainter.trim);
+    _hands(canvas, x, clock);
+  }
+
+  void _hands(Canvas canvas, double x, double clock) {
     final center = _box(x, 5.5, 28.5, 0, 0).topLeft;
     final hand = Paint()
       ..color = TerminalPainter.hand

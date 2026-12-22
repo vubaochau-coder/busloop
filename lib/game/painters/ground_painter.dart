@@ -1,8 +1,11 @@
 import 'dart:ui';
 
+import '../ambience/ambience.dart';
+import '../ambience/day_phase.dart';
 import '../station/station_look.dart';
 import '../layout/scene_layout.dart';
 import '../scene/scenery_spot.dart';
+import 'ambience_painter.dart';
 import 'fence_painter.dart';
 import 'scenery_painter.dart';
 import 'station_painter.dart';
@@ -12,7 +15,9 @@ import 'zone_floor_painter.dart';
 /// The ground of the scene (roadmap 5, 6.2): the terminal, grass, the
 /// tiled passenger zone between two railings, curb line, station with its bay frames, roads, the
 /// lot grid, the fence between the road and the ring, and plants on the
-/// lawn around the ring.
+/// lawn around the ring, in the light of the [Ambience] (roadmap 6.2): the
+/// bay frames are drawn after the light, so that their warning colors
+/// stay bright.
 final class GroundPainter {
   const GroundPainter(this.layout);
 
@@ -34,6 +39,7 @@ final class GroundPainter {
     Color bayLine, {
     required double clock,
     required List<ScenerySpot> scenery,
+    Ambience ambience = Ambience.clearDay,
   }) {
     final l = layout;
     final width = l.size.width;
@@ -41,7 +47,10 @@ final class GroundPainter {
     canvas.drawRect(Offset.zero & l.size, fill..color = _lawn);
     canvas.drawRect(Rect.fromLTRB(0, 0, width, l.curbY), fill..color = _grass);
     ZoneFloorPainter(l).paint(canvas);
-    _paintStation(canvas, look, bayLine);
+    canvas.drawRect(
+      Rect.fromLTRB(0, l.curbY, width, l.stationBottom),
+      fill..color = _stationColor,
+    );
     canvas.drawRect(
       Rect.fromLTWH(0, l.curbY, width, l.zoneTile * 0.15),
       fill..color = _curb,
@@ -49,17 +58,26 @@ final class GroundPainter {
     _roads(canvas);
     _lotGrid(canvas);
     FencePainter(l).paint(canvas);
-    TerminalPainter(l).paint(canvas, clock);
-    SceneryPainter(scenery).paint(canvas, clock);
-  }
-
-  void _paintStation(Canvas canvas, StationLook look, Color line) {
-    final l = layout;
-    canvas.drawRect(
-      Rect.fromLTRB(0, l.curbY, l.size.width, l.stationBottom),
-      Paint()..color = _stationColor,
-    );
-    StationPainter(l).paint(canvas, look, line);
+    final terminal = TerminalPainter(l)..paint(canvas, clock);
+    SceneryPainter(
+      scenery,
+      butterflies: ambience == Ambience.clearDay,
+    ).paint(canvas, clock);
+    final air = AmbiencePainter(ambience, pixel: l.zoneTile / 16);
+    if (!air.isPlain) {
+      air
+        ..paintLight(canvas, Offset.zero & l.size)
+        ..paintSky(
+          canvas,
+          Rect.fromLTRB(0, 0, width, terminal.skyBottom),
+          clock,
+        );
+      if (ambience.phase == DayPhase.night) {
+        terminal.paintLights(canvas, clock);
+      }
+    }
+    StationPainter(l).paint(canvas, look, bayLine);
+    air.paintWeather(canvas, Offset.zero & l.size, clock);
   }
 
   /// The road Đ across the screen and the ring T, R, B, L around the lot.

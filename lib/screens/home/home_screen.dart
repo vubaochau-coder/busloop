@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../app_services.dart';
 import '../../core/l10n_ext.dart';
 import '../../economy/daily_rewards.dart';
+import '../../game/ambience/ambience.dart';
 import '../play/play_screen.dart';
 import '../play/widgets/coin_label_widget.dart';
 import '../settings/settings_screen.dart';
@@ -40,6 +41,10 @@ class _HomeScreenState extends State<HomeScreen> {
   int? _levelNumber;
   int _coins = 0;
 
+  /// The time of day and weather of the picture, read again on return
+  /// from another screen (roadmap 6.2).
+  Ambience _ambience = Ambience.at(DateTime.now());
+
   /// Today's daily reward is still to claim; `null` before level 1 is won
   /// (no daily reward button yet).
   bool? _dailyReady;
@@ -71,6 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _levelNumber = progress.levelNumber;
       _coins = inventory.coins;
       _dailyReady = daily?.canClaim;
+      _ambience = Ambience.at(DateTime.now());
     });
   }
 
@@ -118,7 +124,11 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 Expanded(child: _scene(context, unit, clock)),
                 CustomPaint(
-                  painter: HomeLawnPainter(unit: unit, clock: clock),
+                  painter: HomeLawnPainter(
+                    unit: unit,
+                    clock: clock,
+                    ambience: _ambience,
+                  ),
                   child: SafeArea(
                     top: false,
                     child: Padding(
@@ -158,7 +168,11 @@ class _HomeScreenState extends State<HomeScreen> {
       fit: StackFit.expand,
       children: [
         CustomPaint(
-          painter: HomeScenePainter(unit: unit, clock: clock),
+          painter: HomeScenePainter(
+            unit: unit,
+            clock: clock,
+            ambience: _ambience,
+          ),
         ),
         Padding(
           padding: EdgeInsets.only(

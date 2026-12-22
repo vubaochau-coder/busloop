@@ -3,6 +3,6 @@
 • Os passageiros na calçada embarcam nos ônibus da sua cor; ônibus cheios vão embora.
 • Setas: para onde cada ônibus vai; o número: assentos livres.
 • Reforços: Guindaste, Trocar cores; toque em vagas fechadas.
-• 15 idiomas, à escolha em Configurações.
-• Logo e menus em pixel; passageiros saem da estação.
+• 15 idiomas em Configurações.
+• Menus em pixel; a estação de dia e de noite, com chuva ou neve.
 • Prêmio diário: moedas e reforços todo dia.

@@ -53,6 +53,7 @@ class LotComponent extends PositionComponent
       _bayLine(),
       clock: scene.clock,
       scenery: _sceneryOf(layout),
+      ambience: game.ambience,
     );
     for (final bus in game.board.lot.buses) {
       _lotBus(canvas, buses, bus);

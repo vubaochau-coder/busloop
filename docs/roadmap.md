@@ -684,6 +684,19 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   lệch nhịp), bụi cây, bướm là bản đồ pixel trong
   `lib/game/sprites/scenery_pixels.dart`; chỗ đặt chọn bằng hàm băm theo ô
   (`SceneryPlanner`), không bao giờ đè lên đường, bãi, trạm hay cột khách.
+- **Ngày đêm và thời tiết (11d-6)**: trang chủ và màn chơi vẽ theo giờ
+  trên máy người chơi: **ngày** 7:00–17:00 (như hình gốc), **chạng vạng**
+  5:00–7:00 và 17:00–19:00 (ánh cam `#F4CDB4`, trời ửng cam ở chân), **đêm**
+  19:00–5:00 (ánh xanh đêm `#5A6AA0`, sao nhấp nháy, trăng pixel, cửa sổ và
+  cửa nhà ga sáng đèn vàng `#FFD98A`). Thời tiết gieo một lần mỗi 3 giờ từ
+  ngày giờ (hàm băm, máy nào cũng như nhau): 60% quang, 20% **mưa** (ánh
+  xám, vệt mưa xiên), 20% **tuyết** từ tháng 12 tới tháng 2 (ánh lạnh, bông
+  tuyết bay; các tháng khác là trời quang). Không có bướm khi trời tối hoặc
+  mưa tuyết. Ánh sáng chỉ **nhân lên phần nền đã vẽ** (chỉ làm tối đi);
+  xe, khách, khung chỗ đỗ (màu cảnh báo), icon khoá vẽ sau nên **giữ nguyên
+  màu**, nền tối đi nên xe còn nổi hơn ban ngày (có test). Mưa, tuyết rơi
+  dưới xe và khách trong màn chơi (`Ambience`, `AmbiencePainter`). Chỉ là
+  hình, không đổi luật.
 - **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** ("Thắng!", "Kẹt!",
   tiêu đề bảng; tên game ở màn hình chính là logo chữ pixel vẽ trong code) dùng font pixel **Handjet** đậm 700 (OFL, bản
   tĩnh cắt từ font biến thiên, `assets/fonts/Handjet-Bold.ttf`), vì có đủ
@@ -1189,6 +1202,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        - 🟡 Cảnh nhà ga trên vùng khách (khách bước ra từ cửa), cỏ hoa
          động hai bên cột, bãi cỏ thay nền đen quanh vòng và giữa vòng với
          bãi; chiều cao dư dồn lên nhà ga (mục 5, 6.2).
+       - 🟡 Ngày đêm và thời tiết (`feat/day-night-weather`, góp ý
+         2026-12-22): trang chủ và màn chơi đổi theo giờ trên máy (ngày,
+         chạng vạng, đêm), mưa / tuyết ngẫu nhiên mỗi 3 giờ; xe, khách,
+         khung chỗ đỗ giữ nguyên màu (mục 6.2). Test: khung giờ, thời
+         tiết giữ nguyên trong 3 giờ và tỉ lệ từng tháng, ngày quang
+         không đổi gì, mưa tuyết rơi theo đồng hồ trong vùng vẽ, khung
+         chỗ đỗ giữ màu cảnh báo ban đêm, xe nổi trên bãi ít nhất như
+         ban ngày ở mọi kiểu trời. Chưa kiểm trên máy thật.
      - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
        hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
      - ✅ Bỏ chữ "Khách còn x / y" trên HUD (`feat/hud-no-passenger-count`,
@@ -1305,6 +1326,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | **Bỏ chữ "Khách còn x / y" trên HUD** (chủ dự án, trước bản store đầu tiên): HUD chỉ còn nút về màn hình chính, số màn, xu, âm thanh; cột khách đã cho thấy còn bao nhiêu khách |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 | 2026-12-22 | **Thông báo cập nhật bằng Play In-App Updates** (chủ dự án yêu cầu trước khi lên store): mặc định linh hoạt (tải ngầm, màn hình chính mời khởi động lại, không chen giữa màn chơi); bắt buộc chỉ khi bản phát hành có độ ưu tiên ≥ 4, đặt bằng `IN_APP_UPDATE_PRIORITY` lúc tải lên (Play Console không có ô này); từ chối thì 3 ngày sau mới hỏi lại bản đó. Dùng `in_app_update` 4.2.x vì 5.x cần Flutter 3.44. Lưu lần từ chối ở box riêng `busloop_update_v1` thay vì thêm vào `GameStore` |
+| 2026-12-22 | **Ngày đêm và thời tiết theo giờ trên máy** (chủ dự án yêu cầu): ngày / chạng vạng / đêm theo giờ địa phương, mưa / tuyết gieo mỗi 3 giờ từ ngày giờ (không ngẫu nhiên thật, để không nhảy kiểu trời khi đổi màn hình), tuyết chỉ tháng 12–2. Ánh sáng chỉ làm tối nền, vẽ trước xe và khách, nên 6 màu xe không đổi và vẫn tách rõ; khung chỗ đỗ vẽ sau ánh sáng để giữ màu cảnh báo |
 
 ## 13. Còn cần chốt
 

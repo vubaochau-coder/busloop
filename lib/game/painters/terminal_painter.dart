@@ -29,6 +29,10 @@ final class TerminalPainter {
   static const cloud = Color(0xFFF4F8FB);
   static const hand = Color(0xFF1E2128);
 
+  /// Warm light behind the glass at night (roadmap 6.2).
+  static const lamp = Color(0xFFFFD98A);
+  static const lampDim = Color(0xFFE8B45E);
+
   /// Sprite pixels from the doorstep up to the roof line.
   static const double height = 36;
 
@@ -39,6 +43,33 @@ final class TerminalPainter {
   /// doorstep), [width] × [high] pixels, with [left] from x = [x].
   Rect _box(double x, double left, double top, double width, double high) =>
       Rect.fromLTWH(x + left * _px, _base - top * _px, width * _px, high * _px);
+
+  /// Bottom of the sky: the top of the roof.
+  double get skyBottom => _box(0, 0, height, 1, 1).top;
+
+  /// Lit windows, door panes and clock face, drawn after the night light
+  /// so that they glow.
+  void paintLights(Canvas canvas, double clock) {
+    final fill = Paint();
+    canvas
+      ..save()
+      ..clipRect(Rect.fromLTRB(0, 0, layout.size.width, _base));
+    for (var cell = _firstCell; cell <= _lastCell; cell++) {
+      final x = layout.zoneLeft + cell * layout.zoneTile;
+      if (cell >= 0 && cell < layout.columnCount) {
+        canvas
+          ..drawRect(_box(x, 2, 14, 2, 14), fill..color = lampDim)
+          ..drawRect(_box(x, 12, 14, 2, 14), fill);
+      } else {
+        canvas.drawRect(_box(x, 4, 11, 8, 6), fill..color = lamp);
+      }
+    }
+    final clockX = layout.size.width / 2 - 4.5 * _px;
+    canvas
+      ..drawRect(_box(clockX, 1, 30, 7, 7), fill..color = lamp)
+      ..restore();
+    _hands(canvas, clockX, clock);
+  }
 
   void paint(Canvas canvas, double clock) {
     final width = layout.size.width;
@@ -162,6 +193,10 @@ final class TerminalPainter {
     ]) {
       canvas.drawRect(_box(x, left, top, 1, 1), fill);
     }
+    _hands(canvas, x, clock);
+  }
+
+  void _hands(Canvas canvas, double x, double clock) {
     final center = _box(x, 4.5, 26.5, 1, 1).topLeft;
     final pen = Paint()
       ..color = hand

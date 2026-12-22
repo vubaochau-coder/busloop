@@ -6,16 +6,19 @@ import '../scene/scenery_spot.dart';
 import '../sprites/sprite_sheet.dart';
 
 /// Draws the scenery spots at [clock] seconds (roadmap 6.2): plants sway
-/// frame by frame, each on its own beat; butterflies flap and wander.
+/// frame by frame, each on its own beat; butterflies flap and wander, only
+/// when [butterflies] (a clear day).
 final class SceneryPainter {
-  const SceneryPainter(this.spots);
+  const SceneryPainter(this.spots, {this.butterflies = true});
 
   final List<ScenerySpot> spots;
+  final bool butterflies;
 
   void paint(Canvas canvas, double clock) {
     final sheet = SpriteSheet.instance;
     final paint = SpriteSheet.paintFor();
     for (final spot in spots) {
+      if (!butterflies && spot.kind == SceneryKind.butterfly) continue;
       final frames = sheet.scenery[spot.kind]!;
       final beat = clock / spot.kind.frameSeconds + spot.phase * frames.length;
       final image = frames[beat.floor() % frames.length];
