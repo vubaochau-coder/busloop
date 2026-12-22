@@ -232,7 +232,7 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 | State app (menu, HUD, tiến độ) | `flutter_bloc`, `equatable` | ✅ |
 | Lưu trữ | `hive_flutter`, chia box theo nhóm dữ liệu (mục 3.3), giá trị là chuỗi JSON có `"v"` | ✅ |
 | Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ✅ (giai đoạn 11a) |
-| Giao diện ngoài màn chơi | HUD, thanh booster, màn hình chính, cài đặt là widget Flutter (Nunito); font pixel Handjet chỉ cho tiêu đề lớn | ✅ |
+| Giao diện ngoài màn chơi | HUD, thanh booster, màn hình chính, cài đặt là widget Flutter (Nunito); font pixel Pixel Bus Sans / Fusion Pixel chỉ cho tiêu đề lớn | ✅ |
 | Âm thanh, rung | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`), haptic | ✅ |
 | Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ✅ |
 | Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ✅ |
@@ -273,7 +273,8 @@ lib/
   ads/ premium/ data/ analytics/ remote/ firebase/ l10n/
 assets/
   levels/               seeds.json (seed đã kiểm của từng màn) + màn vẽ tay
-  sounds/ fonts/         Nunito (chữ), Handjet (tiêu đề lớn), kèm giấy phép OFL
+  sounds/ fonts/         Nunito (chữ), Pixel Bus Sans + Fusion Pixel (tiêu đề lớn),
+                         kèm giấy phép OFL; source/ là script dựng font
   branding/             Logo (sinh bằng tools/generate_icons.py)
 tools/
   generate_icons.py     Icon, splash, logo (Pillow)
@@ -723,12 +724,21 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   dưới xe và khách trong màn chơi (`Ambience`, `AmbiencePainter`). Chỉ là
   hình, không đổi luật.
 - **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** ("Thắng!", "Kẹt!",
-  tiêu đề bảng; tên game ở màn hình chính là logo chữ pixel vẽ trong code) dùng font pixel **Handjet** đậm 700 (OFL, bản
-  tĩnh cắt từ font biến thiên, `assets/fonts/Handjet-Bold.ttf`), vì có đủ
-  dấu tiếng Việt, chữ Nga, Thổ. Tiếng Nhật, Hàn, Trung, Thái giữ Nunito /
-  font hệ thống (`TitleFont` trong `lib/core/`). Đã thử Pixelify Sans,
-  Press Start 2P, VT323, Silkscreen, Jersey: thiếu dấu tiếng Việt hoặc
-  chữ Nga.
+  tiêu đề bảng; tên game ở màn hình chính là logo chữ pixel vẽ trong code)
+  dùng font pixel (`TitleFont` trong `lib/core/`), cỡ 0,8 lần cỡ cũ vì
+  rộng hơn Handjet:
+  - Chữ Latin, Nga: **Pixel Bus Sans** (`assets/fonts/PixelBusSans-Bold.ttf`)
+    là Pixelify Sans (OFL, không có tên dành riêng) đậm 700, tự thêm đủ chữ
+    tiếng Việt (dấu hỏi, móc ơ / ư, dấu nặng, dấu chồng trên â / ă), chữ Nga
+    О, П còn thiếu và mở rộng khe chữ C / c cho khỏi giống O / o.
+  - Tiếng Nhật, Hàn, Trung giản thể, Trung phồn thể: **Fusion Pixel** 12 px
+    (OFL), mỗi ngôn ngữ một file `FusionPixel-<JA|KO|SC|TC>.ttf` chỉ giữ chữ
+    có trong file `.arb` của ngôn ngữ đó (vài chục KB). Nét thường, không
+    làm đậm: chữ Hán dày nét bị bết.
+  - Tiếng Thái chưa có font pixel OFL phù hợp nên giữ Nunito.
+  - Cả hai font dựng bằng `assets/fonts/source/build_title_fonts.py`.
+    Thêm / sửa chuỗi tiếng Nhật, Hàn, Trung thì chạy lại script, không thì
+    chữ mới rơi về font hệ thống.
 - **Hàng rào** giữa Đ và vòng quanh bãi (11d-5): thanh ngang be `#D9C9A0`
   cao 2 px, cọc gỗ `#6B5A3E` 2 × 4 px cách nhau khoảng 8 px, bóng tối 1 px
   dưới chân; hở đúng làn L (`FencePainter`).
@@ -738,7 +748,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   kiểu `primary` vàng `#F2C94C` (hành động chính), `secondary` xanh
   `#4F8EDB` (quảng cáo, phụ), `neutral` xám đậm (nút trên nền tối), `link`
   chữ gạch chân (lối ra ít nổi bật). `PixelSheetWidget`: bảng nền giấy
-  `#F4EFE2` viền pixel, sát đáy màn hình, tiêu đề Handjet. Mọi popup là
+  `#F4EFE2` viền pixel, sát đáy màn hình, tiêu đề font pixel (`TitleFont`). Mọi popup là
   bảng từ dưới lên: thắng / kẹt / mở khoá (trong vùng chơi), Premium, chọn
   ngôn ngữ, Cài đặt (`PixelSheetWidget.show`). Cửa hàng là màn hình riêng
   (`ShopScreen`, mục 10). Không dùng `AlertDialog`, `Card` hay
@@ -1317,6 +1327,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   Test: trạng thái nút, mua, "Sắp có", không có store, đã mua, mở từ màn
   hình chính và quay lại, bố cục 15 ngôn ngữ ở 360 × 640. Chưa xem trên
   máy thật.
+- 🟡 Font tiêu đề pixel mới (`feat/pixel-title-font`, mục 6.2): Pixel Bus
+  Sans thay Handjet (dấu tiếng Việt dính, nét gầy), Fusion Pixel cho tiếng
+  Nhật, Hàn, Trung; script dựng font `assets/fonts/source/`. Test:
+  `TitleFont` theo ngôn ngữ. Chưa xem trên máy thật.
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định
@@ -1396,6 +1410,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | **Thông báo cập nhật bằng Play In-App Updates** (chủ dự án yêu cầu trước khi lên store): mặc định linh hoạt (tải ngầm, màn hình chính mời khởi động lại, không chen giữa màn chơi); bắt buộc chỉ khi bản phát hành có độ ưu tiên ≥ 4, đặt bằng `IN_APP_UPDATE_PRIORITY` lúc tải lên (Play Console không có ô này); từ chối thì 3 ngày sau mới hỏi lại bản đó. Dùng `in_app_update` 4.2.x vì 5.x cần Flutter 3.44. Lưu lần từ chối ở box riêng `busloop_update_v1` thay vì thêm vào `GameStore` |
 | 2026-12-22 | **Ngày đêm và thời tiết theo giờ trên máy** (chủ dự án yêu cầu): ngày / chạng vạng / đêm theo giờ địa phương, mưa / tuyết gieo mỗi 3 giờ từ ngày giờ (không ngẫu nhiên thật, để không nhảy kiểu trời khi đổi màn hình), tuyết chỉ tháng 12–2. Ánh sáng chỉ làm tối nền, vẽ trước xe và khách, nên 6 màu xe không đổi và vẫn tách rõ; khung chỗ đỗ vẽ sau ánh sáng để giữ màu cảnh báo |
 | 2026-12-22 | **Cửa hàng thành màn hình riêng** (chủ dự án yêu cầu, để sau này bán thêm booster hay sản phẩm khác): một thẻ mỗi sản phẩm, sản phẩm khai báo trong enum `ShopProduct`. Chưa có giá trên Play thì nút ghi **"Sắp có"** (thay `…` khó hiểu). Bảng Premium giữ cho chỗ VIP; quyền riêng tư quảng cáo chỉ còn ở Cài đặt |
+| 2026-12-22 | **Font tiêu đề pixel đổi sang Pixel Bus Sans** (chủ dự án chọn trong 4 mẫu: Handjet hiện tại, Handjet Black, Pixel Bus Sans, Galmuri11): Handjet nét gầy, dấu tiếng Việt dính vào chữ. Pixel Bus Sans là Pixelify Sans tự thêm chữ tiếng Việt; tiếng Nhật, Hàn, Trung dùng Fusion Pixel (cắt theo chuỗi trong app), tiếng Thái giữ Nunito. Mọi font OFL |
 
 ## 13. Còn cần chốt
 

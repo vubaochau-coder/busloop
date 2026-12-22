@@ -53,8 +53,21 @@ flutter:
           weight: 700
         - asset: assets/fonts/Nunito-ExtraBold.ttf
           weight: 800
-    # Pixel font for big titles only (lib/core/title_font.dart).
-    - family: Handjet
+    # Pixel fonts for big titles only (lib/core/title_font.dart), built by
+    # assets/fonts/source/build_title_fonts.py.
+    - family: PixelBusSans
       fonts:
-        - asset: assets/fonts/Handjet-Bold.ttf
+        - asset: assets/fonts/PixelBusSans-Bold.ttf
           weight: 700
+    - family: FusionPixelJA
+      fonts:
+        - asset: assets/fonts/FusionPixel-JA.ttf
+    - family: FusionPixelKO
+      fonts:
+        - asset: assets/fonts/FusionPixel-KO.ttf
+    - family: FusionPixelSC
+      fonts:
+        - asset: assets/fonts/FusionPixel-SC.ttf
+    - family: FusionPixelTC
+      fonts:
+        - asset: assets/fonts/FusionPixel-TC.ttf
