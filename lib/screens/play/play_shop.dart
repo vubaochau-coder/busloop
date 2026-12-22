@@ -8,13 +8,14 @@ import '../../game/lot_game.dart';
 import '../../premium/shop_state.dart';
 import '../../widgets/pixel_sheet_widget.dart';
 import '../shop/premium_sheet_widget.dart';
-import '../shop/shop_sheet_widget.dart';
+import '../shop/shop_screen.dart';
 import 'play_cubit.dart';
 import 'play_feedback.dart';
 
 /// The shop as the play screen sees it (roadmap 4.10, 10): booster packs
-/// paid for go to the inventory, Premium opens the VIP bay, and the shop
-/// and Premium sheets open from the HUD and the station.
+/// paid for go to the inventory, Premium opens the VIP bay, the shop
+/// screen opens from the coins on the HUD and the Premium sheet from the
+/// VIP bay.
 final class PlayShop {
   PlayShop({
     required this.services,
@@ -57,18 +58,8 @@ final class PlayShop {
     feedback.coins();
   }
 
-  void openShop(BuildContext context) {
-    final shop = services.shop;
-    if (shop == null) return;
-    PixelSheetWidget.show<void>(
-      context,
-      (_) => ShopSheetWidget(
-        shop: shop,
-        ads: services.ads,
-        economy: services.economy,
-      ),
-    );
-  }
+  void openShop(BuildContext context) =>
+      unawaited(ShopScreen.open(context, services));
 
   /// The Premium offer; [tell] says when there is no shop here.
   void openPremium(BuildContext context, void Function(String text) tell) {

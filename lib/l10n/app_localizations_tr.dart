@@ -90,6 +90,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shopNotReady => 'Mağaza henüz hazır değil.';
 
   @override
+  String get shopComingSoon => 'Yakında';
+
+  @override
+  String get shopComingSoonNote =>
+      'Bazı ürünler henüz satışta değil. Daha sonra tekrar bak!';
+
+  @override
+  String get shopBack => 'Geri';
+
+  @override
   String get winTitle => 'Kazandın!';
 
   @override

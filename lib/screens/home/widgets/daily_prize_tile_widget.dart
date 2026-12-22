@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n_ext.dart';
@@ -20,12 +22,16 @@ class DailyPrizeTileWidget extends StatelessWidget {
     required this.day,
     required this.prize,
     required this.state,
+    this.justClaimed = false,
   });
 
   /// 1 to 7.
   final int day;
   final DailyPrize prize;
   final DailyTileState state;
+
+  /// Claimed just now: the tile bounces and the tick pops in.
+  final bool justClaimed;
 
   static const _today = Color(0xFFF2C94C);
   static const _todayHighlight = Color(0xFFFFE38E);
@@ -59,15 +65,33 @@ class DailyPrizeTileWidget extends StatelessWidget {
       ),
     );
     if (!claimed) return tile;
+    if (!justClaimed) return _ticked(tile, 1);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      builder: (context, t, child) => Transform.scale(
+        // A quick bounce while the tick pops in.
+        scale: 1 + 0.12 * math.sin(math.pi * t),
+        child: _ticked(child!, Curves.elasticOut.transform(t)),
+      ),
+      child: tile,
+    );
+  }
+
+  /// [tile] with the tick in its corner, at [scale].
+  Widget _ticked(Widget tile, double scale) {
     return Stack(
       clipBehavior: Clip.none,
       fit: StackFit.passthrough,
       children: [
         tile,
-        const Positioned(
+        Positioned(
           top: -6,
           right: -4,
-          child: PixelIconWidget(PixelIcon.check, size: 24),
+          child: Transform.scale(
+            scale: scale,
+            child: const PixelIconWidget(PixelIcon.check, size: 24),
+          ),
         ),
       ],
     );

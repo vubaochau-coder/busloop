@@ -93,6 +93,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shopNotReady => 'A loja ainda não está pronta.';
 
   @override
+  String get shopComingSoon => 'Em breve';
+
+  @override
+  String get shopComingSoonNote =>
+      'Alguns itens ainda não estão à venda. Volte mais tarde!';
+
+  @override
+  String get shopBack => 'Voltar';
+
+  @override
   String get winTitle => 'Você venceu!';
 
   @override

@@ -85,6 +85,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shopNotReady => '상점이 아직 준비되지 않았습니다.';
 
   @override
+  String get shopComingSoon => '출시 예정';
+
+  @override
+  String get shopComingSoonNote => '아직 판매하지 않는 상품이 있어요. 나중에 다시 확인해 주세요!';
+
+  @override
+  String get shopBack => '뒤로';
+
+  @override
   String get winTitle => '클리어!';
 
   @override

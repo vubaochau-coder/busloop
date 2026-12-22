@@ -18,6 +18,7 @@ void main() {
   late RecordingSink sink;
   late AppServices services;
   bool? given;
+  late List<int> landed;
 
   setUp(() {
     store = MemoryGameStore(
@@ -26,6 +27,7 @@ void main() {
     sink = RecordingSink();
     services = AppServices(store: store, analytics: GameAnalytics(sink));
     given = null;
+    landed = [];
   });
 
   Future<void> open(WidgetTester tester, {bool always = false}) async {
@@ -40,6 +42,7 @@ void main() {
               context,
               services,
               always: always,
+              onCoinsLanded: landed.add,
             ),
             child: const Text('open'),
           ),
@@ -50,11 +53,24 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('claiming gives day 1 and closes the sheet', (tester) async {
+  testWidgets('claiming ticks day 1 off and keeps the sheet open', (
+    tester,
+  ) async {
     await open(tester);
     expect(find.text('Daily reward'), findsOneWidget);
     expect(find.byKey(const ValueKey('daily-day-7')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('daily-claim')));
+    await tester.pumpAndSettle();
+    expect(find.text('Daily reward'), findsOneWidget);
+    expect(find.byKey(const ValueKey('daily-claim')), findsNothing);
+    expect(find.text('Come back tomorrow for the next gift.'), findsOneWidget);
+    final checks = find.byWidgetPredicate(
+      (w) => w is PixelIconWidget && w.icon == PixelIcon.check,
+    );
+    expect(checks, findsOneWidget);
+    // No wallet on screen: the coins land at once.
+    expect(landed, [20]);
+    await tester.tap(find.byKey(const ValueKey('daily-close')));
     await tester.pumpAndSettle();
     expect(find.text('Daily reward'), findsNothing);
     expect(given, isTrue);
@@ -72,6 +88,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('daily-double')));
     await tester.pumpAndSettle();
     expect(store.savedInventory.coins, 60);
+    expect(landed, [60]);
     expect(sink.events.single.$2, {'day': 2, 'doubled': 1});
   });
 
@@ -113,5 +130,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(given, isFalse);
     expect(store.savedDailyReward.claims, 3);
+  });
+
+  testWidgets('coins fly to the wallet and land there', (tester) async {
+    final wallet = GlobalKey();
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => Column(
+            children: [
+              SizedBox(key: wallet, width: 80, height: 30),
+              TextButton(
+                onPressed: () => DailyRewardSheetWidget.offer(
+                  context,
+                  services,
+                  walletKey: wallet,
+                  onCoinsLanded: landed.add,
+                ),
+                child: const Text('open'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('daily-claim')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(landed, isEmpty, reason: 'still in the air');
+    await tester.pumpAndSettle();
+    expect(landed.fold(0, (a, b) => a + b), 20);
+    expect(landed.length, greaterThan(1));
   });
 }

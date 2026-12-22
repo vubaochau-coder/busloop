@@ -5,6 +5,7 @@ import 'package:busloop/data/premium.dart';
 import 'package:busloop/premium/purchase_gateway.dart';
 import 'package:busloop/premium/purchase_outcome.dart';
 import 'package:busloop/premium/shop_cubit.dart';
+import 'package:busloop/premium/shop_product.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A store that delivers every purchase through its stream, like Play.
@@ -45,12 +46,12 @@ void main() {
     final store = MemoryGameStore();
     final shop = ShopCubit(
       store: store,
-      gateway: FakeGateway(owned: {ShopCubit.removeAdsId}),
+      gateway: FakeGateway(owned: {ShopProduct.premium.id}),
     );
     await shop.initialize();
     expect(shop.adsRemoved, isTrue);
     expect(store.savedPremium.adsRemoved, isTrue);
-    expect(shop.state.removeAdsPrice, '25.000 ₫');
+    expect(shop.state.priceOf(ShopProduct.premium), '25.000 ₫');
   });
 
   test('a refund takes the no-ads pack back', () async {
@@ -79,8 +80,8 @@ void main() {
     final gateway = FakeGateway();
     final shop = ShopCubit(store: store, gateway: gateway);
     await shop.initialize();
-    await shop.buy(ShopCubit.boosterPackId);
-    await shop.buy(ShopCubit.boosterPackId);
+    await shop.buy(ShopProduct.boosterPack);
+    await shop.buy(ShopProduct.boosterPack);
     await settle();
     expect(gateway.consumableBuys, hasLength(2));
     expect(store.savedPremium.unclaimedPacks, 2);
@@ -91,7 +92,7 @@ void main() {
   test('the no-ads pack bought now turns interstitials off', () async {
     final shop = ShopCubit(store: MemoryGameStore(), gateway: FakeGateway());
     await shop.initialize();
-    await shop.buy(ShopCubit.removeAdsId);
+    await shop.buy(ShopProduct.premium);
     await settle();
     expect(shop.adsRemoved, isTrue);
   });
