@@ -20,23 +20,34 @@ Future<TextStyle> _styleIn(WidgetTester tester, Locale locale) async {
 }
 
 void main() {
-  testWidgets('titles use the pixel font where it has the letters', (
-    tester,
-  ) async {
+  testWidgets('Latin and Cyrillic titles use Pixel Bus Sans', (tester) async {
     for (final code in ['en', 'vi', 'ru', 'tr', 'de']) {
       final style = await _styleIn(tester, Locale(code));
       expect(style.fontFamily, TitleFont.family, reason: code);
-      expect(style.fontSize, 40);
+      expect(style.fontSize, 32, reason: code);
     }
   });
 
-  testWidgets('Japanese, Korean, Chinese and Thai titles keep Nunito', (
+  testWidgets('Japanese, Korean and Chinese titles use Fusion Pixel', (
     tester,
   ) async {
-    for (final code in ['ja', 'ko', 'zh', 'th']) {
-      final style = await _styleIn(tester, Locale(code));
-      expect(style.fontFamily, isNull, reason: code);
-      expect(style.fontSize, 30);
+    final families = {
+      const Locale('ja'): 'FusionPixelJA',
+      const Locale('ko'): 'FusionPixelKO',
+      const Locale('zh'): 'FusionPixelSC',
+      const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'):
+          'FusionPixelTC',
+    };
+    for (final entry in families.entries) {
+      final style = await _styleIn(tester, entry.key);
+      expect(style.fontFamily, entry.value, reason: '${entry.key}');
+      expect(style.fontSize, 30, reason: '${entry.key}');
     }
+  });
+
+  testWidgets('Thai titles keep Nunito', (tester) async {
+    final style = await _styleIn(tester, const Locale('th'));
+    expect(style.fontFamily, isNull);
+    expect(style.fontSize, 30);
   });
 }
