@@ -205,4 +205,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'Понятно';
+
+  @override
+  String get updateReadyTitle => 'Новая версия!';
+
+  @override
+  String get updateReadyBody => 'Новая версия загружена.';
+
+  @override
+  String get updateReadyNote =>
+      'Перезапустите игру, чтобы установить её. Прогресс сохранится.';
+
+  @override
+  String get updateRestart => 'Перезапустить';
+
+  @override
+  String get updateLater => 'Позже';
 }

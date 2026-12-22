@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Plus de pubs entre les niveaux",
   "premiumBenefitRewarded": "Pubs bonus seulement si tu le veux",
   "boosterHelpTitle": "Bonus",
-  "boosterHelpOk": "Compris"
+  "boosterHelpOk": "Compris",
+  "updateReadyTitle": "Nouvelle version !",
+  "updateReadyBody": "La nouvelle version est téléchargée.",
+  "updateReadyNote": "Redémarrez le jeu pour l'installer. Votre progression est conservée.",
+  "updateRestart": "Redémarrer",
+  "updateLater": "Plus tard"
 }

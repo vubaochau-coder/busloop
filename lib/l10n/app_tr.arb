@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Bölümler arasında reklam yok",
   "premiumBenefitRewarded": "Ödüllü reklamlar yalnızca istediğinde",
   "boosterHelpTitle": "Güçlendiriciler",
-  "boosterHelpOk": "Anladım"
+  "boosterHelpOk": "Anladım",
+  "updateReadyTitle": "Yeni sürüm!",
+  "updateReadyBody": "Yeni sürüm indirildi.",
+  "updateReadyNote": "Yüklemek için oyunu yeniden başlat. İlerlemen korunur.",
+  "updateRestart": "Yeniden başlat",
+  "updateLater": "Sonra"
 }

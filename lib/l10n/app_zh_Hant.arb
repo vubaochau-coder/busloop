@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "關卡之間無廣告",
   "premiumBenefitRewarded": "獎勵廣告只在你想看時播放",
   "boosterHelpTitle": "道具",
-  "boosterHelpOk": "知道了"
+  "boosterHelpOk": "知道了",
+  "updateReadyTitle": "新版本！",
+  "updateReadyBody": "新版本已下載完成。",
+  "updateReadyNote": "重新啟動遊戲即可安裝，進度會保留。",
+  "updateRestart": "重新啟動",
+  "updateLater": "稍後"
 }

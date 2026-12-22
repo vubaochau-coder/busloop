@@ -8,6 +8,7 @@ import 'package:busloop/main.dart';
 import 'package:busloop/screens/home/home_screen.dart';
 import 'package:busloop/screens/play/widgets/hud_widget.dart';
 import 'package:busloop/screens/settings/settings_screen.dart';
+import 'package:busloop/screens/update/update_ready_sheet_widget.dart';
 import 'package:busloop/screens/play/widgets/jam_widget.dart';
 import 'package:busloop/screens/play/widgets/unlock_widget.dart';
 import 'package:busloop/screens/play/widgets/win_widget.dart';
@@ -95,6 +96,7 @@ void main() {
         ),
         for (final kind in BoosterKind.values)
           UnlockWidget(kind: kind, gift: 2, onDone: _noop),
+        const UpdateReadySheetWidget(onRestart: _noop, onLater: _noop),
       ]) {
         await tester.pumpWidget(_card(language.locale, card));
         expect(tester.takeException(), isNull);

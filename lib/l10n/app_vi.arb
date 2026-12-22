@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Không còn quảng cáo xen giữa các màn",
   "premiumBenefitRewarded": "Quảng cáo có thưởng chỉ khi bạn muốn xem",
   "boosterHelpTitle": "Booster",
-  "boosterHelpOk": "Đã hiểu"
+  "boosterHelpOk": "Đã hiểu",
+  "updateReadyTitle": "Có bản mới!",
+  "updateReadyBody": "Bản mới đã tải xong.",
+  "updateReadyNote": "Mở lại game để cài đặt. Tiến độ của bạn vẫn được giữ.",
+  "updateRestart": "Khởi động lại",
+  "updateLater": "Để sau"
 }

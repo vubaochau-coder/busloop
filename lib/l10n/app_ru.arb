@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Без рекламы между уровнями",
   "premiumBenefitRewarded": "Реклама за бонусы — только по желанию",
   "boosterHelpTitle": "Бустеры",
-  "boosterHelpOk": "Понятно"
+  "boosterHelpOk": "Понятно",
+  "updateReadyTitle": "Новая версия!",
+  "updateReadyBody": "Новая версия загружена.",
+  "updateReadyNote": "Перезапустите игру, чтобы установить её. Прогресс сохранится.",
+  "updateRestart": "Перезапустить",
+  "updateLater": "Позже"
 }

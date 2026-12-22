@@ -206,4 +206,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'Compris';
+
+  @override
+  String get updateReadyTitle => 'Nouvelle version !';
+
+  @override
+  String get updateReadyBody => 'La nouvelle version est téléchargée.';
+
+  @override
+  String get updateReadyNote =>
+      'Redémarrez le jeu pour l\'installer. Votre progression est conservée.';
+
+  @override
+  String get updateRestart => 'Redémarrer';
+
+  @override
+  String get updateLater => 'Plus tard';
 }

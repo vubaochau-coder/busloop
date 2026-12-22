@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "레벨 사이 광고 없음",
   "premiumBenefitRewarded": "보상 광고는 원할 때만",
   "boosterHelpTitle": "부스터",
-  "boosterHelpOk": "확인"
+  "boosterHelpOk": "확인",
+  "updateReadyTitle": "새 버전!",
+  "updateReadyBody": "새 버전을 다운로드했습니다.",
+  "updateReadyNote": "게임을 다시 시작하면 설치됩니다. 진행 상황은 그대로 유지됩니다.",
+  "updateRestart": "다시 시작",
+  "updateLater": "나중에"
 }

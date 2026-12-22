@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "ไม่มีโฆษณาระหว่างด่าน",
   "premiumBenefitRewarded": "โฆษณารับรางวัลเฉพาะเมื่อคุณต้องการ",
   "boosterHelpTitle": "บูสเตอร์",
-  "boosterHelpOk": "เข้าใจแล้ว"
+  "boosterHelpOk": "เข้าใจแล้ว",
+  "updateReadyTitle": "เวอร์ชันใหม่!",
+  "updateReadyBody": "ดาวน์โหลดเวอร์ชันใหม่เสร็จแล้ว",
+  "updateReadyNote": "เริ่มเกมใหม่เพื่อติดตั้ง ความคืบหน้าของคุณยังอยู่ครบ",
+  "updateRestart": "เริ่มใหม่",
+  "updateLater": "ไว้ทีหลัง"
 }

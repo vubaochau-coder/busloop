@@ -470,6 +470,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it'**
   String get boosterHelpOk;
+
+  /// Title of the sheet shown when Google Play has downloaded a new version
+  ///
+  /// In en, this message translates to:
+  /// **'New version!'**
+  String get updateReadyTitle;
+
+  /// Sheet body: the new version is downloaded
+  ///
+  /// In en, this message translates to:
+  /// **'A new version has been downloaded.'**
+  String get updateReadyBody;
+
+  /// Sheet note: restarting installs it, progress is kept
+  ///
+  /// In en, this message translates to:
+  /// **'Restart the game to install it. Your progress is kept.'**
+  String get updateReadyNote;
+
+  /// Button: restart the app into the new version
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
+  String get updateRestart;
+
+  /// Link: keep playing, install on the next start
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
 }
 
 class _AppLocalizationsDelegate

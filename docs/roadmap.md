@@ -237,6 +237,7 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 | Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ✅ |
 | Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ✅ |
 | Báo cáo sự cố | `firebase_core` + `firebase_crashlytics` | ✅ |
+| Thông báo cập nhật | `in_app_update` 4.2.x (Play In-App Updates; bản 5.x cần Flutter 3.44), chỉ Android, mục 10 | 🟡 chưa thử qua Play |
 | **Phân tích & cấu hình từ xa** | **`firebase_analytics` + `firebase_remote_config` ngay từ đầu** (mới so với Akari), xem mục 10 | ✅ |
 | Lint | `flutter_lints` + `unawaited_futures` (như Tents) | ✅ |
 
@@ -298,6 +299,7 @@ trường `"v"`.
 | `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại) |
 | `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho |
 | `busloop_cosmetics_v1` | Skin xe đã mở và đang dùng (chừa sẵn, làm sau) |
+| `busloop_update_v1` | Lần cuối người chơi từ chối bản cập nhật: số build và hạn không hỏi lại (`lib/update/`, ngoài `GameStore`) |
 
 Mỗi box lưu **một** chuỗi JSON dưới khoá `data` (ví dụ `{"v":1,"levelNumber":12,
 "levelsWon":11,"jams":3,"revives":1}`). Đọc lỗi thì coi như người chơi mới.
@@ -884,6 +886,21 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   `interstitial_every_wins`, `interstitial_min_seconds`; mặc định đóng gói
   trong app lấy từ `EconomyConfig` / `InterstitialPolicyConfig`. Giá trị tải
   về áp dụng từ lần mở app sau (giá không đổi giữa chừng).
+- **Thông báo cập nhật** (Google Play In-App Updates, `lib/update/`,
+  chỉ Android, chỉ app cài từ Play): kiểm tra một lần mỗi lần mở app, sau
+  khi cửa hàng và quảng cáo đã khởi động.
+  - Mặc định **linh hoạt**: Play hiện hộp thoại của Play, người chơi đồng ý
+    thì tải ngầm trong lúc chơi. Tải xong, **màn hình chính** hiện bảng pixel
+    "Có bản mới!" với "Khởi động lại" và "Để sau" (không bao giờ hiện giữa
+    màn chơi: đợi người chơi quay về màn hình chính). "Để sau" thì bản đã
+    tải được cài ở lần mở app sau, và lần mở sau hỏi lại.
+  - Người chơi từ chối ở hộp thoại của Play: **không hỏi lại bản đó trong 3
+    ngày**; bản mới hơn thì hỏi ngay.
+  - **Bắt buộc** (Play che màn hình tới khi cài xong) khi bản phát hành có
+    độ ưu tiên **≥ 4**. Độ ưu tiên (0–5) chỉ đặt được qua Play Developer API
+    lúc tải bản lên, không có trên Play Console: biến môi trường
+    `IN_APP_UPDATE_PRIORITY` của `play_upload.py` (mặc định 0). Chỉ dùng cho
+    lỗi nặng.
 - **Project Firebase riêng** cho Pixel Bus Loop (không dùng chung
   `chess-app-chauvb` với ba game trước): Analytics và Remote Config gắn với
   cả project, dùng chung sẽ lẫn số liệu và tham số, và không chuyển app sang
@@ -1164,6 +1181,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        chạy ngẫu nhiên 130 màn, hai cỡ màn hình: không kẹt; đè nhau chỉ
        còn lỗi đuôi quét đã biết. Chưa kiểm trên máy thật.
   5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
+- 🟡 Thông báo cập nhật của Google Play (`feat/play-in-app-update`, mục
+  10): `in_app_update`, `AppUpdateCubit` (linh hoạt, bắt buộc khi độ ưu tiên
+  ≥ 4, từ chối thì 3 ngày sau mới hỏi lại bản đó), bảng "Có bản mới!" trên
+  màn hình chính, box `busloop_update_v1`, `IN_APP_UPDATE_PRIORITY` cho
+  `play_upload.py`. Test: cubit, hạn từ chối, bảng chỉ hiện khi màn hình
+  chính ở trên cùng, bố cục 15 ngôn ngữ. Chưa thử qua Play (app chưa lên
+  store), cách thử ở [`dev_notes.md`](dev_notes.md) mục 7. Ghi chú phát hành
+  không thêm ý (bản store đầu tiên chưa có gì để cập nhật).
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định
@@ -1235,6 +1260,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | 11d-2 theo góp ý chủ dự án: **bỏ nút chơi lại trên HUD** (chỉ còn ở bảng kẹt); **bỏ booster +1 Chỗ Đỗ**, chạm chỗ khoá để mở (**100 xu**, không đủ thì **xem quảng cáo**), tối đa 2 chỗ khoá mỗi màn tính cả hồi sinh; **gói `remove_ads` thành Premium** (bỏ quảng cáo xen kẽ + chỗ VIP vĩnh viễn), chỗ VIP chưa mua hiện vương miện, chạm mở bảng Premium kèm link lợi ích; **xe chạy đều 8 tile/giây**, không tăng tốc trên đường dài. Analytics thêm `bay_open` (`paid_with`) và `vip` ở `level_start` |
 | 2026-12-22 | Theo góp ý chủ dự án (11d-2): **xe ra khỏi bãi đi đường ngắn nhất tới lối ra** thay đường một chiều T → R → B → L (đi vòng xa, khó hiểu); xe ra T / R không có chỗ chờ ở cổng nên chờ trong bãi và chạy một mạch vào khung; T rộng 1,5 tile. **Tốc độ đều 8 tile/giây** cả khi vào khung. **"Trạm đầy" hiện trên xe vừa chạm** (mắt đang nhìn bãi). **Vùng khách lát gạch, có lan can** ngăn với cỏ. **Thanh booster xếp ngang**, số lượng cuối hàng, nút "!" mở bảng mô tả. **Bỏ thanh tiến độ trên HUD** (đã có chữ `Khách còn`) |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
+| 2026-12-22 | **Thông báo cập nhật bằng Play In-App Updates** (chủ dự án yêu cầu trước khi lên store): mặc định linh hoạt (tải ngầm, màn hình chính mời khởi động lại, không chen giữa màn chơi); bắt buộc chỉ khi bản phát hành có độ ưu tiên ≥ 4, đặt bằng `IN_APP_UPDATE_PRIORITY` lúc tải lên (Play Console không có ô này); từ chối thì 3 ngày sau mới hỏi lại bản đó. Dùng `in_app_update` 4.2.x vì 5.x cần Flutter 3.44. Lưu lần từ chối ở box riêng `busloop_update_v1` thay vì thêm vào `GameStore` |
 
 ## 13. Còn cần chốt
 
