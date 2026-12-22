@@ -33,6 +33,13 @@ abstract class AdService {
   /// interstitial (within the frequency cap) and waits until it closes.
   Future<void> onLevelCompleteExit(int levelNumber);
 
+  /// True while a full-screen ad covers the game. AdMob's ad screen is
+  /// translucent, so the app only turns `inactive`: the background music
+  /// listens here to pause.
+  ValueListenable<bool> get showingFullScreen => _never;
+
+  static final _never = ValueNotifier(false);
+
   /// Opens the ad consent choices again.
   Future<void> showPrivacyOptions();
 }
