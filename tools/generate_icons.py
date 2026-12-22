@@ -4,9 +4,9 @@ icon), the Android splash (11 and below, 12+) and the store / Firebase logo.
 Run: python3 tools/generate_icons.py   (needs Pillow)
 
 Adapted from Pixel Akari's generator. The picture is kept as plain as
-possible so that it stays sharp at 48 × 48 on a home screen: one yellow
-bus seen from above, a white arrow on its roof (as on the game's buses),
-driving up a blue road between two dashed lane lines, with a hard shadow.
+possible so that it stays sharp at 48 × 48 on a home screen: one big
+yellow bus seen from above (windshield, side windows, tail lights), a bold
+white arrow on its roof as on the game's buses, driving up a blue road between two dashed lane lines, with a hard shadow.
 The gameplay (jammed lot, passengers by color) is left to the store's
 feature graphic and screenshots.
 """
