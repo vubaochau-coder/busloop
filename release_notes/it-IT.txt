@@ -3,6 +3,6 @@
 • I passeggeri sul marciapiede salgono sul bus del loro colore; quelli pieni partono.
 • Frecce: dove va ogni autobus; il numero: i posti liberi.
 • Potenziamenti: Gru, Cambia colori; tocca posti chiusi.
-• 15 lingue, da scegliere in Impostazioni.
+• Musica soft; volume e 15 lingue.
 • Logo e menu in pixel; i passeggeri escono dalla stazione.
 • Premio giornaliero: monete e potenziamenti.

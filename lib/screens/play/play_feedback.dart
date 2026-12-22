@@ -9,7 +9,10 @@ import '../../game/lot_cue.dart';
 /// settings at the moment they play.
 class PlayFeedback {
   PlayFeedback({required Settings Function() settings, GameSoundEngine? engine})
-    : _sounds = SoundPlayer(isEnabled: () => settings().sound, engine: engine),
+    : _sounds = SoundPlayer(
+        volume: () => settings().soundLevel,
+        engine: engine,
+      ),
       _haptics = AppHaptics(isEnabled: () => settings().haptics);
 
   final SoundPlayer _sounds;

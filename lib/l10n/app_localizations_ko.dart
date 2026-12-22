@@ -17,12 +17,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get hudSoundOff => '소리 끄기';
-
-  @override
-  String get hudSoundOn => '소리 켜기';
-
-  @override
   String get boosterCrane => '크레인';
 
   @override
@@ -156,7 +150,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsTitle => '설정';
 
   @override
-  String get settingsSound => '소리';
+  String get settingsSound => '효과음';
+
+  @override
+  String get settingsSoundOff => '효과음 끄기';
+
+  @override
+  String get settingsSoundOn => '효과음 켜기';
+
+  @override
+  String get settingsMusic => '배경 음악';
+
+  @override
+  String get settingsMusicOff => '배경 음악 끄기';
+
+  @override
+  String get settingsMusicOn => '배경 음악 켜기';
+
+  @override
+  String get settingsDone => '완료';
 
   @override
   String get settingsHaptics => '진동';

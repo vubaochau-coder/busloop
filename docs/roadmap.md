@@ -294,7 +294,7 @@ trường `"v"`.
 
 | Box | Nội dung (dự kiến) |
 |---|---|
-| `busloop_settings_v1` | Âm thanh, rung, ngôn ngữ (trường tốc độ 1x / 2x của lối chơi cũ bỏ ở giai đoạn 10, vẫn đọc được dữ liệu cũ) |
+| `busloop_settings_v1` | Hiệu ứng âm thanh và mức (`sound`, `soundVolume`), nhạc nền và mức (`music`, `musicVolume`), rung, ngôn ngữ (thiếu trường mới thì lấy mặc định; trường tốc độ 1x / 2x của lối chơi cũ bỏ ở giai đoạn 10, vẫn đọc được dữ liệu cũ) |
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
 | `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại) |
 | `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho |
@@ -587,16 +587,28 @@ Dưới đường là hàng rào và bãi cỏ có hoa, trên đó nút lớn `C
 và hàng nút Cửa hàng, Cài đặt. Cảnh đứng yên khi máy tắt hiệu ứng chuyển
 động. Từ màn chơi về màn hình chính bằng nút nhà trên HUD (hoặc nút Back).
 
-**Cài đặt**: âm thanh, rung, ngôn ngữ (16 lựa chọn: theo điện thoại hoặc một
-trong 15 ngôn ngữ, đổi là cả app đổi ngay), quyền riêng tư quảng cáo (chỉ
-hiện khi luật đồng ý áp dụng). Cài đặt dùng chung một `SettingsCubit` cho cả
-app; nút âm thanh trên HUD đổi cùng giá trị đó.
+**Cài đặt** là một bảng từ dưới lên (`SettingsSheetWidget`), mở từ nút Cài
+đặt ở màn hình chính và nút bánh răng trên HUD (cùng một bảng): **nhạc nền**
+và **hiệu ứng âm thanh**, mỗi thứ một thanh chỉnh mức (0–100, mặc định nhạc
+60, hiệu ứng 100), chạm icon để tắt / mở hẳn (mở lại về mức cũ; mức dưới 10
+thì về mặc định), kéo về 0 là tắt; rung; ngôn ngữ (16 lựa chọn: theo điện
+thoại hoặc một trong 15 ngôn ngữ, đổi là cả app đổi ngay); quyền riêng tư
+quảng cáo (chỉ hiện khi luật đồng ý áp dụng). Cài đặt dùng chung một
+`SettingsCubit` cho cả app.
+
+**Nhạc nền**: một bản lặp êm, chậm (72 nhịp/phút, Đô trưởng: pad ấm, piano
+điện rải hợp âm, bass tròn, giai điệu hộp nhạc, lượt hai thổi sáo), dài
+khoảng 107 giây, **tự tổng hợp bằng numpy** (`tools/generate_music.py`, không
+dùng mẫu của bên thứ ba, dùng thương mại thoải mái), Ogg Vorbis để lặp không
+khựng trên Android. Phát suốt app (màn hình chính và màn chơi), tách khỏi
+hiệu ứng âm thanh, trộn chung với nhạc của người chơi; tạm dừng khi app vào
+nền (nút Home, quảng cáo toàn màn hình) và mờ dần vào khi phát lại.
 
 **Màn chơi**, từ trên xuống, giống bản thử:
 
 | Vùng | Chiều cao (gần đúng) | Nội dung |
 |---|---|---|
-| HUD | ~8% | Nút về màn hình chính, số màn, xu, âm thanh (bỏ nút chơi lại ở 11d-2; bỏ thanh tiến độ rồi cả chữ `Khách còn x / y` ngày 2026-12-22: ít giá trị, cột khách đã cho thấy còn bao nhiêu) |
+| HUD | ~8% | Nút về màn hình chính, số màn, xu, Cài đặt (bánh răng, thay nút âm thanh từ 2026-12-22; bỏ nút chơi lại ở 11d-2; bỏ thanh tiến độ rồi cả chữ `Khách còn x / y` ngày 2026-12-22: ít giá trị, cột khách đã cho thấy còn bao nhiêu) |
 | Nhà ga | ≥ 0,5 ô khách (+ phần dư) | Mặt tiền nhà ga gạch: mỗi cột khách một cửa, hàng thứ 7 (vẽ mờ) đứng trong cửa như khách vừa bước ra; mái hiên sọc, đồng hồ, mái, trời có mây trôi. Chiều cao dư của màn hình dồn lên đây trước (tối đa 2 ô khách) nên dưới bãi không còn khoảng trống |
 | Vùng khách | ~22% | `C` cột, hiện **6 hàng gần lề**, hàng thứ 7 vẽ mờ để biết phía sau còn khách. Khách đứng trên **nền gạch xám trắng**, hai bên có **lan can** ngăn với bãi cỏ (cỏ, hoa đung đưa, bướm bay). Vạch lề màu be ở đáy |
 | Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
@@ -702,7 +714,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   chữ gạch chân (lối ra ít nổi bật). `PixelSheetWidget`: bảng nền giấy
   `#F4EFE2` viền pixel, sát đáy màn hình, tiêu đề Handjet. Mọi popup là
   bảng từ dưới lên: thắng / kẹt / mở khoá (trong vùng chơi), Cửa hàng, chọn
-  ngôn ngữ (`PixelSheetWidget.show`). Không dùng `AlertDialog`, `Card` hay
+  ngôn ngữ, Cài đặt (`PixelSheetWidget.show`). Không dùng `AlertDialog`, `Card` hay
   nút Material mặc định cho popup mới.
 - **Biểu tượng trong app (11d-6)**: pixel art 16 × 16, bản đồ chữ cái trong
   code như sprite (`PixelIcon`, `lib/widgets/pixel_icon_pixels.dart`), vẽ
@@ -712,7 +724,8 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   bật / tắt (loa trắng, sóng / dấu X đỏ), Cẩu Xe (cần cẩu vàng nhấc xe đỏ),
   Xáo Màu (mũi tên đỏ và xanh
   đuổi nhau), quảng cáo (màn hình có nút phát), premium (vương miện), khoá
-  (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng). Thay icon Material ở HUD,
+  (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng), nhạc bật / tắt (nốt
+  nhạc trắng / dấu X đỏ), rung (điện thoại rung), ngôn ngữ (quả địa cầu). Thay icon Material ở HUD,
   thanh booster, banner chọn xe, bảng mở khoá / thắng / kẹt, màn hình chính,
   Cài đặt. Biểu tượng mới vẽ cùng cách, không dùng icon Material.
 - **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari),
@@ -1230,6 +1243,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   chính ở trên cùng, bố cục 15 ngôn ngữ. Chưa thử qua Play (app chưa lên
   store), cách thử ở [`dev_notes.md`](dev_notes.md) mục 7. Ghi chú phát hành
   không thêm ý (bản store đầu tiên chưa có gì để cập nhật).
+- 🟡 Nhạc nền và bảng cài đặt (`feat/music-settings-sheet`, mục 5): bản
+  nhạc lặp tự tổng hợp (`tools/generate_music.py`, `assets/music/`),
+  `BackgroundMusic` (theo cài đặt và vòng đời app), hiệu ứng âm thanh có
+  mức âm lượng; bảng Cài đặt dùng chung cho màn hình chính và màn chơi (bỏ
+  `SettingsScreen`), nút âm thanh trên HUD thành nút Cài đặt; icon pixel
+  nhạc, rung, ngôn ngữ. Test: đọc / lưu cài đặt cũ và mới, chạm icon, kéo
+  thanh, nhạc dừng khi vào nền, mức âm lượng hiệu ứng, bố cục 15 ngôn ngữ ở
+  360 × 640. Chưa nghe trên máy thật.
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định
@@ -1303,6 +1324,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | **Quà hằng ngày** (số là đề xuất, chủ dự án chưa chốt): vòng 7 ngày 20 / 30 xu, Cẩu Xe, 40 xu, Xáo Màu, 60 xu, ngày 7 100 xu + mỗi booster 1; xem quảng cáo nhân đôi; hiện từ khi thắng màn 1. **Lỡ một ngày là mất chuỗi, quay lại ngày 1** (chủ dự án chốt: quà sau càng giá trị, đi tiếp sau khi lỡ thì người chơi nhận quá nhiều). Số đặt trong `EconomyConfig`, chưa qua Remote Config |
 | 2026-12-22 | Theo yêu cầu chủ dự án trước khi lên store: **icon vẽ lại tối giản**: **một xe buýt vàng nhìn thẳng mặt trước trên nền xanh sáng** (chủ dự án chọn trong 3 phương án: nhìn thẳng, có mặt cười, nhìn ngang có khách màu), ít chi tiết để sắc nét ở 48 × 48; bối cảnh lối chơi để cho Feature Graphic và ảnh chụp store. Đã thử và bỏ: nhà ga + khách (quá nhiều chi tiết), xe nhìn từ trên có mũi tên (trông như taxi), xe nhìn chéo ba phần tư (kém đẹp). **Màn hình chính là một cảnh pixel động** (trời, nhà ga, khách chờ, xe chạy trên đường, bãi cỏ) với **logo chữ pixel** `PIXEL` / `BUS LOOP` vẽ trong code thay chữ Handjet; tên game trên logo giữ tiếng Anh ở mọi ngôn ngữ |
 | 2026-12-22 | **Bỏ chữ "Khách còn x / y" trên HUD** (chủ dự án, trước bản store đầu tiên): HUD chỉ còn nút về màn hình chính, số màn, xu, âm thanh; cột khách đã cho thấy còn bao nhiêu khách |
+| 2026-12-22 | Theo yêu cầu chủ dự án: **nhạc nền êm, tự tổng hợp bằng numpy** (như hiệu ứng âm thanh, không mẫu bên thứ ba vì sắp lên store), tách khỏi hiệu ứng, mỗi thứ một mức âm lượng; **nút âm thanh trên HUD thành nút Cài đặt** mở cùng một bảng với màn hình chính (bỏ màn `SettingsScreen` riêng): hai thanh chỉnh, chạm icon tắt / mở hẳn, rung, ngôn ngữ. Nhạc trộn với nhạc của người chơi (không giành audio focus), dừng khi app vào nền |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 | 2026-12-22 | **Thông báo cập nhật bằng Play In-App Updates** (chủ dự án yêu cầu trước khi lên store): mặc định linh hoạt (tải ngầm, màn hình chính mời khởi động lại, không chen giữa màn chơi); bắt buộc chỉ khi bản phát hành có độ ưu tiên ≥ 4, đặt bằng `IN_APP_UPDATE_PRIORITY` lúc tải lên (Play Console không có ô này); từ chối thì 3 ngày sau mới hỏi lại bản đó. Dùng `in_app_update` 4.2.x vì 5.x cần Flutter 3.44. Lưu lần từ chối ở box riêng `busloop_update_v1` thay vì thêm vào `GameStore` |
 

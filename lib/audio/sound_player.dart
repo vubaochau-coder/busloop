@@ -1,12 +1,13 @@
+import 'audio_gain.dart';
 import 'game_sound.dart';
 import 'game_sound_engine.dart';
 
-/// Plays sounds when the player has sound on. The same sound is not
+/// Plays sounds at the player's sound effects volume. The same sound is not
 /// repeated faster than [minGap]. Passengers boarding one after the other
 /// climb the scale (a combo); a pause of [comboGap] starts it again.
 class SoundPlayer {
   SoundPlayer({
-    required this.isEnabled,
+    required this.volume,
     GameSoundEngine? engine,
     DateTime Function()? clock,
   }) : _engine = engine,
@@ -15,8 +16,9 @@ class SoundPlayer {
   static const minGap = Duration(milliseconds: 45);
   static const comboGap = Duration(milliseconds: 450);
 
-  /// Reads the sound setting at play time.
-  final bool Function() isEnabled;
+  /// Reads the sound effects volume (`0` to `100`, `0` when off) at play
+  /// time.
+  final int Function() volume;
   final GameSoundEngine? _engine;
   final DateTime Function() _clock;
   final _lastPlayed = <GameSound, DateTime>{};
@@ -25,12 +27,13 @@ class SoundPlayer {
 
   void play(GameSound sound) {
     final engine = _engine;
-    if (engine == null || !isEnabled()) return;
+    final level = volume();
+    if (engine == null || level <= 0) return;
     final now = _clock();
     final last = _lastPlayed[sound];
     if (last != null && now.difference(last) < minGap) return;
     _lastPlayed[sound] = now;
-    engine.play(sound);
+    engine.play(sound, gain: audioGain(level));
   }
 
   /// A passenger boarded: the next step of the combo.

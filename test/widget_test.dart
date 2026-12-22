@@ -52,15 +52,44 @@ void main() {
     await tester.pumpWidget(BusLoopApp(services: services));
     await pumpUntil(tester, find.text('Play · Level 1'));
     await tester.tap(find.text('Settings'));
-    await tester.pumpAndSettle();
+    await pumpHome(tester);
     await tester.tap(find.byKey(const ValueKey('settings-language')));
-    await tester.pumpAndSettle();
+    await pumpHome(tester);
     await tester.tap(find.text('Tiếng Việt'));
-    await tester.pumpAndSettle();
-    expect(find.text('Cài đặt'), findsOneWidget);
+    await pumpHome(tester);
+    expect(find.text('Nhạc nền'), findsOneWidget);
     expect(services.settings.state.language, 'vi');
-    await tester.tap(find.byKey(const ValueKey('settings-sound')));
-    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('settings-sound-icon')));
+    await tester.pump();
     expect(services.settings.state.sound, isFalse);
+    await tester.tap(find.byKey(const ValueKey('settings-music-icon')));
+    await tester.pump();
+    expect(services.settings.state.music, isFalse);
+    await tester.tap(find.byKey(const ValueKey('settings-music-icon')));
+    await tester.pump();
+    expect(services.settings.state.musicLevel, 60);
+  });
+
+  testWidgets('the settings open from the play screen too', (tester) async {
+    final services = AppServices(store: MemoryGameStore());
+    await tester.pumpWidget(
+      BusLoopApp(services: services, locale: const Locale('vi')),
+    );
+    await pumpUntil(tester, find.text('Chơi · Màn 1'));
+    await tester.runAsync(() => tester.tap(find.text('Chơi · Màn 1')));
+    await pumpUntil(tester, find.byTooltip('Cài đặt'));
+    await tester.tap(find.byTooltip('Cài đặt'));
+    await pumpHome(tester);
+    expect(find.text('Hiệu ứng âm thanh'), findsOneWidget);
+    await tester.drag(
+      find.byKey(const ValueKey('settings-music-slider')),
+      const Offset(-600, 0),
+    );
+    await tester.pump();
+    expect(services.settings.state.musicLevel, 0);
+    expect(services.settings.state.music, isFalse);
+    await tester.tap(find.text('Xong'));
+    await pumpHome(tester);
+    expect(find.text('Nhạc nền'), findsNothing);
   });
 }

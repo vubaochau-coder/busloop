@@ -13,8 +13,6 @@
       }
     }
   },
-  "hudSoundOff": "Mute sound",
-  "hudSoundOn": "Turn sound on",
   "boosterCrane": "Crane",
   "@boosterCrane": {
     "description": "Booster: lifts any bus from the parking lot to the station"
@@ -115,7 +113,22 @@
     }
   },
   "settingsTitle": "Settings",
-  "settingsSound": "Sound",
+  "settingsSound": "Sound effects",
+  "@settingsSound": {
+    "description": "Settings: the sound effects (taps, passengers, wins), not the music"
+  },
+  "settingsSoundOff": "Mute sound effects",
+  "settingsSoundOn": "Turn sound effects on",
+  "settingsMusic": "Music",
+  "@settingsMusic": {
+    "description": "Settings: the background music"
+  },
+  "settingsMusicOff": "Mute music",
+  "settingsMusicOn": "Turn music on",
+  "settingsDone": "Done",
+  "@settingsDone": {
+    "description": "Button closing the settings sheet"
+  },
   "settingsHaptics": "Vibration",
   "settingsLanguage": "Language",
   "languageSystem": "Phone language",

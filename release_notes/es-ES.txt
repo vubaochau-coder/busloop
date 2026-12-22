@@ -3,6 +3,6 @@
 • Los pasajeros junto al bordillo suben al autobús de su color; los llenos se van.
 • Flechas: hacia dónde va cada autobús; el número: asientos libres.
 • Potenciadores: Grúa y Cambiar colores; toca plazas bloqueadas.
-• 15 idiomas, a elegir en Ajustes.
+• Música suave; volumen y 15 idiomas.
 • Logo y menús en pixel; los pasajeros salen de la estación.
 • Premio diario: monedas y potenciadores.
