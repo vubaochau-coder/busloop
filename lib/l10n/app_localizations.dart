@@ -135,12 +135,6 @@ abstract class AppLocalizations {
   /// **'Level {level}'**
   String hudLevel(int level);
 
-  /// Passengers not seated yet, of all passengers of the level
-  ///
-  /// In en, this message translates to:
-  /// **'Passengers left {left} / {total}'**
-  String hudPassengersLeft(int left, int total);
-
   /// No description provided for @hudSoundOff.
   ///
   /// In en, this message translates to:

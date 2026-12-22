@@ -13,18 +13,6 @@
       }
     }
   },
-  "hudPassengersLeft": "Passengers left {left} / {total}",
-  "@hudPassengersLeft": {
-    "description": "Passengers not seated yet, of all passengers of the level",
-    "placeholders": {
-      "left": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "hudSoundOff": "Mute sound",
   "hudSoundOn": "Turn sound on",
   "boosterCrane": "Crane",

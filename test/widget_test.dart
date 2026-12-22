@@ -24,7 +24,7 @@ Future<void> pumpHome(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('home opens level 1 with every passenger waiting', (
+  testWidgets('home opens level 1, its bar showing no passenger count', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -38,12 +38,7 @@ void main() {
     await tester.runAsync(() => tester.tap(find.text('Chơi · Màn 1')));
     await pumpUntil(tester, find.text("Màn 1", skipOffstage: false));
     expect(find.text('Màn 1'), findsOneWidget);
-    final left = find.textContaining('Khách còn ');
-    expect(left, findsOneWidget);
-    final text = (left.evaluate().single.widget as Text).data!;
-    final [shown, total] = text.substring('Khách còn '.length).split(' / ');
-    expect(shown, total);
-    expect(int.parse(total), greaterThanOrEqualTo(7 * 4));
+    expect(find.textContaining('Khách còn'), findsNothing);
     expect(find.text('Màn 3'), findsOneWidget, reason: 'locked booster');
     await tester.tap(find.byTooltip('Trang chủ'));
     await pumpHome(tester);

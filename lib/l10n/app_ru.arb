@@ -2,7 +2,6 @@
   "@@locale": "ru",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Уровень {level}",
-  "hudPassengersLeft": "Пассажиров: {left} / {total}",
   "hudSoundOff": "Выключить звук",
   "hudSoundOn": "Включить звук",
   "boosterCrane": "Кран",

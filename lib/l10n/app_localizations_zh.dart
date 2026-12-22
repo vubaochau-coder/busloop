@@ -17,11 +17,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String hudPassengersLeft(int left, int total) {
-    return '剩余乘客 $left / $total';
-  }
-
-  @override
   String get hudSoundOff => '关闭声音';
 
   @override
@@ -224,11 +219,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String hudLevel(int level) {
     return '第 $level 關';
-  }
-
-  @override
-  String hudPassengersLeft(int left, int total) {
-    return '剩餘乘客 $left / $total';
   }
 
   @override
