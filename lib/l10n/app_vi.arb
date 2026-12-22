@@ -59,8 +59,9 @@
   "boosterHelpTitle": "Booster",
   "boosterHelpOk": "Đã hiểu",
   "dailyTitle": "Quà hằng ngày",
-  "dailySubtitle": "Quay lại mỗi ngày để nhận quà mới.",
+  "dailySubtitle": "Mỗi ngày một món quà, ngày 7 lớn nhất. Lỡ một ngày là quay lại ngày 1.",
   "dailyDay": "Ngày {day}",
   "dailyClaim": "Nhận",
-  "dailyDouble": "Nhận x2"
+  "dailyDouble": "Nhận x2",
+  "dailyComeBack": "Quay lại vào ngày mai để nhận quà tiếp theo."
 }

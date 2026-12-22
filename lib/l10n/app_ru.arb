@@ -59,8 +59,9 @@
   "boosterHelpTitle": "Бустеры",
   "boosterHelpOk": "Понятно",
   "dailyTitle": "Ежедневный подарок",
-  "dailySubtitle": "Заходи каждый день за новым подарком.",
+  "dailySubtitle": "Подарок каждый день, лучший — на 7-й день. Пропустил день — всё с 1-го дня.",
   "dailyDay": "День {day}",
   "dailyClaim": "Забрать",
-  "dailyDouble": "Забрать x2"
+  "dailyDouble": "Забрать x2",
+  "dailyComeBack": "Возвращайся завтра за следующим подарком."
 }

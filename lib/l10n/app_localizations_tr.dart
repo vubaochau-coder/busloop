@@ -209,7 +209,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dailyTitle => 'Günlük ödül';
 
   @override
-  String get dailySubtitle => 'Her gün yeni bir hediye için geri gel.';
+  String get dailySubtitle =>
+      'Her gün bir hediye, en iyisi 7. günde. Bir gün kaçırırsan 1. güne dönersin.';
 
   @override
   String dailyDay(int day) {
@@ -221,4 +222,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dailyDouble => '2x al';
+
+  @override
+  String get dailyComeBack => 'Sonraki hediye için yarın gel.';
 }

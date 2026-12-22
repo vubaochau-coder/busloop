@@ -207,7 +207,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dailyTitle => 'Quà hằng ngày';
 
   @override
-  String get dailySubtitle => 'Quay lại mỗi ngày để nhận quà mới.';
+  String get dailySubtitle =>
+      'Mỗi ngày một món quà, ngày 7 lớn nhất. Lỡ một ngày là quay lại ngày 1.';
 
   @override
   String dailyDay(int day) {
@@ -219,4 +220,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dailyDouble => 'Nhận x2';
+
+  @override
+  String get dailyComeBack => 'Quay lại vào ngày mai để nhận quà tiếp theo.';
 }

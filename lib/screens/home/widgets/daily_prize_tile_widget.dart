@@ -12,7 +12,8 @@ import '../../play/booster_labels.dart';
 enum DailyTileState { claimed, today, coming }
 
 /// One day of the daily reward: "Day N" and its coins and boosters.
-/// Claimed days are faded with a tick; today's is gold.
+/// Claimed days keep their prize, greyed green with a pixel tick in the
+/// corner; today's is gold.
 class DailyPrizeTileWidget extends StatelessWidget {
   const DailyPrizeTileWidget({
     super.key,
@@ -29,48 +30,59 @@ class DailyPrizeTileWidget extends StatelessWidget {
   static const _today = Color(0xFFF2C94C);
   static const _todayHighlight = Color(0xFFFFE38E);
   static const _coming = Color(0xFFE4DCC8);
+  static const _claimed = Color(0xFFCFE3C8);
 
   @override
   Widget build(BuildContext context) {
-    final today = state == DailyTileState.today;
-    return Opacity(
-      opacity: state == DailyTileState.claimed ? 0.45 : 1,
-      child: CustomPaint(
-        painter: PixelFramePainter(
-          face: today ? _today : _coming,
-          highlight: today ? _todayHighlight : const Color(0xFFF4EFE2),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(4, 6, 4, 6),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                context.l10n.dailyDay(day),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: PixelPalette.paperInk,
-                ),
+    final claimed = state == DailyTileState.claimed;
+    final tile = CustomPaint(
+      painter: PixelFramePainter(face: _face, highlight: _highlight),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(4, 6, 4, 6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              context.l10n.dailyDay(day),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w800,
+                color: PixelPalette.paperInk,
               ),
-              const SizedBox(height: 4),
-              _items(),
-            ],
-          ),
+            ),
+            const SizedBox(height: 4),
+            Opacity(opacity: claimed ? 0.75 : 1, child: _items()),
+          ],
         ),
       ),
     );
+    if (!claimed) return tile;
+    return Stack(
+      clipBehavior: Clip.none,
+      fit: StackFit.passthrough,
+      children: [
+        tile,
+        const Positioned(
+          top: -6,
+          right: -4,
+          child: PixelIconWidget(PixelIcon.check, size: 24),
+        ),
+      ],
+    );
   }
 
+  Color get _face => switch (state) {
+    DailyTileState.claimed => _claimed,
+    DailyTileState.today => _today,
+    DailyTileState.coming => _coming,
+  };
+
+  Color get _highlight =>
+      state == DailyTileState.today ? _todayHighlight : const Color(0xFFF4EFE2);
+
   Widget _items() {
-    if (state == DailyTileState.claimed) {
-      return const SizedBox(
-        height: 24,
-        child: Icon(Icons.check_rounded, size: 24, color: Color(0xFF2E7D32)),
-      );
-    }
     return Wrap(
       alignment: WrapAlignment.center,
       spacing: 6,

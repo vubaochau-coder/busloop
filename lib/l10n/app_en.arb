@@ -144,7 +144,7 @@
   "boosterHelpTitle": "Boosters",
   "boosterHelpOk": "Got it",
   "dailyTitle": "Daily reward",
-  "dailySubtitle": "Come back every day for a new gift.",
+  "dailySubtitle": "A gift every day, the best on day 7. Miss a day and it starts over at day 1.",
   "dailyDay": "Day {day}",
   "dailyClaim": "Claim",
   "dailyDouble": "Claim x2",
@@ -164,5 +164,12 @@
   },
   "@dailyDouble": {
     "description": "Button: watch an ad to take today's daily reward twice over"
+  },
+  "dailyComeBack": "Come back tomorrow for the next gift.",
+  "@dailySubtitle": {
+    "description": "Under the daily reward title: one gift a day, best on day 7; a missed day restarts the 7-day round at day 1"
+  },
+  "@dailyComeBack": {
+    "description": "Daily reward sheet once today's gift is claimed"
   }
 }

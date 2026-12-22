@@ -17,7 +17,8 @@ final class DailyReward extends Equatable {
   /// phone's own calendar; `null` before the first claim.
   final int? lastDay;
 
-  /// Rewards claimed so far; the next one is day `claims % 7 + 1`.
+  /// Rewards claimed in a row up to [lastDay] (the streak); the next one
+  /// is day `claims % 7 + 1`, or day 1 again after a missed day.
   final int claims;
 
   Map<String, Object?> toJson() => {

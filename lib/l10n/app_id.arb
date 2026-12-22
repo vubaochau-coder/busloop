@@ -59,8 +59,9 @@
   "boosterHelpTitle": "Booster",
   "boosterHelpOk": "Mengerti",
   "dailyTitle": "Hadiah harian",
-  "dailySubtitle": "Kembali setiap hari untuk hadiah baru.",
+  "dailySubtitle": "Hadiah setiap hari, terbaik di hari 7. Terlewat sehari, kembali ke hari 1.",
   "dailyDay": "Hari {day}",
   "dailyClaim": "Ambil",
-  "dailyDouble": "Ambil x2"
+  "dailyDouble": "Ambil x2",
+  "dailyComeBack": "Kembali besok untuk hadiah berikutnya."
 }

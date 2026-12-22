@@ -59,8 +59,9 @@
   "boosterHelpTitle": "ブースター",
   "boosterHelpOk": "OK",
   "dailyTitle": "デイリーボーナス",
-  "dailySubtitle": "毎日来て新しいプレゼントをもらおう。",
+  "dailySubtitle": "毎日プレゼント、7日目が一番豪華。1日休むと1日目からやり直し。",
   "dailyDay": "{day}日目",
   "dailyClaim": "受け取る",
-  "dailyDouble": "2倍で受け取る"
+  "dailyDouble": "2倍で受け取る",
+  "dailyComeBack": "次のプレゼントはまた明日。"
 }

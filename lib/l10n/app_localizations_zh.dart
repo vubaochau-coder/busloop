@@ -202,7 +202,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dailyTitle => '每日奖励';
 
   @override
-  String get dailySubtitle => '每天回来领取新礼物。';
+  String get dailySubtitle => '每天一份礼物，第7天最丰厚。漏掉一天就从第1天重新开始。';
 
   @override
   String dailyDay(int day) {
@@ -214,6 +214,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dailyDouble => '双倍领取';
+
+  @override
+  String get dailyComeBack => '明天再来领取下一份礼物。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -414,7 +417,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get dailyTitle => '每日獎勵';
 
   @override
-  String get dailySubtitle => '每天回來領取新禮物。';
+  String get dailySubtitle => '每天一份禮物，第7天最豐厚。漏掉一天就從第1天重新開始。';
 
   @override
   String dailyDay(int day) {
@@ -426,4 +429,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get dailyDouble => '雙倍領取';
+
+  @override
+  String get dailyComeBack => '明天再來領取下一份禮物。';
 }

@@ -859,10 +859,12 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   thoại nhận một lần, vòng **7 ngày**: 20 xu, 30 xu, 1 Cẩu Xe, 40 xu, 1 Xáo
   Màu, 60 xu, rồi ngày 7 là **100 xu + 1 Cẩu Xe + 1 Xáo Màu**; hết ngày 7
   quay lại ngày 1. Một vòng khoảng 250 xu + 4 booster, cỡ 25 màn thắng.
-  **Bỏ lỡ ngày không mất chuỗi**: lần nhận sau là ngày kế tiếp của vòng
-  (luật đơn giản, không phạt người chơi). Bảng hiện ở màn hình chính, từ
-  khi đã thắng màn 1 (lần mở app đầu vào thẳng màn chơi); đóng bảng thì để
-  dành quà tới lần sau. Nút **"Nhận x2"** xem quảng cáo có thưởng (vị trí
+  **Điểm danh theo chuỗi: lỡ một ngày là quay lại ngày 1** (chủ dự án chốt
+  2026-12-22: quà các ngày sau càng giá trị, giữ chuỗi mới được quà lớn).
+  Bảng tự hiện ở màn hình chính khi còn quà hôm nay, từ khi đã thắng màn 1
+  (lần mở app đầu vào thẳng màn chơi); đóng bảng thì để dành quà tới lần
+  sau. Nút hộp quà góc trên trái màn hình chính (chấm đỏ khi còn quà) mở
+  lại bảng bất cứ lúc nào; ngày đã nhận vẫn hiện quà, có dấu tick pixel. Nút **"Nhận x2"** xem quảng cáo có thưởng (vị trí
   `daily_reward`) để nhân đôi cả xu lẫn booster. Booster chưa mở vẫn được
   cộng vào kho. Ngày lùi về trước lần nhận gần nhất (chỉnh giờ máy) thì
   không cho nhận tới khi qua ngày đó. Xu và booster được lưu trước, rồi mới
@@ -1179,12 +1181,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        còn lỗi đuôi quét đã biết. Chưa kiểm trên máy thật.
   5. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
 - 🟡 Quà hằng ngày (`feat/daily-reward`, việc nhỏ trước khi lên store):
-  vòng 7 ngày xu + booster, "Nhận x2" bằng quảng cáo, bảng ở màn hình chính
-  từ khi thắng màn 1 (mục 10); box `busloop_daily_v1`, sự kiện
-  `daily_reward`, vị trí quảng cáo `daily_reward`. Test: lưu / đọc, nhận
-  một lần mỗi ngày, qua nửa đêm, bỏ lỡ ngày, lùi ngày, ngày có booster,
-  nhân đôi, hết vòng, bảng nhận / nhân đôi / đóng, không tràn chữ 15 ngôn
-  ngữ. Chưa kiểm trên máy thật.
+  vòng 7 ngày xu + booster theo chuỗi (lỡ ngày về ngày 1), "Nhận x2" bằng
+  quảng cáo, bảng ở màn hình chính từ khi thắng màn 1, nút hộp quà mở lại
+  bảng (mục 10); icon pixel hộp quà và dấu tick; box `busloop_daily_v1`,
+  sự kiện `daily_reward`, vị trí quảng cáo `daily_reward`. Test: lưu /
+  đọc, nhận một lần mỗi ngày, qua nửa đêm, lỡ ngày về ngày 1, lùi ngày,
+  ngày có booster, nhân đôi, hết vòng, bảng nhận / nhân đôi / đóng / xem
+  lại, không tràn chữ 15 ngôn ngữ. Chưa kiểm trên máy thật.
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định
@@ -1255,7 +1258,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Nâng cấp giao diện (11d-6): **nhà ga trên vùng khách**, mỗi cột một cửa, hàng khách mờ đứng trong cửa; cảnh lấy thêm 0,5 ô khách (bãi nhỏ đi khoảng 2% khi màn hình thấp) và chiều cao dư dồn lên nhà ga trước (trước đây chia đều trên dưới, để lại dải đen dưới bãi). **Nền đen quanh vòng thành bãi cỏ** có cây cỏ động. Không kéo làn L, R sát bãi vì khung 1 phải thẳng hàng với L (11d-4) |
 | 2026-12-21 | 11d-2 theo góp ý chủ dự án: **bỏ nút chơi lại trên HUD** (chỉ còn ở bảng kẹt); **bỏ booster +1 Chỗ Đỗ**, chạm chỗ khoá để mở (**100 xu**, không đủ thì **xem quảng cáo**), tối đa 2 chỗ khoá mỗi màn tính cả hồi sinh; **gói `remove_ads` thành Premium** (bỏ quảng cáo xen kẽ + chỗ VIP vĩnh viễn), chỗ VIP chưa mua hiện vương miện, chạm mở bảng Premium kèm link lợi ích; **xe chạy đều 8 tile/giây**, không tăng tốc trên đường dài. Analytics thêm `bay_open` (`paid_with`) và `vip` ở `level_start` |
 | 2026-12-22 | Theo góp ý chủ dự án (11d-2): **xe ra khỏi bãi đi đường ngắn nhất tới lối ra** thay đường một chiều T → R → B → L (đi vòng xa, khó hiểu); xe ra T / R không có chỗ chờ ở cổng nên chờ trong bãi và chạy một mạch vào khung; T rộng 1,5 tile. **Tốc độ đều 8 tile/giây** cả khi vào khung. **"Trạm đầy" hiện trên xe vừa chạm** (mắt đang nhìn bãi). **Vùng khách lát gạch, có lan can** ngăn với cỏ. **Thanh booster xếp ngang**, số lượng cuối hàng, nút "!" mở bảng mô tả. **Bỏ thanh tiến độ trên HUD** (đã có chữ `Khách còn`) |
-| 2026-12-22 | **Quà hằng ngày** (đề xuất, chủ dự án chưa chốt số): vòng 7 ngày 20 / 30 xu, Cẩu Xe, 40 xu, Xáo Màu, 60 xu, ngày 7 100 xu + mỗi booster 1; bỏ lỡ ngày không mất chuỗi; xem quảng cáo nhân đôi; hiện từ khi thắng màn 1. Số đặt trong `EconomyConfig`, chưa qua Remote Config |
+| 2026-12-22 | **Quà hằng ngày** (số là đề xuất, chủ dự án chưa chốt): vòng 7 ngày 20 / 30 xu, Cẩu Xe, 40 xu, Xáo Màu, 60 xu, ngày 7 100 xu + mỗi booster 1; xem quảng cáo nhân đôi; hiện từ khi thắng màn 1. **Lỡ một ngày là mất chuỗi, quay lại ngày 1** (chủ dự án chốt: quà sau càng giá trị, đi tiếp sau khi lỡ thì người chơi nhận quá nhiều). Số đặt trong `EconomyConfig`, chưa qua Remote Config |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 
 ## 13. Còn cần chốt

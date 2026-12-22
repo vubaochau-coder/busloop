@@ -209,7 +209,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get dailyTitle => 'Hadiah harian';
 
   @override
-  String get dailySubtitle => 'Kembali setiap hari untuk hadiah baru.';
+  String get dailySubtitle =>
+      'Hadiah setiap hari, terbaik di hari 7. Terlewat sehari, kembali ke hari 1.';
 
   @override
   String dailyDay(int day) {
@@ -221,4 +222,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dailyDouble => 'Ambil x2';
+
+  @override
+  String get dailyComeBack => 'Kembali besok untuk hadiah berikutnya.';
 }

@@ -14,28 +14,35 @@ import '../../../widgets/pixel_palette.dart';
 import '../../../widgets/pixel_sheet_widget.dart';
 import 'daily_prize_tile_widget.dart';
 
-/// The daily reward (roadmap 10): the seven days of the round, today's in
-/// gold; claim it, or watch an ad to claim it twice over. Closing the sheet
-/// keeps today's prize for the next visit to the home screen.
+/// The daily reward (roadmap 10): the seven days of the round, the ones
+/// claimed with a tick, today's in gold; claim it, or watch an ad to claim
+/// it twice over. Closing the sheet keeps today's prize for later. Once
+/// claimed, the sheet still opens from the home screen to look at the
+/// round, with a note to come back tomorrow.
 class DailyRewardSheetWidget extends StatefulWidget {
   const DailyRewardSheetWidget({
     super.key,
     required this.rewards,
     required this.ads,
-    required this.todayIndex,
+    required this.claimed,
+    required this.canClaim,
   });
 
   final DailyRewards rewards;
   final AdService ads;
 
-  /// Today's place in the round (0 to 6).
-  final int todayIndex;
+  /// Days of the round already claimed (0 to 7).
+  final int claimed;
 
-  /// Shows the sheet if today's prize is not claimed yet, logs the claim
-  /// and returns whether anything was given.
+  /// Today's prize (day [claimed] + 1) is still to claim.
+  final bool canClaim;
+
+  /// Shows the sheet, only when today's prize is still to claim unless
+  /// [always]; logs the claim and returns whether anything was given.
   static Future<bool> offer(
     BuildContext context,
     AppServices services, {
+    bool always = false,
     DateTime Function()? clock,
   }) async {
     final rewards = DailyRewards(
@@ -43,18 +50,20 @@ class DailyRewardSheetWidget extends StatefulWidget {
       economy: services.economy,
       clock: clock,
     );
-    final index = await rewards.todayIndex();
-    if (index == null || !context.mounted) return false;
+    final round = await rewards.round();
+    if (round == null || !context.mounted) return false;
+    if (!round.canClaim && !always) return false;
     final doubled = await PixelSheetWidget.show<bool>(
       context,
       (_) => DailyRewardSheetWidget(
         rewards: rewards,
         ads: services.ads,
-        todayIndex: index,
+        claimed: round.claimed,
+        canClaim: round.canClaim,
       ),
     );
     if (doubled == null) return false;
-    services.analytics.dailyReward(index + 1, doubled: doubled);
+    services.analytics.dailyReward(round.claimed + 1, doubled: doubled);
     return true;
   }
 
@@ -104,7 +113,7 @@ class _DailyRewardSheetState extends State<DailyRewardSheetWidget> {
           ),
         ],
         const SizedBox(height: 16),
-        _buttons(context),
+        if (widget.canClaim) _buttons(context) else ..._comeBack(context),
       ],
     );
   }
@@ -131,9 +140,28 @@ class _DailyRewardSheetState extends State<DailyRewardSheetWidget> {
   }
 
   DailyTileState _stateOf(int index) {
-    if (index < widget.todayIndex) return DailyTileState.claimed;
-    if (index == widget.todayIndex) return DailyTileState.today;
+    if (index < widget.claimed) return DailyTileState.claimed;
+    if (index == widget.claimed && widget.canClaim) {
+      return DailyTileState.today;
+    }
     return DailyTileState.coming;
+  }
+
+  List<Widget> _comeBack(BuildContext context) {
+    final l10n = context.l10n;
+    return [
+      Text(
+        l10n.dailyComeBack,
+        style: const TextStyle(fontWeight: FontWeight.w800),
+      ),
+      const SizedBox(height: 12),
+      PixelButtonWidget(
+        key: const ValueKey('daily-close'),
+        label: l10n.boosterHelpOk,
+        variant: PixelButtonVariant.neutral,
+        onPressed: () => Navigator.pop(context),
+      ),
+    ];
   }
 
   Widget _buttons(BuildContext context) {

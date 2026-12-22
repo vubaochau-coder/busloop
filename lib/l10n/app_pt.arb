@@ -59,8 +59,9 @@
   "boosterHelpTitle": "Reforços",
   "boosterHelpOk": "Entendi",
   "dailyTitle": "Prêmio diário",
-  "dailySubtitle": "Volte todo dia para ganhar um presente novo.",
+  "dailySubtitle": "Um presente por dia, o melhor no dia 7. Perdeu um dia, volta ao dia 1.",
   "dailyDay": "Dia {day}",
   "dailyClaim": "Pegar",
-  "dailyDouble": "Pegar x2"
+  "dailyDouble": "Pegar x2",
+  "dailyComeBack": "Volte amanhã para o próximo presente."
 }

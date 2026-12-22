@@ -4,8 +4,8 @@ import 'daily_prize.dart';
 import 'economy_config.dart';
 
 /// The daily reward (roadmap 10): one prize per calendar day of the phone,
-/// going round [EconomyConfig.dailyPrizes]. A missed day does not reset the
-/// round: the next claim simply gives the next day. Offered once level 1 is
+/// going round [EconomyConfig.dailyPrizes], the best ones last. A streak:
+/// missing a day starts the round over at day 1. Offered once level 1 is
 /// won, so a first launch goes straight to play.
 final class DailyRewards {
   DailyRewards({
@@ -26,18 +26,30 @@ final class DailyRewards {
       DateTime.utc(time.year, time.month, time.day).millisecondsSinceEpoch ~/
       Duration.millisecondsPerDay;
 
-  /// The index in [EconomyConfig.dailyPrizes] of today's prize, or `null`
-  /// when there is none to claim: already claimed today (or the phone's
-  /// date went back before the last claim), or level 1 not won yet.
-  Future<int?> todayIndex() async {
-    final prizes = economy.dailyPrizes;
-    if (prizes.isEmpty) return null;
+  /// Where the player stands in the round: the days of it already claimed
+  /// (0 to 7; 7 when day 7 was claimed today; 0 again after a missed day)
+  /// and whether today's prize is still to claim. A phone date set back before the last claim gives
+  /// nothing until that day has passed. `null` before level 1 is won.
+  Future<({int claimed, bool canClaim})?> round() async {
+    final length = economy.dailyPrizes.length;
+    if (length == 0) return null;
     final progress = await store.progress();
     if (progress.levelsWon < firstAfterWins) return null;
     final saved = await store.dailyReward();
     final lastDay = saved.lastDay;
-    if (lastDay != null && dayOf(_clock()) <= lastDay) return null;
-    return saved.claims % prizes.length;
+    final today = dayOf(_clock());
+    final canClaim = lastDay == null || today > lastDay;
+    final streak = _streak(saved, today);
+    final claimed = streak % length;
+    final roundDone = !canClaim && streak > 0 && claimed == 0;
+    return (claimed: roundDone ? length : claimed, canClaim: canClaim);
+  }
+
+  /// The index in [EconomyConfig.dailyPrizes] of today's prize, or `null`
+  /// when there is none to claim (see [round]).
+  Future<int?> todayIndex() async {
+    final round = await this.round();
+    return round != null && round.canClaim ? round.claimed : null;
   }
 
   /// Gives today's prize [factor] times over (2 after an ad) and returns
@@ -50,9 +62,17 @@ final class DailyRewards {
     final prize = economy.dailyPrizes[index].times(factor);
     await store.saveInventory(prize.addTo(await store.inventory()));
     final saved = await store.dailyReward();
+    final today = dayOf(_clock());
     await store.saveDailyReward(
-      DailyReward(lastDay: dayOf(_clock()), claims: saved.claims + 1),
+      DailyReward(lastDay: today, claims: _streak(saved, today) + 1),
     );
     return prize;
+  }
+
+  /// Days claimed in a row up to [today]: none once a whole day was missed.
+  static int _streak(DailyReward saved, int today) {
+    final lastDay = saved.lastDay;
+    if (lastDay == null || today <= lastDay + 1) return saved.claims;
+    return 0;
   }
 }

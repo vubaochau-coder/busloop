@@ -62,10 +62,22 @@ void main() {
     },
   );
 
-  test('a missed day does not reset the round', () async {
-    await rewards.claim();
-    now = DateTime(2027, 1, 5);
-    expect(await rewards.todayIndex(), 1);
+  test('a missed day starts the round over at day 1', () async {
+    store.savedDailyReward = DailyReward(
+      lastDay: DailyRewards.dayOf(DateTime(2026, 12, 20)),
+      claims: 5,
+    );
+    expect(await rewards.round(), (claimed: 0, canClaim: true));
+    expect(await rewards.claim(), const DailyPrize(coins: 20));
+    expect(store.savedDailyReward.claims, 1);
+  });
+
+  test('claiming yesterday keeps the streak going', () async {
+    store.savedDailyReward = DailyReward(
+      lastDay: DailyRewards.dayOf(DateTime(2026, 12, 21)),
+      claims: 5,
+    );
+    expect(await rewards.todayIndex(), 5);
   });
 
   test('a date set back before the last claim gives nothing', () async {
@@ -74,15 +86,20 @@ void main() {
     expect(await rewards.todayIndex(), isNull);
   });
 
+  DailyReward yesterday(int claims) => DailyReward(
+    lastDay: DailyRewards.dayOf(DateTime(2026, 12, 21)),
+    claims: claims,
+  );
+
   test('a booster day adds boosters', () async {
-    store.savedDailyReward = const DailyReward(lastDay: 0, claims: 2);
+    store.savedDailyReward = yesterday(2);
     await rewards.claim();
     expect(store.savedInventory.countOf(BoosterKind.crane), 1);
     expect(store.savedInventory.coins, 5);
   });
 
   test('watching an ad gives the prize twice over', () async {
-    store.savedDailyReward = const DailyReward(lastDay: 0, claims: 6);
+    store.savedDailyReward = yesterday(6);
     expect(
       await rewards.claim(factor: 2),
       const DailyPrize(
@@ -95,7 +112,7 @@ void main() {
   });
 
   test('after day 7 the round starts again at day 1', () async {
-    store.savedDailyReward = const DailyReward(lastDay: 0, claims: 7);
+    store.savedDailyReward = yesterday(7);
     expect(await rewards.todayIndex(), 0);
   });
 
@@ -104,5 +121,21 @@ void main() {
     expect(DailyRewards.dayOf(DateTime(2026, 12, 22, 23, 59)), day);
     expect(DailyRewards.dayOf(DateTime(2026, 12, 23)), day + 1);
     expect(DailyRewards.dayOf(DateTime(2027, 3, 1)), day + 69);
+  });
+
+  test('the round shows the days claimed, today included', () async {
+    expect(await rewards.round(), (claimed: 0, canClaim: true));
+    await rewards.claim();
+    expect(await rewards.round(), (claimed: 1, canClaim: false));
+    store.savedProgress = const Progress();
+    expect(await rewards.round(), isNull);
+  });
+
+  test('day 7 claimed today shows the whole round done', () async {
+    store.savedDailyReward = yesterday(6);
+    await rewards.claim();
+    expect(await rewards.round(), (claimed: 7, canClaim: false));
+    now = DateTime(2026, 12, 23);
+    expect(await rewards.round(), (claimed: 0, canClaim: true));
   });
 }

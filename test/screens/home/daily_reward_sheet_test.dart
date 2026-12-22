@@ -6,6 +6,8 @@ import 'package:busloop/data/progress.dart';
 import 'package:busloop/economy/daily_rewards.dart';
 import 'package:busloop/l10n/app_localizations.dart';
 import 'package:busloop/screens/home/widgets/daily_reward_sheet_widget.dart';
+import 'package:busloop/widgets/pixel_icon.dart';
+import 'package:busloop/widgets/pixel_icon_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -26,7 +28,7 @@ void main() {
     given = null;
   });
 
-  Future<void> open(WidgetTester tester) async {
+  Future<void> open(WidgetTester tester, {bool always = false}) async {
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
@@ -34,8 +36,11 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (context) => TextButton(
-            onPressed: () async =>
-                given = await DailyRewardSheetWidget.offer(context, services),
+            onPressed: () async => given = await DailyRewardSheetWidget.offer(
+              context,
+              services,
+              always: always,
+            ),
             child: const Text('open'),
           ),
         ),
@@ -59,7 +64,10 @@ void main() {
   });
 
   testWidgets('without ads in the build, doubling is free', (tester) async {
-    store.savedDailyReward = const DailyReward(lastDay: 0, claims: 1);
+    store.savedDailyReward = DailyReward(
+      lastDay: DailyRewards.dayOf(DateTime.now()) - 1,
+      claims: 1,
+    );
     await open(tester);
     await tester.tap(find.byKey(const ValueKey('daily-double')));
     await tester.pumpAndSettle();
@@ -84,5 +92,26 @@ void main() {
     await open(tester);
     expect(find.text('Daily reward'), findsNothing);
     expect(given, isFalse);
+  });
+
+  testWidgets('from its button, a claimed day still shows the round', (
+    tester,
+  ) async {
+    store.savedDailyReward = DailyReward(
+      lastDay: DailyRewards.dayOf(DateTime.now()),
+      claims: 3,
+    );
+    await open(tester, always: true);
+    expect(find.text('Daily reward'), findsOneWidget);
+    expect(find.text('Come back tomorrow for the next gift.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('daily-claim')), findsNothing);
+    final checks = find.byWidgetPredicate(
+      (w) => w is PixelIconWidget && w.icon == PixelIcon.check,
+    );
+    expect(checks, findsNWidgets(3));
+    await tester.tap(find.byKey(const ValueKey('daily-close')));
+    await tester.pumpAndSettle();
+    expect(given, isFalse);
+    expect(store.savedDailyReward.claims, 3);
   });
 }

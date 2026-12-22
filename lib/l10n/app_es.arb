@@ -59,8 +59,9 @@
   "boosterHelpTitle": "Potenciadores",
   "boosterHelpOk": "Entendido",
   "dailyTitle": "Premio diario",
-  "dailySubtitle": "Vuelve cada día por un regalo nuevo.",
+  "dailySubtitle": "Un regalo cada día, el mejor el día 7. Si fallas un día, vuelves al día 1.",
   "dailyDay": "Día {day}",
   "dailyClaim": "Recoger",
-  "dailyDouble": "Recoger x2"
+  "dailyDouble": "Recoger x2",
+  "dailyComeBack": "Vuelve mañana por el siguiente regalo."
 }

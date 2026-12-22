@@ -99,14 +99,15 @@ void main() {
         ),
         for (final kind in BoosterKind.values)
           UnlockWidget(kind: kind, gift: 2, onDone: _noop),
-        for (final todayIndex in [0, 6])
+        for (final (claimed, canClaim) in [(0, true), (6, true), (7, false)])
           DailyRewardSheetWidget(
             rewards: DailyRewards(
               store: MemoryGameStore(),
               economy: const EconomyConfig(),
             ),
             ads: NoAdService(),
-            todayIndex: todayIndex,
+            claimed: claimed,
+            canClaim: canClaim,
           ),
       ]) {
         await tester.pumpWidget(_card(language.locale, card));

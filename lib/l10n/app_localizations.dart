@@ -477,10 +477,10 @@ abstract class AppLocalizations {
   /// **'Daily reward'**
   String get dailyTitle;
 
-  /// No description provided for @dailySubtitle.
+  /// Under the daily reward title: one gift a day, best on day 7; a missed day restarts the 7-day round at day 1
   ///
   /// In en, this message translates to:
-  /// **'Come back every day for a new gift.'**
+  /// **'A gift every day, the best on day 7. Miss a day and it starts over at day 1.'**
   String get dailySubtitle;
 
   /// One day of the 7-day daily reward round
@@ -500,6 +500,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Claim x2'**
   String get dailyDouble;
+
+  /// Daily reward sheet once today's gift is claimed
+  ///
+  /// In en, this message translates to:
+  /// **'Come back tomorrow for the next gift.'**
+  String get dailyComeBack;
 }
 
 class _AppLocalizationsDelegate

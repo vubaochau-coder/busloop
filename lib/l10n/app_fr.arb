@@ -59,8 +59,9 @@
   "boosterHelpTitle": "Bonus",
   "boosterHelpOk": "Compris",
   "dailyTitle": "Cadeau du jour",
-  "dailySubtitle": "Reviens chaque jour pour un nouveau cadeau.",
+  "dailySubtitle": "Un cadeau chaque jour, le meilleur au jour 7. Un jour manqué : retour au jour 1.",
   "dailyDay": "Jour {day}",
   "dailyClaim": "Prendre",
-  "dailyDouble": "Prendre x2"
+  "dailyDouble": "Prendre x2",
+  "dailyComeBack": "Reviens demain pour le prochain cadeau."
 }

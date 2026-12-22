@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app_services.dart';
 import '../../core/l10n_ext.dart';
 import '../../core/title_font.dart';
+import '../../economy/daily_rewards.dart';
 import '../play/play_screen.dart';
 import '../play/widgets/coin_label_widget.dart';
 import '../settings/settings_screen.dart';
@@ -12,6 +13,7 @@ import '../../widgets/pixel_button_widget.dart';
 import '../../widgets/pixel_icon.dart';
 import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_sheet_widget.dart';
+import 'widgets/daily_reward_button_widget.dart';
 import 'widgets/daily_reward_sheet_widget.dart';
 import 'widgets/home_scene_painter.dart';
 
@@ -31,6 +33,10 @@ class _HomeScreenState extends State<HomeScreen> {
   int? _levelNumber;
   int _coins = 0;
 
+  /// Today's daily reward is still to claim; `null` before level 1 is won
+  /// (no daily reward button yet).
+  bool? _dailyReady;
+
   static const _background = Color(0xFF2A2F36);
   static const _ink = Color(0xFFF4EFE2);
 
@@ -45,10 +51,15 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _refresh() async {
     final progress = await _services.store.progress();
     final inventory = await _services.store.inventory();
+    final daily = await DailyRewards(
+      store: _services.store,
+      economy: _services.economy,
+    ).round();
     if (!mounted) return;
     setState(() {
       _levelNumber = progress.levelNumber;
       _coins = inventory.coins;
+      _dailyReady = daily?.canClaim;
     });
   }
 
@@ -61,12 +72,12 @@ class _HomeScreenState extends State<HomeScreen> {
     await _offerDailyReward();
   }
 
-  /// Today's daily reward, if not claimed yet (roadmap 10).
-  Future<void> _offerDailyReward() async {
+  /// The daily reward (roadmap 10): by itself when today's prize is not
+  /// claimed yet, or [always] from its button.
+  Future<void> _offerDailyReward({bool always = false}) async {
     if (!mounted) return;
-    if (await DailyRewardSheetWidget.offer(context, _services)) {
-      await _refresh();
-    }
+    await DailyRewardSheetWidget.offer(context, _services, always: always);
+    await _refresh();
   }
 
   Future<void> _openShop() async {
@@ -93,12 +104,19 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: DefaultTextStyle.merge(
-                  style: const TextStyle(color: _ink),
-                  child: CoinLabelWidget(coins: _coins, size: 20),
-                ),
+              Row(
+                children: [
+                  if (_dailyReady case final ready?)
+                    DailyRewardButtonWidget(
+                      ready: ready,
+                      onPressed: () => _offerDailyReward(always: true),
+                    ),
+                  const Spacer(),
+                  DefaultTextStyle.merge(
+                    style: const TextStyle(color: _ink),
+                    child: CoinLabelWidget(coins: _coins, size: 20),
+                  ),
+                ],
               ),
               Expanded(
                 child: Column(

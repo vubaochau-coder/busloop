@@ -203,7 +203,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dailyTitle => '일일 보상';
 
   @override
-  String get dailySubtitle => '매일 돌아와서 새 선물을 받으세요.';
+  String get dailySubtitle => '매일 선물, 7일차가 가장 커요. 하루라도 놓치면 1일차부터 다시 시작해요.';
 
   @override
   String dailyDay(int day) {
@@ -215,4 +215,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dailyDouble => '2배 받기';
+
+  @override
+  String get dailyComeBack => '다음 선물은 내일 받으세요.';
 }

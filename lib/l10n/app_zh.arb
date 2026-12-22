@@ -59,8 +59,9 @@
   "boosterHelpTitle": "道具",
   "boosterHelpOk": "知道了",
   "dailyTitle": "每日奖励",
-  "dailySubtitle": "每天回来领取新礼物。",
+  "dailySubtitle": "每天一份礼物，第7天最丰厚。漏掉一天就从第1天重新开始。",
   "dailyDay": "第{day}天",
   "dailyClaim": "领取",
-  "dailyDouble": "双倍领取"
+  "dailyDouble": "双倍领取",
+  "dailyComeBack": "明天再来领取下一份礼物。"
 }
