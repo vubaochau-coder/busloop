@@ -69,7 +69,7 @@ final class HomeLampPainter {
     for (final x in xs) {
       final shade = x + _side(x) * 7 * unit;
       _cone(canvas, shade);
-      _pool(canvas, Offset(shade, foot - 3 * unit));
+      _pool(canvas, Offset(shade, foot - 1.5 * unit));
       final bulb = Offset(shade, foot - _bulbUp * unit);
       canvas
         ..drawCircle(
@@ -93,7 +93,7 @@ final class HomeLampPainter {
   /// A faint widening beam from the shade at [x] down to the sidewalk.
   void _cone(Canvas canvas, double x) {
     final top = foot - _bulbUp * unit;
-    final bottom = foot - 3 * unit;
+    final bottom = foot - 1.5 * unit;
     final beam = Path()
       ..moveTo(x - 3 * unit, top)
       ..lineTo(x + 3 * unit, top)
@@ -116,11 +116,13 @@ final class HomeLampPainter {
     );
   }
 
-  /// A flat oval of light on the sidewalk at [at].
+  /// A flat oval of light on the sidewalk, centered at [at], level with
+  /// the foot of the pole; it stays on the sidewalk.
   void _pool(Canvas canvas, Offset at) {
     final radius = 18 * unit;
     canvas
       ..save()
+      ..clipRect(Rect.fromLTRB(0, foot - 7 * unit, width, foot + unit))
       ..translate(at.dx, at.dy)
       ..scale(1, 0.25)
       ..drawCircle(
