@@ -4,5 +4,5 @@
 • Panah menunjukkan arah bus; angkanya menunjukkan kursi yang masih kosong.
 • Booster: Derek, Acak Warna; ketuk tempat terkunci.
 • Musik lembut; atur volume, 15 bahasa.
-• Gaya piksel: bus memantul, konfeti; siang, malam, hujan, salju.
-• Hadiah harian: koin dan booster tiap hari.
+• Serba piksel, sampai tombol: bus memantul, konfeti; siang, malam, hujan, salju.
+• Hadiah harian: koin dan booster.

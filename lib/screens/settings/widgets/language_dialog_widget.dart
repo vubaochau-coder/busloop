@@ -4,7 +4,9 @@ import '../../../core/app_locale.dart';
 import '../../../core/l10n_ext.dart';
 import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_button_widget.dart';
+import '../../../widgets/pixel_check_box_painter.dart';
 import '../../../widgets/pixel_palette.dart';
+import '../../../widgets/pixel_pressable_widget.dart';
 import '../../../widgets/pixel_sheet_widget.dart';
 
 /// Picks the app language, or "phone language" (the empty tag), as in
@@ -61,20 +63,33 @@ class LanguageDialogWidget extends StatelessWidget {
     required bool selected,
     required String tag,
   }) {
-    return ListTile(
-      dense: true,
-      title: Text(
-        label,
-        style: TextStyle(
-          color: PixelPalette.paperInk,
-          fontSize: 16,
-          fontWeight: selected ? FontWeight.w800 : FontWeight.normal,
+    return PixelPressableWidget(
+      color: selected ? PixelPressableWidget.pickedColor : null,
+      onTap: () => Navigator.pop(context, tag),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Row(
+          children: [
+            const SizedBox(width: 12),
+            CustomPaint(
+              size: const Size.square(PixelCheckBoxPainter.side),
+              painter: PixelCheckBoxPainter(checked: selected),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                label,
+                textAlign: TextAlign.start,
+                style: TextStyle(
+                  color: PixelPalette.paperInk,
+                  fontSize: 16,
+                  fontWeight: selected ? FontWeight.w800 : FontWeight.normal,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
-      trailing: selected
-          ? const Icon(Icons.check, color: Color(0xFF2E7D32))
-          : null,
-      onTap: () => Navigator.pop(context, tag),
     );
   }
 }

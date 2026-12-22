@@ -57,6 +57,7 @@ final class PlayBoosters {
     if (kind == BoosterKind.crane) {
       game.onPick = _crane;
       onPicking(true);
+      tell(l10n.pickBusToCrane);
       return;
     }
     if (!await cubit.payForBooster(kind)) return;

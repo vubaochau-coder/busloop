@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n_ext.dart';
 import '../../../engine/commands/booster_kind.dart';
-import '../../../widgets/pixel_icon.dart';
-import '../../../widgets/pixel_icon_widget.dart';
+import '../../../widgets/pixel_button_variant.dart';
 import '../booster_labels.dart';
-import 'coin_label_widget.dart';
+import 'booster_button_widget.dart';
+import 'booster_chip_widget.dart';
 
-/// The boosters under the lot (roadmap 4.7), each in one row: icon, name,
-/// then the count, the price when none is left, or the level that
-/// unlocks it. The "!" on each button explains the boosters.
+/// The boosters under the lot (roadmap 4.7), each a pixel button in one
+/// row: icon, name, then the count, the price when none is left, or the
+/// level that unlocks it. The "!" on each button explains the boosters;
+/// the booster [picking] a bus turns gold and a tap on it cancels.
 class BoosterBarWidget extends StatelessWidget {
   const BoosterBarWidget({
     super.key,
@@ -18,6 +19,7 @@ class BoosterBarWidget extends StatelessWidget {
     required this.price,
     required this.onUse,
     required this.onHelp,
+    this.picking,
   });
 
   /// Boosters owned of a kind.
@@ -34,11 +36,14 @@ class BoosterBarWidget extends StatelessWidget {
   /// Shows what the boosters do.
   final VoidCallback onHelp;
 
+  /// The booster waiting for the player to pick a bus, if any.
+  final BoosterKind? picking;
+
   @override
   Widget build(BuildContext context) {
     return Container(
       color: const Color(0xFF6F9A52),
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+      padding: const EdgeInsets.fromLTRB(8, 14, 12, 8),
       child: Row(
         children: [
           for (final kind in BoosterKind.values)
@@ -52,88 +57,42 @@ class BoosterBarWidget extends StatelessWidget {
     final lockedUntil = unlockLevelOf(kind);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          FilledButton.tonal(
-            key: ValueKey('booster-${kind.name}'),
-            onPressed: lockedUntil == null ? () => onUse(kind) : null,
-            style: FilledButton.styleFrom(
-              minimumSize: const Size.fromHeight(52),
-              padding: const EdgeInsets.fromLTRB(8, 6, 14, 6),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            child: Row(
-              children: [
-                PixelIconWidget(
-                  lockedUntil == null ? kind.icon : PixelIcon.lock,
-                  size: 30,
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    kind.titleIn(context.l10n),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 4),
-                _badge(context, kind, lockedUntil),
-              ],
-            ),
-          ),
-          Positioned(top: -6, right: -4, child: _help()),
-        ],
+      child: BoosterButtonWidget(
+        key: ValueKey('booster-${kind.name}'),
+        icon: kind.icon,
+        label: kind.titleIn(context.l10n),
+        active: picking == kind,
+        onPressed: lockedUntil == null ? () => onUse(kind) : null,
+        onHelp: onHelp,
+        badge: _badge(context, kind, lockedUntil),
       ),
     );
   }
 
   Widget _badge(BuildContext context, BoosterKind kind, int? lockedUntil) {
+    final l10n = context.l10n;
     if (lockedUntil != null) {
       return Text(
-        context.l10n.hudLevel(lockedUntil),
-        style: const TextStyle(fontSize: 12),
+        l10n.hudLevel(lockedUntil),
+        style: const TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: Color(0xFF5C6370),
+        ),
+      );
+    }
+    if (picking == kind) {
+      return Text(
+        l10n.cancel,
+        style: TextStyle(
+          fontSize: 13,
+          fontWeight: FontWeight.w800,
+          color: PixelButtonVariant.primary.ink,
+        ),
       );
     }
     final count = countOf(kind);
-    if (count == 0) return CoinLabelWidget(coins: price, size: 13);
-    return Text(
-      'x$count',
-      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
-    );
-  }
-
-  /// A small round "!" that explains the boosters.
-  Widget _help() {
-    return Material(
-      color: const Color(0xFFF2C94C),
-      shape: const CircleBorder(
-        side: BorderSide(color: Color(0xFF1E2128), width: 2),
-      ),
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onHelp,
-        child: const SizedBox(
-          width: 22,
-          height: 22,
-          child: Center(
-            child: Text(
-              '!',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w900,
-                color: Color(0xFF1E2128),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
+    if (count == 0) return BoosterChipWidget(text: '$price', coin: true);
+    return BoosterChipWidget(text: 'x$count');
   }
 }

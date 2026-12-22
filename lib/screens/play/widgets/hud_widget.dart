@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../widgets/pixel_icon.dart';
-import '../../../widgets/pixel_icon_widget.dart';
+import '../../../widgets/pixel_icon_button_widget.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
 
@@ -52,12 +52,13 @@ class HudWidget extends StatelessWidget {
   Widget _row(BuildContext context) {
     return Row(
       children: [
-        IconButton(
-          onPressed: onHome,
-          visualDensity: VisualDensity.compact,
+        const SizedBox(width: 8),
+        PixelIconButtonWidget(
+          icon: PixelIcon.home,
           tooltip: context.l10n.hudHome,
-          icon: const PixelIconWidget(PixelIcon.home),
+          onPressed: onHome,
         ),
+        const SizedBox(width: 10),
         Text(
           context.l10n.hudLevel(levelNumber),
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
@@ -71,13 +72,14 @@ class HudWidget extends StatelessWidget {
             child: CoinLabelWidget(key: walletKey, coins: coins),
           ),
         ),
-        IconButton(
+        const SizedBox(width: 4),
+        PixelIconButtonWidget(
           key: const ValueKey('hud-settings'),
-          onPressed: onSettings,
-          visualDensity: VisualDensity.compact,
+          icon: PixelIcon.settings,
           tooltip: context.l10n.settingsTitle,
-          icon: const PixelIconWidget(PixelIcon.settings),
+          onPressed: onSettings,
         ),
+        const SizedBox(width: 4),
       ],
     );
   }

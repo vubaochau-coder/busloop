@@ -628,7 +628,7 @@ nền (nút Home, quảng cáo toàn màn hình) và mờ dần vào khi phát l
 | Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
 | Đường ngang | ~6% | Đường rộng 2 tile có vạch giữa: nửa dưới cho xe tới, nửa trên cho xe đầy chạy đi; nối trạm với đường vòng quanh bãi |
 | Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng một chiều T, R, B, L quanh cả bốn phía (T nằm giữa bãi và đường ngang). Đất trống quanh vòng và giữa vòng với bãi (bãi hẹp hơn khoảng giữa khung 1 và 7) là bãi cỏ tối có cỏ, hoa, bụi cây, không còn nền đen |
-| Thanh booster | ~8% | 2 booster, mỗi nút **xếp ngang**: icon, tên, rồi số đang có (`x3`) ở cuối hàng; hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N`. Góc trên mỗi nút có nút tròn **"!"** mở bảng mô tả cả hai booster |
+| Thanh booster | ~8% | 2 booster, mỗi nút **xếp ngang**: icon, tên, rồi số đang có (`x3`) ở cuối hàng; hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N`. Nút pixel nền giấy kem (khung, góc khuyết, bóng cứng như nút Xong), số lượt và giá trong ô tối; chưa mở thì nền xám. Góc trên mỗi nút có ô vuông vàng **"!"** mở bảng mô tả cả hai booster. Cẩu Xe đang chờ chọn xe thì nút chuyển vàng, ghi `Huỷ` (chạm để huỷ), lời nhắc "Chạm một xe trong bãi để cẩu" hiện thành thông báo nhanh (bỏ băng chỉ dẫn vàng trên bãi) |
 | Bảng trên màn chơi | — | Bảng trượt lên từ đáy vùng chơi (dễ bấm khi cầm máy một tay): mở khoá booster (kèm quà); thắng (xu; hàng 1 "Nhân đôi xu" bằng quảng cáo + "Màn tiếp" cạnh nhau, hàng 2 link "Trang chủ"); kẹt (hồi sinh, gợi ý booster, link "Chơi lại"). Bảng không che thanh booster |
 
 Máy dài hơn 9:16 thì phần thừa nới cho bãi xe, không kéo giãn hình. Bãi
@@ -768,6 +768,22 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   ngôn ngữ, Cài đặt (`PixelSheetWidget.show`). Cửa hàng là màn hình riêng
   (`ShopScreen`, mục 10). Không dùng `AlertDialog`, `Card` hay
   nút Material mặc định cho popup mới.
+- **Component pixel (2026-12-22)**: mọi điều khiển theo lưới 3 dp, góc
+  khuyết, bóng cứng như `PixelButtonWidget`, không dùng component Material
+  mặc định (`Slider`, `Switch`, `IconButton`, `ListTile`, `InkWell`,
+  `SnackBar` trơn, vòng xoay). `PixelSliderWidget`: rãnh be `#D8CFBA`, phần
+  đã kéo vàng `#E0A800`, vạch 25 / 50 / 75%, núm vuông kem có bóng, bước
+  5%; khi kéo núm lún và bong bóng tối hiện `%`. `PixelToggleWidget`: hộp
+  xanh `#3BAA50` có dấu ✓ khi bật, xám `#9EA2A8` có ✗ khi tắt, núm vuông
+  trượt. `PixelIconButtonWidget`: nút vuông xám đậm một icon (HUD, Cửa
+  hàng). `PixelPressableWidget`: hàng bấm được, nền be `#E9E1CC` vuông góc
+  khi bấm, nền vàng nhạt `#FFE9A8` cho mục đang chọn; ô tick pixel ở danh
+  sách ngôn ngữ (`PixelCheckBoxPainter`), mũi tên `PixelIcon.next`.
+  `PixelToastWidget`: thông báo nhanh nền giấy có khung (màn chơi: nổi trên
+  thanh booster). `PixelLoadingWidget`: 8 khối pixel sáng lần lượt. Nút
+  booster: `BoosterButtonWidget`, ô số lượt / giá `BoosterChipWidget`, ô
+  "!" `BoosterHelpBadgeWidget`. Bản thiết kế:
+  `pixel-ui-components/` trong thư mục dự án.
 - **Biểu tượng trong app (11d-6)**: pixel art 16 × 16, bản đồ chữ cái trong
   code như sprite (`PixelIcon`, `lib/widgets/pixel_icon_pixels.dart`), vẽ
   bằng `PixelIconWidget` không làm mịn; mọi biểu tượng có viền tối `#1E2128`
@@ -777,7 +793,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   Xáo Màu (mũi tên đỏ và xanh
   đuổi nhau), quảng cáo (màn hình có nút phát), premium (vương miện), khoá
   (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng), nhạc bật / tắt (nốt
-  nhạc trắng / dấu X đỏ), rung (điện thoại rung), ngôn ngữ (quả địa cầu), quay lại (mũi tên trắng). Thay icon Material ở HUD,
+  nhạc trắng / dấu X đỏ), rung (điện thoại rung), ngôn ngữ (quả địa cầu), quay lại (mũi tên trắng), mở danh sách (mũi tên xám nhỏ). Thay icon Material ở HUD,
   thanh booster, banner chọn xe, bảng mở khoá / thắng / kẹt, màn hình chính,
   Cài đặt. Biểu tượng mới vẽ cùng cách, không dùng icon Material.
 - **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari),
@@ -1352,12 +1368,20 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   Sans thay Handjet (dấu tiếng Việt dính, nét gầy), Fusion Pixel cho tiếng
   Nhật, Hàn, Trung; script dựng font `assets/fonts/source/`. Test:
   `TitleFont` theo ngôn ngữ. Chưa xem trên máy thật.
+- 🟡 Component UI kiểu pixel (`feat/pixel-ui-components`, mục 6.2): thanh
+  kéo âm lượng, toggle Rung, nút icon HUD / Cửa hàng, hàng bấm được, danh
+  sách ngôn ngữ có ô tick, thông báo nhanh, biểu tượng đang tải, hai nút
+  booster (trạng thái vàng + `Huỷ` khi Cẩu Xe chờ chọn xe, bỏ băng chỉ
+  dẫn). Test: thanh kéo (chạm, kéo bước 5, hành động trợ năng), toggle, nút
+  icon, hàng bấm, thông báo, thanh booster (số lượt, giá, khoá, huỷ, "!").
+  Chưa xem trên máy thật.
 - ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
 
 ## 12. Nhật ký quyết định
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-22 | **Component UI kiểu pixel** (chủ dự án duyệt bản thiết kế): thanh kéo, toggle, nút icon, hàng bấm, thông báo nhanh, đang tải và nút booster tự vẽ theo lưới 3 dp như nút và bảng, không dùng component Material mặc định. Cẩu Xe chờ chọn xe thì nút chuyển vàng ghi `Huỷ`, bỏ băng chỉ dẫn trên bãi; lời nhắc hiện thành thông báo nhanh |
 | 2026-12-19 | Game thứ 4 của họ Pixel, thể loại hyper casual: **Pixel Bus Loop**, `com.chauvb.busloop`, Android trước, chỉ màn hình dọc. Nguồn: spec "Bus Loop 2D" của chủ dự án |
 | 2026-12-19 | **Flutter + Flame** (không dùng Unity / Godot): tái sử dụng quảng cáo, IAP, Hive, CI, quy trình store của 3 game trước. Flame chỉ vẽ; mọi luật trong engine Dart thuần |
 | 2026-12-19 | **Không có luật ưu tiên giữa các xe**: xe nào chạy qua trước thì đón trước. Chia khách giữa hai xe cùng màu là hệ quả chiến thuật của người chơi. Triết lý: luật đơn giản, không cần giải thích |

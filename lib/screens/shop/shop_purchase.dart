@@ -4,6 +4,8 @@ import '../../core/l10n_ext.dart';
 import '../../premium/purchase_outcome.dart';
 import '../../premium/shop_cubit.dart';
 import '../../premium/shop_product.dart';
+import '../../widgets/pixel_icon.dart';
+import '../../widgets/pixel_toast_widget.dart';
 
 /// Buys a product of the shop and tells the player how it went.
 abstract final class ShopPurchase {
@@ -22,6 +24,12 @@ abstract final class ShopPurchase {
       PurchaseOutcome.failed => l10n.shopFailed,
       PurchaseOutcome.unavailable => l10n.shopNotReady,
     };
-    if (text != null) messenger.showSnackBar(SnackBar(content: Text(text)));
+    if (text == null) return;
+    PixelToastWidget.show(
+      messenger,
+      text,
+      icon: outcome == PurchaseOutcome.purchased ? PixelIcon.check : null,
+      duration: const Duration(seconds: 4),
+    );
   }
 }

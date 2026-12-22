@@ -1,8 +1,8 @@
 • A primeira versão de Pixel Bus Loop.
-• Libere o estacionamento travado: toque em um ônibus com o caminho livre e ele vai até a parada.
+• Libere o estacionamento: toque em um ônibus com o caminho livre e ele vai até a parada.
 • Os passageiros na calçada embarcam nos ônibus da sua cor; ônibus cheios vão embora.
 • Setas: para onde cada ônibus vai; o número: assentos livres.
 • Reforços: Guindaste, Trocar cores; toque em vagas fechadas.
 • Música suave; volume e 15 idiomas.
-• Estilo pixel: ônibus saltitantes, confete; dia, noite, chuva, neve.
-• Prêmio diário: moedas e reforços todo dia.
+• Tudo em pixel, até os botões: ônibus saltitantes, confete; dia, noite, chuva, neve.
+• Prêmio diário: moedas e reforços.

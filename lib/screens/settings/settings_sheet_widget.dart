@@ -13,7 +13,9 @@ import '../../widgets/pixel_button_widget.dart';
 import '../../widgets/pixel_icon.dart';
 import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_palette.dart';
+import '../../widgets/pixel_pressable_widget.dart';
 import '../../widgets/pixel_sheet_widget.dart';
+import '../../widgets/pixel_toggle_widget.dart';
 import 'widgets/language_dialog_widget.dart';
 import 'widgets/volume_row_widget.dart';
 
@@ -109,9 +111,8 @@ class SettingsSheetWidget extends StatelessWidget {
       icon: PixelIcon.vibrate,
       label: context.l10n.settingsHaptics,
       onTap: _cubit.toggleHaptics,
-      trailing: Switch(
+      trailing: PixelToggleWidget(
         value: settings.haptics,
-        activeTrackColor: const Color(0xFF3BAA50),
         onChanged: (_) => _cubit.toggleHaptics(),
       ),
     );
@@ -138,7 +139,8 @@ class SettingsSheetWidget extends StatelessWidget {
             shown.nativeName,
             style: const TextStyle(color: PixelPalette.paperMuted),
           ),
-          const Icon(Icons.chevron_right, color: PixelPalette.paperMuted),
+          const SizedBox(width: 4),
+          const PixelIconWidget(PixelIcon.next, size: 32),
         ],
       ),
     );
@@ -152,10 +154,9 @@ class SettingsSheetWidget extends StatelessWidget {
     required VoidCallback onTap,
     required Widget trailing,
   }) {
-    return InkWell(
+    return PixelPressableWidget(
       key: key,
       onTap: onTap,
-      borderRadius: BorderRadius.circular(6),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 52),
         child: Row(

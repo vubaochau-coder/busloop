@@ -54,4 +54,7 @@ enum PixelIcon {
 
   /// A white arrow pointing left: back to the previous screen.
   back,
+
+  /// A small grey arrow pointing right: opens a list of choices.
+  next,
 }
