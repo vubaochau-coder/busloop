@@ -204,4 +204,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'Anladım';
+
+  @override
+  String get updateReadyTitle => 'Yeni sürüm!';
+
+  @override
+  String get updateReadyBody => 'Yeni sürüm indirildi.';
+
+  @override
+  String get updateReadyNote =>
+      'Yüklemek için oyunu yeniden başlat. İlerlemen korunur.';
+
+  @override
+  String get updateRestart => 'Yeniden başlat';
+
+  @override
+  String get updateLater => 'Sonra';
 }

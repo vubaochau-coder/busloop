@@ -197,6 +197,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get boosterHelpOk => '知道了';
+
+  @override
+  String get updateReadyTitle => '新版本！';
+
+  @override
+  String get updateReadyBody => '新版本已下载完成。';
+
+  @override
+  String get updateReadyNote => '重启游戏即可安装，进度会保留。';
+
+  @override
+  String get updateRestart => '重启';
+
+  @override
+  String get updateLater => '稍后';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -392,4 +407,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get boosterHelpOk => '知道了';
+
+  @override
+  String get updateReadyTitle => '新版本！';
+
+  @override
+  String get updateReadyBody => '新版本已下載完成。';
+
+  @override
+  String get updateReadyNote => '重新啟動遊戲即可安裝，進度會保留。';
+
+  @override
+  String get updateRestart => '重新啟動';
+
+  @override
+  String get updateLater => '稍後';
 }

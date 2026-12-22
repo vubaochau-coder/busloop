@@ -7,6 +7,7 @@ import 'data/game_store.dart';
 import 'economy/economy_config.dart';
 import 'premium/shop_cubit.dart';
 import 'settings/settings_cubit.dart';
+import 'update/app_update_cubit.dart';
 
 /// Everything the screens need from outside the game, built in `main()`.
 /// Tests pass only what they use; the rest is "none" (no ads, no shop, no
@@ -19,6 +20,7 @@ class AppServices {
     this.analytics = const GameAnalytics(NoAnalyticsSink()),
     this.economy = const EconomyConfig(),
     this.sound,
+    this.update,
   }) : ads = ads ?? NoAdService(),
        settings = SettingsCubit(store);
 
@@ -35,4 +37,7 @@ class AppServices {
 
   /// Plays the sounds; `null` is silent.
   final GameSoundEngine? sound;
+
+  /// Google Play's in-app update; `null` when there is none (tests).
+  final AppUpdateCubit? update;
 }

@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "レベル間の広告なし",
   "premiumBenefitRewarded": "ボーナス広告は見たいときだけ",
   "boosterHelpTitle": "ブースター",
-  "boosterHelpOk": "OK"
+  "boosterHelpOk": "OK",
+  "updateReadyTitle": "新しいバージョン！",
+  "updateReadyBody": "新しいバージョンをダウンロードしました。",
+  "updateReadyNote": "ゲームを再起動するとインストールされます。進行状況はそのまま残ります。",
+  "updateRestart": "再起動",
+  "updateLater": "あとで"
 }

@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Sin anuncios entre niveles",
   "premiumBenefitRewarded": "Anuncios con premio solo si tú quieres",
   "boosterHelpTitle": "Potenciadores",
-  "boosterHelpOk": "Entendido"
+  "boosterHelpOk": "Entendido",
+  "updateReadyTitle": "¡Nueva versión!",
+  "updateReadyBody": "La nueva versión ya se descargó.",
+  "updateReadyNote": "Reinicia el juego para instalarla. Tu progreso se conserva.",
+  "updateRestart": "Reiniciar",
+  "updateLater": "Más tarde"
 }

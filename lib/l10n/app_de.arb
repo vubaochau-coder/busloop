@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Keine Werbung zwischen den Levels",
   "premiumBenefitRewarded": "Bonus-Werbung nur, wenn du willst",
   "boosterHelpTitle": "Booster",
-  "boosterHelpOk": "Verstanden"
+  "boosterHelpOk": "Verstanden",
+  "updateReadyTitle": "Neue Version!",
+  "updateReadyBody": "Die neue Version ist heruntergeladen.",
+  "updateReadyNote": "Starte das Spiel neu, um sie zu installieren. Dein Fortschritt bleibt erhalten.",
+  "updateRestart": "Neu starten",
+  "updateLater": "Später"
 }

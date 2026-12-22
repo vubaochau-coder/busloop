@@ -11,6 +11,9 @@ Usage: play_upload.py <package> <aab> <track> <release-notes-dir>
   has (others are skipped with a warning), so a file can be added before its
   language is added in Play Console.
 Env:   PLAY_SERVICE_ACCOUNT_JSON (service account invited in Play Console)
+       IN_APP_UPDATE_PRIORITY (optional, 0-5, default 0): the app asks players
+       on an older version to update; 4 or more makes the update immediate
+       (Play blocks the game until it is installed), see lib/update/.
 """
 
 import json
@@ -87,7 +90,7 @@ class Play:
                      f"{error.code} {error.read().decode(errors='replace')}")
         return json.loads(raw) if raw else {}
 
-    def publish(self, aab: Path, track: str, notes: list) -> None:
+    def publish(self, aab: Path, track: str, notes: list, priority: int = 0) -> None:
         base = f"{API}/{self.package}/edits"
         edit = self.call("POST", base, {})["id"]
         listings = self.call("GET", f"{base}/{edit}/listings").get("listings", [])
@@ -100,11 +103,20 @@ class Play:
         self.call("PUT", f"{base}/{edit}/tracks/{track}", {
             "track": track,
             "releases": [{"versionCodes": [version_code], "status": "completed",
-                          "releaseNotes": notes}],
+                          "releaseNotes": notes, "inAppUpdatePriority": priority}],
         })
         self.call("POST", f"{base}/{edit}:commit")
         print(f"Committed: {version_code} on track {track}, sent for review "
               f"(notes in {', '.join(note['language'] for note in notes)})")
+
+
+def update_priority(raw: str) -> int:
+    """IN_APP_UPDATE_PRIORITY as Play takes it: a whole number 0-5."""
+    if raw.strip() == "":
+        return 0
+    if not raw.strip().isdigit() or int(raw) > 5:
+        sys.exit(f"::error::IN_APP_UPDATE_PRIORITY must be 0-5, got {raw!r}")
+    return int(raw)
 
 
 def main() -> None:
@@ -116,8 +128,9 @@ def main() -> None:
     if track not in ("internal", "alpha", "production"):
         sys.exit(f"::error::Unknown track {track}")
     notes = release_notes(Path(notes_dir))
+    priority = update_priority(os.environ.get("IN_APP_UPDATE_PRIORITY", ""))
     account = json.loads(os.environ["PLAY_SERVICE_ACCOUNT_JSON"])
-    Play(package, access_token(account, SCOPE)).publish(Path(aab), track, notes)
+    Play(package, access_token(account, SCOPE)).publish(Path(aab), track, notes, priority)
 
 
 if __name__ == "__main__":
