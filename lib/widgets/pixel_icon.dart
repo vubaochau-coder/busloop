@@ -51,4 +51,7 @@ enum PixelIcon {
 
   /// A blue globe: the language.
   language,
+
+  /// A white arrow pointing left: back to the previous screen.
+  back,
 }

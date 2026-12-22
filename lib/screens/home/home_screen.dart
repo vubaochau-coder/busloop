@@ -10,13 +10,12 @@ import '../../game/ambience/ambience.dart';
 import '../play/play_screen.dart';
 import '../play/widgets/coin_label_widget.dart';
 import '../settings/settings_sheet_widget.dart';
-import '../shop/shop_sheet_widget.dart';
+import '../shop/shop_screen.dart';
 import '../../widgets/pixel_button_variant.dart';
 import '../../widgets/pixel_button_widget.dart';
 import '../../widgets/pixel_icon.dart';
 import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_palette.dart';
-import '../../widgets/pixel_sheet_widget.dart';
 import 'widgets/daily_reward_button_widget.dart';
 import 'widgets/daily_reward_sheet_widget.dart';
 import 'widgets/home_clock_widget.dart';
@@ -97,19 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
     await _refresh();
   }
 
-  Future<void> _openShop() async {
-    final shop = _services.shop;
-    if (shop == null) return;
-    await PixelSheetWidget.show<void>(
-      context,
-      (_) => ShopSheetWidget(
-        shop: shop,
-        ads: _services.ads,
-        economy: _services.economy,
-      ),
-    );
-    await _refresh();
-  }
+  Future<void> _openShop() => _open(ShopScreen(services: _services));
 
   @override
   Widget build(BuildContext context) {

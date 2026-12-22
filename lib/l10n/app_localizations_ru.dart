@@ -91,6 +91,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopNotReady => 'Магазин ещё не готов.';
 
   @override
+  String get shopComingSoon => 'Скоро';
+
+  @override
+  String get shopComingSoonNote =>
+      'Некоторые товары пока не продаются. Загляните позже!';
+
+  @override
+  String get shopBack => 'Назад';
+
+  @override
   String get winTitle => 'Победа!';
 
   @override

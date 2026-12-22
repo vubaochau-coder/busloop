@@ -85,6 +85,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shopNotReady => 'ショップの準備ができていません。';
 
   @override
+  String get shopComingSoon => '近日登場';
+
+  @override
+  String get shopComingSoonNote => 'まだ販売していない商品があります。また後で見てね!';
+
+  @override
+  String get shopBack => '戻る';
+
+  @override
   String get winTitle => 'クリア！';
 
   @override

@@ -92,6 +92,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shopNotReady => 'La boutique n\'est pas encore prête.';
 
   @override
+  String get shopComingSoon => 'Bientôt';
+
+  @override
+  String get shopComingSoonNote =>
+      'Certains articles ne sont pas encore en vente. Revenez plus tard !';
+
+  @override
+  String get shopBack => 'Retour';
+
+  @override
   String get winTitle => 'Gagné !';
 
   @override

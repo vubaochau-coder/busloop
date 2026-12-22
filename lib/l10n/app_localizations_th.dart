@@ -87,6 +87,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get shopNotReady => 'ร้านค้ายังไม่พร้อม';
 
   @override
+  String get shopComingSoon => 'เร็วๆ นี้';
+
+  @override
+  String get shopComingSoonNote =>
+      'บางรายการยังไม่เปิดขาย กลับมาดูใหม่ภายหลังนะ';
+
+  @override
+  String get shopBack => 'กลับ';
+
+  @override
   String get winTitle => 'ชนะ!';
 
   @override

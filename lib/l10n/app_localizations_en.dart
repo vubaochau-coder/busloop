@@ -89,6 +89,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopNotReady => 'The shop isn\'t ready yet.';
 
   @override
+  String get shopComingSoon => 'Coming soon';
+
+  @override
+  String get shopComingSoonNote =>
+      'Some items aren\'t on sale yet. Check back later!';
+
+  @override
+  String get shopBack => 'Back';
+
+  @override
   String get winTitle => 'You win!';
 
   @override
