@@ -204,4 +204,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'Mengerti';
+
+  @override
+  String get updateReadyTitle => 'Versi baru!';
+
+  @override
+  String get updateReadyBody => 'Versi baru sudah diunduh.';
+
+  @override
+  String get updateReadyNote =>
+      'Mulai ulang game untuk memasangnya. Progresmu tetap tersimpan.';
+
+  @override
+  String get updateRestart => 'Mulai ulang';
+
+  @override
+  String get updateLater => 'Nanti';
 }

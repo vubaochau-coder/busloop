@@ -142,5 +142,25 @@
   "premiumBenefitNoAds": "No ads between levels",
   "premiumBenefitRewarded": "Bonus ads only when you choose to watch",
   "boosterHelpTitle": "Boosters",
-  "boosterHelpOk": "Got it"
+  "boosterHelpOk": "Got it",
+  "updateReadyTitle": "New version!",
+  "@updateReadyTitle": {
+    "description": "Title of the sheet shown when Google Play has downloaded a new version"
+  },
+  "updateReadyBody": "A new version has been downloaded.",
+  "@updateReadyBody": {
+    "description": "Sheet body: the new version is downloaded"
+  },
+  "updateReadyNote": "Restart the game to install it. Your progress is kept.",
+  "@updateReadyNote": {
+    "description": "Sheet note: restarting installs it, progress is kept"
+  },
+  "updateRestart": "Restart",
+  "@updateRestart": {
+    "description": "Button: restart the app into the new version"
+  },
+  "updateLater": "Later",
+  "@updateLater": {
+    "description": "Link: keep playing, install on the next start"
+  }
 }

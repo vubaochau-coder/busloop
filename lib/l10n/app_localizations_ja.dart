@@ -197,4 +197,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'OK';
+
+  @override
+  String get updateReadyTitle => '新しいバージョン！';
+
+  @override
+  String get updateReadyBody => '新しいバージョンをダウンロードしました。';
+
+  @override
+  String get updateReadyNote => 'ゲームを再起動するとインストールされます。進行状況はそのまま残ります。';
+
+  @override
+  String get updateRestart => '再起動';
+
+  @override
+  String get updateLater => 'あとで';
 }

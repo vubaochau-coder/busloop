@@ -26,7 +26,11 @@ import 'remote/remote_economy.dart';
 import 'data/settings.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'screens/home/home_screen.dart';
+import 'screens/update/update_listener_widget.dart';
 import 'settings/settings_cubit.dart';
+import 'update/app_update_cubit.dart';
+import 'update/hive_update_snooze_store.dart';
+import 'update/play_app_update_gateway.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'core/app_locale.dart';
 import 'core/l10n_ext.dart';
@@ -54,6 +58,12 @@ Future<void> main() async {
     gateway: _isAndroid ? PlayBillingGateway() : const NoPurchaseGateway(),
   );
   final ads = _adService(shop, remote, analytics);
+  final update = _isAndroid
+      ? AppUpdateCubit(
+          gateway: PlayAppUpdateGateway(),
+          snoozes: await HiveUpdateSnoozeStore.open(),
+        )
+      : null;
   final services = AppServices(
     store: store,
     ads: ads,
@@ -61,6 +71,7 @@ Future<void> main() async {
     analytics: GameAnalytics(analytics),
     economy: remote.economy,
     sound: AudioPlayersSoundEngine()..warmUp(),
+    update: update,
   );
   await services.settings.load();
   runApp(BusLoopApp(services: services));
@@ -68,6 +79,8 @@ Future<void> main() async {
   // frame (the saved purchases are read first).
   await shop.initialize();
   await ads.initialize();
+  // Last: Play may show its own dialog over the home screen.
+  await update?.check();
 }
 
 /// AdMob on Android: Google's test units in debug builds, the app's units in
@@ -123,7 +136,15 @@ class BusLoopApp extends StatelessWidget {
         colorSchemeSeed: const Color(0xFFF2A900),
         fontFamily: 'Nunito',
       ),
-      home: HomeScreen(services: services),
+      navigatorObservers: [UpdateListenerWidget.routeObserver],
+      home: _home(),
     );
+  }
+
+  Widget _home() {
+    final home = HomeScreen(services: services);
+    final update = services.update;
+    if (update == null) return home;
+    return UpdateListenerWidget(update: update, child: home);
   }
 }

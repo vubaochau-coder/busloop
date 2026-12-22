@@ -57,5 +57,10 @@
   "premiumBenefitNoAds": "Tanpa iklan di antara level",
   "premiumBenefitRewarded": "Iklan berhadiah hanya jika kamu mau",
   "boosterHelpTitle": "Booster",
-  "boosterHelpOk": "Mengerti"
+  "boosterHelpOk": "Mengerti",
+  "updateReadyTitle": "Versi baru!",
+  "updateReadyBody": "Versi baru sudah diunduh.",
+  "updateReadyNote": "Mulai ulang game untuk memasangnya. Progresmu tetap tersimpan.",
+  "updateRestart": "Mulai ulang",
+  "updateLater": "Nanti"
 }

@@ -205,4 +205,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'Entendido';
+
+  @override
+  String get updateReadyTitle => '¡Nueva versión!';
+
+  @override
+  String get updateReadyBody => 'La nueva versión ya se descargó.';
+
+  @override
+  String get updateReadyNote =>
+      'Reinicia el juego para instalarla. Tu progreso se conserva.';
+
+  @override
+  String get updateRestart => 'Reiniciar';
+
+  @override
+  String get updateLater => 'Más tarde';
 }

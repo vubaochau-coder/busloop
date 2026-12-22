@@ -6,7 +6,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from play_upload import LANGUAGES, notes_for_listing, release_notes
+from play_upload import LANGUAGES, notes_for_listing, release_notes, update_priority
 
 
 class ReleaseNotesTest(unittest.TestCase):
@@ -53,6 +53,19 @@ class NotesForListingTest(unittest.TestCase):
     def test_no_match_fails(self):
         with redirect_stdout(StringIO()), self.assertRaises(SystemExit):
             notes_for_listing(self.notes, ["fr-FR"])
+
+
+class UpdatePriorityTest(unittest.TestCase):
+    def test_empty_is_zero(self):
+        self.assertEqual(update_priority(""), 0)
+
+    def test_reads_zero_to_five(self):
+        self.assertEqual(update_priority("4"), 4)
+
+    def test_out_of_range_fails(self):
+        for raw in ("6", "-1", "high"):
+            with self.assertRaises(SystemExit):
+                update_priority(raw)
 
 
 if __name__ == "__main__":

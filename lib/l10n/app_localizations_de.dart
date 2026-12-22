@@ -209,4 +209,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get boosterHelpOk => 'Verstanden';
+
+  @override
+  String get updateReadyTitle => 'Neue Version!';
+
+  @override
+  String get updateReadyBody => 'Die neue Version ist heruntergeladen.';
+
+  @override
+  String get updateReadyNote =>
+      'Starte das Spiel neu, um sie zu installieren. Dein Fortschritt bleibt erhalten.';
+
+  @override
+  String get updateRestart => 'Neu starten';
+
+  @override
+  String get updateLater => 'Später';
 }
