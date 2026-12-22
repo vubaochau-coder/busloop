@@ -140,6 +140,7 @@ final class LotScene {
         cruise: planner.cruiseSpeed(drive),
         craned: craned,
         launchAt: launch,
+        lotWay: planner.lotWay(drive, bay, bus.length),
       ),
     );
   }
@@ -189,8 +190,7 @@ final class LotScene {
   void _advance(VisualBus bus) {
     final t = bus.elapsed(clock);
     final next = switch (bus.phase) {
-      BusPhase.waiting when clock >= bus.launchAt =>
-        bus.craned ? _liftIfClear(bus) : BusPhase.driving,
+      BusPhase.waiting when clock >= bus.launchAt => _start(bus),
       BusPhase.driving when bus.travelled >= bus.drive.length =>
         BusPhase.atGate,
       BusPhase.atGate => _enterIfClear(bus),
@@ -209,6 +209,15 @@ final class LotScene {
     if (next == BusPhase.atGate) _advance(bus);
   }
 
+  /// A bus facing up or right waits in its lot spot until it can drive
+  /// its whole way at once (roadmap 4.8); others set off for the gate.
+  BusPhase _start(VisualBus bus) {
+    if (bus.craned) return _liftIfClear(bus);
+    if (bus.lotWay == null) return BusPhase.driving;
+    final next = _enterIfClear(bus);
+    return next == BusPhase.entering ? next : BusPhase.waiting;
+  }
+
   BusPhase _liftIfClear(VisualBus bus) =>
       _bayClear(bus) ? BusPhase.lifting : BusPhase.waiting;
 
@@ -216,7 +225,7 @@ final class LotScene {
   /// going on at the speed it has.
   BusPhase _enterIfClear(VisualBus bus) {
     if (!_bayClear(bus)) return BusPhase.atGate;
-    final gate = bus.drive.poseAt(bus.drive.length).center;
+    final gate = bus.drive.poseAt(bus.drive.length);
     final enter = planner.enter(gate, bus.bay, bus.bus.length);
     final way = enter.posesFrom(0, planner.layout.tile / 8);
     if (!_driver.clear(bus, way, buses, ways: true)) return BusPhase.atGate;
@@ -242,17 +251,7 @@ final class LotScene {
     return _driver.clear(bus, way, coming) ? BusPhase.leaving : BusPhase.parked;
   }
 
-  /// Whether every bus sent earlier to [bus]'s bay has backed out of it.
-  bool _bayClear(VisualBus bus) {
-    for (final other in buses) {
-      if (identical(other, bus)) return true;
-      if (other.bay != bus.bay) continue;
-      if (other.phase != BusPhase.leaving) return false;
-      final k = other.elapsed(clock) / RoutePlanner.leaveSeconds;
-      if (k < RoutePlanner.backingShare) return false;
-    }
-    return true;
-  }
+  bool _bayClear(VisualBus bus) => _guard.bayClear(bus, buses, clock);
 
   /// Starts the next passenger of each column once their bus stands in its
   /// bay, one passenger every [boardGap] seconds across the station.

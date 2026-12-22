@@ -1,7 +1,6 @@
 import '../../analytics/game_analytics.dart';
 import '../../engine/commands/booster_kind.dart';
 import '../../engine/commands/crane_command.dart';
-import '../../engine/commands/extra_bay_command.dart';
 import '../../engine/commands/recolor_command.dart';
 import '../../engine/rules/board_event.dart';
 import '../../engine/rules/tap_result.dart';
@@ -49,8 +48,6 @@ final class PlayBoosters {
     final reason = switch (kind) {
       BoosterKind.crane when !CraneCommand.canApply(board) =>
         l10n.boosterNeedFreeBay,
-      BoosterKind.extraBay when !ExtraBayCommand.canApply(board) =>
-        board.extraBayUsed ? l10n.boosterExtraBayUsed : l10n.boosterStationMax,
       BoosterKind.recolor when !RecolorCommand.canApply(board) =>
         l10n.boosterNeedTwoBuses,
       _ => null,
@@ -63,10 +60,7 @@ final class PlayBoosters {
       return;
     }
     if (!await cubit.payForBooster(kind)) return;
-    _played(kind, switch (kind) {
-      BoosterKind.extraBay => ExtraBayCommand.apply(board),
-      _ => RecolorCommand.apply(board),
-    });
+    _played(kind, RecolorCommand.apply(board));
   }
 
   void cancelPick() {
@@ -79,7 +73,7 @@ final class PlayBoosters {
     final lot = game();
     final board = lot.board;
     if (!CraneCommand.canApply(board)) return;
-    if (!lot.canSendNow) return lot.refuseStationFull();
+    if (!lot.canSendNow) return lot.refuseStationFull(busId: busId);
     if (!await cubit.payForBooster(BoosterKind.crane)) return;
     final result = CraneCommand.apply(board, busId);
     if (result is TapAccepted) _played(BoosterKind.crane, result.events);

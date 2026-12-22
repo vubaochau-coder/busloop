@@ -31,6 +31,17 @@ void main() {
     expect(() => Station(bayCount: 0), throwsRangeError);
   });
 
+  test('a limit below seven stops the bays there, until raised', () {
+    final station = Station(bayCount: 4, limit: 5)..addBay();
+    expect(station.canAddBay, isFalse);
+    expect(station.addBay, throwsStateError);
+    station.raiseLimit();
+    expect(station.copy().limit, 6);
+    station.addBay();
+    expect(station.bayCount, 6);
+    expect(() => Station(bayCount: 4, limit: 3), throwsRangeError);
+  });
+
   test('copy is independent', () {
     final station = Station(bayCount: 2)
       ..park(0, ParkedBus(bus: bus(1, 0, 0, 2, Heading.up, red), arrival: 0));

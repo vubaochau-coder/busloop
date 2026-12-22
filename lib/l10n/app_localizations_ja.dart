@@ -28,13 +28,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hudSoundOn => '音を出す';
 
   @override
-  String get hudRestart => 'やり直す';
-
-  @override
   String get boosterCrane => 'クレーン';
-
-  @override
-  String get boosterExtraBay => '駐車枠+1';
 
   @override
   String get boosterRecolor => '色シャッフル';
@@ -43,19 +37,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get boosterCraneHelp => '駐車場の好きなバスを選んで、停留所まで直接運びます。空いた駐車枠が必要です。';
 
   @override
-  String get boosterExtraBayHelp => 'レベルの終わりまで停留所の駐車枠が1つ増えます。1レベルに1回。';
-
-  @override
   String get boosterRecolorHelp => '駐車場のバスの色を入れ替えます（同じ長さのバス同士のみ）。';
 
   @override
   String get boosterNeedFreeBay => 'クレーンを使うには空いた駐車枠が必要です。';
-
-  @override
-  String get boosterExtraBayUsed => '駐車枠+1は1レベルに1回だけ使えます。';
-
-  @override
-  String get boosterStationMax => '停留所の駐車枠はすでに最大です。';
 
   @override
   String get boosterNeedTwoBuses => '駐車場にバスが2台以上必要です。';
@@ -87,10 +72,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => '広告を削除';
+  String get shopRemoveAds => 'プレミアム';
 
   @override
-  String get shopRemoveAdsDetail => 'レベル間の広告がなくなります';
+  String get shopRemoveAdsDetail => 'レベル間の広告なし + VIP乗り場1つ';
 
   @override
   String get shopOwned => '購入済み';
@@ -188,4 +173,28 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hudHome => 'ホーム';
+
+  @override
+  String get premiumTitle => 'プレミアム';
+
+  @override
+  String get premiumBody => '一度の購入でずっと使えます。';
+
+  @override
+  String get premiumBenefitsLink => '内容を見る';
+
+  @override
+  String get premiumBenefitVip => 'VIP乗り場：すべてのレベルで乗り場が1つ増える';
+
+  @override
+  String get premiumBenefitNoAds => 'レベル間の広告なし';
+
+  @override
+  String get premiumBenefitRewarded => 'ボーナス広告は見たいときだけ';
+
+  @override
+  String get boosterHelpTitle => 'ブースター';
+
+  @override
+  String get boosterHelpOk => 'OK';
 }

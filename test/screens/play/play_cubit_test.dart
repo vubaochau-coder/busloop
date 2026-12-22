@@ -159,8 +159,35 @@ void main() {
       ),
     );
     await cubit.jammed();
-    expect(await cubit.payForBooster(BoosterKind.extraBay), isTrue);
+    expect(await cubit.payForBooster(BoosterKind.crane), isTrue);
     expect(cubit.state.phase, PlayPhase.playing);
+  });
+
+  test('a locked bay costs coins, or an ad when short of them', () async {
+    final ads = FakeAds();
+    final store = MemoryGameStore(savedInventory: const Inventory(coins: 150));
+    final cubit = await loaded(store, ads: ads);
+    expect(cubit.bayByAd, isFalse);
+    expect(await cubit.payForBay(), isTrue);
+    expect(cubit.state.inventory.coins, 50);
+    expect(store.savedInventory.coins, 50);
+    expect(ads.shown, isEmpty);
+    expect(cubit.bayByAd, isTrue);
+    expect(await cubit.payForBay(), isTrue);
+    expect(cubit.state.inventory.coins, 50);
+    expect(ads.shown, [AdPlacement.openBay]);
+    ads.reward = false;
+    expect(await cubit.payForBay(), isFalse);
+  });
+
+  test('a bay opened during a jam resumes play', () async {
+    final cubit = await loaded(
+      MemoryGameStore(savedInventory: const Inventory(coins: 100)),
+    );
+    await cubit.jammed();
+    expect(await cubit.payForBay(), isTrue);
+    expect(cubit.state.phase, PlayPhase.playing);
+    expect(cubit.state.inventory.coins, 0);
   });
 
   test('restart gives the ad revive back', () async {

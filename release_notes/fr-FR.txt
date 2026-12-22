@@ -1,8 +1,8 @@
 • La première version de Pixel Bus Loop.
 • Débloquez le parking : touchez un bus à la route libre, il rejoint l'arrêt.
-• Les passagers au bord du trottoir montent dans les bus de leur couleur ; les bus pleins s'en vont.
-• Flèches : où va chaque bus ; le nombre : les places libres.
-• Bonus : Grue, +1 place et Changer les couleurs.
+• Les passagers du trottoir montent dans le bus de leur couleur ; les pleins partent.
+• Flèches : où va le bus ; le nombre : places libres.
+• Bonus : Grue, Changer les couleurs ; places fermées à toucher.
 • 15 langues, au choix dans Paramètres.
 • Accueil, fenêtres, icônes, Boutique et Paramètres en pixel art.
 • Les passagers sortent de la gare ; les fleurs se balancent.

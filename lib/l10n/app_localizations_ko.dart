@@ -28,13 +28,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hudSoundOn => '소리 켜기';
 
   @override
-  String get hudRestart => '다시 시작';
-
-  @override
   String get boosterCrane => '크레인';
-
-  @override
-  String get boosterExtraBay => '주차칸 +1';
 
   @override
   String get boosterRecolor => '색 섞기';
@@ -43,19 +37,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get boosterCraneHelp => '주차장의 아무 버스나 골라 정류장으로 바로 옮깁니다. 빈 주차칸이 필요합니다.';
 
   @override
-  String get boosterExtraBayHelp => '레벨이 끝날 때까지 정류장에 주차칸이 1개 늘어납니다. 레벨당 1번.';
-
-  @override
   String get boosterRecolorHelp => '주차장 버스들의 색을 서로 바꿉니다(길이가 같은 버스끼리만).';
 
   @override
   String get boosterNeedFreeBay => '크레인을 쓰려면 빈 주차칸이 필요합니다.';
-
-  @override
-  String get boosterExtraBayUsed => '주차칸 +1은 레벨당 한 번만 쓸 수 있습니다.';
-
-  @override
-  String get boosterStationMax => '정류장 주차칸이 이미 최대입니다.';
 
   @override
   String get boosterNeedTwoBuses => '주차장에 버스가 2대 이상 있어야 합니다.';
@@ -87,10 +72,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => '광고 제거';
+  String get shopRemoveAds => '프리미엄';
 
   @override
-  String get shopRemoveAdsDetail => '레벨 사이 광고가 더 이상 나오지 않습니다';
+  String get shopRemoveAdsDetail => '레벨 사이 광고 없음 + VIP 정류칸 1개';
 
   @override
   String get shopOwned => '구매함';
@@ -189,4 +174,28 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hudHome => '홈';
+
+  @override
+  String get premiumTitle => '프리미엄';
+
+  @override
+  String get premiumBody => '한 번 구매로 영구 이용.';
+
+  @override
+  String get premiumBenefitsLink => '무엇이 포함되나요?';
+
+  @override
+  String get premiumBenefitVip => 'VIP 정류칸: 모든 레벨에서 정류칸 1개 추가';
+
+  @override
+  String get premiumBenefitNoAds => '레벨 사이 광고 없음';
+
+  @override
+  String get premiumBenefitRewarded => '보상 광고는 원할 때만';
+
+  @override
+  String get boosterHelpTitle => '부스터';
+
+  @override
+  String get boosterHelpOk => '확인';
 }

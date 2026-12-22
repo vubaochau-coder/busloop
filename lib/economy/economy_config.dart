@@ -9,14 +9,11 @@ final class EconomyConfig {
     this.winAdMultiplier = 2,
     this.boosterPrice = 100,
     this.revivePrice = 150,
+    this.bayPrice = 100,
     this.unlockGift = 2,
     this.packBoosters = 3,
     this.packCoins = 300,
-    this.unlockLevels = const {
-      BoosterKind.crane: 3,
-      BoosterKind.extraBay: 5,
-      BoosterKind.recolor: 7,
-    },
+    this.unlockLevels = const {BoosterKind.crane: 3, BoosterKind.recolor: 7},
   });
 
   /// Coins for winning a level.
@@ -30,6 +27,9 @@ final class EconomyConfig {
 
   /// Coins for a revive after the first one of a level (which is an ad).
   final int revivePrice;
+
+  /// Coins to open a locked bay (roadmap 4.10); short of them, an ad.
+  final int bayPrice;
 
   /// Boosters of a kind given when it unlocks.
   final int unlockGift;

@@ -8,24 +8,26 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../ads/ad_service.dart';
 import '../../app_services.dart';
+import '../../engine/commands/booster_kind.dart';
 import '../../engine/commands/revive_command.dart';
 import '../../engine/level/level_source.dart';
 import '../../engine/rules/board_status.dart';
 import '../../game/lot_game.dart';
-import '../../premium/shop_state.dart';
 import 'level_assets.dart';
+import 'play_bays.dart';
 import 'play_boosters.dart';
+import 'play_shop.dart';
 import 'play_cubit.dart';
 import 'play_feedback.dart';
 import 'play_state.dart';
+import '../../widgets/pixel_sheet_widget.dart';
 import 'widgets/booster_bar_widget.dart';
+import 'widgets/booster_help_widget.dart';
 import 'widgets/hud_widget.dart';
 import 'widgets/pick_banner_widget.dart';
 import 'widgets/play_overlay_widget.dart';
-import '../shop/shop_sheet_widget.dart';
 import '../../core/l10n_ext.dart';
 import '../../game/lot_texts.dart';
-import '../../widgets/pixel_sheet_widget.dart';
 
 /// The play screen (roadmap 5): HUD, the Flame scene, the booster bar and
 /// the cards for unlocks, wins and jams. Levels follow the saved progress.
@@ -59,8 +61,21 @@ class _PlayScreenState extends State<PlayScreen> {
     l10n: () => context.l10n,
     onPicking: (picking) => setState(() => _picking = picking),
   );
+  late final PlayBays _bays = PlayBays(
+    game: () => _game!,
+    cubit: _cubit,
+    feedback: _feedback,
+    analytics: _services.analytics,
+    adReady: _adReady,
+    openPremium: () => _shop.openPremium(context, _tell),
+  );
+  late final PlayShop _shop = PlayShop(
+    services: _services,
+    cubit: _cubit,
+    feedback: _feedback,
+    game: () => _game,
+  );
   final Stopwatch _clock = Stopwatch();
-  StreamSubscription<ShopState>? _shopSub;
   LevelSource? _source;
   LotGame? _game;
   int _total = 0;
@@ -74,7 +89,7 @@ class _PlayScreenState extends State<PlayScreen> {
 
   @override
   void dispose() {
-    _shopSub?.cancel();
+    _shop.dispose();
     _cubit.close();
     super.dispose();
   }
@@ -82,21 +97,8 @@ class _PlayScreenState extends State<PlayScreen> {
   Future<void> _load() async {
     _source = await const LevelAssets().load(rootBundle);
     await _cubit.load();
-    final shop = _services.shop;
-    if (shop != null) {
-      _shopSub = shop.stream.listen(_claimPacks);
-      await _claimPacks(shop.state);
-    }
+    await _shop.listen();
     await _openLevel(_cubit.state.levelNumber);
-  }
-
-  /// Adds booster packs paid for in the shop to the inventory.
-  Future<void> _claimPacks(ShopState shop) async {
-    final packs = shop.premium.unclaimedPacks;
-    if (packs == 0) return;
-    await _cubit.grantPacks(packs);
-    await _services.shop?.claimPacks(packs);
-    _feedback.coins();
   }
 
   /// Builds [levelNumber] off the UI thread (past the seed list the seed
@@ -111,8 +113,10 @@ class _PlayScreenState extends State<PlayScreen> {
       if (game == null) {
         _game = LotGame(
           level: level,
+          vip: _shop.vip,
           onCue: _feedback.cue,
           onSettled: _onSettled,
+          onBayTap: _bays.tap,
         );
       } else {
         game.start(level);
@@ -125,7 +129,7 @@ class _PlayScreenState extends State<PlayScreen> {
     _clock
       ..reset()
       ..start();
-    _services.analytics.levelStart(levelNumber);
+    _services.analytics.levelStart(levelNumber, vip: _shop.vip);
   }
 
   /// Every animation has played: the card shows if the level is over.
@@ -212,19 +216,6 @@ class _PlayScreenState extends State<PlayScreen> {
       );
   }
 
-  void _openShop() {
-    final shop = _services.shop;
-    if (shop == null) return;
-    PixelSheetWidget.show<void>(
-      context,
-      (_) => ShopSheetWidget(
-        shop: shop,
-        ads: _services.ads,
-        economy: _services.economy,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final game = _game;
@@ -241,6 +232,10 @@ class _PlayScreenState extends State<PlayScreen> {
     );
   }
 
+  /// The level that unlocks [kind], or null once it is unlocked.
+  int? _lockedUntil(BoosterKind kind) =>
+      _cubit.isUnlocked(kind) ? null : _cubit.economy.unlockLevels[kind];
+
   Widget _playing(BuildContext context, LotGame game, PlayState state) {
     final l10n = context.l10n;
     game
@@ -250,6 +245,8 @@ class _PlayScreenState extends State<PlayScreen> {
         combo: l10n.gameCombo,
       )
       ..devicePixelRatio = MediaQuery.devicePixelRatioOf(context)
+      ..bayPrice = _cubit.economy.bayPrice
+      ..bayByAd = _cubit.bayByAd
       ..paused = state.unlocked != null;
     final economy = _cubit.economy;
     return Column(
@@ -262,8 +259,7 @@ class _PlayScreenState extends State<PlayScreen> {
           sound: _services.settings.state.sound,
           onSoundToggle: _toggleSound,
           onHome: () => Navigator.maybePop(context),
-          onShop: _openShop,
-          onRestart: _restart,
+          onShop: () => _shop.openShop(context),
         ),
         Expanded(
           child: Stack(
@@ -274,6 +270,7 @@ class _PlayScreenState extends State<PlayScreen> {
                 state: state,
                 cubit: _cubit,
                 canRevive: ReviveCommand.canApply(game.board),
+                bayCount: game.board.station.bayCount,
                 onNext: _next,
                 onHome: _home,
                 onDouble: _doubleCoins,
@@ -285,10 +282,13 @@ class _PlayScreenState extends State<PlayScreen> {
         ),
         BoosterBarWidget(
           countOf: state.inventory.countOf,
-          unlockLevelOf: (kind) =>
-              _cubit.isUnlocked(kind) ? null : economy.unlockLevels[kind],
+          unlockLevelOf: _lockedUntil,
           price: economy.boosterPrice,
           onUse: _boosters.use,
+          onHelp: () => PixelSheetWidget.show<void>(
+            context,
+            (_) => BoosterHelpWidget(unlockLevelOf: _lockedUntil),
+          ),
         ),
       ],
     );

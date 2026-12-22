@@ -8,6 +8,7 @@ abstract final class RemoteKeys {
   static const winAdMultiplier = 'win_ad_multiplier';
   static const boosterPrice = 'booster_price';
   static const revivePrice = 'revive_price';
+  static const bayPrice = 'bay_price';
   static const unlockGift = 'unlock_gift';
   static const packBoosters = 'pack_boosters';
   static const packCoins = 'pack_coins';
@@ -25,6 +26,7 @@ abstract final class RemoteKeys {
       winAdMultiplier: economy.winAdMultiplier,
       boosterPrice: economy.boosterPrice,
       revivePrice: economy.revivePrice,
+      bayPrice: economy.bayPrice,
       unlockGift: economy.unlockGift,
       packBoosters: economy.packBoosters,
       packCoins: economy.packCoins,

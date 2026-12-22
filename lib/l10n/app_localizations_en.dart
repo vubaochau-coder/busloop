@@ -28,13 +28,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hudSoundOn => 'Turn sound on';
 
   @override
-  String get hudRestart => 'Restart';
-
-  @override
   String get boosterCrane => 'Crane';
-
-  @override
-  String get boosterExtraBay => '+1 Bay';
 
   @override
   String get boosterRecolor => 'Recolor';
@@ -44,21 +38,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick any bus in the lot and lift it straight to the station. Needs a free bay.';
 
   @override
-  String get boosterExtraBayHelp =>
-      'The station gets 1 more bay until the end of the level. Once per level.';
-
-  @override
   String get boosterRecolorHelp =>
       'Swaps the colors of the buses in the lot (only between buses of the same length).';
 
   @override
   String get boosterNeedFreeBay => 'You need a free bay to use the crane.';
-
-  @override
-  String get boosterExtraBayUsed => '+1 Bay can only be used once per level.';
-
-  @override
-  String get boosterStationMax => 'The station already has every bay.';
 
   @override
   String get boosterNeedTwoBuses => 'You need at least 2 buses in the lot.';
@@ -92,10 +76,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => 'Remove ads';
+  String get shopRemoveAds => 'Premium';
 
   @override
-  String get shopRemoveAdsDetail => 'No more ads between levels';
+  String get shopRemoveAdsDetail => 'No ads between levels + 1 VIP bay';
 
   @override
   String get shopOwned => 'Owned';
@@ -194,4 +178,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hudHome => 'Home';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumBody => 'Buy once, keep it forever.';
+
+  @override
+  String get premiumBenefitsLink => 'What do I get?';
+
+  @override
+  String get premiumBenefitVip => 'VIP bay: one more bay in every level';
+
+  @override
+  String get premiumBenefitNoAds => 'No ads between levels';
+
+  @override
+  String get premiumBenefitRewarded =>
+      'Bonus ads only when you choose to watch';
+
+  @override
+  String get boosterHelpTitle => 'Boosters';
+
+  @override
+  String get boosterHelpOk => 'Got it';
 }

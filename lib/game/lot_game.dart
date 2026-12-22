@@ -14,14 +14,21 @@ import 'lot_cue.dart';
 import 'motion/route_planner.dart';
 import 'scene/lot_scene.dart';
 import 'lot_texts.dart';
+import 'station/bay_lock.dart';
+import 'station/station_look.dart';
 
 /// The Flame game of one level (roadmap 4, 5): taps go to the engine, which
 /// resolves them at once; the scene replays the events in time. No rule
 /// lives here.
 class LotGame extends FlameGame {
-  LotGame({required LevelSpec level, this.onCue, this.onSettled})
-    : board = Board.fromLevel(level),
-      _level = level {
+  LotGame({
+    required LevelSpec level,
+    this.vip = false,
+    this.onCue,
+    this.onSettled,
+    this.onBayTap,
+  }) : board = Board.fromLevel(level, vip: vip),
+       _level = level {
     scene = _newScene();
   }
 
@@ -31,6 +38,16 @@ class LotGame extends FlameGame {
   /// Called when every animation has played out after a change: the screen
   /// then looks at [Board.status].
   VoidCallback? onSettled;
+
+  /// Called when the player taps a locked or VIP bay place (roadmap 4.10).
+  void Function(BayLock lock)? onBayTap;
+
+  /// Whether the player owns the VIP bay: levels start with it open.
+  bool vip;
+
+  /// Coins to open a locked bay, and whether an ad opens it instead.
+  int bayPrice = 100;
+  bool bayByAd = false;
 
   /// While set, a tap on a bus in the lot picks it (booster Crane) instead
   /// of sending it.
@@ -73,10 +90,19 @@ class LotGame extends FlameGame {
   @override
   Future<void> onLoad() async => add(LotComponent());
 
+  /// What the station places show.
+  StationLook get stationLook => StationLook(
+    openBays: scene.bayCount,
+    limit: board.station.limit,
+    vipBay: board.vip ? board.baseBays : null,
+    price: bayPrice,
+    byAd: bayByAd,
+  );
+
   /// Starts [level] from the beginning.
   void start(LevelSpec level) {
     _level = level;
-    board = Board.fromLevel(level);
+    board = Board.fromLevel(level, vip: vip);
     scene = _newScene();
     taps = 0;
     onPick = null;
@@ -88,6 +114,13 @@ class LotGame extends FlameGame {
   /// The same level from the start.
   void restart() => start(_level);
 
+  /// The Premium pack was bought: opens the VIP bay now (roadmap 4.10).
+  void openVip() {
+    vip = true;
+    final events = board.openVipBay();
+    if (events.isNotEmpty) play(events);
+  }
+
   /// Plays the events of a booster or a revive.
   void play(List<BoardEvent> events) {
     scene.play(events);
@@ -96,6 +129,12 @@ class LotGame extends FlameGame {
   }
 
   void tapAt(Offset point) {
+    final bay = layout?.bayAt(point);
+    if (bay != null && onPick == null) {
+      final lock = stationLook.lockOf(bay);
+      if (lock != BayLock.open) onBayTap?.call(lock);
+      return;
+    }
     final tile = layout?.tileAt(point);
     if (tile == null) return;
     final bus = board.lot.busAt(tile.$1, tile.$2);
@@ -125,7 +164,7 @@ class LotGame extends FlameGame {
         scene.effects.blocked(busId, blocker.id, scene.clock);
         onCue?.call(LotCue.refused);
       case TapStationFull():
-        refuseStationFull();
+        refuseStationFull(busId: busId);
       case TapAccepted(:final events):
         taps++;
         onCue?.call(LotCue.tap);
@@ -133,15 +172,23 @@ class LotGame extends FlameGame {
     }
   }
 
-  /// Shows that the station has no bay for one more bus.
-  void refuseStationFull() {
+  /// Shows that the station has no bay for one more bus: the bays flash,
+  /// and the words show where the player looks, over the tapped bus
+  /// [busId] (or the middle of the lot).
+  void refuseStationFull({int? busId}) {
     final l = layout;
     if (l == null) return;
+    final bus = busId == null ? null : board.lot.busById(busId);
+    final at = bus == null
+        ? Offset(l.size.width / 2, (l.lotTop + l.lotBottom) / 2)
+        : scene.planner.lotPose(bus).center;
+    // Keep the words on screen over a bus at the side of the lot.
+    final x = at.dx.clamp(l.size.width * 0.25, l.size.width * 0.75);
     scene.effects
       ..stationAlarmAt = scene.clock
       ..say(
         texts.stationFull,
-        Offset(l.size.width / 2, (l.stationTop + l.stationBottom) / 2),
+        Offset(x, at.dy),
         scene.clock,
         color: const Color(0xFFFF8A7A),
         fontSize: 18,

@@ -10,8 +10,9 @@ class GameAnalytics {
 
   final AnalyticsSink sink;
 
-  void levelStart(int levelNumber) =>
-      sink.log('level_start', _level(levelNumber));
+  /// [vip]: the player owns the VIP bay (roadmap 4.10). Logged as 0 / 1.
+  void levelStart(int levelNumber, {bool vip = false}) =>
+      sink.log('level_start', {..._level(levelNumber), 'vip': vip ? 1 : 0});
 
   void levelWin(int levelNumber, {required int seconds, required int taps}) =>
       sink.log('level_win', _played(levelNumber, seconds, taps));
@@ -20,6 +21,12 @@ class GameAnalytics {
       sink.log('jam', _played(levelNumber, seconds, taps));
 
   void revive(int levelNumber, {required bool byAd}) => sink.log('revive', {
+    ..._level(levelNumber),
+    'paid_with': byAd ? 'ad' : 'coins',
+  });
+
+  /// A locked bay was opened by tapping it (roadmap 4.10).
+  void bayOpen(int levelNumber, {required bool byAd}) => sink.log('bay_open', {
     ..._level(levelNumber),
     'paid_with': byAd ? 'ad' : 'coins',
   });

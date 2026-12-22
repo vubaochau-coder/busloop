@@ -49,7 +49,7 @@ class LotComponent extends PositionComponent
     final buses = BusSpritePainter(layout.tile);
     GroundPainter(layout).paint(
       canvas,
-      scene.bayCount,
+      game.stationLook,
       _bayLine(),
       clock: scene.clock,
       scenery: _sceneryOf(layout),

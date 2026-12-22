@@ -2,7 +2,7 @@
 • Urai parkiran yang macet: ketuk bus yang jalannya kosong, bus akan melaju ke halte.
 • Penumpang di tepi jalan naik ke bus yang warnanya sama; bus yang penuh langsung berangkat.
 • Panah menunjukkan arah bus; angkanya menunjukkan kursi yang masih kosong.
-• Booster: Derek, +1 Tempat Parkir, dan Acak Warna.
+• Booster: Derek, Acak Warna; ketuk tempat terkunci.
 • 15 bahasa, pilih di Pengaturan.
 • Layar utama, jendela, ikon, Toko dan Pengaturan bergaya piksel.
 • Penumpang keluar dari stasiun; bunga bergoyang.

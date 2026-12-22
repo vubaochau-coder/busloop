@@ -8,6 +8,9 @@ enum AdPlacement {
   /// First revive of a level.
   revive('revive', AdFormat.rewarded),
 
+  /// Opening a locked bay without enough coins.
+  openBay('open_bay', AdFormat.rewarded),
+
   /// Doubling the coins of a win.
   doubleCoins('double_coins', AdFormat.rewarded),
 

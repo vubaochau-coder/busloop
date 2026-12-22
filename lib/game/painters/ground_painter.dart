@@ -1,14 +1,16 @@
 import 'dart:ui';
 
+import '../station/station_look.dart';
 import '../layout/scene_layout.dart';
 import '../scene/scenery_spot.dart';
 import 'fence_painter.dart';
 import 'scenery_painter.dart';
 import 'station_painter.dart';
 import 'terminal_painter.dart';
+import 'zone_floor_painter.dart';
 
-/// The ground of the scene (roadmap 5, 6.2): the terminal, grass zone
-/// with column stripes, curb line, station with its bay frames, roads, the
+/// The ground of the scene (roadmap 5, 6.2): the terminal, grass, the
+/// tiled passenger zone between two railings, curb line, station with its bay frames, roads, the
 /// lot grid, the fence between the road and the ring, and plants on the
 /// lawn around the ring.
 final class GroundPainter {
@@ -19,7 +21,6 @@ final class GroundPainter {
   /// Lawn around the ring road, darker than the passenger zone.
   static const _lawn = Color(0xFF2F5640);
   static const _grass = Color(0xFF3D6B4F);
-  static const _stripe = Color(0x1F000000);
   static const _curb = Color(0xFFC9B98F);
   static const _stationColor = Color(0xFF4A4F57);
   static const _road = Color(0xFF30343B);
@@ -29,7 +30,7 @@ final class GroundPainter {
 
   void paint(
     Canvas canvas,
-    int bayCount,
+    StationLook look,
     Color bayLine, {
     required double clock,
     required List<ScenerySpot> scenery,
@@ -39,15 +40,8 @@ final class GroundPainter {
     final fill = Paint();
     canvas.drawRect(Offset.zero & l.size, fill..color = _lawn);
     canvas.drawRect(Rect.fromLTRB(0, 0, width, l.curbY), fill..color = _grass);
-    fill.color = _stripe;
-    for (var c = 0; c < l.columnCount; c += 2) {
-      final left = l.zoneLeft + c * l.zoneTile;
-      canvas.drawRect(
-        Rect.fromLTWH(left, l.doorstepY, l.zoneTile, l.curbY - l.doorstepY),
-        fill,
-      );
-    }
-    _paintStation(canvas, bayCount, bayLine);
+    ZoneFloorPainter(l).paint(canvas);
+    _paintStation(canvas, look, bayLine);
     canvas.drawRect(
       Rect.fromLTWH(0, l.curbY, width, l.zoneTile * 0.15),
       fill..color = _curb,
@@ -59,13 +53,13 @@ final class GroundPainter {
     SceneryPainter(scenery).paint(canvas, clock);
   }
 
-  void _paintStation(Canvas canvas, int bayCount, Color line) {
+  void _paintStation(Canvas canvas, StationLook look, Color line) {
     final l = layout;
     canvas.drawRect(
       Rect.fromLTRB(0, l.curbY, l.size.width, l.stationBottom),
       Paint()..color = _stationColor,
     );
-    StationPainter(l).paint(canvas, bayCount, line);
+    StationPainter(l).paint(canvas, look, line);
   }
 
   /// The road Đ across the screen and the ring T, R, B, L around the lot.
@@ -79,7 +73,7 @@ final class GroundPainter {
     final bottom = l.lotBottom + l.ring;
     canvas
       ..drawRect(Rect.fromLTWH(0, l.roadTop, l.size.width, l.roadHeight), paint)
-      ..drawRect(Rect.fromLTRB(left, top, right, top + l.ring), paint)
+      ..drawRect(Rect.fromLTRB(left, top, right, l.lotTop), paint)
       ..drawRect(Rect.fromLTRB(left, l.lotBottom, right, bottom), paint)
       ..drawRect(Rect.fromLTRB(left, top, left + l.ring, bottom), paint)
       ..drawRect(Rect.fromLTRB(right - l.ring, top, right, bottom), paint);

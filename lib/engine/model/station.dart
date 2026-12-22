@@ -3,15 +3,24 @@ import 'parked_bus.dart';
 /// The station between the zone and the lot: a row of bays, each empty or
 /// holding one bus (roadmap 4.1).
 final class Station {
-  Station({required int bayCount})
-    : _bays = List.filled(bayCount, null, growable: true) {
+  Station({required int bayCount, int limit = maxBays})
+    : _bays = List.filled(bayCount, null, growable: true),
+      _limit = limit {
     if (bayCount < 1 || bayCount > maxBays) {
       throw RangeError.range(bayCount, 1, maxBays, 'bayCount');
+    }
+    if (limit < bayCount || limit > maxBays) {
+      throw RangeError.range(limit, bayCount, maxBays, 'limit');
     }
   }
 
   /// Bays never go past this, whatever boosters and revives add.
   static const int maxBays = 7;
+
+  int _limit;
+
+  /// Most bays this station may open in this level (roadmap 4.10).
+  int get limit => _limit;
 
   final List<ParkedBus?> _bays;
 
@@ -31,7 +40,13 @@ final class Station {
 
   bool get isEmpty => _bays.every((bay) => bay == null);
 
-  bool get canAddBay => bayCount < maxBays;
+  bool get canAddBay => bayCount < _limit;
+
+  /// Allows one more bay than [limit] (the VIP bay, roadmap 4.10).
+  void raiseLimit() {
+    if (_limit >= maxBays) throw StateError('the limit is already $maxBays');
+    _limit++;
+  }
 
   void park(int bay, ParkedBus parked) {
     if (_bays[bay] != null) throw StateError('bay $bay is taken');
@@ -41,12 +56,12 @@ final class Station {
   void clear(int bay) => _bays[bay] = null;
 
   void addBay() {
-    if (!canAddBay) throw StateError('the station already has $maxBays bays');
+    if (!canAddBay) throw StateError('the station already has $_limit bays');
     _bays.add(null);
   }
 
   Station copy() {
-    final station = Station(bayCount: 1);
+    final station = Station(bayCount: 1).._limit = _limit;
     station._bays
       ..clear()
       ..addAll([for (final parked in _bays) parked?.copy()]);

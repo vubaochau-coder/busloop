@@ -28,13 +28,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hudSoundOn => 'Включить звук';
 
   @override
-  String get hudRestart => 'Заново';
-
-  @override
   String get boosterCrane => 'Кран';
-
-  @override
-  String get boosterExtraBay => '+1 место';
 
   @override
   String get boosterRecolor => 'Смена цветов';
@@ -44,22 +38,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Выберите любой автобус на парковке и перенесите его прямо на остановку. Нужно свободное место.';
 
   @override
-  String get boosterExtraBayHelp =>
-      'На остановке на 1 место больше до конца уровня. Один раз за уровень.';
-
-  @override
   String get boosterRecolorHelp =>
       'Меняет цвета автобусов на парковке между собой (только у автобусов одной длины).';
 
   @override
   String get boosterNeedFreeBay => 'Для крана нужно свободное место.';
-
-  @override
-  String get boosterExtraBayUsed =>
-      '+1 место можно использовать только раз за уровень.';
-
-  @override
-  String get boosterStationMax => 'На остановке уже все места.';
 
   @override
   String get boosterNeedTwoBuses =>
@@ -94,10 +77,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => 'Убрать рекламу';
+  String get shopRemoveAds => 'Премиум';
 
   @override
-  String get shopRemoveAdsDetail => 'Без рекламы между уровнями';
+  String get shopRemoveAdsDetail => 'Без рекламы между уровнями + 1 VIP-место';
 
   @override
   String get shopOwned => 'Куплено';
@@ -197,4 +180,29 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hudHome => 'Главная';
+
+  @override
+  String get premiumTitle => 'Премиум';
+
+  @override
+  String get premiumBody => 'Покупка один раз — навсегда.';
+
+  @override
+  String get premiumBenefitsLink => 'Что входит?';
+
+  @override
+  String get premiumBenefitVip =>
+      'VIP-место: на одно место больше в каждом уровне';
+
+  @override
+  String get premiumBenefitNoAds => 'Без рекламы между уровнями';
+
+  @override
+  String get premiumBenefitRewarded => 'Реклама за бонусы — только по желанию';
+
+  @override
+  String get boosterHelpTitle => 'Бустеры';
+
+  @override
+  String get boosterHelpOk => 'Понятно';
 }

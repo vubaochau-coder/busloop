@@ -28,13 +28,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get hudSoundOn => 'Attiva audio';
 
   @override
-  String get hudRestart => 'Ricomincia';
-
-  @override
   String get boosterCrane => 'Gru';
-
-  @override
-  String get boosterExtraBay => '+1 posto';
 
   @override
   String get boosterRecolor => 'Cambia colori';
@@ -44,22 +38,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scegli un autobus qualsiasi nel parcheggio e sollevalo fino alla fermata. Serve un posto libero.';
 
   @override
-  String get boosterExtraBayHelp =>
-      'La fermata ha 1 posto in più fino alla fine del livello. Una volta per livello.';
-
-  @override
   String get boosterRecolorHelp =>
       'Scambia i colori degli autobus nel parcheggio (solo tra autobus della stessa lunghezza).';
 
   @override
   String get boosterNeedFreeBay => 'Serve un posto libero per usare la gru.';
-
-  @override
-  String get boosterExtraBayUsed =>
-      '+1 posto si può usare solo una volta per livello.';
-
-  @override
-  String get boosterStationMax => 'La fermata ha già tutti i posti.';
 
   @override
   String get boosterNeedTwoBuses => 'Servono almeno 2 autobus nel parcheggio.';
@@ -93,10 +76,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => 'Rimuovi annunci';
+  String get shopRemoveAds => 'Premium';
 
   @override
-  String get shopRemoveAdsDetail => 'Niente più annunci tra i livelli';
+  String get shopRemoveAdsDetail =>
+      'Niente pubblicità tra i livelli + 1 posto VIP';
 
   @override
   String get shopOwned => 'Acquistato';
@@ -197,4 +181,28 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hudHome => 'Home';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumBody => 'Compra una volta, tuo per sempre.';
+
+  @override
+  String get premiumBenefitsLink => 'Cosa include?';
+
+  @override
+  String get premiumBenefitVip => 'Posto VIP: un posto in più in ogni livello';
+
+  @override
+  String get premiumBenefitNoAds => 'Niente pubblicità tra i livelli';
+
+  @override
+  String get premiumBenefitRewarded => 'Pubblicità bonus solo se vuoi tu';
+
+  @override
+  String get boosterHelpTitle => 'Potenziamenti';
+
+  @override
+  String get boosterHelpOk => 'Ho capito';
 }

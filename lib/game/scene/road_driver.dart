@@ -166,6 +166,17 @@ final class RoadDriver {
     if (other.phase == BusPhase.entering && !_turning(bus)) {
       return [for (final pose in _way(other)) _box(other, pose)];
     }
+    // A bus sent earlier that waits in the lot keeps its way out to
+    // itself: buses sent after it never stop in that way, unless they
+    // already stand in it (then they drive off first).
+    final lotWay = other.lotWay;
+    if (later && lotWay != null && other.phase == BusPhase.waiting) {
+      final way = [
+        for (final pose in [...footprint(other), ...lotWay]) _box(other, pose),
+      ];
+      final here = _box(bus, footprint(bus).first);
+      if (!way.any(here.overlaps)) return way;
+    }
     final boxes = [for (final pose in footprint(other)) _box(other, pose)];
     final reach = _reach(bus, other, later);
     if (reach == 0) return boxes;

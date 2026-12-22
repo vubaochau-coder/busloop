@@ -18,18 +18,22 @@ void main() {
   test('level events carry the level, generator version, time and taps', () {
     final sink = RecordingSink();
     GameAnalytics(sink)
-      ..levelStart(7)
+      ..levelStart(7, vip: true)
       ..levelWin(7, seconds: 95, taps: 14)
       ..jam(8, seconds: 2, taps: 3)
       ..revive(8, byAd: true)
-      ..boosterUse(8, BoosterKind.recolor);
+      ..boosterUse(8, BoosterKind.recolor)
+      ..bayOpen(8, byAd: false);
     expect(sink.events.map((e) => e.$1), [
       'level_start',
       'level_win',
       'jam',
       'revive',
       'booster_use',
+      'bay_open',
     ]);
+    expect(sink.events[0].$2['vip'], 1);
+    expect(sink.events[5].$2['paid_with'], 'coins');
     expect(sink.events[1].$2, {
       'level_number': 7,
       'generator_version': 1,

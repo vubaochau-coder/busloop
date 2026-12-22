@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../ads/ad_service.dart';
 import '../../../economy/economy_config.dart';
-import '../../../premium/purchase_outcome.dart';
 import '../../../premium/shop_cubit.dart';
 import '../../../premium/shop_state.dart';
 import '../../../core/l10n_ext.dart';
@@ -11,8 +10,10 @@ import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_button_widget.dart';
 import '../../../widgets/pixel_palette.dart';
 import '../../../widgets/pixel_sheet_widget.dart';
+import 'shop_purchase.dart';
 
-/// The shop (roadmap 10): the booster pack, the "no ads" pack and, where
+/// The shop (roadmap 10): the booster pack, the Premium pack (no ads
+/// between levels, the VIP bay) and, where
 /// consent rules apply, the ad privacy choices.
 class ShopSheetWidget extends StatelessWidget {
   const ShopSheetWidget({
@@ -103,7 +104,7 @@ class ShopSheetWidget extends StatelessWidget {
                   fontSize: 15,
                   onPressed: price == null || state.busy
                       ? null
-                      : () => _buy(context, productId),
+                      : () => ShopPurchase.buy(context, shop, productId),
                 ),
         ],
       ),
@@ -121,19 +122,5 @@ class ShopSheetWidget extends StatelessWidget {
             )
           : const SizedBox.shrink(),
     );
-  }
-
-  Future<void> _buy(BuildContext context, String productId) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final l10n = context.l10n;
-    final outcome = await shop.buy(productId);
-    final text = switch (outcome) {
-      PurchaseOutcome.purchased => l10n.shopThanks,
-      PurchaseOutcome.pending => l10n.shopPending,
-      PurchaseOutcome.cancelled => null,
-      PurchaseOutcome.failed => l10n.shopFailed,
-      PurchaseOutcome.unavailable => l10n.shopNotReady,
-    };
-    if (text != null) messenger.showSnackBar(SnackBar(content: Text(text)));
   }
 }

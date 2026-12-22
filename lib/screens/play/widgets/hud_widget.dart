@@ -6,8 +6,8 @@ import '../../../widgets/pixel_icon_widget.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
 
-/// Top bar: home, level number, passengers left, coins, sound and restart
-/// (roadmap 5).
+/// Top bar: home, level number, passengers left, coins and sound
+/// (roadmap 5). Playing again is on the jam card only.
 class HudWidget extends StatelessWidget {
   const HudWidget({
     super.key,
@@ -18,7 +18,6 @@ class HudWidget extends StatelessWidget {
     required this.sound,
     required this.onSoundToggle,
     required this.onShop,
-    required this.onRestart,
     required this.onHome,
   });
 
@@ -33,7 +32,6 @@ class HudWidget extends StatelessWidget {
 
   /// Tapping the coins opens the shop.
   final VoidCallback onShop;
-  final VoidCallback onRestart;
 
   /// Back to the home screen.
   final VoidCallback onHome;
@@ -89,35 +87,15 @@ class HudWidget extends StatelessWidget {
           tooltip: sound ? context.l10n.hudSoundOff : context.l10n.hudSoundOn,
           icon: PixelIconWidget(sound ? PixelIcon.soundOn : PixelIcon.soundOff),
         ),
-        IconButton(
-          onPressed: onRestart,
-          visualDensity: VisualDensity.compact,
-          tooltip: context.l10n.hudRestart,
-          icon: const Icon(Icons.refresh),
-        ),
       ],
     );
   }
 
   Widget _progress(BuildContext context) {
     final left = game.scene.passengersLeft;
-    final boarded = total - left;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        LinearProgressIndicator(
-          value: total == 0 ? 0 : boarded / total,
-          color: const Color(0xFFF2C94C),
-          backgroundColor: const Color(0xFF4A4F57),
-          minHeight: 10,
-          borderRadius: BorderRadius.circular(5),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          context.l10n.hudPassengersLeft(left, total),
-          style: const TextStyle(fontSize: 12, color: _ink),
-        ),
-      ],
+    return Text(
+      context.l10n.hudPassengersLeft(left, total),
+      style: const TextStyle(fontSize: 13, color: _ink),
     );
   }
 }

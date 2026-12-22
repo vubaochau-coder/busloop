@@ -28,13 +28,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get hudSoundOn => 'Ativar som';
 
   @override
-  String get hudRestart => 'Recomeçar';
-
-  @override
   String get boosterCrane => 'Guindaste';
-
-  @override
-  String get boosterExtraBay => '+1 vaga';
 
   @override
   String get boosterRecolor => 'Trocar cores';
@@ -44,23 +38,12 @@ class AppLocalizationsPt extends AppLocalizations {
       'Escolha qualquer ônibus do estacionamento e leve-o direto para a parada. Precisa de uma vaga livre.';
 
   @override
-  String get boosterExtraBayHelp =>
-      'A parada ganha 1 vaga a mais até o fim do nível. Uma vez por nível.';
-
-  @override
   String get boosterRecolorHelp =>
       'Troca as cores dos ônibus do estacionamento (só entre ônibus do mesmo tamanho).';
 
   @override
   String get boosterNeedFreeBay =>
       'Você precisa de uma vaga livre para usar o guindaste.';
-
-  @override
-  String get boosterExtraBayUsed =>
-      '+1 vaga só pode ser usado uma vez por nível.';
-
-  @override
-  String get boosterStationMax => 'A parada já tem todas as vagas.';
 
   @override
   String get boosterNeedTwoBuses =>
@@ -96,10 +79,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => 'Remover anúncios';
+  String get shopRemoveAds => 'Premium';
 
   @override
-  String get shopRemoveAdsDetail => 'Sem anúncios entre os níveis';
+  String get shopRemoveAdsDetail => 'Sem anúncios entre os níveis + 1 vaga VIP';
 
   @override
   String get shopOwned => 'Comprado';
@@ -199,4 +182,29 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hudHome => 'Início';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumBody => 'Compre uma vez, seu para sempre.';
+
+  @override
+  String get premiumBenefitsLink => 'O que inclui?';
+
+  @override
+  String get premiumBenefitVip => 'Vaga VIP: uma vaga a mais em cada nível';
+
+  @override
+  String get premiumBenefitNoAds => 'Sem anúncios entre os níveis';
+
+  @override
+  String get premiumBenefitRewarded =>
+      'Anúncios com prêmio só quando você quiser';
+
+  @override
+  String get boosterHelpTitle => 'Reforços';
+
+  @override
+  String get boosterHelpOk => 'Entendi';
 }

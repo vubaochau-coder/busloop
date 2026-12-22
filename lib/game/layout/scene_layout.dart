@@ -59,6 +59,12 @@ final class SceneLayout {
   /// Width of the ring road, in lot tiles.
   static const double ringTiles = 1.2;
 
+  /// Height of the ring's T lane, between the road and the lot, in lot
+  /// tiles: deeper than [ringTiles], with buses driving near the fence, so
+  /// that a long bus turning from T up through the opening keeps its back
+  /// out of the lot (roadmap 4.8).
+  static const double tLaneTiles = 1.5;
+
   /// Width of the road under the station, in lot tiles: buses drive in
   /// on the lower half and drive off on the upper half.
   static const double roadTiles = 2;
@@ -112,6 +118,22 @@ final class SceneLayout {
   double get zoneLeft => (size.width - zoneWidth) / 2;
   double get zoneWidth => columnCount * zoneTile;
 
+  /// Width of the railing on each side of the passenger zone, in zone
+  /// tiles (roadmap 6.2).
+  static const double railTiles = 0.35;
+
+  /// The tiled floor passengers stand on, railing included: the zone and
+  /// a railing on each side, as far as the screen has room.
+  Rect get zoneFloor {
+    final rail = math.min(railTiles * zoneTile, zoneLeft);
+    return Rect.fromLTRB(
+      zoneLeft - rail,
+      doorstepY,
+      zoneLeft + zoneWidth + rail,
+      curbY,
+    );
+  }
+
   /// Top of the zone, with room for the faded row and the terminal.
   double get zoneTop => top + zoneTile * (terminalTiles + 0.2);
 
@@ -144,7 +166,7 @@ final class SceneLayout {
   double get ringRightX => bayX(Station.maxBays - 1);
 
   double get lotLeft => (size.width - lotWidth * tile) / 2;
-  double get lotTop => roadBottom + ring;
+  double get lotTop => roadBottom + tLaneTiles * tile;
   double get lotBottom => lotTop + lotHeight * tile;
 
   /// Center of column [column] across.
@@ -165,6 +187,14 @@ final class SceneLayout {
   );
 
   double get _frameTop => stationTop + tile / 8;
+
+  /// The bay place under [point], or null.
+  int? bayAt(Offset point) {
+    for (var bay = 0; bay < Station.maxBays; bay++) {
+      if (bayFrame(bay).contains(point)) return bay;
+    }
+    return null;
+  }
 
   /// Center of a bus of [length] parked in [bay]: its nose 3 pixels below
   /// the top of the frame, whatever its length (roadmap 4.10).
@@ -195,7 +225,7 @@ final class SceneLayout {
 
   static double _height(double tile, double zone, int lotHeight) =>
       (SceneLayout.visibleRows + 1.1 + terminalTiles) * zone +
-      tile * (stationTiles + roadTiles + 2 * ringTiles + lotHeight);
+      tile * (stationTiles + roadTiles + ringTiles + tLaneTiles + lotHeight);
 
   /// Spare height above the scene: up to [terminalSpareTiles] zone tiles,
   /// then half of the rest.

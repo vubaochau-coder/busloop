@@ -1,5 +1,5 @@
 import 'package:busloop/engine/commands/crane_command.dart';
-import 'package:busloop/engine/commands/extra_bay_command.dart';
+import 'package:busloop/engine/commands/open_bay_command.dart';
 import 'package:busloop/engine/commands/recolor_command.dart';
 import 'package:busloop/engine/commands/revive_command.dart';
 import 'package:busloop/engine/model/bus_color.dart';
@@ -52,36 +52,59 @@ void main() {
     });
   });
 
-  group('+1 Bay', () {
-    test('clears a jam and works once per level', () {
+  group('Locked bay', () {
+    test('clears a jam', () {
       final board = jammed();
-      expect(ExtraBayCommand.canApply(board), isTrue);
-      expect(ExtraBayCommand.apply(board).first, isA<BayAdded>());
+      expect(OpenBayCommand.canApply(board), isTrue);
+      expect(OpenBayCommand.apply(board).first, isA<BayAdded>());
       expect(board.station.bayCount, 2);
       expect(board.status, BoardStatus.playing);
-      expect(ExtraBayCommand.canApply(board), isFalse);
-      expect(() => ExtraBayCommand.apply(board), throwsStateError);
       // Yellow goes to the new bay and fills; then red can board too.
       board.tapBus(2);
       expect(board.status, BoardStatus.won);
+      expect(OpenBayCommand.canApply(board), isFalse, reason: 'won');
+    });
+
+    test('opens at most two a level, revives included', () {
+      final board = jammed();
+      expect(board.station.limit, 1 + Board.lockedBays);
+      ReviveCommand.apply(board);
+      OpenBayCommand.apply(board);
+      expect(board.station.bayCount, 3);
+      expect(OpenBayCommand.canApply(board), isFalse);
+      expect(() => OpenBayCommand.apply(board), throwsStateError);
+    });
+  });
+
+  group('VIP bay', () {
+    test('starts the level with one more bay and room for it', () {
+      final board = Board.fromLevel(sampleLevel(), vip: true);
+      final plain = Board.fromLevel(sampleLevel());
+      expect(board.station.bayCount, plain.station.bayCount + 1);
+      expect(board.station.limit, plain.station.limit + 1);
+      expect(board.openVipBay(), isEmpty);
+    });
+
+    test('opens during a level, after locked bays too', () {
+      final board = jammed();
+      OpenBayCommand.apply(board);
+      OpenBayCommand.apply(board);
+      expect(board.station.canAddBay, isFalse);
+      expect(board.openVipBay().first, isA<BayAdded>());
+      expect(board.vip, isTrue);
+      expect(board.station.bayCount, 4);
+      expect(board.station.canAddBay, isFalse);
+      expect(board.copy().vip, isTrue);
     });
   });
 
   group('Revive', () {
-    test('only on a jam, adds a bay each time, up to seven', () {
+    test('only on a jam, opens a locked bay while one is left', () {
       final board = jammed();
       expect(ReviveCommand.canApply(Board.fromLevel(sampleLevel())), isFalse);
       expect(ReviveCommand.apply(board), [isA<BayAdded>()]);
       expect(board.status, BoardStatus.playing);
       expect(ReviveCommand.canApply(board), isFalse);
-      board.station
-        ..addBay()
-        ..addBay()
-        ..addBay()
-        ..addBay()
-        ..addBay();
-      expect(board.station.bayCount, 7);
-      expect(board.station.canAddBay, isFalse);
     });
   });
 

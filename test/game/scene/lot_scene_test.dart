@@ -147,8 +147,11 @@ void main() {
     expect(second.launchAt, closeTo(LotScene.launchGap, 1e-9));
     expect(scene.waiting, hasLength(2));
     _run(scene, LotScene.launchGap + 0.05);
-    expect(first.phase, BusPhase.driving);
-    expect(second.phase, BusPhase.driving);
+    // Off at once: towards the gate, or (facing up or right, roadmap 4.8)
+    // the whole way at once when the road is clear.
+    const off = [BusPhase.driving, BusPhase.atGate, BusPhase.entering];
+    expect(first.phase, isIn(off));
+    expect(second.phase, isIn(off));
   });
 
   test('a bus sent to a busy bay starts off at once and waits at the gate', () {
@@ -285,7 +288,12 @@ void main() {
             expect(
               box(shown[i]).overlaps(box(shown[j])),
               isFalse,
-              reason: 'level $levelNumber at ${scene.clock}',
+              reason:
+                  'level $levelNumber at ${scene.clock}: '
+                  '${shown[i].bus.id} ${shown[i].bus.heading} ${shown[i].phase} '
+                  '${scene.poseOf(shown[i]).center} / '
+                  '${shown[j].bus.id} ${shown[j].bus.heading} ${shown[j].phase} '
+                  '${scene.poseOf(shown[j]).center}',
             );
           }
         }

@@ -28,13 +28,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hudSoundOn => 'Sesi aç';
 
   @override
-  String get hudRestart => 'Yeniden başla';
-
-  @override
   String get boosterCrane => 'Vinç';
-
-  @override
-  String get boosterExtraBay => '+1 Park Yeri';
 
   @override
   String get boosterRecolor => 'Renk Karıştır';
@@ -44,22 +38,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Otoparktan herhangi bir otobüsü seç ve doğrudan durağa taşı. Boş bir park yeri gerekir.';
 
   @override
-  String get boosterExtraBayHelp =>
-      'Durağa bölüm sonuna kadar 1 park yeri eklenir. Bölüm başına bir kez.';
-
-  @override
   String get boosterRecolorHelp =>
       'Otoparktaki otobüslerin renklerini değiştirir (yalnızca aynı uzunluktaki otobüsler arasında).';
 
   @override
   String get boosterNeedFreeBay => 'Vinç için boş bir park yeri gerekir.';
-
-  @override
-  String get boosterExtraBayUsed =>
-      '+1 Park Yeri her bölümde yalnızca bir kez kullanılır.';
-
-  @override
-  String get boosterStationMax => 'Durakta zaten tüm park yerleri var.';
 
   @override
   String get boosterNeedTwoBuses => 'Otoparkta en az 2 otobüs olmalı.';
@@ -92,10 +75,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => 'Reklamları kaldır';
+  String get shopRemoveAds => 'Premium';
 
   @override
-  String get shopRemoveAdsDetail => 'Bölümler arasında reklam yok';
+  String get shopRemoveAdsDetail =>
+      'Bölümler arasında reklam yok + 1 VIP park yeri';
 
   @override
   String get shopOwned => 'Satın alındı';
@@ -195,4 +179,29 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hudHome => 'Ana sayfa';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumBody => 'Bir kez al, sonsuza dek senin.';
+
+  @override
+  String get premiumBenefitsLink => 'Neler var?';
+
+  @override
+  String get premiumBenefitVip =>
+      'VIP park yeri: her bölümde bir park yeri daha';
+
+  @override
+  String get premiumBenefitNoAds => 'Bölümler arasında reklam yok';
+
+  @override
+  String get premiumBenefitRewarded => 'Ödüllü reklamlar yalnızca istediğinde';
+
+  @override
+  String get boosterHelpTitle => 'Güçlendiriciler';
+
+  @override
+  String get boosterHelpOk => 'Anladım';
 }

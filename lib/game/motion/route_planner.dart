@@ -28,17 +28,15 @@ final class RoutePlanner {
   /// Seconds the crane takes to carry a bus to the station.
   static const double craneSeconds = 1.0;
 
-  /// Longest drive from the lot to the gate on a clear road: longer
-  /// routes go faster.
-  static const double maxDriveSeconds = 2.2;
+  /// Top speed on the road, in tiles a second: the same on every route,
+  /// a long way round takes longer (roadmap 4.8).
+  static const double cruiseTiles = 8;
 
-  /// Top speed along [track], in logical pixels a second: about 11 tiles
-  /// a second, faster on a long way round.
-  double cruiseSpeed(PathTrack track) =>
-      math.max(layout.tile * 11.5, track.length / (maxDriveSeconds - 0.35));
+  /// Top speed along [track], in logical pixels a second.
+  double cruiseSpeed(PathTrack track) => layout.tile * cruiseTiles;
 
-  /// Top speed from the gate into a bay.
-  double get enterSpeed => layout.tile * 9;
+  /// Top speed from the gate into a bay: the same as on the road.
+  double get enterSpeed => layout.tile * cruiseTiles;
 
   /// The bus standing in the lot.
   Pose lotPose(Bus bus) {
@@ -52,37 +50,29 @@ final class RoutePlanner {
   /// The bus parked in [bay], nose towards the zone.
   Pose parkPose(int bay, int length) => Pose(layout.parkCenter(bay, length), 0);
 
-  /// From the lot, forwards out to the side of the ring the bus faces,
-  /// then one way round it, T → R → B → L, and up L to the gate (roadmap
-  /// 4.8).
+  /// From the lot the shortest way to the opening in the fence (roadmap
+  /// 4.8). A bus facing down or left goes left along B and up L to the
+  /// gate on top of L, and waits there for its bay. The shortest way of a
+  /// bus facing up or right is along T (up R first when facing right),
+  /// under the bays, where buses turning in swing their back: no room to
+  /// wait. Such a bus waits in the lot (its road ends a pixel ahead) and
+  /// drives the whole way, [enter], once its bay and that way are clear.
   PathTrack drive(Bus bus) {
     final start = lotPose(bus).center;
     final l = layout;
-    final top = l.ringTopY;
-    final bottom = l.ringBottomY;
-    final left = l.ringLeftX;
-    final right = l.ringRightX;
     final points = <Offset>[start];
     switch (bus.heading) {
-      case Heading.up:
-        points.addAll([
-          Offset(start.dx, top),
-          Offset(right, top),
-          Offset(right, bottom),
-          Offset(left, bottom),
-        ]);
-      case Heading.right:
-        points.addAll([
-          Offset(right, start.dy),
-          Offset(right, bottom),
-          Offset(left, bottom),
-        ]);
+      case Heading.up || Heading.right:
+        points.add(start + Offset(bus.heading.dx * 1.0, bus.heading.dy * 1.0));
       case Heading.down:
-        points.addAll([Offset(start.dx, bottom), Offset(left, bottom)]);
+        points.addAll([
+          Offset(start.dx, l.ringBottomY),
+          Offset(l.ringLeftX, l.ringBottomY),
+          gate(bus.length),
+        ]);
       case Heading.left:
-        points.add(Offset(left, start.dy));
+        points.addAll([Offset(l.ringLeftX, start.dy), gate(bus.length)]);
     }
-    points.add(gate(bus.length));
     return PathTrack.through(points, l.tile * 0.6);
   }
 
@@ -94,19 +84,54 @@ final class RoutePlanner {
     layout.roadBottom + busPixelLength(length) / 32 * layout.tile,
   );
 
-  /// From the gate at [from] up onto the road and into [bay]: straight up
-  /// for bay 0, which lines up with the L lane; for the others right along
-  /// the near half of the road, then up.
-  PathTrack enter(Offset from, int bay, int length) {
-    final park = layout.parkCenter(bay, length);
+  /// From where a bus waits ([from]: the gate, or its lot spot facing up
+  /// or right) through the opening, up onto the road and into [bay]:
+  /// straight up for bay 0, which lines up with the L lane; for the
+  /// others right along the near half of the road, then up.
+  PathTrack enter(Pose from, int bay, int length) {
+    final l = layout;
+    final park = l.parkCenter(bay, length);
+    final at = from.center;
+    final top = l.ringTopY;
+    final left = l.ringLeftX;
+    final onL = (at.dx - left).abs() < l.tile / 4;
+    final right = !onL && math.sin(from.angle) > 0.5;
     return PathTrack.through([
-      from,
-      if (bay > 0) ...[
-        Offset(from.dx, layout.roadInY),
-        Offset(park.dx, layout.roadInY),
-      ],
+      at,
+      if (right) ...[Offset(l.ringRightX, at.dy), Offset(l.ringRightX, top)],
+      if (!onL && !right) Offset(at.dx, top),
+      if (!onL) Offset(left, top),
+      if (bay > 0) ...[Offset(left, l.roadInY), Offset(park.dx, l.roadInY)],
       park,
-    ], layout.tile * 0.8);
+    ], l.tile * 0.8);
+  }
+
+  /// For a bus that waits in the lot ([drive] ends a pixel ahead, see
+  /// [drive]): its way into [bay] as far as it still touches the lot;
+  /// otherwise null.
+  List<Pose>? lotWay(PathTrack drive, int bay, int length) {
+    if (drive.length > 2) return null;
+    final l = layout;
+    final lot = Rect.fromLTRB(
+      l.lotLeft,
+      l.lotTop,
+      l.lotLeft + l.lotWidth * l.tile,
+      l.lotBottom,
+    );
+    final reach = (busPixelLength(length) / 32 + 0.5) * l.tile;
+    final way = <Pose>[];
+    for (final pose in enter(
+      drive.poseAt(drive.length),
+      bay,
+      length,
+    ).posesFrom(0, l.tile / 8)) {
+      final c = pose.center;
+      final dx = math.max(0.0, math.max(lot.left - c.dx, c.dx - lot.right));
+      final dy = math.max(0.0, math.max(lot.top - c.dy, c.dy - lot.bottom));
+      if (math.sqrt(dx * dx + dy * dy) > reach) break;
+      way.add(pose);
+    }
+    return way;
   }
 
   /// [k] of the way (0 to 1) out of [bay]: backs out onto the half of the

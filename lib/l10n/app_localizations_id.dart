@@ -28,13 +28,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get hudSoundOn => 'Nyalakan suara';
 
   @override
-  String get hudRestart => 'Ulangi';
-
-  @override
   String get boosterCrane => 'Derek';
-
-  @override
-  String get boosterExtraBay => '+1 Tempat Parkir';
 
   @override
   String get boosterRecolor => 'Acak Warna';
@@ -44,23 +38,12 @@ class AppLocalizationsId extends AppLocalizations {
       'Pilih bus mana saja di parkiran dan angkat langsung ke halte. Butuh satu tempat parkir kosong.';
 
   @override
-  String get boosterExtraBayHelp =>
-      'Halte mendapat 1 tempat parkir tambahan sampai level selesai. Sekali per level.';
-
-  @override
   String get boosterRecolorHelp =>
       'Menukar warna bus di parkiran (hanya antar bus yang panjangnya sama).';
 
   @override
   String get boosterNeedFreeBay =>
       'Butuh satu tempat parkir kosong untuk memakai derek.';
-
-  @override
-  String get boosterExtraBayUsed =>
-      '+1 Tempat Parkir hanya bisa dipakai sekali per level.';
-
-  @override
-  String get boosterStationMax => 'Halte sudah punya semua tempat parkir.';
 
   @override
   String get boosterNeedTwoBuses => 'Butuh minimal 2 bus di parkiran.';
@@ -92,10 +75,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => 'Hapus iklan';
+  String get shopRemoveAds => 'Premium';
 
   @override
-  String get shopRemoveAdsDetail => 'Tidak ada lagi iklan di antara level';
+  String get shopRemoveAdsDetail =>
+      'Tanpa iklan di antara level + 1 tempat VIP';
 
   @override
   String get shopOwned => 'Sudah dibeli';
@@ -195,4 +179,29 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hudHome => 'Beranda';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumBody => 'Beli sekali, milikmu selamanya.';
+
+  @override
+  String get premiumBenefitsLink => 'Apa saja isinya?';
+
+  @override
+  String get premiumBenefitVip =>
+      'Tempat VIP: tambah 1 tempat parkir di setiap level';
+
+  @override
+  String get premiumBenefitNoAds => 'Tanpa iklan di antara level';
+
+  @override
+  String get premiumBenefitRewarded => 'Iklan berhadiah hanya jika kamu mau';
+
+  @override
+  String get boosterHelpTitle => 'Booster';
+
+  @override
+  String get boosterHelpOk => 'Mengerti';
 }

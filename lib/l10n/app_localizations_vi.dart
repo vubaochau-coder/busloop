@@ -28,13 +28,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get hudSoundOn => 'Bật âm thanh';
 
   @override
-  String get hudRestart => 'Chơi lại';
-
-  @override
   String get boosterCrane => 'Cẩu Xe';
-
-  @override
-  String get boosterExtraBay => '+1 Chỗ Đỗ';
 
   @override
   String get boosterRecolor => 'Xáo Màu';
@@ -44,21 +38,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chọn một xe bất kỳ trong bãi, cẩu thẳng ra trạm. Cần một chỗ đỗ trống.';
 
   @override
-  String get boosterExtraBayHelp =>
-      'Trạm có thêm 1 chỗ đỗ tới hết màn. Mỗi màn dùng được 1 lần.';
-
-  @override
   String get boosterRecolorHelp =>
       'Đổi màu các xe trong bãi với nhau (chỉ giữa xe cùng độ dài).';
 
   @override
   String get boosterNeedFreeBay => 'Cần một chỗ đỗ trống để cẩu xe.';
-
-  @override
-  String get boosterExtraBayUsed => 'Mỗi màn chỉ dùng +1 Chỗ Đỗ một lần.';
-
-  @override
-  String get boosterStationMax => 'Trạm đã đủ chỗ đỗ.';
 
   @override
   String get boosterNeedTwoBuses => 'Cần ít nhất 2 xe trong bãi.';
@@ -90,10 +74,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get shopRemoveAds => 'Bỏ quảng cáo';
+  String get shopRemoveAds => 'Premium';
 
   @override
-  String get shopRemoveAdsDetail => 'Không còn quảng cáo xen giữa các màn';
+  String get shopRemoveAdsDetail =>
+      'Không quảng cáo xen giữa các màn + 1 chỗ đỗ VIP';
 
   @override
   String get shopOwned => 'Đã mua';
@@ -192,4 +177,29 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get hudHome => 'Trang chủ';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumBody => 'Mua một lần, dùng mãi mãi.';
+
+  @override
+  String get premiumBenefitsLink => 'Gói có gì?';
+
+  @override
+  String get premiumBenefitVip => 'Chỗ đỗ VIP: thêm 1 chỗ đỗ ở mọi màn';
+
+  @override
+  String get premiumBenefitNoAds => 'Không còn quảng cáo xen giữa các màn';
+
+  @override
+  String get premiumBenefitRewarded =>
+      'Quảng cáo có thưởng chỉ khi bạn muốn xem';
+
+  @override
+  String get boosterHelpTitle => 'Booster';
+
+  @override
+  String get boosterHelpOk => 'Đã hiểu';
 }

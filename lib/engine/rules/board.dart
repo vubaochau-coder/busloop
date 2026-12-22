@@ -20,9 +20,16 @@ final class Board {
     required this.columns,
     required this.station,
     required this.seed,
+    required this.baseBays,
+    required this.vip,
   });
 
-  factory Board.fromLevel(LevelSpec level) {
+  /// Bays a level can open beyond its own, by tapping a locked bay or by
+  /// a revive (roadmap 4.10).
+  static const int lockedBays = 2;
+
+  /// [vip]: the player owns the VIP bay, one more bay from the start.
+  factory Board.fromLevel(LevelSpec level, {bool vip = false}) {
     final problems = level.problems();
     if (problems.isNotEmpty) {
       throw ArgumentError.value(problems.join('; '), 'level', 'invalid level');
@@ -33,9 +40,19 @@ final class Board {
         for (final colors in level.columns)
           Column([for (final color in colors) Passenger(color)]),
       ],
-      station: Station(bayCount: level.bayCount),
+      station: Station(
+        bayCount: level.bayCount + (vip ? 1 : 0),
+        limit: _limitOf(level.bayCount, vip),
+      ),
       seed: level.seed,
+      baseBays: level.bayCount,
+      vip: vip,
     );
+  }
+
+  static int _limitOf(int baseBays, bool vip) {
+    final limit = baseBays + lockedBays + (vip ? 1 : 0);
+    return limit > Station.maxBays ? Station.maxBays : limit;
   }
 
   final Lot lot;
@@ -50,8 +67,11 @@ final class Board {
   /// Buses sent to the station so far (taps that moved a bus).
   int moves = 0;
 
-  /// Whether the +1 Bay booster was used (once per level).
-  bool extraBayUsed = false;
+  /// Bays of the level itself, before the VIP bay and locked bays.
+  final int baseBays;
+
+  /// Whether the VIP bay is open (roadmap 4.10).
+  bool vip;
 
   /// Times the Recolor booster was used, to seed the next one.
   int recolorCount = 0;
@@ -88,7 +108,16 @@ final class Board {
     ]);
   }
 
-  /// Adds a bay to the station (booster +1 Bay, revive).
+  /// Opens the VIP bay during the level (bought mid-level): one more bay
+  /// and room for it. Does nothing when it is already open.
+  List<BoardEvent> openVipBay() {
+    if (vip || station.limit >= Station.maxBays) return const [];
+    vip = true;
+    station.raiseLimit();
+    return addBay();
+  }
+
+  /// Adds a bay to the station (locked bay, revive, VIP).
   List<BoardEvent> addBay() {
     station.addBay();
     return [BayAdded(station.bayCount), ...Boarding.run(columns, station)];
@@ -101,9 +130,10 @@ final class Board {
           columns: [for (final column in columns) column.copy()],
           station: station.copy(),
           seed: seed,
+          baseBays: baseBays,
+          vip: vip,
         )
         ..moves = moves
-        ..extraBayUsed = extraBayUsed
         ..recolorCount = recolorCount
         .._nextArrival = _nextArrival;
 }

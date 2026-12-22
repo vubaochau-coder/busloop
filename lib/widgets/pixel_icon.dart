@@ -19,9 +19,6 @@ enum PixelIcon {
   /// A tower crane lifting a bus: the Crane booster.
   crane,
 
-  /// A parking sign with a plus: the +1 Bay booster.
-  extraBay,
-
   /// A red and a blue arrow chasing each other: the Recolor booster.
   recolor,
 

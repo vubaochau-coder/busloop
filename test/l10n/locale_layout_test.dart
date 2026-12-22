@@ -78,6 +78,7 @@ void main() {
       for (final card in [
         const JamWidget(
           canRevive: true,
+          bayCount: 6,
           adAvailable: false,
           revivePrice: 300,
           coins: 1200,

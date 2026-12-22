@@ -92,6 +92,9 @@ Cảnh xe (`lib/game/scene/`) chạy được trong test, không cần vẽ:
   rộng 1,2 tile nên xe 2–3 tile không rẽ gọn được. Đã thử cho đuôi bám
   đường: quét vào bãi còn nhiều hơn. Muốn hết hẳn phải đổi hình dạng vòng
   (rộng hơn, hoặc vào cua ngoài bãi).
+  Từ khi đi đường ngắn nhất (2026-12-22), xe hướng lên rẽ trái sang T cũng
+  quét đuôi qua xe ở hàng trên cùng bên phải nó (thấy ở màn 37 khi chạy thử
+  ngẫu nhiên). T đã nới lên 1,5 tile; muốn hết hẳn cần khoảng 1,85 tile.
 
 ## 6. Giao diện: cái gì đã theo kiểu pixel
 

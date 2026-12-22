@@ -15,6 +15,7 @@ class RemoteEconomy {
     winAdMultiplier: values.intOf(RemoteKeys.winAdMultiplier),
     boosterPrice: values.intOf(RemoteKeys.boosterPrice),
     revivePrice: values.intOf(RemoteKeys.revivePrice),
+    bayPrice: values.intOf(RemoteKeys.bayPrice),
     unlockGift: values.intOf(RemoteKeys.unlockGift),
     packBoosters: values.intOf(RemoteKeys.packBoosters),
     packCoins: values.intOf(RemoteKeys.packCoins),

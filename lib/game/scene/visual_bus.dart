@@ -15,6 +15,7 @@ final class VisualBus {
     required this.cruise,
     required this.craned,
     required this.launchAt,
+    this.lotWay,
   });
 
   final Bus bus;
@@ -45,6 +46,11 @@ final class VisualBus {
 
   /// Scene seconds when [phase] began.
   double phaseAt = 0;
+
+  /// For a bus that waits in the lot for its whole way (facing up or
+  /// right, roadmap 4.8): that way out of the lot, which buses sent after
+  /// it keep clear of until it goes.
+  final List<Pose>? lotWay;
 
   /// From the gate into the bay, planned when the bus turns in.
   PathTrack? enter;
