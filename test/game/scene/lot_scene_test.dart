@@ -154,6 +154,24 @@ void main() {
     expect(second.phase, isIn(off));
   });
 
+  test('a bus tapped right after another follows it along the road like '
+      'traffic, not waiting for it to park (roadmap 4.8)', () {
+    // Level 25: the first bus turns in from T, the second from R comes up
+    // behind it along T while it is still on its way into its bay.
+    final level = const LevelGenerator().generate(25, 0)!.level;
+    final board = Board.fromLevel(level);
+    final scene = _scene(board);
+    for (final bus in board.lot.freeBuses.take(2).toList()) {
+      scene.play((board.tapBus(bus.id) as TapAccepted).events);
+    }
+    final [first, second, ...] = scene.buses;
+    expect(first.bay, isNot(second.bay));
+    _run(scene, 1);
+    expect(first.phase, BusPhase.entering);
+    expect(second.phase, BusPhase.entering);
+    _settle(scene);
+  });
+
   test('a bus sent to a busy bay starts off at once and waits at the gate', () {
     final board = Board.fromLevel(generated.level);
     final scene = _scene(board);

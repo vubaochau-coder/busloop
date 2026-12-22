@@ -5,6 +5,7 @@ import '../motion/bus_box.dart';
 import '../motion/pose.dart';
 import '../sprites/bus_pixels.dart';
 import 'bus_phase.dart';
+import 'same_road.dart';
 import 'visual_bus.dart';
 
 /// Drives buses from the lot to the gate and into their bay like traffic
@@ -87,8 +88,9 @@ final class RoadDriver {
     return double.infinity;
   }
 
-  /// Whether [path] of [bus] stays clear of every bus in [others]: of
-  /// where it stands, or with [ways], of all the way it still has to go.
+  /// Whether [path] of [bus] stays clear of every bus in [others] (sent
+  /// earliest first): of where it stands, or with [ways], of the way it
+  /// still has to go (see [_kept]).
   bool clear(
     VisualBus bus,
     List<Pose> path,
@@ -96,16 +98,49 @@ final class RoadDriver {
     bool ways = false,
   }) {
     final boxes = [for (final pose in path) _box(bus, pose)];
+    var earlier = true;
     for (final other in others) {
+      if (identical(other, bus)) earlier = false;
       if (identical(other, bus) || !_onGround(other)) continue;
-      final poses = ways && _turning(other)
-          ? _way(other)
-          : [footprint(other).first];
+      final (poses, reach) = ways
+          ? _kept(bus, path, other, earlier: earlier)
+          : ([footprint(other).first], path.length);
       for (final pose in poses) {
-        if (boxes.any(_box(other, pose).overlaps)) return false;
+        final there = _box(other, pose);
+        if (boxes.take(reach).any(there.overlaps)) return false;
       }
     }
     return true;
+  }
+
+  /// Where [other] keeps [bus], about to drive [path], off, and how many
+  /// steps of [path] it minds: all the way still ahead of a bus turning
+  /// in or driving off, else where it stands; nothing of a bus sent after
+  /// [bus] (not [earlier]) still in its lot spot, as in [_passes]. [bus]
+  /// follows a bus turning in ahead on [path] like traffic (roadmap 4.8):
+  /// that bus keeps clear only where [path] joins its road, and up to
+  /// where it stands, its way on from where it leaves [path].
+  (List<Pose>, int) _kept(
+    VisualBus bus,
+    List<Pose> path,
+    VisualBus other, {
+    required bool earlier,
+  }) {
+    if (!earlier && _atLotSpot(other)) return (const <Pose>[], 0);
+    final here = footprint(other).first;
+    final same = SameRoad(tile);
+    final at = other.phase == BusPhase.entering ? same.at(path, here) : -1;
+    if (at >= 0) {
+      final road = other.track.posesFrom(0, lookStep * tile);
+      final join = path.indexWhere((pose) => same.along(road, pose));
+      final spaced = _box(other, here, spaced: true);
+      final boxes = [for (final pose in path.take(join + 1)) _box(bus, pose)];
+      if (boxes.any(spaced.overlaps)) return ([here], join + 1);
+      final way = _way(other);
+      final apart = way.indexWhere((pose) => !same.along(path, pose));
+      return (apart < 0 ? const <Pose>[] : way.sublist(apart), at);
+    }
+    return (_turning(other) ? _way(other) : [here], path.length);
   }
 
   /// Everywhere [bus] still goes: the rest of its road, or for a bus
