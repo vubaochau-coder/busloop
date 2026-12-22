@@ -16,6 +16,13 @@ Future<void> pumpUntil(WidgetTester tester, Finder finder) async {
   await tester.pump(const Duration(seconds: 1));
 }
 
+/// Ends a route transition back to the home screen, whose picture moves
+/// all the time, so `pumpAndSettle` would never settle there.
+Future<void> pumpHome(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
+}
+
 void main() {
   testWidgets('home opens level 1, its bar showing no passenger count', (
     tester,
@@ -34,7 +41,7 @@ void main() {
     expect(find.textContaining('Khách còn'), findsNothing);
     expect(find.text('Màn 3'), findsOneWidget, reason: 'locked booster');
     await tester.tap(find.byTooltip('Trang chủ'));
-    await tester.pumpAndSettle();
+    await pumpHome(tester);
     expect(find.text('Chơi · Màn 1'), findsOneWidget);
   });
 
