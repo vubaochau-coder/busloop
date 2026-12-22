@@ -11,12 +11,13 @@ import '../../../game/painters/ambience_painter.dart';
 import '../../../game/painters/bus_sprite_painter.dart';
 import '../../../game/painters/terminal_painter.dart';
 import '../../../game/sprites/sprite_sheet.dart';
+import 'home_lamp_painter.dart';
 import 'home_terminal_painter.dart';
 
 /// The home screen's picture, in the game's pixel art (roadmap 5, 6.2):
 /// sky with drifting clouds (the logo goes there), the terminal with
 /// passengers in every color waiting at its doors, and the road at the
-/// bottom, buses driving by both ways. [unit] is one sprite pixel; the
+/// bottom, buses driving by both ways, street lamps lit at night. [unit] is one sprite pixel; the
 /// picture moves with [clock], in seconds, in the light and weather of
 /// [ambience]; passengers and buses keep their colors.
 class HomeScenePainter extends CustomPainter {
@@ -90,6 +91,13 @@ class HomeScenePainter extends CustomPainter {
         fill..color = _pavingLight,
       );
     _roadway(canvas, size, roadTop, fill);
+    final lamps = HomeLampPainter(
+      xs: [
+        for (final dx in [-80, -32, 32, 80]) size.width / 2 + dx * unit,
+      ],
+      foot: roadTop - unit,
+      unit: unit,
+    )..paintPosts(canvas);
     final air = AmbiencePainter(ambience, pixel: unit)
       ..paintLight(canvas, Offset.zero & size);
     air.paintSky(
@@ -97,7 +105,10 @@ class HomeScenePainter extends CustomPainter {
       Rect.fromLTRB(0, 0, size.width, base - HomeTerminalPainter.height * unit),
       time,
     );
-    if (ambience.phase == DayPhase.night) terminal.paintLights(canvas, time);
+    if (ambience.phase == DayPhase.night) {
+      terminal.paintLights(canvas, time);
+      lamps.paintGlow(canvas);
+    }
     _passengers(canvas, terminal, roadTop - unit, time);
     _traffic(canvas, size, roadTop, time);
     air.paintWeather(canvas, Offset.zero & size, time);

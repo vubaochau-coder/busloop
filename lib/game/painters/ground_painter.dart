@@ -9,13 +9,14 @@ import 'ambience_painter.dart';
 import 'fence_painter.dart';
 import 'scenery_painter.dart';
 import 'station_painter.dart';
+import 'street_lamp_painter.dart';
 import 'terminal_painter.dart';
 import 'zone_floor_painter.dart';
 
 /// The ground of the scene (roadmap 5, 6.2): the terminal, grass, the
 /// tiled passenger zone between two railings, curb line, station with its bay frames, roads, the
 /// lot grid, the fence between the road and the ring, and plants on the
-/// lawn around the ring, in the light of the [Ambience] (roadmap 6.2): the
+/// lawn around the ring, street lamps lit at night, in the light of the [Ambience] (roadmap 6.2): the
 /// bay frames are drawn after the light, so that their warning colors
 /// stay bright.
 final class GroundPainter {
@@ -39,6 +40,7 @@ final class GroundPainter {
     Color bayLine, {
     required double clock,
     required List<ScenerySpot> scenery,
+    List<({Offset at, double pixel})> lamps = const [],
     Ambience ambience = Ambience.clearDay,
   }) {
     final l = layout;
@@ -63,6 +65,7 @@ final class GroundPainter {
       scenery,
       butterflies: ambience == Ambience.clearDay,
     ).paint(canvas, clock);
+    final streetLamps = StreetLampPainter(lamps)..paintPosts(canvas);
     final air = AmbiencePainter(ambience, pixel: l.zoneTile / 16);
     if (!air.isPlain) {
       air
@@ -74,6 +77,7 @@ final class GroundPainter {
         );
       if (ambience.phase == DayPhase.night) {
         terminal.paintLights(canvas, clock);
+        streetLamps.paintGlow(canvas);
       }
     }
     StationPainter(l).paint(canvas, look, bayLine);

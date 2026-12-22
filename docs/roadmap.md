@@ -713,7 +713,14 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   trên máy người chơi: **ngày** 7:00–17:00 (như hình gốc), **chạng vạng**
   5:00–7:00 và 17:00–19:00 (ánh cam `#F4CDB4`, trời ửng cam ở chân), **đêm**
   19:00–5:00 (ánh xanh đêm `#5A6AA0`, sao nhấp nháy, trăng pixel, cửa sổ và
-  cửa nhà ga sáng đèn vàng `#FFD98A`). Thời tiết gieo một lần mỗi 3 giờ từ
+  cửa nhà ga sáng đèn vàng `#FFD98A`, đèn đường bật sáng). **Đèn đường**:
+  ban ngày tắt (kính xám `#AEB6C2`), ban đêm kính sáng `#FFE7A0` và hắt
+  vũng sáng vàng ấm lên nền. Trang chủ: 4 cột đèn nhìn ngang trên vỉa hè
+  (cách giữa ±32 và ±80 pixel, đúng mép ô cửa, không đè khách); màn chơi:
+  đèn nhìn từ trên (cột tròn 7 × 7 pixel) trên bãi cỏ cạnh cột khách gần
+  lề, hai bên vòng đường, giữa vòng và bãi, dưới vòng (`LampPlanner`,
+  `StreetLampPainter`, `HomeLampPainter`). Ánh đèn vẽ sau ánh sáng giờ và
+  trước xe, khách nên không đổi màu xe, khách. Thời tiết gieo một lần mỗi 3 giờ từ
   ngày giờ (hàm băm, máy nào cũng như nhau): 60% quang, 20% **mưa** (ánh
   xám, vệt mưa xiên), 20% **tuyết** từ tháng 12 tới tháng 2 (ánh lạnh, bông
   tuyết bay; các tháng khác là trời quang). Không có bướm khi trời tối hoặc
@@ -1236,6 +1243,11 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
          không đổi gì, mưa tuyết rơi theo đồng hồ trong vùng vẽ, khung
          chỗ đỗ giữ màu cảnh báo ban đêm, xe nổi trên bãi ít nhất như
          ban ngày ở mọi kiểu trời. Chưa kiểm trên máy thật.
+       - 🟡 Đèn đường ban đêm (`feat/night-street-lamps`, góp ý
+         2026-12-22 sau bản build 17): cột đèn ở trang chủ và màn chơi,
+         tắt ban ngày, bật sáng khi về đêm (mục 6.2). Test: đèn chỉ đứng
+         trên nền trống (không đè đường, bãi, trạm, cột khách), mọi cỡ bãi
+         và màn hình đều có đèn. Chưa kiểm trên máy thật.
      - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
        hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
      - 🟡 Hiệu ứng chạm xe và thắng màn (`feat/tap-win-effects`, mục
