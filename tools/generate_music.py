@@ -216,7 +216,9 @@ def soften(x):
 
 def save(x, name):
     x = soften(x)
-    x = np.tanh(x / np.abs(x).max() * 1.2) / np.tanh(1.2) * 0.7
+    # Peaks at 0.35 (-9 dB): the sound effects stay above the music at the
+    # same volume setting.
+    x = np.tanh(x / np.abs(x).max() * 1.2) / np.tanh(1.2) * 0.35
     pcm = (x.T * 32767).astype(np.int16)
     os.makedirs(OUT, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:

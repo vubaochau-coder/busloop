@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'pixel_click.dart';
 import 'pixel_fill_painter.dart';
 
 /// A row that can be tapped (roadmap 6.3), in place of the rounded
@@ -47,7 +48,10 @@ class _PixelPressableWidgetState extends State<PixelPressableWidget> {
         onTapDown: (_) => _press(true),
         onTapUp: (_) => _press(false),
         onTapCancel: () => _press(false),
-        onTap: widget.onTap,
+        onTap: () {
+          PixelClick.play();
+          widget.onTap();
+        },
         child: CustomPaint(
           painter: color == null ? null : PixelFillPainter(color),
           child: widget.child,

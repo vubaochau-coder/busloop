@@ -42,9 +42,14 @@ def fade_tail(x, ms=8):
     return x
 
 
+# Effects are short: they sit well above the music (whose loop peaks at
+# 0.35, see generate_music.py) at the same volume setting.
+LOUDER = 1.9
+
+
 def save(name, x, peak):
     x = fade_tail(x)
-    x = x / max(1e-9, np.abs(x).max()) * peak
+    x = x / max(1e-9, np.abs(x).max()) * min(0.95, peak * LOUDER)
     with wave.open(f'{OUT}/{name}.wav', 'wb') as w:
         w.setnchannels(1)
         w.setsampwidth(2)
@@ -63,10 +68,16 @@ def mix(length, parts):
 
 
 rng = np.random.default_rng(7)
+rng_tap = np.random.default_rng(11)
 
-# Tap: a bus pulls out of the depot, a short low "brum".
-x = t(0.12)
-save('tap', square(120, 0.12, 3) * np.exp(-25 * x) * np.minimum(1, x * 400), 0.4)
+# Tap: a bus pulls out, a short engine "vroom" rising in pitch with a
+# light click on top. Above 300 Hz with bright harmonics, so that phone
+# speakers (which drop the low end) play it clearly.
+x = t(0.16)
+rev = np.sin(2 * np.pi * np.cumsum(np.linspace(330, 520, len(x))) / SR)
+rev = np.tanh(3 * rev) * (0.75 + 0.25 * np.sin(2 * np.pi * 38 * x))
+click = rng_tap.normal(size=len(x)) * np.exp(-260 * x)
+save('tap', (rev * np.exp(-14 * x) + 0.35 * click) * np.minimum(1, x * 600), 0.45)
 
 # Refused tap: two short low honks.
 honk = square(196, 0.09, 4) * np.minimum(1, t(0.09) * 300)
@@ -104,5 +115,10 @@ save('booster', noise * np.sin(np.pi * x / 0.4) ** 2 + glide(300, 900, 0.4) * 0.
 
 # Coins: two quick bright dings.
 save('coin', mix(0.35, [(0, tone(1975.5, 0.2, 18), 0.8), (0.07, tone(2637.0, 0.28, 14), 0.8)]), 0.4)
+
+# Button: a soft, short pixel "tick", quieter than the game sounds.
+x = t(0.05)
+tick = np.sin(2 * np.pi * 1760 * x) + 0.3 * np.sin(2 * np.pi * 3520 * x)
+save('click', tick * np.exp(-90 * x) * np.minimum(1, x * 2000), 0.2)
 
 print('ok')

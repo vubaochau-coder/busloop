@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'pixel_button_variant.dart';
+import 'pixel_click.dart';
 import 'pixel_frame_painter.dart';
 import 'pixel_icon.dart';
 import 'pixel_icon_widget.dart';
@@ -55,7 +56,10 @@ class _PixelIconButtonWidgetState extends State<PixelIconButtonWidget> {
           onTapDown: (_) => _press(true),
           onTapUp: (_) => _press(false),
           onTapCancel: () => _press(false),
-          onTap: widget.onPressed,
+          onTap: () {
+            PixelClick.play();
+            widget.onPressed();
+          },
           child: CustomPaint(
             painter: PixelFramePainter(
               face: variant.face,

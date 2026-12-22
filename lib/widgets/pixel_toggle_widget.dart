@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'pixel_click.dart';
 import 'pixel_toggle_painter.dart';
 
 /// The on / off switch of the app (roadmap 6.3), drawn in pixels: a
@@ -22,6 +23,11 @@ class PixelToggleWidget extends StatefulWidget {
 class _PixelToggleWidgetState extends State<PixelToggleWidget> {
   bool _pressed = false;
 
+  void _toggle() {
+    PixelClick.play();
+    widget.onChanged(!widget.value);
+  }
+
   void _press(bool pressed) {
     if (pressed != _pressed) setState(() => _pressed = pressed);
   }
@@ -36,7 +42,7 @@ class _PixelToggleWidgetState extends State<PixelToggleWidget> {
         onTapDown: (_) => _press(true),
         onTapUp: (_) => _press(false),
         onTapCancel: () => _press(false),
-        onTap: () => widget.onChanged(!widget.value),
+        onTap: _toggle,
         child: Padding(
           padding: const EdgeInsets.all(6),
           child: CustomPaint(
