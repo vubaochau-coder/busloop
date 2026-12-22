@@ -2,7 +2,6 @@
   "@@locale": "pt",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Nível {level}",
-  "hudPassengersLeft": "Passageiros: {left} / {total}",
   "hudSoundOff": "Desativar som",
   "hudSoundOn": "Ativar som",
   "boosterCrane": "Guindaste",

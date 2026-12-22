@@ -2,7 +2,6 @@
   "@@locale": "th",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "ด่าน {level}",
-  "hudPassengersLeft": "ผู้โดยสารเหลือ {left} / {total}",
   "hudSoundOff": "ปิดเสียง",
   "hudSoundOn": "เปิดเสียง",
   "boosterCrane": "เครน",

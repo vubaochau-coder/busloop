@@ -2,7 +2,6 @@
   "@@locale": "id",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Level {level}",
-  "hudPassengersLeft": "Sisa penumpang {left} / {total}",
   "hudSoundOff": "Matikan suara",
   "hudSoundOn": "Nyalakan suara",
   "boosterCrane": "Derek",

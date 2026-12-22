@@ -2,7 +2,6 @@
   "@@locale": "ja",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "レベル {level}",
-  "hudPassengersLeft": "残りの乗客 {left} / {total}",
   "hudSoundOff": "音を消す",
   "hudSoundOn": "音を出す",
   "boosterCrane": "クレーン",

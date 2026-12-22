@@ -17,11 +17,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String hudPassengersLeft(int left, int total) {
-    return 'Passeggeri: $left / $total';
-  }
-
-  @override
   String get hudSoundOff => 'Disattiva audio';
 
   @override

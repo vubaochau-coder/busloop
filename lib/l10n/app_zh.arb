@@ -2,7 +2,6 @@
   "@@locale": "zh",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "第 {level} 关",
-  "hudPassengersLeft": "剩余乘客 {left} / {total}",
   "hudSoundOff": "关闭声音",
   "hudSoundOn": "开启声音",
   "boosterCrane": "吊车",

@@ -587,7 +587,7 @@ app; nút âm thanh trên HUD đổi cùng giá trị đó.
 
 | Vùng | Chiều cao (gần đúng) | Nội dung |
 |---|---|---|
-| HUD | ~8% | Nút về màn hình chính, số màn, `Khách còn 136 / 152`, xu, âm thanh (bỏ nút chơi lại ở 11d-2, bỏ thanh tiến độ 2026-12-22: ít giá trị) |
+| HUD | ~8% | Nút về màn hình chính, số màn, xu, âm thanh (bỏ nút chơi lại ở 11d-2; bỏ thanh tiến độ rồi cả chữ `Khách còn x / y` ngày 2026-12-22: ít giá trị, cột khách đã cho thấy còn bao nhiêu) |
 | Nhà ga | ≥ 0,5 ô khách (+ phần dư) | Mặt tiền nhà ga gạch: mỗi cột khách một cửa, hàng thứ 7 (vẽ mờ) đứng trong cửa như khách vừa bước ra; mái hiên sọc, đồng hồ, mái, trời có mây trôi. Chiều cao dư của màn hình dồn lên đây trước (tối đa 2 ô khách) nên dưới bãi không còn khoảng trống |
 | Vùng khách | ~22% | `C` cột, hiện **6 hàng gần lề**, hàng thứ 7 vẽ mờ để biết phía sau còn khách. Khách đứng trên **nền gạch xám trắng**, hai bên có **lan can** ngăn với bãi cỏ (cỏ, hoa đung đưa, bướm bay). Vạch lề màu be ở đáy |
 | Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
@@ -1151,6 +1151,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
          bãi; chiều cao dư dồn lên nhà ga (mục 5, 6.2).
      - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
        hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
+     - ✅ Bỏ chữ "Khách còn x / y" trên HUD (`feat/hud-no-passenger-count`,
+       góp ý 2026-12-22 trước bản store đầu tiên).
      - 🟡 11d-2 (`feat/locked-bays-premium`): bỏ nút chơi lại trên HUD; bỏ
        booster +1 Chỗ Đỗ, chạm chỗ khoá để mở (100 xu hoặc quảng cáo, tối
        đa 2 mỗi màn tính cả hồi sinh); chỗ VIP cho gói Premium (gói
@@ -1234,6 +1236,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-21 | Nâng cấp giao diện (11d-6): **nhà ga trên vùng khách**, mỗi cột một cửa, hàng khách mờ đứng trong cửa; cảnh lấy thêm 0,5 ô khách (bãi nhỏ đi khoảng 2% khi màn hình thấp) và chiều cao dư dồn lên nhà ga trước (trước đây chia đều trên dưới, để lại dải đen dưới bãi). **Nền đen quanh vòng thành bãi cỏ** có cây cỏ động. Không kéo làn L, R sát bãi vì khung 1 phải thẳng hàng với L (11d-4) |
 | 2026-12-21 | 11d-2 theo góp ý chủ dự án: **bỏ nút chơi lại trên HUD** (chỉ còn ở bảng kẹt); **bỏ booster +1 Chỗ Đỗ**, chạm chỗ khoá để mở (**100 xu**, không đủ thì **xem quảng cáo**), tối đa 2 chỗ khoá mỗi màn tính cả hồi sinh; **gói `remove_ads` thành Premium** (bỏ quảng cáo xen kẽ + chỗ VIP vĩnh viễn), chỗ VIP chưa mua hiện vương miện, chạm mở bảng Premium kèm link lợi ích; **xe chạy đều 8 tile/giây**, không tăng tốc trên đường dài. Analytics thêm `bay_open` (`paid_with`) và `vip` ở `level_start` |
 | 2026-12-22 | Theo góp ý chủ dự án (11d-2): **xe ra khỏi bãi đi đường ngắn nhất tới lối ra** thay đường một chiều T → R → B → L (đi vòng xa, khó hiểu); xe ra T / R không có chỗ chờ ở cổng nên chờ trong bãi và chạy một mạch vào khung; T rộng 1,5 tile. **Tốc độ đều 8 tile/giây** cả khi vào khung. **"Trạm đầy" hiện trên xe vừa chạm** (mắt đang nhìn bãi). **Vùng khách lát gạch, có lan can** ngăn với cỏ. **Thanh booster xếp ngang**, số lượng cuối hàng, nút "!" mở bảng mô tả. **Bỏ thanh tiến độ trên HUD** (đã có chữ `Khách còn`) |
+| 2026-12-22 | **Bỏ chữ "Khách còn x / y" trên HUD** (chủ dự án, trước bản store đầu tiên): HUD chỉ còn nút về màn hình chính, số màn, xu, âm thanh; cột khách đã cho thấy còn bao nhiêu khách |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 
 ## 13. Còn cần chốt

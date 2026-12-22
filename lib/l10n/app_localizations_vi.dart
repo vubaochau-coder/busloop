@@ -17,11 +17,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String hudPassengersLeft(int left, int total) {
-    return 'Khách còn $left / $total';
-  }
-
-  @override
   String get hudSoundOff => 'Tắt âm thanh';
 
   @override

@@ -2,7 +2,6 @@
   "@@locale": "de",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Level {level}",
-  "hudPassengersLeft": "Fahrgäste übrig: {left} / {total}",
   "hudSoundOff": "Ton aus",
   "hudSoundOn": "Ton an",
   "boosterCrane": "Kran",

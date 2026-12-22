@@ -2,7 +2,6 @@
   "@@locale": "tr",
   "appTitle": "Pixel Bus Loop",
   "hudLevel": "Bölüm {level}",
-  "hudPassengersLeft": "Kalan yolcu: {left} / {total}",
   "hudSoundOff": "Sesi kapat",
   "hudSoundOn": "Sesi aç",
   "boosterCrane": "Vinç",
