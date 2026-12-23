@@ -1,2 +1,4 @@
 • Layar utama: tiap bus melaju dengan kecepatannya sendiri dan menyalip yang lebih lambat; rodanya berputar.
 • Diperbaiki: malam hari, lampu depan bus yang melaju ke kiri tidak lagi memanjang dan memendek.
+• Bus yang diketuk langsung jalan: bus menghadap atas atau kanan antre di jalan atas parkiran.
+• Tekan lama tombol booster untuk melihat fungsinya (tanpa "i"); bilah booster lebih ramping.

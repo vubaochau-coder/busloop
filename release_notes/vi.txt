@@ -1,2 +1,4 @@
 • Màn hình chính: mỗi xe chạy một tốc độ riêng, vượt xe chậm hơn, bánh xe quay.
 • Sửa lỗi: ban đêm, đèn pha xe chạy sang trái không còn lúc ngắn lúc dài.
+• Chạm xe là xe chạy ngay: xe hướng lên, sang phải nối đuôi nhau chờ trên đường phía trên bãi.
+• Nhấn giữ nút booster để xem giải thích (bỏ ô "i"), thanh booster gọn hơn.
