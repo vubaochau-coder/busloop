@@ -119,6 +119,10 @@ Chép nguyên mục "Số phiên bản" của Akari:
   đó tới nay (tính cả PR này). `pubspec.yaml` đã bằng hoặc cao hơn kết quả
   thì giữ nguyên.
 - Mô tả PR ghi một dòng: phiên bản mới, bậc đã chọn và lý do.
+- **Phát hành công khai phải là `1.x.x`** (chủ dự án yêu cầu): các bản `0.x.x`
+  chỉ để thử nội bộ / thử kín. Trước bản đầu tiên lên kênh công khai (production)
+  của Play, nâng `version:` lên `1.0.0` (đây là lần nâng major chủ dự án đã
+  duyệt); từ đó mọi bản công khai đều là `1.x.x` trở lên.
 
 ### Ghi chú phát hành
 - PR có thay đổi người chơi thấy được sửa cả 15 file
@@ -1492,6 +1496,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | **Cửa hàng thành màn hình riêng** (chủ dự án yêu cầu, để sau này bán thêm booster hay sản phẩm khác): một thẻ mỗi sản phẩm, sản phẩm khai báo trong enum `ShopProduct`. Chưa có giá trên Play thì nút ghi **"Sắp có"** (thay `…` khó hiểu). Bảng Premium giữ cho chỗ VIP; quyền riêng tư quảng cáo chỉ còn ở Cài đặt |
 | 2026-12-22 | **Font tiêu đề pixel đổi sang Pixel Bus Sans** (chủ dự án chọn trong 4 mẫu: Handjet hiện tại, Handjet Black, Pixel Bus Sans, Galmuri11): Handjet nét gầy, dấu tiếng Việt dính vào chữ. Pixel Bus Sans là Pixelify Sans tự thêm chữ tiếng Việt; tiếng Nhật, Hàn, Trung dùng Fusion Pixel (cắt theo chuỗi trong app), tiếng Thái giữ Nunito. Mọi font OFL |
 | 2026-12-22 | **Xe chạy sau bám theo xe đang rẽ vào khung** (chủ dự án chọn, sau góp ý "chạm lần lượt 2 xe, xe sau đứng im chờ xe đầu vào ô"): trước là xe đang rẽ vào giữ trọn đường còn lại với mọi xe, nên xe sau chỉ chạy khi xe đầu gần vào khung. Nay xe sau đi cùng chiều trên cùng đường thì bám theo như giao thông; chỗ cắt ngang vẫn giữ như cũ (mục 4.8) |
+| 2026-12-23 | **Bản phát hành công khai phải có tên phiên bản `1.x.x`** (chủ dự án yêu cầu): `0.x.x` chỉ dùng cho thử nội bộ / thử kín; trước bản production đầu tiên trên Play nâng lên `1.0.0` |
 
 ## 13. Còn cần chốt
 
