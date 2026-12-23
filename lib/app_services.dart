@@ -26,7 +26,7 @@ class AppServices {
 
   final GameStore store;
 
-  /// Sound, vibration and language; `main()` loads the saved ones.
+  /// Sound, music and language; `main()` loads the saved ones.
   final SettingsCubit settings;
   final AdService ads;
 

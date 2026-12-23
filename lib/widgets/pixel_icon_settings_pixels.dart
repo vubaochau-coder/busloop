@@ -78,25 +78,6 @@ const musicOffPixels = [
   '................',
 ];
 
-const vibratePixels = [
-  '................',
-  '.....kkkkkk.....',
-  '.....kAAAAk.....',
-  '.....kvvvvk.....',
-  '..k..kvvvvk..k..',
-  '.k...kvvvvk...k.',
-  '..k..kvvvvk..k..',
-  '.k...kvvvvk...k.',
-  '..k..kvvvvk..k..',
-  '.k...kvvvvk...k.',
-  '..k..kvvvvk..k..',
-  '.....kvvvvk.....',
-  '.....kAAAAk.....',
-  '.....kAssAk.....',
-  '.....kkkkkk.....',
-  '................',
-];
-
 const languagePixels = [
   '................',
   '.....kkkkkk.....',

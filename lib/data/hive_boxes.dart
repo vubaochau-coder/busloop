@@ -4,7 +4,8 @@
 /// the stored shape by migrating inside the box; bump the `_vN` suffix only
 /// when unavoidable, with code that moves the old data over.
 abstract final class HiveBoxes {
-  /// Speed 1x / 2x, sound, vibration (language comes later).
+  /// Sound, music, volumes, language (old saves may also hold the speed
+  /// and vibration, ignored).
   static const settings = 'busloop_settings_v1';
 
   /// Current level, levels won, jams and revives.

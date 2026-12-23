@@ -187,9 +187,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsDone => 'Xong';
 
   @override
-  String get settingsHaptics => 'Rung';
-
-  @override
   String get settingsLanguage => 'Ngôn ngữ';
 
   @override

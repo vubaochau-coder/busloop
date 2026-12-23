@@ -136,7 +136,6 @@
   "@settingsDone": {
     "description": "Button closing the settings sheet"
   },
-  "settingsHaptics": "Vibration",
   "settingsLanguage": "Language",
   "languageSystem": "Phone language",
   "@languageSystem": {

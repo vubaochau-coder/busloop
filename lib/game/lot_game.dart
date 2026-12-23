@@ -34,7 +34,7 @@ class LotGame extends FlameGame {
     scene = _newScene();
   }
 
-  /// Called for every sound or vibration moment.
+  /// Called for every sound moment.
   void Function(LotCue cue)? onCue;
 
   /// Called when every animation has played out after a change: the screen

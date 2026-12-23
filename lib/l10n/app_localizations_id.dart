@@ -189,9 +189,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsDone => 'Selesai';
 
   @override
-  String get settingsHaptics => 'Getar';
-
-  @override
   String get settingsLanguage => 'Bahasa';
 
   @override

@@ -15,15 +15,14 @@ import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_palette.dart';
 import '../../widgets/pixel_pressable_widget.dart';
 import '../../widgets/pixel_sheet_widget.dart';
-import '../../widgets/pixel_toggle_widget.dart';
 import 'widgets/language_dialog_widget.dart';
 import 'widgets/scenery_sheet_widget.dart';
 import 'widgets/volume_row_widget.dart';
 
 /// Settings (roadmap 5), the same sheet from the home screen and from the
 /// play screen: music and sound effects volumes (the icon turns each off or
-/// back on), vibration, language, the scenery (time of day and weather)
-/// and, where consent rules apply, the ad
+/// back on), language, the scenery (time of day and weather) and, where
+/// consent rules apply, the ad
 /// privacy choices.
 class SettingsSheetWidget extends StatelessWidget {
   const SettingsSheetWidget({super.key, required this.services});
@@ -47,7 +46,6 @@ class SettingsSheetWidget extends StatelessWidget {
         children: [
           _music(context, settings),
           _sound(context, settings),
-          _haptics(context, settings),
           _language(context, settings),
           _scenery(context, settings),
           _privacy(context),
@@ -106,19 +104,6 @@ class SettingsSheetWidget extends StatelessWidget {
     if (level > 0) {
       services.sound?.play(GameSound.board2, gain: audioGain(level));
     }
-  }
-
-  Widget _haptics(BuildContext context, Settings settings) {
-    return _row(
-      key: const ValueKey('settings-haptics'),
-      icon: PixelIcon.vibrate,
-      label: context.l10n.settingsHaptics,
-      onTap: _cubit.toggleHaptics,
-      trailing: PixelToggleWidget(
-        value: settings.haptics,
-        onChanged: (_) => _cubit.toggleHaptics(),
-      ),
-    );
   }
 
   Widget _language(BuildContext context, Settings settings) {

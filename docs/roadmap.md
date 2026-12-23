@@ -240,7 +240,7 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 | Lưu trữ | `hive_flutter`, chia box theo nhóm dữ liệu (mục 3.3), giá trị là chuỗi JSON có `"v"` | ✅ |
 | Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ✅ (giai đoạn 11a) |
 | Giao diện ngoài màn chơi | HUD, thanh booster, màn hình chính, cài đặt là widget Flutter (Nunito); font pixel Pixel Bus Sans / Fusion Pixel chỉ cho tiêu đề lớn | ✅ |
-| Âm thanh, rung | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`), haptic | ✅ |
+| Âm thanh | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`); bỏ rung ngày 2026-12-23 | ✅ |
 | Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ✅ |
 | Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ✅ |
 | Báo cáo sự cố | `firebase_core` + `firebase_crashlytics` | ✅ |
@@ -254,7 +254,7 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 lib/
   main.dart
   core/                 theme, màu, l10n_ext
-  audio/                Âm thanh (audioplayers), SoundPlayer (combo), rung
+  audio/                Âm thanh (audioplayers), SoundPlayer (combo), nhạc nền
   engine/               ★ Lõi game – Dart thuần, KHÔNG import Flutter / Flame
     math/               Bộ sinh số ngẫu nhiên tự viết (mục 3.4)
     model/              BusColor, Heading, Bus, Lot, Column, Zone, Bay, Station
@@ -302,7 +302,7 @@ trường `"v"`.
 
 | Box | Nội dung (dự kiến) |
 |---|---|
-| `busloop_settings_v1` | Hiệu ứng âm thanh và mức (`sound`, `soundVolume`), nhạc nền và mức (`music`, `musicVolume`), rung, ngôn ngữ (thiếu trường mới thì lấy mặc định; trường tốc độ 1x / 2x của lối chơi cũ bỏ ở giai đoạn 10, vẫn đọc được dữ liệu cũ) |
+| `busloop_settings_v1` | Hiệu ứng âm thanh và mức (`sound`, `soundVolume`), nhạc nền và mức (`music`, `musicVolume`), ngôn ngữ (thiếu trường mới thì lấy mặc định; trường `haptics` của bản có rung bị bỏ qua; trường tốc độ 1x / 2x của lối chơi cũ bỏ ở giai đoạn 10, vẫn đọc được dữ liệu cũ) |
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
 | `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại) |
 | `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho |
@@ -539,12 +539,11 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   rồi dài ra, khoảng 0,3 giây) khi vừa chạm và nhún nhẹ hơn khi đỗ xong vào
   chỗ; xe bị chặn vừa xô về trước vừa **lắc** hai bên. Mỗi khách đáp lên xe
   bật một **vòng vuông màu khách** ("pop"), xe nảy nhẹ, kèm tiếng pop sẵn có
-  (lớp âm thanh hiệu ứng) và **rung rất nhẹ** (`selectionClick`, theo công
-  tắc rung).
+  (lớp âm thanh hiệu ứng).
 - **Thắng màn**: pháo giấy pixel bắn lên từ hai điểm trên vùng chơi rồi rơi
   lả tả (khoảng 2,5 giây); khi bảng thắng trượt lên xong (0,42 giây), xu bay
   từ số xu trên bảng về ví trên HUD, tối đa 10 đồng cách nhau 0,07 giây; số
-  xu trên HUD tăng theo từng đồng đáp, mỗi đồng một tiếng xu và rung nhẹ. Xu
+  xu trên HUD tăng theo từng đồng đáp, mỗi đồng một tiếng xu. Xu
   nhân đôi bằng quảng cáo cũng bay về như vậy. Xu đã được cộng và lưu ngay,
   hoạt cảnh chỉ là hình. Tắt hoạt cảnh trong máy thì không có pháo giấy, xu
   vào ví ngay.
@@ -630,7 +629,7 @@ và hàng nút Cửa hàng, Cài đặt. Cảnh đứng yên khi máy tắt hi�
 đặt ở màn hình chính và nút bánh răng trên HUD (cùng một bảng): **nhạc nền**
 và **hiệu ứng âm thanh**, mỗi thứ một thanh chỉnh mức (0–100, mặc định nhạc
 60, hiệu ứng 100), chạm icon để tắt / mở hẳn (mở lại về mức cũ; mức dưới 10
-thì về mặc định), kéo về 0 là tắt; rung; ngôn ngữ (16 lựa chọn: theo điện
+thì về mặc định), kéo về 0 là tắt; ngôn ngữ (16 lựa chọn: theo điện
 thoại hoặc một trong 15 ngôn ngữ, đổi là cả app đổi ngay); quyền riêng tư
 quảng cáo (chỉ hiện khi luật đồng ý áp dụng). Cài đặt dùng chung một
 `SettingsCubit` cho cả app.
@@ -812,7 +811,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   đã kéo vàng `#E0A800`, vạch 25 / 50 / 75%, núm vuông kem có bóng, bước
   5%; ngón tay chạm đâu thì núm nhảy tới đó và lún xuống ngay, bong bóng
   tối hiện `%`, nhấc tay thì lưu. Hàng âm lượng: icon và tên cùng hàng,
-  thẳng cột với Rung, Ngôn ngữ; thanh nằm dưới tên. `PixelToggleWidget`: hộp
+  thẳng cột với Ngôn ngữ; thanh nằm dưới tên. `PixelToggleWidget`: hộp
   xanh `#3BAA50` có dấu ✓ khi bật, xám `#9EA2A8` có ✗ khi tắt, núm vuông
   trượt. `PixelIconButtonWidget`: nút vuông xám đậm một icon (HUD, Cửa
   hàng). `PixelPressableWidget`: hàng bấm được, nền be `#E9E1CC` vuông góc
@@ -832,7 +831,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   Xáo Màu (mũi tên đỏ và xanh
   đuổi nhau), quảng cáo (màn hình có nút phát), premium (vương miện), khoá
   (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng), nhạc bật / tắt (nốt
-  nhạc trắng / dấu X đỏ), rung (điện thoại rung), ngôn ngữ (quả địa cầu), quay lại (mũi tên trắng), mở danh sách (mũi tên xám nhỏ). Thay icon Material ở HUD,
+  nhạc trắng / dấu X đỏ), ngôn ngữ (quả địa cầu), quay lại (mũi tên trắng), mở danh sách (mũi tên xám nhỏ). Thay icon Material ở HUD,
   thanh booster, banner chọn xe, bảng mở khoá / thắng / kẹt, màn hình chính,
   Cài đặt. Biểu tượng mới vẽ cùng cách, không dùng icon Material.
 - **Icon, splash**: `tools/generate_icons.py` (Pillow) dựng mọi ảnh từ một
@@ -1469,6 +1468,11 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
     thanh âm lượng phản hồi ngay khi chạm (trước chỉ nhảy khi nhấc tay);
     icon và tên âm lượng thẳng cột với các hàng khác. Test: núm nhảy khi
     chạm, lưu khi nhấc tay.
+- 🟡 Bỏ rung (`chore/remove-vibration`, chủ dự án 2026-12-23): bỏ nút
+  Rung trong bảng Cài đặt, mọi lần rung trong màn chơi, `AppHaptics`,
+  trường `haptics` của `Settings` (bản lưu cũ vẫn đọc được, bỏ qua trường
+  này), chữ `settingsHaptics`, icon rung. Test: cài đặt cũ có `haptics`
+  vẫn đọc được, âm thanh màn chơi như trước.
 - 🟡 Giai đoạn 12 theo bảng trên. ✅ Workflow `Store build`
   (`.github/workflows/store_build.yml`): chạy tay, build `.aab` đã ký, gắn tag,
   lưu artifact 30 ngày; `track` khác `none` thì đẩy lên kênh đó của Play
@@ -1551,6 +1555,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | **Bỏ chữ "Khách còn x / y" trên HUD** (chủ dự án, trước bản store đầu tiên): HUD chỉ còn nút về màn hình chính, số màn, xu, âm thanh; cột khách đã cho thấy còn bao nhiêu khách |
 | 2026-12-22 | Theo yêu cầu chủ dự án: **nhạc nền êm, tự tổng hợp bằng numpy** (như hiệu ứng âm thanh, không mẫu bên thứ ba vì sắp lên store), tách khỏi hiệu ứng, mỗi thứ một mức âm lượng; **nút âm thanh trên HUD thành nút Cài đặt** mở cùng một bảng với màn hình chính (bỏ màn `SettingsScreen` riêng): hai thanh chỉnh, chạm icon tắt / mở hẳn, rung, ngôn ngữ. Nhạc trộn với nhạc của người chơi (không giành audio focus), dừng khi app vào nền |
 | 2026-12-22 | Theo góp ý chủ dự án: **hiệu ứng luôn to hơn nhạc nền ở cùng mức** (nhạc -6 dB, hiệu ứng +5,6 dB); **tiếng chạm xe trên 300 Hz** để loa điện thoại phát được; **tiếng "tích" nhẹ khi bấm nút** pixel, công tắc và hàng chạm được (không kêu khi kéo thanh âm lượng) |
+| 2026-12-23 | **Bỏ rung** (chủ dự án: game thường không cần rung; rung qua `HapticFeedback` của Flutter lại phụ thuộc công tắc rung khi chạm của máy nên nhiều máy không rung). Không tự điều khiển mô-tơ rung |
 | 2026-12-21 | Bật lint **`unawaited_futures`** như Tents: lưu dữ liệu, quảng cáo, mua hàng, Firebase đều trả `Future`, quên `await` thì sai thứ tự và nuốt lỗi; gọi chạy nền có chủ ý thì bọc `unawaited(...)` |
 | 2026-12-22 | **Hiệu ứng chạm xe và thắng màn** (chủ dự án chọn từ gợi ý): xe nhún khi chạm, lắc khi bị chặn, khách lên xe có vòng pop, tiếng pop và rung nhẹ; thắng màn có pháo giấy pixel và xu bay về ví. Chỉ là hình, không đổi luật; ví trên HUD tăng theo xu đáp dù xu đã lưu ngay |
 | 2026-12-22 | **Thông báo cập nhật bằng Play In-App Updates** (chủ dự án yêu cầu trước khi lên store): mặc định linh hoạt (tải ngầm, màn hình chính mời khởi động lại, không chen giữa màn chơi); bắt buộc chỉ khi bản phát hành có độ ưu tiên ≥ 4, đặt bằng `IN_APP_UPDATE_PRIORITY` lúc tải lên (Play Console không có ô này); từ chối thì 3 ngày sau mới hỏi lại bản đó. Dùng `in_app_update` 4.2.x vì 5.x cần Flutter 3.44. Lưu lần từ chối ở box riêng `busloop_update_v1` thay vì thêm vào `GameStore` |

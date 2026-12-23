@@ -441,12 +441,6 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get settingsDone;
 
-  /// No description provided for @settingsHaptics.
-  ///
-  /// In en, this message translates to:
-  /// **'Vibration'**
-  String get settingsHaptics;
-
   /// No description provided for @settingsLanguage.
   ///
   /// In en, this message translates to:

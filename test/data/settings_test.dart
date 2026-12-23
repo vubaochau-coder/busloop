@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('settings survive JSON', () {
-    const settings = Settings(sound: false, haptics: false, language: 'vi');
+    const settings = Settings(sound: false, language: 'vi');
     expect(Settings.fromJson(settings.toJson()), settings);
     expect(Settings.fromJson(const Settings().toJson()), const Settings());
   });
@@ -12,7 +12,7 @@ void main() {
     expect(Settings.fromJson({'v': 1, 'sound': false})?.language, isNull);
   });
 
-  test('settings from before stage 6 keep sound and vibration on', () {
+  test('settings from before stage 6 keep sound on', () {
     expect(Settings.fromJson({'v': 1, 'speed': 2}), const Settings());
   });
 
@@ -36,6 +36,13 @@ void main() {
     expect(settings.musicLevel, Settings.defaultMusicVolume);
     expect(settings.soundVolume, Settings.maxVolume);
     expect(settings.soundLevel, 0);
+  });
+
+  test('the vibration of older versions is ignored', () {
+    expect(
+      Settings.fromJson({'v': 1, 'haptics': false, 'sound': false}),
+      const Settings(sound: false),
+    );
   });
 
   test('unreadable settings are refused', () {

@@ -186,9 +186,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsDone => 'เสร็จ';
 
   @override
-  String get settingsHaptics => 'การสั่น';
-
-  @override
   String get settingsLanguage => 'ภาษา';
 
   @override
