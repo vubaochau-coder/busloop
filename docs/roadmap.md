@@ -119,6 +119,10 @@ Chép nguyên mục "Số phiên bản" của Akari:
   đó tới nay (tính cả PR này). `pubspec.yaml` đã bằng hoặc cao hơn kết quả
   thì giữ nguyên.
 - Mô tả PR ghi một dòng: phiên bản mới, bậc đã chọn và lý do.
+- **Phát hành công khai phải là `1.x.x`** (chủ dự án yêu cầu): các bản `0.x.x`
+  chỉ để thử nội bộ / thử kín. Trước bản đầu tiên lên kênh công khai (production)
+  của Play, nâng `version:` lên `1.0.0` (đây là lần nâng major chủ dự án đã
+  duyệt); từ đó mọi bản công khai đều là `1.x.x` trở lên.
 
 ### Ghi chú phát hành
 - PR có thay đổi người chơi thấy được sửa cả 15 file
@@ -1052,7 +1056,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 7 | 🟡 Kiếm tiền & dữ liệu | Quảng cáo, IAP, Analytics, Remote Config, Crashlytics, App Distribution | Code xong, bản thử đã lên App Distribution, đã có ID AdMob thật; còn sản phẩm IAP trên Play |
 | 8 | ✅ **Engine bãi xe** | Model (bãi, xe, cột, trạm), `tapBus`, đón khách theo cột neo, kẹt / thắng, sự kiện, 3 booster + hồi sinh mới | Test từng luật và từng booster; một màn chơi trọn bằng test |
 | 9 | ✅ **Bộ sinh bãi xe** | Xếp xe, tô màu, lời giải mẫu, cột khách, kiểm tra cách thắng, chấm độ khó bằng chơi bừa, bảng tham số, `build_seeds`, golden test | Sinh ổn định theo seed, tỷ lệ thắng khi chơi bừa đúng bảng mục 9 |
-| 10 | 🟡 **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
+| 10 | ✅ **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
 | 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung, ngôn ngữ) (✅ 11b), font pixel, icon, splash (✅ 11c), trạm có chỗ khoá / VIP và mũi tên trên xe (11d), trang store (11e) | Sẵn sàng close testing |
 | 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
 | 13+ | ⬜ Mở rộng | Ô bê tông, khách / xe "?", xe dài 4, skin xe… | Theo số liệu phân tích |
@@ -1169,7 +1173,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 **Đang làm (🟡)**
 
-- 🟡 Giai đoạn 10 (busloop#15, `feat/lot-play-screen`): `lib/game/` viết
+- ✅ Giai đoạn 10 (busloop#15, `feat/lot-play-screen`): `lib/game/` viết
   lại: `LotGame` (chạm gửi cho engine, Cẩu Xe chờ chọn xe), `LotComponent`,
   `layout/SceneLayout` (zoom theo bội số 16 px, căn giữa dọc),
   `motion/` (`PathTrack` bo cua, `RoutePlanner`: xe ra bãi theo hướng đầu
@@ -1185,8 +1189,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   painter của lối chơi cũ, `PrototypeTuning`. Phiên bản 0.2.0, ghi chú
   phát hành 15 ngôn ngữ. Test: bố cục, đường xe, phát lại sự kiện (chơi
   ngẫu nhiên, sau mỗi lần cảnh xong thì cột khách, chỗ đỗ, ghế khớp engine),
-  sprite xe. Còn chờ chủ dự án chơi thử trên máy thật.
-- 🟡 Sửa theo góp ý chơi thử bản 0.2.0 (`fix/lot-scene-feedback`): xe chạy
+  sprite xe. Chủ dự án đã chơi thử trên máy thật.
+- ✅ Sửa theo góp ý chơi thử bản 0.2.0 (`fix/lot-scene-feedback`): xe chạy
   ngay khi chạm (trước đây xe được chỗ đỗ vừa trống phải đứng chờ trong
   bãi), đường ngang hai nửa (xe tới / xe đi), xe chờ ở cổng cạnh chỗ đỗ,
   `TrafficGuard` chặn xe rẽ vào / lùi ra cắt ngang nhau, khách nhảy theo
@@ -1212,7 +1216,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 - ⛔ ~~Chơi thử lối chơi cũ trên máy thật, chốt `SimConfig`~~: bỏ, vì đổi
   lối chơi (2026-12-20).
-- ⬜ Chủ dự án chơi bản `Distribute` của giai đoạn 10 trên máy thật, duyệt
+- ✅ Chủ dự án chơi bản `Distribute` của giai đoạn 10 trên máy thật, duyệt
   cảm giác (tốc độ xe, nhịp khách lên, độ khó các màn đầu) để giai đoạn 10
   thành ✅.
 - ✅ Nút bật / tắt rung trong màn cài đặt (busloop#19). Font pixel cho HUD
@@ -1281,7 +1285,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        còn hai xe đè nhau (mục 4.8). Test chạy ngẫu nhiên nhiều màn, hai cỡ
        màn hình: không xe nào đè nhau, không kẹt. Kèm busloop#28 bật lint
        `unawaited_futures` như Tents.
-     - 🟡 11d-6 **Nâng cấp giao diện** (chủ dự án ưu tiên làm tiếp, trước
+     - ✅ 11d-6 **Nâng cấp giao diện** (chủ dự án ưu tiên làm tiếp, trước
        11d-2 và 11e): đưa phần còn dùng widget Material mặc định sang bộ
        pixel `lib/widgets/` (cài đặt, HUD, thanh booster, banner chọn xe),
        chia nhiều PR nhỏ theo góp ý của chủ dự án. Xem
@@ -1290,33 +1294,33 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
          đặt, âm thanh, ba booster, quảng cáo, vương miện, khoá, Cửa hàng
          (mục 6.2), thay icon Material ở mọi chỗ đang dùng (trừ nút phát và
          vài icon trong Cài đặt).
-       - 🟡 Cảnh nhà ga trên vùng khách (khách bước ra từ cửa), cỏ hoa
+       - ✅ busloop#31: Cảnh nhà ga trên vùng khách (khách bước ra từ cửa), cỏ hoa
          động hai bên cột, bãi cỏ thay nền đen quanh vòng và giữa vòng với
          bãi; chiều cao dư dồn lên nhà ga (mục 5, 6.2).
-       - 🟡 Ngày đêm và thời tiết (`feat/day-night-weather`, góp ý
+       - ✅ Ngày đêm và thời tiết (busloop#39, `feat/day-night-weather`, góp ý
          2026-12-22): trang chủ và màn chơi đổi theo giờ trên máy (ngày,
          chạng vạng, đêm), mưa / tuyết ngẫu nhiên mỗi 3 giờ; xe, khách,
          khung chỗ đỗ giữ nguyên màu (mục 6.2). Test: khung giờ, thời
          tiết giữ nguyên trong 3 giờ và tỉ lệ từng tháng, ngày quang
          không đổi gì, mưa tuyết rơi theo đồng hồ trong vùng vẽ, khung
          chỗ đỗ giữ màu cảnh báo ban đêm, xe nổi trên bãi ít nhất như
-         ban ngày ở mọi kiểu trời. Chưa kiểm trên máy thật.
-       - 🟡 Đèn đường ban đêm (`feat/night-street-lamps`, góp ý
+         ban ngày ở mọi kiểu trời. Chủ dự án đã thử trên máy thật.
+       - ✅ Đèn đường ban đêm (busloop#42, `feat/night-street-lamps`, góp ý
          2026-12-22 sau bản build 17): cột đèn ở trang chủ và màn chơi, đèn
          pha xe ở trang chủ,
          tắt ban ngày, bật sáng khi về đêm (mục 6.2). Test: đèn chỉ đứng
          trên nền trống (không đè đường, bãi, trạm, cột khách), mọi cỡ bãi
-         và màn hình đều có đèn. Chưa kiểm trên máy thật.
+         và màn hình đều có đèn. Chủ dự án đã thử trên máy thật.
      - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
        hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
-     - 🟡 Hiệu ứng chạm xe và thắng màn (`feat/tap-win-effects`, mục
+     - ✅ Hiệu ứng chạm xe và thắng màn (busloop#37, `feat/tap-win-effects`, mục
        4.8): xe nhún khi chạm / khi đỗ, lắc khi bị chặn, vòng pop và rung
        nhẹ khi khách lên xe; pháo giấy pixel và xu bay về ví khi thắng.
        Test: độ nhún, vòng pop, chia xu, xu đáp dần, ví trên HUD, rung,
-       tắt hoạt cảnh. Chưa kiểm trên máy thật.
+       tắt hoạt cảnh. Chủ dự án đã thử trên máy thật.
      - ✅ Bỏ chữ "Khách còn x / y" trên HUD (`feat/hud-no-passenger-count`,
        góp ý 2026-12-22 trước bản store đầu tiên).
-     - 🟡 11d-2 (`feat/locked-bays-premium`): bỏ nút chơi lại trên HUD; bỏ
+     - ✅ 11d-2 (busloop#32, `feat/locked-bays-premium`): bỏ nút chơi lại trên HUD; bỏ
        booster +1 Chỗ Đỗ, chạm chỗ khoá để mở (100 xu hoặc quảng cáo, tối
        đa 2 mỗi màn tính cả hồi sinh); chỗ VIP cho gói Premium (gói
        `remove_ads` cũ), vương miện + bảng Premium kèm lợi ích; xe chạy
@@ -1327,13 +1331,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        trên xe vừa chạm, vùng khách lát gạch có lan can hai bên, thanh
        booster xếp ngang có nút "!" mô tả, bỏ thanh tiến độ trên HUD. Test
        chạy ngẫu nhiên 130 màn, hai cỡ màn hình: không kẹt; đè nhau chỉ
-       còn lỗi đuôi quét đã biết. Chưa kiểm trên máy thật.
-     - 🟡 Xe chạm sau bám theo xe trước (`fix/bus-follow-traffic`, mục
+       còn lỗi đuôi quét đã biết. Chủ dự án đã thử trên máy thật.
+     - ✅ Xe chạm sau bám theo xe trước (busloop#48, `fix/bus-follow-traffic`, mục
        4.8, góp ý 2026-12-22): trước đây xe chạm sau đứng ở cổng / trong
        bãi chờ xe trước vào khung xong dù còn chỗ. Test: hai xe chạm liên
        tiếp ở màn 25 cùng chạy; chạy ngẫu nhiên 50 màn, ba cỡ màn hình:
        tổng thời gian hoạt cảnh giảm khoảng 12 %, không kẹt; đè nhau chỉ
-       còn lỗi đuôi quét đã biết (thêm màn 85). Chưa kiểm trên máy thật.
+       còn lỗi đuôi quét đã biết (thêm màn 85). Chủ dự án đã thử trên máy thật.
   5. ✅ 11f (`feat/home-logo-redesign`): thiết kế lại trước khi lên store
      (mục 5, 6.2). Icon app tối giản, chủ dự án chọn trong 3 phương án:
      xe buýt vàng nhìn thẳng mặt trước, nền xanh sáng (thay
@@ -1350,8 +1354,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   sự kiện `daily_reward`, vị trí quảng cáo `daily_reward`. Test: lưu /
   đọc, nhận một lần mỗi ngày, qua nửa đêm, lỡ ngày về ngày 1, lùi ngày,
   ngày có booster, nhân đôi, hết vòng, bảng nhận / nhân đôi / đóng / xem
-  lại, không tràn chữ 15 ngôn ngữ. Chưa kiểm trên máy thật.
-- 🟡 Hiệu ứng nhận quà hằng ngày (`feat/daily-reward-animation`, góp ý
+  lại, không tràn chữ 15 ngôn ngữ. Chủ dự án đã thử trên máy thật.
+- ✅ Hiệu ứng nhận quà hằng ngày (busloop#40, `feat/daily-reward-animation`, góp ý
   chủ dự án 2026-12-22): bấm Nhận thì ô ngày nảy lên, chuyển sang đã nhận,
   dấu tick bật ra; xu bay từ ô ngày lên ví góc trên phải màn hình chính
   (dùng lại hiệu ứng xu bay của bảng thắng, busloop#37), ví đếm dần kèm
@@ -1374,38 +1378,38 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   nhạc, rung, ngôn ngữ. Test: đọc / lưu cài đặt cũ và mới, chạm icon, kéo
   thanh, nhạc dừng khi vào nền, mức âm lượng hiệu ứng, bố cục 15 ngôn ngữ ở
   360 × 640.
-  - 🟡 Sửa nhạc vẫn phát khi xem quảng cáo (`fix/music-during-ads`, chủ
+  - ✅ Sửa nhạc vẫn phát khi xem quảng cáo (busloop#44, `fix/music-during-ads`, chủ
     dự án báo trên máy Android): màn quảng cáo AdMob trong suốt nên app
     chỉ chuyển `inactive`, không vào nền. `AdService.showingFullScreen`
     báo khi quảng cáo toàn màn hình (thưởng và xen kẽ) đang hiện,
     `BackgroundMusic` tạm dừng theo đó. Test: `AdManager` bật / tắt cờ
     quanh lúc hiện, nhạc dừng và phát lại.
-- 🟡 Cân lại âm thanh (`feat/sound-balance`, góp ý 2026-12-22): nhạc nền
+- ✅ Cân lại âm thanh (busloop#47, `feat/sound-balance`, góp ý 2026-12-22): nhạc nền
   nhỏ đi 6 dB (đỉnh 0,35), hiệu ứng to lên ~5,6 dB (`LOUDER` trong
   `generate_sounds.py`) để ở cùng mức âm lượng hiệu ứng luôn nổi hơn nhạc;
   tiếng chạm xe làm lại (cũ 120 Hz, loa điện thoại không phát được; mới
   330–520 Hz kèm tiếng tách); tiếng "tích" nhẹ `click` khi bấm nút, công
   tắc, hàng chạm được (`PixelClick`, theo mức hiệu ứng). Test: nút và công
   tắc kêu, nút tắt không kêu.
-- 🟡 Cửa hàng thành màn hình riêng (`feat/shop-screen`, mục 10): thẻ pixel
+- ✅ Cửa hàng thành màn hình riêng (busloop#41, `feat/shop-screen`, mục 10): thẻ pixel
   cho từng sản phẩm, Premium trên thẻ vàng, gói booster hiện icon Cẩu Xe,
   Xáo Màu, xu; nút "Sắp có" khi chưa có giá; icon pixel mũi tên quay lại.
   `ShopProduct` / `ShopOfferStatus` thay hai mã cố định trong `ShopCubit`.
   Test: trạng thái nút, mua, "Sắp có", không có store, đã mua, mở từ màn
-  hình chính và quay lại, bố cục 15 ngôn ngữ ở 360 × 640. Chưa xem trên
+  hình chính và quay lại, bố cục 15 ngôn ngữ ở 360 × 640. Chủ dự án đã thử trên
   máy thật.
-- 🟡 Font tiêu đề pixel mới (`feat/pixel-title-font`, mục 6.2): Pixel Bus
+- ✅ Font tiêu đề pixel mới (busloop#43, `feat/pixel-title-font`, mục 6.2): Pixel Bus
   Sans thay Handjet (dấu tiếng Việt dính, nét gầy), Fusion Pixel cho tiếng
   Nhật, Hàn, Trung; script dựng font `assets/fonts/source/`. Test:
-  `TitleFont` theo ngôn ngữ. Chưa xem trên máy thật.
-- 🟡 Component UI kiểu pixel (`feat/pixel-ui-components`, mục 6.2): thanh
+  `TitleFont` theo ngôn ngữ. Chủ dự án đã thử trên máy thật.
+- ✅ Component UI kiểu pixel (busloop#45, `feat/pixel-ui-components`, mục 6.2): thanh
   kéo âm lượng, toggle Rung, nút icon HUD / Cửa hàng, hàng bấm được, danh
   sách ngôn ngữ có ô tick, thông báo nhanh, biểu tượng đang tải, hai nút
   booster (trạng thái vàng + `Huỷ` khi Cẩu Xe chờ chọn xe, bỏ băng chỉ
   dẫn). Test: thanh kéo (chạm, kéo bước 5, hành động trợ năng), toggle, nút
   icon, hàng bấm, thông báo, thanh booster (số lượt, giá, khoá, huỷ, "!").
-  Chưa xem trên máy thật.
-  - 🟡 Sửa sau khi thử máy (`fix/booster-info-badge`): ô "!" thành "i";
+  Chủ dự án đã thử trên máy thật.
+  - ✅ Sửa sau khi thử máy (busloop#46, `fix/booster-info-badge`): ô "!" thành "i";
     thanh âm lượng phản hồi ngay khi chạm (trước chỉ nhảy khi nhấc tay);
     icon và tên âm lượng thẳng cột với các hàng khác. Test: núm nhảy khi
     chạm, lưu khi nhấc tay.
@@ -1492,6 +1496,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | **Cửa hàng thành màn hình riêng** (chủ dự án yêu cầu, để sau này bán thêm booster hay sản phẩm khác): một thẻ mỗi sản phẩm, sản phẩm khai báo trong enum `ShopProduct`. Chưa có giá trên Play thì nút ghi **"Sắp có"** (thay `…` khó hiểu). Bảng Premium giữ cho chỗ VIP; quyền riêng tư quảng cáo chỉ còn ở Cài đặt |
 | 2026-12-22 | **Font tiêu đề pixel đổi sang Pixel Bus Sans** (chủ dự án chọn trong 4 mẫu: Handjet hiện tại, Handjet Black, Pixel Bus Sans, Galmuri11): Handjet nét gầy, dấu tiếng Việt dính vào chữ. Pixel Bus Sans là Pixelify Sans tự thêm chữ tiếng Việt; tiếng Nhật, Hàn, Trung dùng Fusion Pixel (cắt theo chuỗi trong app), tiếng Thái giữ Nunito. Mọi font OFL |
 | 2026-12-22 | **Xe chạy sau bám theo xe đang rẽ vào khung** (chủ dự án chọn, sau góp ý "chạm lần lượt 2 xe, xe sau đứng im chờ xe đầu vào ô"): trước là xe đang rẽ vào giữ trọn đường còn lại với mọi xe, nên xe sau chỉ chạy khi xe đầu gần vào khung. Nay xe sau đi cùng chiều trên cùng đường thì bám theo như giao thông; chỗ cắt ngang vẫn giữ như cũ (mục 4.8) |
+| 2026-12-23 | **Bản phát hành công khai phải có tên phiên bản `1.x.x`** (chủ dự án yêu cầu): `0.x.x` chỉ dùng cho thử nội bộ / thử kín; trước bản production đầu tiên trên Play nâng lên `1.0.0` |
 
 ## 13. Còn cần chốt
 
