@@ -620,7 +620,12 @@ màu và sprite của game. Trên cùng là trời có mây trôi, xu ở góc p
 tối mờ), **logo chữ pixel** ở giữa trời: chữ `RUMBUS` vàng viền tối có
 bóng (`wordmark_pixels.dart`, không phụ thuộc ngôn ngữ). Dưới trời là nhà ga như trong màn chơi (mái, tường gạch,
 cửa sổ, đồng hồ, mái hiên sọc xanh kem, cửa mở), khách đủ màu đứng chờ ở
-cửa và thỉnh thoảng nhún; rồi đường hai làn, xe đủ màu chạy qua hai chiều.
+cửa và thỉnh thoảng nhún; rồi đường hai làn, xe đủ màu **nhìn ngang** (cùng
+góc nhìn với người và nhà ga, khác xe nhìn từ trên trong màn chơi) chạy qua
+hai chiều: làn xa đi sang trái, làn gần đi sang phải, đè lên một chút.
+Xe có hàng cửa sổ, cửa lên xuống, kính lái, vài khách mặc áo cùng màu xe;
+ban đêm cửa sổ sáng vàng, đèn pha chiếu xuống đường, đèn hậu đỏ
+(`bus_side_pixels.dart`, `HomeBusSprites`).
 Dưới đường là hàng rào và bãi cỏ có hoa, trên đó nút lớn `Chơi · Màn N`
 và hàng nút Cửa hàng, Cài đặt. Cảnh đứng yên khi máy tắt hiệu ứng chuyển
 động. Từ màn chơi về màn hình chính bằng nút nhà trên HUD (hoặc nút Back).
@@ -1473,6 +1478,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   trường `haptics` của `Settings` (bản lưu cũ vẫn đọc được, bỏ qua trường
   này), chữ `settingsHaptics`, icon rung. Test: cài đặt cũ có `haptics`
   vẫn đọc được, âm thanh màn chơi như trước.
+- 🟡 Xe nhìn ngang ở màn hình chính (`feat/home-side-buses`, chủ dự án
+  2026-12-23): xe trên đường màn hình chính vẽ nhìn ngang cho cùng góc
+  nhìn với khách và nhà ga (xe trong màn chơi vẫn nhìn từ trên). Sprite
+  `busSidePixels` (cửa sổ, cửa, kính lái, khách áo cùng màu xe, hai bánh),
+  đường cao 40 pixel, làn gần che làn xa một chút; đêm cửa sổ sáng, đèn pha
+  một luồng ra phía trước. Ghi chú phát hành không thêm ý (đã có "kiểu
+  pixel", các file sát 500 ký tự). Test: sprite đúng kích thước, đủ chữ
+  cái, khách trong cửa sổ.
 - 🟡 Giai đoạn 12 theo bảng trên. ✅ Workflow `Store build`
   (`.github/workflows/store_build.yml`): chạy tay, build `.aab` đã ký, gắn tag,
   lưu artifact 30 ngày; `track` khác `none` thì đẩy lên kênh đó của Play
@@ -1566,6 +1579,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-23 | **Bản phát hành công khai phải có tên phiên bản `1.x.x`** (chủ dự án yêu cầu): `0.x.x` chỉ dùng cho thử nội bộ / thử kín; trước bản production đầu tiên trên Play nâng lên `1.0.0` |
 | 2026-12-23 | **Trạm trên màn hình tách khỏi engine, xe vào khung đúng thứ tự chạm** (chủ dự án chốt): engine vẫn quyết định ngay lúc chạm (chắn, trạm đầy, khách lên xe nào). Trên màn hình khung chỉ trống khi xe cũ lùi ra hẳn; xe chạm không giữ khung sẵn mà xếp hàng theo thứ tự chạm, xe đầu hàng vào khung trống trước. Tối đa số xe chờ bằng số khung đang mở, quá thì báo "Đường đầy". Xe ra R chờ ở đầu làn R; xe ra T vẫn chờ trong bãi (T bị quét đuôi). Thay luật "trạm trên màn hình cũng tính" (11d-5) |
 | 2026-12-23 | **Người chơi tự chọn cảnh vật** (chủ dự án yêu cầu): giữ bảng Cài đặt, thêm một dòng "Cảnh vật" mở bảng nhỏ chọn giờ (tự động / ngày / hoàng hôn / đêm) và thời tiết (tự động / nắng / mưa / tuyết) riêng; tuyết chọn tay được mọi tháng. Không tách màn hình cài đặt riêng vì mới có ít mục |
+| 2026-12-23 | **Xe ở màn hình chính nhìn ngang** (chủ dự án): người và nhà ga vẽ nhìn thẳng nên xe nhìn từ trên trông lạc; xe trong màn chơi giữ nhìn từ trên vì lối chơi cần thấy hướng xe |
 
 ## 13. Còn cần chốt
 
