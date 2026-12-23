@@ -1,8 +1,8 @@
 name: Distribute
 
-# Bản thử nội bộ, build từ nhánh `main`: chạy sau khi CI trên main xanh
-# (không đẩy bản build chưa qua test), hoặc chạy tay từ tab Actions (luôn build
-# đầu nhánh main).
+# Bản thử nội bộ, build từ đầu nhánh `main`: chỉ chạy tay từ tab Actions
+# (Actions → Distribute → Run workflow). Không tự chạy sau mỗi lần merge để
+# tiết kiệm phút GitHub Actions (mỗi lần build mất 9–16 phút).
 #
 # Cần cấu hình trong Settings → Secrets and variables → Actions:
 #   Secrets:
@@ -26,10 +26,6 @@ name: Distribute
 # Cần commit android/app/google-services.json (tải từ Firebase Console, không
 # phải bí mật) để bản build có Crashlytics, Analytics, Remote Config.
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       release_notes:
@@ -53,11 +49,7 @@ jobs:
   distribute:
     name: Build dev APK and upload to Firebase App Distribution
     # Bỏ qua tới khi project Firebase được khai báo (biến FIREBASE_APP_ID).
-    if: >-
-      vars.FIREBASE_APP_ID != '' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event.workflow_run.conclusion == 'success' &&
-        github.event.workflow_run.event == 'push'))
+    if: vars.FIREBASE_APP_ID != ''
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # Store build và Distribute dùng chung dãy số build: chạy lần lượt để hai
@@ -69,7 +61,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # Chạy tay: lấy đầu nhánh main.
-          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+          ref: main
 
       - name: Check Firebase config
         run: |
@@ -152,15 +144,12 @@ jobs:
       - name: Write release notes
         env:
           INPUT_NOTES: ${{ github.event.inputs.release_notes }}
-          COMMIT_MESSAGE: ${{ github.event.workflow_run.head_commit.message }}
           VERSION: ${{ steps.build.outputs.name }} (${{ steps.build.outputs.number }})
         run: |
           SHA=$(git rev-parse HEAD)
           {
             if [ -n "$INPUT_NOTES" ]; then
               echo "$INPUT_NOTES"
-            elif [ -n "$COMMIT_MESSAGE" ]; then
-              echo "$COMMIT_MESSAGE"
             else
               git log -1 --format=%B
             fi
