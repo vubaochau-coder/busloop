@@ -622,7 +622,7 @@ bóng (`wordmark_pixels.dart`, không phụ thuộc ngôn ngữ). Dưới trời
 cửa sổ, đồng hồ, mái hiên sọc xanh kem, cửa mở), khách đủ màu đứng chờ ở
 cửa và thỉnh thoảng nhún; rồi đường hai làn, xe đủ màu **nhìn ngang** (cùng
 góc nhìn với người và nhà ga, khác xe nhìn từ trên trong màn chơi) chạy qua
-hai chiều: làn xa đi sang trái, làn gần đi sang phải, đè lên một chút.
+hai chiều: làn xa đi sang trái, làn gần đi sang phải, mỗi xe giữa làn.
 Xe nhìn hơi từ trên cho có khối: thấy nóc, mặt trước trong bóng, thân
 sáng dần xuống tối; có hàng cửa sổ, cửa lên xuống, vài khách mặc áo cùng màu xe;
 ban đêm cửa sổ sáng vàng, đèn pha chiếu xuống đường, đèn hậu đỏ
@@ -1485,7 +1485,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   `busSidePixels` nhìn ngang hơi từ trên (thấy nóc có cục điều hoà, mặt trước
   trong bóng với kính lái xiên, thân sáng dần xuống tối, hốc bánh tối; cửa
   sổ, cửa, khách áo cùng màu xe, hai bánh) cho có hình khối,
-  đường cao 46 pixel, làn gần che làn xa một chút; đêm cửa sổ sáng, đèn pha
+  đường cao 64 pixel, mỗi xe chạy giữa làn của mình (không sát vạch giữa hay
+  mép đường); đêm cửa sổ sáng, đèn pha
   một luồng ra phía trước. Ghi chú phát hành không thêm ý (đã có "kiểu
   pixel", các file sát 500 ký tự). Test: sprite đúng kích thước, đủ chữ
   cái, khách trong cửa sổ.

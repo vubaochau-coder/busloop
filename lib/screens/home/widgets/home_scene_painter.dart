@@ -36,8 +36,9 @@ class HomeScenePainter extends CustomPainter {
       HomeTerminalPainter.height + 8 + roadHeight;
 
   /// Height of the road, in pixels: two lanes of buses seen from the side,
-  /// the near one a little lower and in front.
-  static const double roadHeight = 46;
+  /// each bus in the middle of its lane, clear of the dashed middle
+  /// line and of the edges.
+  static const double roadHeight = 64;
 
   static const _paving = Color(0xFFCDD1D6);
   static const _pavingLight = Color(0xFFDADDE1);
@@ -181,7 +182,7 @@ class HomeScenePainter extends CustomPainter {
         fill..color = _curb,
       );
     fill.color = _dash;
-    final y = roadTop + 23 * unit;
+    final y = roadTop + 33 * unit;
     for (var x = 2 * unit; x < size.width; x += 10 * unit) {
       canvas.drawRect(Rect.fromLTWH(x, y, 6 * unit, unit), fill);
     }
@@ -196,8 +197,8 @@ class HomeScenePainter extends CustomPainter {
     final lights = HomeHeadlightPainter(unit);
     final buses = [
       for (final (lane, east, speed, wheels) in [
-        (_westbound, false, 9.0, 23.0),
-        (_eastbound, true, 13.0, 45.0),
+        (_westbound, false, 9.0, 26.0),
+        (_eastbound, true, 13.0, 56.0),
       ])
         for (var i = 0; i < lane.length; i++)
           (
