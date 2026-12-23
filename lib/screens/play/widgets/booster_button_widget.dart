@@ -5,13 +5,12 @@ import '../../../widgets/pixel_frame_painter.dart';
 import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_widget.dart';
 import '../../../widgets/pixel_palette.dart';
-import 'booster_help_badge_widget.dart';
 
 /// One booster of the bar (roadmap 5), a pixel button like the others:
 /// paper face with its [icon] and [label], then [badge] (count, price or
 /// the level that unlocks it) at the end. Grey and not pressable while
 /// locked ([onPressed] null), gold while [active] (Crane waiting for a
-/// bus, a tap cancels). The "i" on its corner runs [onHelp].
+/// bus, a tap cancels). A long press, locked or not, runs [onHelp].
 class BoosterButtonWidget extends StatefulWidget {
   const BoosterButtonWidget({
     super.key,
@@ -51,27 +50,21 @@ class _BoosterButtonWidgetState extends State<BoosterButtonWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Semantics(
-          button: true,
-          enabled: _enabled,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTapDown: (_) => _press(true),
-            onTapUp: (_) => _press(false),
-            onTapCancel: () => _press(false),
-            onTap: widget.onPressed,
-            child: _box(),
-          ),
-        ),
-        Positioned(
-          top: -14,
-          right: -10,
-          child: BoosterHelpBadgeWidget(onTap: widget.onHelp),
-        ),
-      ],
+    return Semantics(
+      button: true,
+      enabled: _enabled,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => _press(true),
+        onTapUp: (_) => _press(false),
+        onTapCancel: () => _press(false),
+        onTap: widget.onPressed,
+        onLongPress: () {
+          _press(false);
+          widget.onHelp();
+        },
+        child: _box(),
+      ),
     );
   }
 

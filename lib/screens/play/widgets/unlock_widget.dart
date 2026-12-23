@@ -7,7 +7,8 @@ import '../../../widgets/pixel_icon_widget.dart';
 import '../booster_labels.dart';
 import 'sheet_overlay_widget.dart';
 
-/// Announces a booster unlocked by reaching this level, with its gift.
+/// Announces a booster unlocked by reaching this level, with its gift,
+/// and that a long press on its button shows this help again.
 class UnlockWidget extends StatelessWidget {
   const UnlockWidget({
     super.key,
@@ -28,6 +29,8 @@ class UnlockWidget extends StatelessWidget {
       title: l10n.unlockTitle(kind.titleIn(l10n)),
       children: [
         Text(kind.helpIn(l10n)),
+        const SizedBox(height: 8),
+        Text(l10n.unlockHoldHint, style: const TextStyle(fontSize: 12)),
         const SizedBox(height: 8),
         Text(
           l10n.unlockGift(gift),

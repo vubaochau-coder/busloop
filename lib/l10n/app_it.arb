@@ -38,6 +38,7 @@
   "jamOrUseBooster": "oppure usa un potenziamento qui sotto",
   "jamRestart": "Gioca ancora",
   "unlockTitle": "Nuovo potenziamento: {name}",
+  "unlockHoldHint": "Tieni premuto un potenziamento per rileggere questo.",
   "unlockGift": "In regalo {count} utilizzi.",
   "unlockPlay": "Gioca",
   "gameFull": "PIENO!",

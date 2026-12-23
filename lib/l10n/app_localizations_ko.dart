@@ -132,6 +132,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint => '부스터 버튼을 길게 누르면 다시 볼 수 있어요.';
+
+  @override
   String unlockGift(int count) {
     return '$count회 무료 사용을 드려요.';
   }

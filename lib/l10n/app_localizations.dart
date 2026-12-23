@@ -351,6 +351,12 @@ abstract class AppLocalizations {
   /// **'New booster: {name}'**
   String unlockTitle(String name);
 
+  /// Under a booster unlocked card: how to see the booster help again.
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold a booster button to read this again.'**
+  String get unlockHoldHint;
+
   /// Free uses given with a newly unlocked booster (2 or more)
   ///
   /// In en, this message translates to:

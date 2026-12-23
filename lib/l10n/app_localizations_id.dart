@@ -138,6 +138,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint =>
+      'Tekan lama tombol booster untuk membaca ini lagi.';
+
+  @override
   String unlockGift(int count) {
     return 'Hadiah $count kali pakai gratis.';
   }

@@ -38,6 +38,7 @@
   "jamOrUseBooster": "или используйте бустер ниже",
   "jamRestart": "Играть снова",
   "unlockTitle": "Новый бустер: {name}",
+  "unlockHoldHint": "Нажмите и удерживайте бустер, чтобы прочитать это снова.",
   "unlockGift": "В подарок: {count} использования.",
   "unlockPlay": "Играть",
   "gameFull": "ПОЛОН!",

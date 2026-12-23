@@ -139,6 +139,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint =>
+      'Нажмите и удерживайте бустер, чтобы прочитать это снова.';
+
+  @override
   String unlockGift(int count) {
     return 'В подарок: $count использования.';
   }

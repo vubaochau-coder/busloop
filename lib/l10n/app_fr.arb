@@ -38,6 +38,7 @@
   "jamOrUseBooster": "ou utilisez un bonus ci-dessous",
   "jamRestart": "Rejouer",
   "unlockTitle": "Nouveau bonus : {name}",
+  "unlockHoldHint": "Appuyez longuement sur un bonus pour relire ceci.",
   "unlockGift": "{count} utilisations offertes.",
   "unlockPlay": "Jouer",
   "gameFull": "PLEIN !",

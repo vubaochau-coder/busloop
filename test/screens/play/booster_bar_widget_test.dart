@@ -59,11 +59,15 @@ void main() {
     expect(log, ['crane']);
   });
 
-  testWidgets('each "i" opens the booster help', (tester) async {
+  testWidgets('a long press on any booster, locked too, opens the help '
+      'and uses nothing', (tester) async {
     final log = <String>[];
-    await tester.pumpWidget(_bar(counts: const {}, log: log));
-    await tester.tap(find.text('i').first);
-    await tester.tap(find.text('i').last);
+    await tester.pumpWidget(
+      _bar(counts: {BoosterKind.crane: 3}, recolorFrom: 7, log: log),
+    );
+    expect(find.text('i'), findsNothing, reason: 'no help badge');
+    await tester.longPress(find.byKey(const ValueKey('booster-crane')));
+    await tester.longPress(find.byKey(const ValueKey('booster-recolor')));
     expect(log, ['help', 'help']);
   });
 }

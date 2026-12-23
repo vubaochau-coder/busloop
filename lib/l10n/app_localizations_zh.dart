@@ -131,6 +131,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint => '长按道具按钮可再次查看说明。';
+
+  @override
   String unlockGift(int count) {
     return '赠送 $count 次免费使用。';
   }
@@ -405,6 +408,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String unlockTitle(String name) {
     return '新道具：$name';
   }
+
+  @override
+  String get unlockHoldHint => '長按道具按鈕可再次查看說明。';
 
   @override
   String unlockGift(int count) {

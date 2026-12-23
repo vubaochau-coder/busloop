@@ -138,6 +138,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint =>
+      'Bunu yeniden okumak için bir güçlendiriciye basılı tut.';
+
+  @override
   String unlockGift(int count) {
     return 'Hediye: $count ücretsiz kullanım.';
   }

@@ -38,6 +38,7 @@
   "jamOrUseBooster": "atau pakai booster di bawah",
   "jamRestart": "Main lagi",
   "unlockTitle": "Booster baru: {name}",
+  "unlockHoldHint": "Tekan lama tombol booster untuk membaca ini lagi.",
   "unlockGift": "Hadiah {count} kali pakai gratis.",
   "unlockPlay": "Main",
   "gameFull": "PENUH!",

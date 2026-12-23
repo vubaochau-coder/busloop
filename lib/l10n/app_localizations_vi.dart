@@ -136,6 +136,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint => 'Nhấn giữ nút booster để xem lại giải thích.';
+
+  @override
   String unlockGift(int count) {
     return 'Tặng bạn $count lượt dùng.';
   }

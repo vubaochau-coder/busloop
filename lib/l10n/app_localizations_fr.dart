@@ -140,6 +140,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint =>
+      'Appuyez longuement sur un bonus pour relire ceci.';
+
+  @override
   String unlockGift(int count) {
     return '$count utilisations offertes.';
   }

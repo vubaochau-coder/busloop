@@ -38,6 +38,7 @@
   "jamOrUseBooster": "hoặc dùng booster bên dưới",
   "jamRestart": "Chơi lại",
   "unlockTitle": "Booster mới: {name}",
+  "unlockHoldHint": "Nhấn giữ nút booster để xem lại giải thích.",
   "unlockGift": "Tặng bạn {count} lượt dùng.",
   "unlockPlay": "Chơi",
   "gameFull": "ĐẦY!",

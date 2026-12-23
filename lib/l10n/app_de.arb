@@ -38,6 +38,7 @@
   "jamOrUseBooster": "oder nutze unten einen Booster",
   "jamRestart": "Nochmal spielen",
   "unlockTitle": "Neuer Booster: {name}",
+  "unlockHoldHint": "Halte eine Booster-Taste gedrückt, um das erneut zu lesen.",
   "unlockGift": "Geschenk: {count} Gratis-Einsätze.",
   "unlockPlay": "Spielen",
   "gameFull": "VOLL!",
