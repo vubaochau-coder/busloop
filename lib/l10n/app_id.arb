@@ -74,5 +74,16 @@
   "updateReadyBody": "Versi baru sudah diunduh.",
   "updateReadyNote": "Mulai ulang game untuk memasangnya. Progresmu tetap tersimpan.",
   "updateRestart": "Mulai ulang",
-  "updateLater": "Nanti"
+  "updateLater": "Nanti",
+  "settingsScenery": "Pemandangan",
+  "sceneryAuto": "Otomatis",
+  "sceneryTime": "Waktu",
+  "sceneryWeather": "Cuaca",
+  "sceneryDay": "Siang",
+  "sceneryDusk": "Senja",
+  "sceneryNight": "Malam",
+  "sceneryClear": "Cerah",
+  "sceneryRain": "Hujan",
+  "scenerySnow": "Salju",
+  "sceneryAutoHint": "Otomatis mengikuti jam ponsel; cuaca berganti tiap beberapa jam."
 }

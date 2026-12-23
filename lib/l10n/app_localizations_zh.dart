@@ -248,6 +248,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get updateLater => '稍后';
+
+  @override
+  String get settingsScenery => '场景';
+
+  @override
+  String get sceneryAuto => '自动';
+
+  @override
+  String get sceneryTime => '时段';
+
+  @override
+  String get sceneryWeather => '天气';
+
+  @override
+  String get sceneryDay => '白天';
+
+  @override
+  String get sceneryDusk => '黄昏';
+
+  @override
+  String get sceneryNight => '夜晚';
+
+  @override
+  String get sceneryClear => '晴';
+
+  @override
+  String get sceneryRain => '雨';
+
+  @override
+  String get scenerySnow => '雪';
+
+  @override
+  String get sceneryAutoHint => '自动：跟随手机时间，天气每隔几小时变化。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -494,4 +527,37 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get updateLater => '稍後';
+
+  @override
+  String get settingsScenery => '場景';
+
+  @override
+  String get sceneryAuto => '自動';
+
+  @override
+  String get sceneryTime => '時段';
+
+  @override
+  String get sceneryWeather => '天氣';
+
+  @override
+  String get sceneryDay => '白天';
+
+  @override
+  String get sceneryDusk => '黃昏';
+
+  @override
+  String get sceneryNight => '夜晚';
+
+  @override
+  String get sceneryClear => '晴';
+
+  @override
+  String get sceneryRain => '雨';
+
+  @override
+  String get scenerySnow => '雪';
+
+  @override
+  String get sceneryAutoHint => '自動：跟隨手機時間，天氣每隔幾小時變化。';
 }

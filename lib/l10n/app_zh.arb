@@ -74,5 +74,16 @@
   "updateReadyBody": "新版本已下载完成。",
   "updateReadyNote": "重启游戏即可安装，进度会保留。",
   "updateRestart": "重启",
-  "updateLater": "稍后"
+  "updateLater": "稍后",
+  "settingsScenery": "场景",
+  "sceneryAuto": "自动",
+  "sceneryTime": "时段",
+  "sceneryWeather": "天气",
+  "sceneryDay": "白天",
+  "sceneryDusk": "黄昏",
+  "sceneryNight": "夜晚",
+  "sceneryClear": "晴",
+  "sceneryRain": "雨",
+  "scenerySnow": "雪",
+  "sceneryAutoHint": "自动：跟随手机时间，天气每隔几小时变化。"
 }

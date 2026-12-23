@@ -74,5 +74,16 @@
   "updateReadyBody": "新しいバージョンをダウンロードしました。",
   "updateReadyNote": "ゲームを再起動するとインストールされます。進行状況はそのまま残ります。",
   "updateRestart": "再起動",
-  "updateLater": "あとで"
+  "updateLater": "あとで",
+  "settingsScenery": "景色",
+  "sceneryAuto": "自動",
+  "sceneryTime": "時間帯",
+  "sceneryWeather": "天気",
+  "sceneryDay": "昼",
+  "sceneryDusk": "夕方",
+  "sceneryNight": "夜",
+  "sceneryClear": "晴れ",
+  "sceneryRain": "雨",
+  "scenerySnow": "雪",
+  "sceneryAutoHint": "自動：端末の時刻に合わせ、天気は数時間ごとに変わります。"
 }

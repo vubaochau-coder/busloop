@@ -9,6 +9,8 @@ final class Settings extends Equatable {
     this.musicVolume = defaultMusicVolume,
     this.haptics = true,
     this.language,
+    this.scenePhase,
+    this.sceneWeather,
   });
 
   /// Volumes are percents, `0` to [maxVolume].
@@ -24,7 +26,8 @@ final class Settings extends Equatable {
   /// Reads `{"v":1,...}`; `null` when unreadable. Sound and vibration are
   /// on when missing (saved before stage 6), the language follows the phone
   /// when missing (saved before stage 11), the music and the volumes take
-  /// their defaults when missing (saved before the settings sheet). The
+  /// their defaults when missing (saved before the settings sheet), the
+  /// scenery is automatic when missing or unknown. The
   /// `speed` of the loop game (1x / 2x) may still be there and is ignored.
   static Settings? fromJson(Map<String, Object?> json) {
     final sound = json['sound'] ?? true;
@@ -33,11 +36,15 @@ final class Settings extends Equatable {
     final musicVolume = json['musicVolume'] ?? defaultMusicVolume;
     final haptics = json['haptics'] ?? true;
     final language = json['language'];
+    final scenePhase = json['scenePhase'];
+    final sceneWeather = json['sceneWeather'];
     if (json['v'] != 1 || sound is! bool || music is! bool) return null;
     if (haptics is! bool) return null;
     if (!_isVolume(soundVolume) || !_isVolume(musicVolume)) return null;
     if (language != null && language is! String) return null;
     return Settings(
+      scenePhase: _sceneOrAuto(scenePhase, scenePhases),
+      sceneWeather: _sceneOrAuto(sceneWeather, sceneWeathers),
       sound: sound,
       soundVolume: soundVolume as int,
       music: music,
@@ -46,6 +53,16 @@ final class Settings extends Equatable {
       language: language as String?,
     );
   }
+
+  /// The times of day and weathers the player may fix (roadmap 6.2), by
+  /// name; anything else means automatic.
+  static const scenePhases = ['day', 'dusk', 'night'];
+  static const sceneWeathers = ['clear', 'rain', 'snow'];
+
+  /// [value] when it is one of [names], else `null` (automatic): a choice
+  /// this version does not know falls back to automatic.
+  static String? _sceneOrAuto(Object? value, List<String> names) =>
+      names.contains(value) ? value as String : null;
 
   static bool _isVolume(Object? value) =>
       value is int && value >= 0 && value <= maxVolume;
@@ -67,6 +84,14 @@ final class Settings extends Equatable {
   /// follows the phone.
   final String? language;
 
+  /// The time of day the scene is drawn in, one of [scenePhases]; `null`
+  /// follows the phone clock.
+  final String? scenePhase;
+
+  /// The weather of the scene, one of [sceneWeathers]; `null` is rolled
+  /// every few hours.
+  final String? sceneWeather;
+
   /// The volume the sound effects play at: `0` when they are off.
   int get soundLevel => sound ? soundVolume : 0;
 
@@ -80,6 +105,8 @@ final class Settings extends Equatable {
     int? musicVolume,
     bool? haptics,
     String? Function()? language,
+    String? Function()? scenePhase,
+    String? Function()? sceneWeather,
   }) => Settings(
     sound: sound ?? this.sound,
     soundVolume: soundVolume ?? this.soundVolume,
@@ -87,6 +114,8 @@ final class Settings extends Equatable {
     musicVolume: musicVolume ?? this.musicVolume,
     haptics: haptics ?? this.haptics,
     language: language == null ? this.language : language(),
+    scenePhase: scenePhase == null ? this.scenePhase : scenePhase(),
+    sceneWeather: sceneWeather == null ? this.sceneWeather : sceneWeather(),
   );
 
   Map<String, Object?> toJson() => {
@@ -97,6 +126,8 @@ final class Settings extends Equatable {
     'musicVolume': musicVolume,
     'haptics': haptics,
     if (language != null) 'language': language,
+    if (scenePhase != null) 'scenePhase': scenePhase,
+    if (sceneWeather != null) 'sceneWeather': sceneWeather,
   };
 
   @override
@@ -107,5 +138,7 @@ final class Settings extends Equatable {
     musicVolume,
     haptics,
     language,
+    scenePhase,
+    sceneWeather,
   ];
 }

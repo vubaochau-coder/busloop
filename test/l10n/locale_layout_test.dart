@@ -69,6 +69,15 @@ void main() {
       await pumpHome(tester);
       expect(find.byType(SettingsSheetWidget), findsOneWidget);
       expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const ValueKey('settings-scenery')));
+      await pumpHome(tester);
+      await tester.tap(find.byKey(const ValueKey('scenery-time-dusk')));
+      await tester.tap(find.byKey(const ValueKey('scenery-weather-clear')));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byKey(const ValueKey('scenery-done')));
+      await pumpHome(tester);
+      expect(tester.takeException(), isNull);
       await tester.tap(find.byKey(const ValueKey('settings-done')));
       await pumpHome(tester);
       // The level loads with real file reads: start it outside the fake clock.

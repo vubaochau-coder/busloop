@@ -74,5 +74,16 @@
   "updateReadyBody": "A nova versão já foi baixada.",
   "updateReadyNote": "Reinicie o jogo para instalar. Seu progresso é mantido.",
   "updateRestart": "Reiniciar",
-  "updateLater": "Depois"
+  "updateLater": "Depois",
+  "settingsScenery": "Cenário",
+  "sceneryAuto": "Auto",
+  "sceneryTime": "Hora do dia",
+  "sceneryWeather": "Clima",
+  "sceneryDay": "Dia",
+  "sceneryDusk": "Entardecer",
+  "sceneryNight": "Noite",
+  "sceneryClear": "Limpo",
+  "sceneryRain": "Chuva",
+  "scenerySnow": "Neve",
+  "sceneryAutoHint": "Auto segue o relógio do celular; o clima muda a cada poucas horas."
 }

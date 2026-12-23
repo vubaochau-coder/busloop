@@ -5,6 +5,7 @@ import 'weather.dart';
 /// drawn in (roadmap 6.2). Picked from the player's local clock: the phase
 /// follows the hour, the weather is rolled once per three hours from the
 /// date, so it stays the same between screens and changes during the day.
+/// The player may fix either one in the settings.
 /// Only the ground and the sky change: buses and passengers keep their
 /// colors.
 final class Ambience {
@@ -19,9 +20,13 @@ final class Ambience {
   /// Hours that share one weather roll.
   static const weatherHours = 3;
 
-  /// The ambience at [local] time.
-  static Ambience at(DateTime local) =>
-      Ambience(DayPhase.ofHour(local.hour), weatherAt(local));
+  /// The ambience at [local] time, unless the player fixed the [phase] or
+  /// the [weather] (roadmap 6.2); a fixed snow falls in any month.
+  static Ambience at(DateTime local, {DayPhase? phase, Weather? weather}) =>
+      Ambience(
+        phase ?? DayPhase.ofHour(local.hour),
+        weather ?? weatherAt(local),
+      );
 
   /// Clear 60% of the time; rain 20%; snow 20% in December to February,
   /// clear the rest of the year.

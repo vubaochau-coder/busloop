@@ -258,4 +258,38 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get updateLater => 'Nanti';
+
+  @override
+  String get settingsScenery => 'Pemandangan';
+
+  @override
+  String get sceneryAuto => 'Otomatis';
+
+  @override
+  String get sceneryTime => 'Waktu';
+
+  @override
+  String get sceneryWeather => 'Cuaca';
+
+  @override
+  String get sceneryDay => 'Siang';
+
+  @override
+  String get sceneryDusk => 'Senja';
+
+  @override
+  String get sceneryNight => 'Malam';
+
+  @override
+  String get sceneryClear => 'Cerah';
+
+  @override
+  String get sceneryRain => 'Hujan';
+
+  @override
+  String get scenerySnow => 'Salju';
+
+  @override
+  String get sceneryAutoHint =>
+      'Otomatis mengikuti jam ponsel; cuaca berganti tiap beberapa jam.';
 }

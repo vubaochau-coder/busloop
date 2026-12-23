@@ -57,4 +57,7 @@ enum PixelIcon {
 
   /// A small grey arrow pointing right: opens a list of choices.
   next,
+
+  /// A sun behind a cloud: the scenery (time of day and weather).
+  scenery,
 }

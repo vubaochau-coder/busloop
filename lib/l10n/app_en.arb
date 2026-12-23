@@ -195,5 +195,49 @@
   "updateLater": "Later",
   "@updateLater": {
     "description": "Link: keep playing, install on the next start"
+  },
+  "settingsScenery": "Scenery",
+  "@settingsScenery": {
+    "description": "Settings row: pick the time of day and weather the game is drawn in"
+  },
+  "sceneryAuto": "Auto",
+  "@sceneryAuto": {
+    "description": "Scenery choice: follow the phone clock / random weather"
+  },
+  "sceneryTime": "Time of day",
+  "@sceneryTime": {
+    "description": "Scenery group title: time of day"
+  },
+  "sceneryWeather": "Weather",
+  "@sceneryWeather": {
+    "description": "Scenery group title: weather"
+  },
+  "sceneryDay": "Day",
+  "@sceneryDay": {
+    "description": "Time of day choice"
+  },
+  "sceneryDusk": "Dusk",
+  "@sceneryDusk": {
+    "description": "Time of day choice: sunset light"
+  },
+  "sceneryNight": "Night",
+  "@sceneryNight": {
+    "description": "Time of day choice"
+  },
+  "sceneryClear": "Clear",
+  "@sceneryClear": {
+    "description": "Weather choice: clear sky"
+  },
+  "sceneryRain": "Rain",
+  "@sceneryRain": {
+    "description": "Weather choice"
+  },
+  "scenerySnow": "Snow",
+  "@scenerySnow": {
+    "description": "Weather choice"
+  },
+  "sceneryAutoHint": "Auto follows your phone's clock; the weather changes every few hours.",
+  "@sceneryAutoHint": {
+    "description": "Note under the scenery choices"
   }
 }

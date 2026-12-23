@@ -17,11 +17,13 @@ import '../../widgets/pixel_pressable_widget.dart';
 import '../../widgets/pixel_sheet_widget.dart';
 import '../../widgets/pixel_toggle_widget.dart';
 import 'widgets/language_dialog_widget.dart';
+import 'widgets/scenery_sheet_widget.dart';
 import 'widgets/volume_row_widget.dart';
 
 /// Settings (roadmap 5), the same sheet from the home screen and from the
 /// play screen: music and sound effects volumes (the icon turns each off or
-/// back on), vibration, language and, where consent rules apply, the ad
+/// back on), vibration, language, the scenery (time of day and weather)
+/// and, where consent rules apply, the ad
 /// privacy choices.
 class SettingsSheetWidget extends StatelessWidget {
   const SettingsSheetWidget({super.key, required this.services});
@@ -47,6 +49,7 @@ class SettingsSheetWidget extends StatelessWidget {
           _sound(context, settings),
           _haptics(context, settings),
           _language(context, settings),
+          _scenery(context, settings),
           _privacy(context),
           const SizedBox(height: 12),
           PixelButtonWidget(
@@ -132,17 +135,45 @@ class SettingsSheetWidget extends StatelessWidget {
         if (picked == null) return;
         await _cubit.setLanguage(picked.isEmpty ? null : picked);
       },
-      trailing: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            shown.nativeName,
+      trailing: _chosen(shown.nativeName),
+    );
+  }
+
+  Widget _scenery(BuildContext context, Settings settings) {
+    final l10n = context.l10n;
+    final auto = settings.scenePhase == null && settings.sceneWeather == null;
+    final shown = auto
+        ? l10n.sceneryAuto
+        : [
+            ScenerySheetWidget.labelOf(l10n, settings.scenePhase),
+            ScenerySheetWidget.labelOf(l10n, settings.sceneWeather),
+          ].join(' · ');
+    return _row(
+      key: const ValueKey('settings-scenery'),
+      icon: PixelIcon.scenery,
+      label: l10n.settingsScenery,
+      onTap: () => ScenerySheetWidget.show(context, _cubit),
+      trailing: _chosen(shown),
+    );
+  }
+
+  /// The current choice of a row that opens a list, and its arrow.
+  Widget _chosen(String text) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 116),
+          child: Text(
+            text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: const TextStyle(color: PixelPalette.paperMuted),
           ),
-          const SizedBox(width: 4),
-          const PixelIconWidget(PixelIcon.next, size: 32),
-        ],
-      ),
+        ),
+        const SizedBox(width: 4),
+        const PixelIconWidget(PixelIcon.next, size: 32),
+      ],
     );
   }
 

@@ -258,4 +258,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get updateLater => 'Sonra';
+
+  @override
+  String get settingsScenery => 'Manzara';
+
+  @override
+  String get sceneryAuto => 'Otomatik';
+
+  @override
+  String get sceneryTime => 'Günün saati';
+
+  @override
+  String get sceneryWeather => 'Hava';
+
+  @override
+  String get sceneryDay => 'Gündüz';
+
+  @override
+  String get sceneryDusk => 'Akşam';
+
+  @override
+  String get sceneryNight => 'Gece';
+
+  @override
+  String get sceneryClear => 'Açık';
+
+  @override
+  String get sceneryRain => 'Yağmur';
+
+  @override
+  String get scenerySnow => 'Kar';
+
+  @override
+  String get sceneryAutoHint =>
+      'Otomatik, telefonun saatine uyar; hava birkaç saatte bir değişir.';
 }

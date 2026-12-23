@@ -54,4 +54,17 @@ void main() {
       isNot(Ambience.clearDay),
     );
   });
+
+  test('a fixed phase or weather wins over the clock, snow in any month', () {
+    final july = DateTime(2026, 7, 1, 12);
+    expect(
+      Ambience.at(july, phase: DayPhase.night, weather: Weather.snow),
+      const Ambience(DayPhase.night, Weather.snow),
+    );
+    expect(Ambience.at(july, weather: Weather.rain).phase, DayPhase.day);
+    expect(
+      Ambience.at(DateTime(2026, 7, 1, 22), phase: DayPhase.day).phase,
+      DayPhase.day,
+    );
+  });
 }

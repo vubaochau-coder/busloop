@@ -74,5 +74,16 @@
   "updateReadyBody": "Yeni sürüm indirildi.",
   "updateReadyNote": "Yüklemek için oyunu yeniden başlat. İlerlemen korunur.",
   "updateRestart": "Yeniden başlat",
-  "updateLater": "Sonra"
+  "updateLater": "Sonra",
+  "settingsScenery": "Manzara",
+  "sceneryAuto": "Otomatik",
+  "sceneryTime": "Günün saati",
+  "sceneryWeather": "Hava",
+  "sceneryDay": "Gündüz",
+  "sceneryDusk": "Akşam",
+  "sceneryNight": "Gece",
+  "sceneryClear": "Açık",
+  "sceneryRain": "Yağmur",
+  "scenerySnow": "Kar",
+  "sceneryAutoHint": "Otomatik, telefonun saatine uyar; hava birkaç saatte bir değişir."
 }
