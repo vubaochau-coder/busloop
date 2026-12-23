@@ -115,3 +115,23 @@ const nextPixels = [
   '................',
   '................',
 ];
+
+/// A sun peeking from behind a cloud: the scenery setting.
+const sceneryPixels = [
+  '................',
+  '.....kkkkk......',
+  '....kyyyyyk.....',
+  '...kyllyyyyk....',
+  '...kylyyyyyk....',
+  '...kyyyyyyyk....',
+  '...kyyyykkkkk...',
+  '....kyykwwwwwk..',
+  '..kkkkkwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwssk.',
+  '.kswwwwwwwwsssk.',
+  '..kssssssssssk..',
+  '...kkkkkkkkkk...',
+  '................',
+  '................',
+];

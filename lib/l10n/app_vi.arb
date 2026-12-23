@@ -74,5 +74,16 @@
   "updateReadyBody": "Bản mới đã tải xong.",
   "updateReadyNote": "Mở lại game để cài đặt. Tiến độ của bạn vẫn được giữ.",
   "updateRestart": "Khởi động lại",
-  "updateLater": "Để sau"
+  "updateLater": "Để sau",
+  "settingsScenery": "Cảnh vật",
+  "sceneryAuto": "Tự động",
+  "sceneryTime": "Thời gian",
+  "sceneryWeather": "Thời tiết",
+  "sceneryDay": "Ngày",
+  "sceneryDusk": "Hoàng hôn",
+  "sceneryNight": "Đêm",
+  "sceneryClear": "Nắng",
+  "sceneryRain": "Mưa",
+  "scenerySnow": "Tuyết",
+  "sceneryAutoHint": "Tự động: theo giờ điện thoại, thời tiết đổi vài giờ một lần."
 }

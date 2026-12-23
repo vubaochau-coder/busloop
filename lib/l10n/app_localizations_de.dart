@@ -263,4 +263,38 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get updateLater => 'Später';
+
+  @override
+  String get settingsScenery => 'Kulisse';
+
+  @override
+  String get sceneryAuto => 'Auto';
+
+  @override
+  String get sceneryTime => 'Tageszeit';
+
+  @override
+  String get sceneryWeather => 'Wetter';
+
+  @override
+  String get sceneryDay => 'Tag';
+
+  @override
+  String get sceneryDusk => 'Dämmerung';
+
+  @override
+  String get sceneryNight => 'Nacht';
+
+  @override
+  String get sceneryClear => 'Klar';
+
+  @override
+  String get sceneryRain => 'Regen';
+
+  @override
+  String get scenerySnow => 'Schnee';
+
+  @override
+  String get sceneryAutoHint =>
+      'Auto folgt der Uhr deines Handys; das Wetter wechselt alle paar Stunden.';
 }

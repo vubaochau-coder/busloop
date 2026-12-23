@@ -74,5 +74,16 @@
   "updateReadyBody": "새 버전을 다운로드했습니다.",
   "updateReadyNote": "게임을 다시 시작하면 설치됩니다. 진행 상황은 그대로 유지됩니다.",
   "updateRestart": "다시 시작",
-  "updateLater": "나중에"
+  "updateLater": "나중에",
+  "settingsScenery": "풍경",
+  "sceneryAuto": "자동",
+  "sceneryTime": "시간대",
+  "sceneryWeather": "날씨",
+  "sceneryDay": "낮",
+  "sceneryDusk": "저녁",
+  "sceneryNight": "밤",
+  "sceneryClear": "맑음",
+  "sceneryRain": "비",
+  "scenerySnow": "눈",
+  "sceneryAutoHint": "자동: 휴대폰 시간을 따르며 날씨는 몇 시간마다 바뀝니다."
 }

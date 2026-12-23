@@ -572,6 +572,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Later'**
   String get updateLater;
+
+  /// Settings row: pick the time of day and weather the game is drawn in
+  ///
+  /// In en, this message translates to:
+  /// **'Scenery'**
+  String get settingsScenery;
+
+  /// Scenery choice: follow the phone clock / random weather
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get sceneryAuto;
+
+  /// Scenery group title: time of day
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get sceneryTime;
+
+  /// Scenery group title: weather
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get sceneryWeather;
+
+  /// Time of day choice
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get sceneryDay;
+
+  /// Time of day choice: sunset light
+  ///
+  /// In en, this message translates to:
+  /// **'Dusk'**
+  String get sceneryDusk;
+
+  /// Time of day choice
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get sceneryNight;
+
+  /// Weather choice: clear sky
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get sceneryClear;
+
+  /// Weather choice
+  ///
+  /// In en, this message translates to:
+  /// **'Rain'**
+  String get sceneryRain;
+
+  /// Weather choice
+  ///
+  /// In en, this message translates to:
+  /// **'Snow'**
+  String get scenerySnow;
+
+  /// Note under the scenery choices
+  ///
+  /// In en, this message translates to:
+  /// **'Auto follows your phone\'s clock; the weather changes every few hours.'**
+  String get sceneryAutoHint;
 }
 
 class _AppLocalizationsDelegate

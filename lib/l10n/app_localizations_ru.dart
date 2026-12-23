@@ -259,4 +259,38 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get updateLater => 'Позже';
+
+  @override
+  String get settingsScenery => 'Пейзаж';
+
+  @override
+  String get sceneryAuto => 'Авто';
+
+  @override
+  String get sceneryTime => 'Время суток';
+
+  @override
+  String get sceneryWeather => 'Погода';
+
+  @override
+  String get sceneryDay => 'День';
+
+  @override
+  String get sceneryDusk => 'Закат';
+
+  @override
+  String get sceneryNight => 'Ночь';
+
+  @override
+  String get sceneryClear => 'Ясно';
+
+  @override
+  String get sceneryRain => 'Дождь';
+
+  @override
+  String get scenerySnow => 'Снег';
+
+  @override
+  String get sceneryAutoHint =>
+      'Авто — по часам телефона; погода меняется раз в несколько часов.';
 }

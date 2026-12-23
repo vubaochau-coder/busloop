@@ -256,4 +256,38 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get updateLater => 'Để sau';
+
+  @override
+  String get settingsScenery => 'Cảnh vật';
+
+  @override
+  String get sceneryAuto => 'Tự động';
+
+  @override
+  String get sceneryTime => 'Thời gian';
+
+  @override
+  String get sceneryWeather => 'Thời tiết';
+
+  @override
+  String get sceneryDay => 'Ngày';
+
+  @override
+  String get sceneryDusk => 'Hoàng hôn';
+
+  @override
+  String get sceneryNight => 'Đêm';
+
+  @override
+  String get sceneryClear => 'Nắng';
+
+  @override
+  String get sceneryRain => 'Mưa';
+
+  @override
+  String get scenerySnow => 'Tuyết';
+
+  @override
+  String get sceneryAutoHint =>
+      'Tự động: theo giờ điện thoại, thời tiết đổi vài giờ một lần.';
 }

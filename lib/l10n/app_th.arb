@@ -74,5 +74,16 @@
   "updateReadyBody": "ดาวน์โหลดเวอร์ชันใหม่เสร็จแล้ว",
   "updateReadyNote": "เริ่มเกมใหม่เพื่อติดตั้ง ความคืบหน้าของคุณยังอยู่ครบ",
   "updateRestart": "เริ่มใหม่",
-  "updateLater": "ไว้ทีหลัง"
+  "updateLater": "ไว้ทีหลัง",
+  "settingsScenery": "ทิวทัศน์",
+  "sceneryAuto": "อัตโนมัติ",
+  "sceneryTime": "ช่วงเวลา",
+  "sceneryWeather": "สภาพอากาศ",
+  "sceneryDay": "กลางวัน",
+  "sceneryDusk": "พลบค่ำ",
+  "sceneryNight": "กลางคืน",
+  "sceneryClear": "แจ่มใส",
+  "sceneryRain": "ฝน",
+  "scenerySnow": "หิมะ",
+  "sceneryAutoHint": "อัตโนมัติ: ตามเวลาในโทรศัพท์ สภาพอากาศเปลี่ยนทุกไม่กี่ชั่วโมง"
 }

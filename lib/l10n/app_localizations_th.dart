@@ -254,4 +254,38 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get updateLater => 'ไว้ทีหลัง';
+
+  @override
+  String get settingsScenery => 'ทิวทัศน์';
+
+  @override
+  String get sceneryAuto => 'อัตโนมัติ';
+
+  @override
+  String get sceneryTime => 'ช่วงเวลา';
+
+  @override
+  String get sceneryWeather => 'สภาพอากาศ';
+
+  @override
+  String get sceneryDay => 'กลางวัน';
+
+  @override
+  String get sceneryDusk => 'พลบค่ำ';
+
+  @override
+  String get sceneryNight => 'กลางคืน';
+
+  @override
+  String get sceneryClear => 'แจ่มใส';
+
+  @override
+  String get sceneryRain => 'ฝน';
+
+  @override
+  String get scenerySnow => 'หิมะ';
+
+  @override
+  String get sceneryAutoHint =>
+      'อัตโนมัติ: ตามเวลาในโทรศัพท์ สภาพอากาศเปลี่ยนทุกไม่กี่ชั่วโมง';
 }

@@ -248,4 +248,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get updateLater => 'あとで';
+
+  @override
+  String get settingsScenery => '景色';
+
+  @override
+  String get sceneryAuto => '自動';
+
+  @override
+  String get sceneryTime => '時間帯';
+
+  @override
+  String get sceneryWeather => '天気';
+
+  @override
+  String get sceneryDay => '昼';
+
+  @override
+  String get sceneryDusk => '夕方';
+
+  @override
+  String get sceneryNight => '夜';
+
+  @override
+  String get sceneryClear => '晴れ';
+
+  @override
+  String get sceneryRain => '雨';
+
+  @override
+  String get scenerySnow => '雪';
+
+  @override
+  String get sceneryAutoHint => '自動：端末の時刻に合わせ、天気は数時間ごとに変わります。';
 }

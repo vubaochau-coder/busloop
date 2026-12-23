@@ -28,7 +28,7 @@ class LotGame extends FlameGame {
     this.onCue,
     this.onSettled,
     this.onBayTap,
-    this.ambience = Ambience.clearDay,
+    this.ambienceOf = _clearDay,
   }) : board = Board.fromLevel(level, vip: vip),
        _level = level {
     scene = _newScene();
@@ -44,8 +44,13 @@ class LotGame extends FlameGame {
   /// Called when the player taps a locked or VIP bay place (roadmap 4.10).
   void Function(BayLock lock)? onBayTap;
 
-  /// The time of day and weather the level is drawn in (roadmap 6.2).
-  Ambience ambience;
+  /// Gives the time of day and weather the level is drawn in (roadmap
+  /// 6.2), asked every frame so that a change in the settings shows at once.
+  Ambience Function() ambienceOf;
+
+  Ambience get ambience => ambienceOf();
+
+  static Ambience _clearDay() => Ambience.clearDay;
 
   /// Whether the player owns the VIP bay: levels start with it open.
   bool vip;

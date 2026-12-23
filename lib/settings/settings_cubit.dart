@@ -51,6 +51,14 @@ class SettingsCubit extends Cubit<Settings> {
   Future<void> setLanguage(String? tag) =>
       _update(state.copyWith(language: () => tag));
 
+  /// Fixes the time of day of the scene; `null` follows the phone clock.
+  Future<void> setScenePhase(String? phase) =>
+      _update(state.copyWith(scenePhase: () => phase));
+
+  /// Fixes the weather of the scene; `null` rolls it every few hours.
+  Future<void> setSceneWeather(String? weather) =>
+      _update(state.copyWith(sceneWeather: () => weather));
+
   /// A volume too low to hear comes back at [fallback].
   static int _audible(int volume, int fallback) =>
       volume < Settings.minAudibleVolume ? fallback : volume;

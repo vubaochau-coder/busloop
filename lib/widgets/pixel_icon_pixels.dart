@@ -28,6 +28,7 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.language => languagePixels,
     PixelIcon.back => _back,
     PixelIcon.next => nextPixels,
+    PixelIcon.scenery => sceneryPixels,
   };
 }
 

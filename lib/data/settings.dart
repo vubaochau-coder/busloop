@@ -8,6 +8,8 @@ final class Settings extends Equatable {
     this.music = true,
     this.musicVolume = defaultMusicVolume,
     this.language,
+    this.scenePhase,
+    this.sceneWeather,
   });
 
   /// Volumes are percents, `0` to [maxVolume].
@@ -23,19 +25,24 @@ final class Settings extends Equatable {
   /// Reads `{"v":1,...}`; `null` when unreadable. Sound is on when
   /// missing (saved before stage 6), the language follows the phone when
   /// missing (saved before stage 11), the music and the volumes take their
-  /// defaults when missing (saved before the settings sheet). The `speed`
-  /// of the loop game (1x / 2x) and `haptics` (vibration, removed
-  /// 2026-12-23) may still be there and are ignored.
+  /// defaults when missing (saved before the settings sheet), the scenery
+  /// is automatic when missing or unknown. The `speed` of the loop game
+  /// (1x / 2x) and `haptics` (vibration, removed 2026-12-23) may still be
+  /// there and are ignored.
   static Settings? fromJson(Map<String, Object?> json) {
     final sound = json['sound'] ?? true;
     final soundVolume = json['soundVolume'] ?? maxVolume;
     final music = json['music'] ?? true;
     final musicVolume = json['musicVolume'] ?? defaultMusicVolume;
     final language = json['language'];
+    final scenePhase = json['scenePhase'];
+    final sceneWeather = json['sceneWeather'];
     if (json['v'] != 1 || sound is! bool || music is! bool) return null;
     if (!_isVolume(soundVolume) || !_isVolume(musicVolume)) return null;
     if (language != null && language is! String) return null;
     return Settings(
+      scenePhase: _sceneOrAuto(scenePhase, scenePhases),
+      sceneWeather: _sceneOrAuto(sceneWeather, sceneWeathers),
       sound: sound,
       soundVolume: soundVolume as int,
       music: music,
@@ -43,6 +50,16 @@ final class Settings extends Equatable {
       language: language as String?,
     );
   }
+
+  /// The times of day and weathers the player may fix (roadmap 6.2), by
+  /// name; anything else means automatic.
+  static const scenePhases = ['day', 'dusk', 'night'];
+  static const sceneWeathers = ['clear', 'rain', 'snow'];
+
+  /// [value] when it is one of [names], else `null` (automatic): a choice
+  /// this version does not know falls back to automatic.
+  static String? _sceneOrAuto(Object? value, List<String> names) =>
+      names.contains(value) ? value as String : null;
 
   static bool _isVolume(Object? value) =>
       value is int && value >= 0 && value <= maxVolume;
@@ -63,6 +80,14 @@ final class Settings extends Equatable {
   /// follows the phone.
   final String? language;
 
+  /// The time of day the scene is drawn in, one of [scenePhases]; `null`
+  /// follows the phone clock.
+  final String? scenePhase;
+
+  /// The weather of the scene, one of [sceneWeathers]; `null` is rolled
+  /// every few hours.
+  final String? sceneWeather;
+
   /// The volume the sound effects play at: `0` when they are off.
   int get soundLevel => sound ? soundVolume : 0;
 
@@ -75,12 +100,16 @@ final class Settings extends Equatable {
     bool? music,
     int? musicVolume,
     String? Function()? language,
+    String? Function()? scenePhase,
+    String? Function()? sceneWeather,
   }) => Settings(
     sound: sound ?? this.sound,
     soundVolume: soundVolume ?? this.soundVolume,
     music: music ?? this.music,
     musicVolume: musicVolume ?? this.musicVolume,
     language: language == null ? this.language : language(),
+    scenePhase: scenePhase == null ? this.scenePhase : scenePhase(),
+    sceneWeather: sceneWeather == null ? this.sceneWeather : sceneWeather(),
   );
 
   Map<String, Object?> toJson() => {
@@ -90,8 +119,18 @@ final class Settings extends Equatable {
     'music': music,
     'musicVolume': musicVolume,
     if (language != null) 'language': language,
+    if (scenePhase != null) 'scenePhase': scenePhase,
+    if (sceneWeather != null) 'sceneWeather': sceneWeather,
   };
 
   @override
-  List<Object?> get props => [sound, soundVolume, music, musicVolume, language];
+  List<Object?> get props => [
+    sound,
+    soundVolume,
+    music,
+    musicVolume,
+    language,
+    scenePhase,
+    sceneWeather,
+  ];
 }

@@ -249,4 +249,37 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get updateLater => '나중에';
+
+  @override
+  String get settingsScenery => '풍경';
+
+  @override
+  String get sceneryAuto => '자동';
+
+  @override
+  String get sceneryTime => '시간대';
+
+  @override
+  String get sceneryWeather => '날씨';
+
+  @override
+  String get sceneryDay => '낮';
+
+  @override
+  String get sceneryDusk => '저녁';
+
+  @override
+  String get sceneryNight => '밤';
+
+  @override
+  String get sceneryClear => '맑음';
+
+  @override
+  String get sceneryRain => '비';
+
+  @override
+  String get scenerySnow => '눈';
+
+  @override
+  String get sceneryAutoHint => '자동: 휴대폰 시간을 따르며 날씨는 몇 시간마다 바뀝니다.';
 }

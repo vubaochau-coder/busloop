@@ -764,6 +764,16 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   màu**, nền tối đi nên xe còn nổi hơn ban ngày (có test). Mưa, tuyết rơi
   dưới xe và khách trong màn chơi (`Ambience`, `AmbiencePainter`). Chỉ là
   hình, không đổi luật.
+  **Người chơi tự chọn cảnh vật** (dòng "Cảnh vật" trong bảng Cài đặt mở
+  một bảng nhỏ): Thời gian Tự động / Ngày / Hoàng hôn / Đêm và Thời tiết
+  Tự động / Nắng / Mưa / Tuyết, mỗi nhóm chọn riêng; mặc định Tự động như
+  trên. Chọn tuyết thì có tuyết ở mọi tháng. Lưu trong `Settings`
+  (`scenePhase`, `sceneWeather`, `null` là tự động), đổi là trang chủ và
+  màn chơi vẽ lại ngay (`SceneChoice`). Mỗi lựa chọn là **một ô ảnh nhỏ**
+  của chính cảnh trang chủ (giữa nhà ga, hai cột đèn, dải trời; ảnh tĩnh)
+  kèm tên bên dưới, ô đang chọn viền vàng có dấu tích (góp ý chủ dự án):
+  ô giờ vẽ theo thời tiết đang chọn, ô thời tiết vẽ theo giờ đang chọn, ô
+  Tự động vẽ cảnh lúc này (`SceneryTileWidget`).
 - **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** ("Thắng!", "Kẹt!",
   tiêu đề bảng; tên game ở màn hình chính là logo chữ pixel vẽ trong code)
   dùng font pixel (`TitleFont` trong `lib/core/`), cỡ 0,8 lần cỡ cũ vì
@@ -1329,6 +1339,12 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
          tắt ban ngày, bật sáng khi về đêm (mục 6.2). Test: đèn chỉ đứng
          trên nền trống (không đè đường, bãi, trạm, cột khách), mọi cỡ bãi
          và màn hình đều có đèn. Chủ dự án đã thử trên máy thật.
+       - 🟡 Tự chọn cảnh vật trong Cài đặt (`feat/scenery-setting`, góp ý
+         2026-12-23): giờ (tự động, ngày, hoàng hôn, đêm) và thời tiết (tự
+         động, nắng, mưa, tuyết), mục 6.2. Test: lưu / đọc JSON, giá trị
+         lạ về tự động, chọn cố định thắng đồng hồ, chọn trong bảng lưu
+         ngay, ô ảnh vẽ đúng cảnh của lựa chọn, bảng vừa 360×640 ở 15
+         ngôn ngữ.
      - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
        hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
      - ✅ Hiệu ứng chạm xe và thắng màn (busloop#37, `feat/tap-win-effects`, mục
@@ -1549,6 +1565,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | **Xe chạy sau bám theo xe đang rẽ vào khung** (chủ dự án chọn, sau góp ý "chạm lần lượt 2 xe, xe sau đứng im chờ xe đầu vào ô"): trước là xe đang rẽ vào giữ trọn đường còn lại với mọi xe, nên xe sau chỉ chạy khi xe đầu gần vào khung. Nay xe sau đi cùng chiều trên cùng đường thì bám theo như giao thông; chỗ cắt ngang vẫn giữ như cũ (mục 4.8) |
 | 2026-12-23 | **Bản phát hành công khai phải có tên phiên bản `1.x.x`** (chủ dự án yêu cầu): `0.x.x` chỉ dùng cho thử nội bộ / thử kín; trước bản production đầu tiên trên Play nâng lên `1.0.0` |
 | 2026-12-23 | **Trạm trên màn hình tách khỏi engine, xe vào khung đúng thứ tự chạm** (chủ dự án chốt): engine vẫn quyết định ngay lúc chạm (chắn, trạm đầy, khách lên xe nào). Trên màn hình khung chỉ trống khi xe cũ lùi ra hẳn; xe chạm không giữ khung sẵn mà xếp hàng theo thứ tự chạm, xe đầu hàng vào khung trống trước. Tối đa số xe chờ bằng số khung đang mở, quá thì báo "Đường đầy". Xe ra R chờ ở đầu làn R; xe ra T vẫn chờ trong bãi (T bị quét đuôi). Thay luật "trạm trên màn hình cũng tính" (11d-5) |
+| 2026-12-23 | **Người chơi tự chọn cảnh vật** (chủ dự án yêu cầu): giữ bảng Cài đặt, thêm một dòng "Cảnh vật" mở bảng nhỏ chọn giờ (tự động / ngày / hoàng hôn / đêm) và thời tiết (tự động / nắng / mưa / tuyết) riêng; tuyết chọn tay được mọi tháng. Không tách màn hình cài đặt riêng vì mới có ít mục |
 
 ## 13. Còn cần chốt
 

@@ -54,4 +54,22 @@ void main() {
     expect(Settings.fromJson({'v': 1, 'sound': 'on'}), isNull);
     expect(Settings.fromJson({'v': 1, 'language': 3}), isNull);
   });
+
+  test('the scenery survives JSON and is automatic when missing', () {
+    const settings = Settings(scenePhase: 'night', sceneWeather: 'snow');
+    expect(Settings.fromJson(settings.toJson()), settings);
+    final old = Settings.fromJson({'v': 1, 'sound': false})!;
+    expect(old.scenePhase, isNull);
+    expect(old.sceneWeather, isNull);
+  });
+
+  test('an unknown scenery choice falls back to automatic', () {
+    final settings = Settings.fromJson({
+      'v': 1,
+      'scenePhase': 'noon',
+      'sceneWeather': 3,
+    })!;
+    expect(settings.scenePhase, isNull);
+    expect(settings.sceneWeather, isNull);
+  });
 }

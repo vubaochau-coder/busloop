@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -9,6 +10,7 @@ import '../../audio/sound_player.dart';
 import '../../core/l10n_ext.dart';
 import '../../economy/daily_rewards.dart';
 import '../../game/ambience/ambience.dart';
+import '../../settings/scene_choice.dart';
 import '../play/play_screen.dart';
 import '../settings/settings_sheet_widget.dart';
 import '../shop/shop_screen.dart';
@@ -49,8 +51,8 @@ class _HomeScreenState extends State<HomeScreen> {
   );
 
   /// The time of day and weather of the picture, read again on return
-  /// from another screen (roadmap 6.2).
-  Ambience _ambience = Ambience.at(DateTime.now());
+  /// from another screen or the settings (roadmap 6.2).
+  late Ambience _ambience = _sceneNow();
 
   /// Today's daily reward is still to claim; `null` before level 1 is won
   /// (no daily reward button yet).
@@ -63,8 +65,22 @@ class _HomeScreenState extends State<HomeScreen> {
   static const double _buttonsHeight = 200;
 
   @override
+  void dispose() {
+    unawaited(_sceneChanges.cancel());
+    super.dispose();
+  }
+
+  Ambience _sceneNow() => _services.settings.state.ambienceAt(DateTime.now());
+
+  /// Redraws the picture when the scenery setting changes.
+  late final StreamSubscription<void> _sceneChanges;
+
+  @override
   void initState() {
     super.initState();
+    _sceneChanges = _services.settings.stream.listen(
+      (_) => setState(() => _ambience = _sceneNow()),
+    );
     _refresh();
     _offerDailyReward();
   }
@@ -82,7 +98,7 @@ class _HomeScreenState extends State<HomeScreen> {
       _levelNumber = progress.levelNumber;
       _coins = inventory.coins;
       _dailyReady = daily?.canClaim;
-      _ambience = Ambience.at(DateTime.now());
+      _ambience = _sceneNow();
     });
   }
 

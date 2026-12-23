@@ -74,5 +74,16 @@
   "updateReadyBody": "Новая версия загружена.",
   "updateReadyNote": "Перезапустите игру, чтобы установить её. Прогресс сохранится.",
   "updateRestart": "Перезапустить",
-  "updateLater": "Позже"
+  "updateLater": "Позже",
+  "settingsScenery": "Пейзаж",
+  "sceneryAuto": "Авто",
+  "sceneryTime": "Время суток",
+  "sceneryWeather": "Погода",
+  "sceneryDay": "День",
+  "sceneryDusk": "Закат",
+  "sceneryNight": "Ночь",
+  "sceneryClear": "Ясно",
+  "sceneryRain": "Дождь",
+  "scenerySnow": "Снег",
+  "sceneryAutoHint": "Авто — по часам телефона; погода меняется раз в несколько часов."
 }

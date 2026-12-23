@@ -70,6 +70,27 @@ void main() {
     expect(services.settings.state.musicLevel, 60);
   });
 
+  testWidgets('the scenery picked in the settings is kept', (tester) async {
+    final services = AppServices(store: MemoryGameStore());
+    await tester.pumpWidget(BusLoopApp(services: services));
+    await pumpUntil(tester, find.text('Play · Level 1'));
+    await tester.tap(find.text('Settings'));
+    await pumpHome(tester);
+    expect(find.text('Auto'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('settings-scenery')));
+    await pumpHome(tester);
+    await tester.tap(find.byKey(const ValueKey('scenery-time-night')));
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('scenery-weather-snow')));
+    await tester.pump();
+    expect(services.settings.state.scenePhase, 'night');
+    expect(services.settings.state.sceneWeather, 'snow');
+    await tester.tap(find.byKey(const ValueKey('scenery-done')));
+    await pumpHome(tester);
+    expect(find.text('Night · Snow'), findsOneWidget);
+    expect(await services.store.settings(), services.settings.state);
+  });
+
   testWidgets('the settings open from the play screen too', (tester) async {
     final services = AppServices(store: MemoryGameStore());
     await tester.pumpWidget(
