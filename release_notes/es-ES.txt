@@ -3,6 +3,6 @@
 • Los pasajeros junto al bordillo suben al autobús de su color; los llenos se van.
 • Flechas: adónde va cada autobús; el número: asientos libres.
 • Potenciadores: Grúa y Cambiar colores; toca plazas bloqueadas.
-• Música suave; volumen y 15 idiomas.
-• Todo pixel, hasta los botones: buses que rebotan, confeti; día, noche, lluvia, nieve.
+• Música suave; volumen, paisaje y 15 idiomas.
+• Todo pixel: buses que rebotan, confeti; día, noche, lluvia, nieve.
 • Premio diario: monedas y potenciadores.
