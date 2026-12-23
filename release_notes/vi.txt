@@ -1,4 +1,4 @@
-• Phiên bản đầu tiên của Pixel Bus Loop.
+• Phiên bản đầu tiên của Rumbus.
 • Giải cứu bãi xe kẹt: chạm xe có đường trống phía trước, xe chạy ra trạm đón.
 • Khách đứng sát lề lên xe cùng màu, xe đầy thì chạy đi.
 • Mũi tên chỉ hướng xe chạy; con số là số chỗ còn trống.

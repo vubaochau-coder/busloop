@@ -1,4 +1,4 @@
-# Pixel Bus Loop – Kim chỉ nam phát triển
+# Rumbus – Kim chỉ nam phát triển
 
 > Tài liệu gốc của dự án. Mọi quyết định về quy trình, kiến trúc, luật chơi,
 > bố cục, bộ sinh màn chơi, độ khó và lộ trình đều ghi ở đây trước khi code.
@@ -28,10 +28,12 @@ Chỗ nào file này khác spec thì **file này đúng**.
 
 ## 1. Mục tiêu
 
-- Tên app: **Pixel Bus Loop** (cùng họ với Pixel Nonogram, Pixel Akari,
-  Pixel Tents). Lối chơi mới không còn "vòng" nên có thể đổi tên hiển thị
-  (mục 13). Phụ đề trên store chốt sau.
-- Package / bundle ID: **`com.chauvb.busloop`**. **Không đổi được** sau khi
+- Tên app: **Rumbus** (đổi từ Pixel Bus Loop ngày 2026-12-23: "rumpus" là
+  náo loạn + "bus", tránh cụm "Bus Loop" đang có đơn nhãn hiệu và nhiều
+  game trùng). Tên trên store: **Rumbus: Color Bus Sort**; tên dưới icon:
+  **Rumbus**.
+- Package / bundle ID: **`com.chauvb.rumbus`** (trước 2026-12-23 là
+  `com.chauvb.busloop`, chưa từng lên store). **Không đổi được** sau khi
   lên store, kể cả khi đổi tên hiển thị.
 - Thể loại: **hyper casual / hybrid casual puzzle**, giải đố **theo lượt**:
   chạm một xe là một nước đi. Xe chạy, khách nhảy lên xe chỉ là hoạt cảnh,
@@ -603,9 +605,8 @@ lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
 
 **Màn hình chính** (mở app vào đây): một cảnh pixel kín màn hình, vẽ bằng
 màu và sprite của game. Trên cùng là trời có mây trôi, xu ở góc phải (nền
-tối mờ), **logo chữ pixel** ở giữa trời: chữ `BUS LOOP` vàng viền tối có
-bóng, trên là bảng đỏ chữ trắng `PIXEL` (`wordmark_pixels.dart`, không phụ
-thuộc ngôn ngữ). Dưới trời là nhà ga như trong màn chơi (mái, tường gạch,
+tối mờ), **logo chữ pixel** ở giữa trời: chữ `RUMBUS` vàng viền tối có
+bóng (`wordmark_pixels.dart`, không phụ thuộc ngôn ngữ). Dưới trời là nhà ga như trong màn chơi (mái, tường gạch,
 cửa sổ, đồng hồ, mái hiên sọc xanh kem, cửa mở), khách đủ màu đứng chờ ở
 cửa và thỉnh thoảng nhún; rồi đường hai làn, xe đủ màu chạy qua hai chiều.
 Dưới đường là hàng rào và bãi cỏ có hoa, trên đó nút lớn `Chơi · Màn N`
@@ -1032,7 +1033,7 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
     lúc tải bản lên, không có trên Play Console: biến môi trường
     `IN_APP_UPDATE_PRIORITY` của `play_upload.py` (mặc định 0). Chỉ dùng cho
     lỗi nặng.
-- **Project Firebase riêng** cho Pixel Bus Loop (không dùng chung
+- **Project Firebase riêng** cho Rumbus (không dùng chung
   `chess-app-chauvb` với ba game trước): Analytics và Remote Config gắn với
   cả project, dùng chung sẽ lẫn số liệu và tham số, và không chuyển app sang
   project khác được. Chưa có `android/app/google-services.json` thì app vẫn
@@ -1225,7 +1226,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 - ⬜ **Việc của chủ dự án để bản thử chạy thật** (giai đoạn 7):
   1. ✅ Project Firebase `pixel-bus-loop`, app Android `com.chauvb.busloop`
      (App ID `1:218520639666:android:5733cbace0abf4e8c8d1ab`),
-     `android/app/google-services.json` (busloop#9), Crashlytics, Remote
+     `android/app/google-services.json` (busloop#9; từ 2026-12-23 thêm app
+     `com.chauvb.rumbus`, App ID `1:218520639666:android:31eb01e51c0c0215c8d1ab`,
+     biến `FIREBASE_APP_ID` trỏ app này), Crashlytics, Remote
      Config, App Distribution (nhóm `internal-testers`). Hướng dẫn:
      [`setup_firebase.md`](setup_firebase.md).
   2. ✅ Biến và secret trên GitHub (Firebase, upload key). Lần `Distribute`
@@ -1347,6 +1350,12 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      xe nhỏ trên nền tối). Test: logo, đồng hồ cảnh (đứng yên khi tắt
      hiệu ứng), bố cục 15 ngôn ngữ ở 360 × 640.
   6. ⬜ 11e: nội dung trang store 15 ngôn ngữ (trước là 11d).
+  7. 🟡 Đổi tên game thành **Rumbus** (`feat/rumbus-name`, mục 1): logo
+     chữ pixel `RUMBUS` (bỏ bảng `PIXEL`), tên dưới icon, `appTitle` 15
+     ngôn ngữ, ghi chú phát hành. Icon, splash, `assets/branding/` không
+     có chữ nên giữ nguyên. Package `com.chauvb.rumbus` (app Firebase mới,
+     `google-services.json` có cả hai app). Còn lại: chủ dự án đổi biến
+     `FIREBASE_APP_ID` lúc merge, đổi tên app AdMob, gỡ bản cũ trên máy thử.
 - ✅ Quà hằng ngày (busloop#34, `feat/daily-reward`, việc nhỏ trước khi lên store):
   vòng 7 ngày xu + booster theo chuỗi (lỡ ngày về ngày 1), "Nhận x2" bằng
   quảng cáo, bảng ở màn hình chính từ khi thắng màn 1, nút hộp quà mở lại
@@ -1419,6 +1428,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-23 | **Đổi tên game thành Rumbus** (chủ dự án chọn): "Bus Loop" có đơn nhãn hiệu Mỹ đang chờ xét và nhiều game trùng. Tên store "Rumbus: Color Bus Sort", tên dưới icon "Rumbus", logo trang chủ chỉ chữ `RUMBUS` (bỏ bảng `PIXEL`). Package đổi sang `com.chauvb.rumbus` vì app chưa lên Play (cần app mới trên Firebase; app AdMob chưa liên kết store nên giữ ID). Tên package Dart `busloop`, box `busloop_*_v1`, tên repo giữ nguyên |
 | 2026-12-22 | **Component UI kiểu pixel** (chủ dự án duyệt bản thiết kế): thanh kéo, toggle, nút icon, hàng bấm, thông báo nhanh, đang tải và nút booster tự vẽ theo lưới 3 dp như nút và bảng, không dùng component Material mặc định. Cẩu Xe chờ chọn xe thì nút chuyển vàng ghi `Huỷ`, bỏ băng chỉ dẫn trên bãi; lời nhắc hiện thành thông báo nhanh |
 | 2026-12-19 | Game thứ 4 của họ Pixel, thể loại hyper casual: **Pixel Bus Loop**, `com.chauvb.busloop`, Android trước, chỉ màn hình dọc. Nguồn: spec "Bus Loop 2D" của chủ dự án |
 | 2026-12-19 | **Flutter + Flame** (không dùng Unity / Godot): tái sử dụng quảng cáo, IAP, Hive, CI, quy trình store của 3 game trước. Flame chỉ vẽ; mọi luật trong engine Dart thuần |
@@ -1502,8 +1512,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Mục | Cần trước giai đoạn | Ghi chú |
 |---|---|---|
-| Có giữ tên **Pixel Bus Loop** không | 11 | Package `com.chauvb.busloop` giữ nguyên; tên hiển thị đổi được tới trước bản store đầu tiên (gợi ý: Pixel Bus Jam, Pixel Bus Out). Tránh tên gần các game bus đang có trên store. Lưu ý: game hot `com.bus.loop.rush.traffic.master` cũng có chữ "Bus Loop" |
 | Giá gói Premium trên Play (mã `remove_ads` giữ nguyên, nay gồm chỗ VIP) | 12 | Đã chốt gói (2026-12-21); giá đặt trên Play Console |
 | Tốc độ hoạt cảnh xe, nhịp khách lên xe | 10 | Giá trị mục 4.8 lấy từ bản thử; chốt khi chơi trên máy thật |
 | Màn khó định kỳ: có không, bao lâu một lần | 9 | |
-| Phụ đề tên app trên store, kiểm tra nhãn hiệu | 12 | |
+| Kiểm tra nhãn hiệu "Rumbus" (Google Play, USPTO, WIPO) | 12 | Tên đã chọn 2026-12-23; chủ dự án tự tra trước khi lên store |

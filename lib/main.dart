@@ -114,7 +114,7 @@ AdService _adService(
   );
 }
 
-/// Root widget of Pixel Bus Loop.
+/// Root widget of Rumbus.
 class BusLoopApp extends StatelessWidget {
   const BusLoopApp({super.key, required this.services, this.locale});
 

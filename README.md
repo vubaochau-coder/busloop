@@ -1,6 +1,6 @@
-# Pixel Bus Loop
+# Rumbus
 
-**Pixel Bus Loop** là game hyper casual phong cách pixel art viết bằng Flutter +
+**Rumbus** (tên cũ: Pixel Bus Loop) là game hyper casual phong cách pixel art viết bằng Flutter +
 Flame, cùng họ với [Pixel Nonogram](https://github.com/vubaochau-coder/nonogram),
 [Pixel Akari](https://github.com/vubaochau-coder/akari) và
 [Pixel Tents](https://github.com/vubaochau-coder/tents). Bãi xe kẹt cứng:
@@ -15,7 +15,7 @@ và mọi quyết định thiết kế nằm ở [`docs/roadmap.md`](docs/roadma
 xong / còn lại ở mục [Backlog](docs/roadmap.md#backlog). Quy tắc làm việc trên
 repo ở [`CLAUDE.md`](CLAUDE.md).
 
-Package: `com.chauvb.busloop` (Android trước, màn hình dọc).
+Package: `com.chauvb.rumbus` (Android trước, màn hình dọc).
 
 ## Chạy game
 

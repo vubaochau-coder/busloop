@@ -5,7 +5,7 @@
          merge change cannot drop it silently. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
     <application
-        android:label="Pixel Bus Loop"
+        android:label="Rumbus"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

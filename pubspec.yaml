@@ -1,5 +1,5 @@
 name: busloop
-description: "Pixel Bus Loop: a pixel-art hyper casual bus puzzle built with Flutter."
+description: "Rumbus: a pixel-art hyper casual bus puzzle built with Flutter."
 publish_to: 'none'
 
 version: 0.3.0+1

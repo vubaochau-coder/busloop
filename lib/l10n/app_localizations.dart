@@ -126,7 +126,7 @@ abstract class AppLocalizations {
   /// App name; not translated
   ///
   /// In en, this message translates to:
-  /// **'Pixel Bus Loop'**
+  /// **'Rumbus'**
   String get appTitle;
 
   /// Level number in the top bar and on locked boosters

@@ -9,7 +9,7 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get appTitle => 'Pixel Bus Loop';
+  String get appTitle => 'Rumbus';
 
   @override
   String hudLevel(int level) {

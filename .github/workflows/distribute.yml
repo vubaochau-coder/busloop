@@ -15,8 +15,8 @@ name: Distribute
 #     ANDROID_KEY_ALIAS              alias của key
 #     ANDROID_KEY_PASSWORD           mật khẩu key
 #   Variables:
-#     FIREBASE_PROJECT_ID            ID project Firebase riêng của Pixel Bus Loop
-#     FIREBASE_APP_ID                App ID Android com.chauvb.busloop trên
+#     FIREBASE_PROJECT_ID            ID project Firebase riêng của Rumbus
+#     FIREBASE_APP_ID                App ID Android com.chauvb.rumbus trên
 #                                    Firebase (1:…:android:…). Chưa đặt thì
 #                                    workflow bỏ qua, không báo lỗi.
 #     FIREBASE_TESTERS               email tester, cách nhau bằng dấu phẩy
@@ -44,7 +44,7 @@ permissions:
   contents: read
 
 env:
-  # Project Firebase riêng của Pixel Bus Loop (không dùng chung với các game
+  # Project Firebase riêng của Rumbus (không dùng chung với các game
   # khác, roadmap mục 12).
   FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
   FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}

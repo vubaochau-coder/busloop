@@ -1,4 +1,4 @@
-• A primeira versão de Pixel Bus Loop.
+• A primeira versão de Rumbus.
 • Libere o estacionamento: toque em um ônibus com o caminho livre e ele vai até a parada.
 • Os passageiros na calçada embarcam nos ônibus da sua cor; ônibus cheios vão embora.
 • Setas: para onde cada ônibus vai; o número: assentos livres.

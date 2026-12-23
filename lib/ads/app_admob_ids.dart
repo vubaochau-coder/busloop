@@ -1,4 +1,4 @@
-/// Pixel Bus Loop ad units on AdMob (not secret: they ship inside the APK).
+/// Rumbus ad units on AdMob (not secret: they ship inside the APK).
 /// The matching app ID is in android/app/build.gradle.kts. Test devices
 /// registered in AdMob still get sample ads.
 class AppAdMobIds {

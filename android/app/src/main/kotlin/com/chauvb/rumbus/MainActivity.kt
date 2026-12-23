@@ -1,4 +1,4 @@
-package com.chauvb.busloop
+package com.chauvb.rumbus
 
 import io.flutter.embedding.android.FlutterActivity
 

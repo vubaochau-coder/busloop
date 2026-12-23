@@ -1,4 +1,4 @@
-• La prima versione di Pixel Bus Loop.
+• La prima versione di Rumbus.
 • Libera il parcheggio: tocca un autobus con la strada libera e andrà alla fermata.
 • I passeggeri sul marciapiede salgono sul bus del loro colore; quelli pieni partono.
 • Frecce: dove va ogni autobus; il numero: i posti liberi.

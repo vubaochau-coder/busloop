@@ -1,4 +1,4 @@
-# Quy tắc cho dự án Pixel Bus Loop
+# Quy tắc cho dự án Rumbus
 
 Áp dụng cho mọi người và mọi công cụ AI (Claude, Copilot, Cursor...) làm việc
 trên repo này.

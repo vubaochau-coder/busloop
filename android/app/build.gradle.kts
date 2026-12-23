@@ -8,7 +8,7 @@ plugins {
 }
 
 // Firebase (Crashlytics, Analytics, Remote Config) needs google-services.json
-// from the Pixel Bus Loop Firebase project. Until it is added, builds run
+// from the Rumbus Firebase project. Until it is added, builds run
 // without Firebase: the app falls back to no reports and packaged defaults.
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
@@ -31,7 +31,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.chauvb.busloop"
+    namespace = "com.chauvb.rumbus"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -42,7 +42,7 @@ android {
 
     defaultConfig {
         // Do not change: the application ID is permanent once registered on Firebase / Google Play.
-        applicationId = "com.chauvb.busloop"
+        applicationId = "com.chauvb.rumbus"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

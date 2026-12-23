@@ -21,18 +21,20 @@ void main() {
       }
     });
 
-    test('has the plaque, its white letters and the gold word', () {
+    test('has the outlined, shaded gold word', () {
       final all = wordmarkRows.join();
-      for (final letter in ['k', 'S', 'l', 'y', 'd', 'r', 'R', 'w']) {
+      for (final letter in ['k', 'S', 'l', 'y', 'd']) {
         expect(all, contains(letter));
       }
     });
 
-    test('keeps the top row of the gold letters clear of the plaque', () {
+    test('outlines the top row of the gold letters', () {
       final rows = wordmarkRows;
       final firstGold = rows.indexWhere((row) => row.contains('l'));
-      // B, U, S, L, O, O, P: each starts with shine on its first row.
-      expect(RegExp('l+').allMatches(rows[firstGold]).length, greaterThan(7));
+      expect(firstGold, 1);
+      expect(rows.first, isNot(contains('l')));
+      // R, U, M, B, U, S: each starts with shine on its first row.
+      expect(RegExp('l+').allMatches(rows[firstGold]).length, greaterThan(6));
     });
   });
 
