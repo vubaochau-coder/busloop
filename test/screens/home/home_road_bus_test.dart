@@ -1,49 +1,83 @@
 import 'package:busloop/screens/home/widgets/bus_side_pixels.dart';
+import 'package:busloop/screens/home/widgets/home_road_schedule.dart';
 import 'package:busloop/screens/home/widgets/home_scene_painter.dart';
-import 'package:busloop/screens/home/widgets/home_traffic_painter.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const buses = HomeTrafficPainter.buses;
-
-  test('buses are drawn from the farthest to the nearest', () {
-    for (var i = 1; i < buses.length; i++) {
-      expect(buses[i].wheels, greaterThan(buses[i - 1].wheels));
-    }
-  });
+  // From the narrowest screen (96 pixels) to a wide one.
+  final widths = [for (var width = 96.0; width <= 420; width += 18) width];
 
   for (final east in [false, true]) {
     group(east ? 'eastbound' : 'westbound', () {
-      final side = [
-        for (final bus in buses)
-          if (bus.east == east) bus,
-      ];
-
-      test('buses keep different depths, so that they pass in front or '
-          'behind each other', () {
-        for (final a in side) {
-          for (final b in side) {
-            if (identical(a, b)) continue;
-            expect((a.wheels - b.wheels).abs(), greaterThanOrEqualTo(5));
+      test('at every moment some bus shows, on any screen', () {
+        for (final width in widths) {
+          final schedule = HomeRoadSchedule(east, width);
+          for (var time = 0.0; time < 600; time += 0.1) {
+            expect(
+              schedule.at(time).any((bus) => schedule.shows(bus, time)),
+              isTrue,
+              reason: 'width $width, time $time',
+            );
           }
         }
       });
 
-      test('buses drive at different, steady speeds', () {
-        final speeds = {for (final bus in side) bus.speed};
-        expect(speeds, hasLength(side.length));
-        for (final bus in side) {
-          expect(bus.run(300, 10) - bus.run(300, 0), bus.speed * 10);
+      test('buses on one track never touch, on any screen', () {
+        for (final width in widths) {
+          final schedule = HomeRoadSchedule(east, width);
+          for (var time = 0.0; time < 600; time += 0.1) {
+            final buses = schedule.at(time);
+            for (final a in buses) {
+              for (final b in buses) {
+                if (identical(a, b) || a.wheels != b.wheels) continue;
+                final apart = (a.run(time) - b.run(time)).abs();
+                final room =
+                    (busSideLength(a.length) + busSideLength(b.length)) / 2;
+                expect(
+                  apart,
+                  greaterThanOrEqualTo(room + HomeRoadSchedule.minGap - 1e-6),
+                  reason: 'width $width, time $time',
+                );
+              }
+            }
+          }
         }
       });
 
-      test('buses keep in their half of the road', () {
-        for (final bus in side) {
-          final half = HomeScenePainter.roadHeight / 2;
-          expect(bus.wheels, lessThanOrEqualTo(east ? 2 * half - 1 : half));
-          expect(bus.wheels, greaterThan(east ? half : busSideHeight / 2));
+      test('buses take every track, speed, color and length', () {
+        final schedule = HomeRoadSchedule(east, 130);
+        final buses = {
+          for (var time = 0.0; time < 600; time += 1) ...schedule.at(time),
+        };
+        expect({for (final bus in buses) bus.wheels}, hasLength(3));
+        expect({for (final bus in buses) bus.speed}, hasLength(3));
+        expect({for (final bus in buses) bus.color}, hasLength(6));
+        expect({for (final bus in buses) bus.length}, {2, 3});
+        for (final bus in buses) {
+          expect(bus.east, east);
         }
+      });
+
+      test('the same moment always looks the same', () {
+        final a = HomeRoadSchedule(east, 130).at(321);
+        final b = HomeRoadSchedule(east, 130).at(321);
+        expect(
+          [for (final bus in a) (bus.color, bus.wheels, bus.born)],
+          [for (final bus in b) (bus.color, bus.wheels, bus.born)],
+        );
       });
     });
   }
+
+  test('each side keeps to its half of the road', () {
+    const half = HomeScenePainter.roadHeight / 2;
+    for (final track in HomeRoadSchedule.westTracks) {
+      expect(track, lessThan(half));
+      expect(track, greaterThan(busSideHeight / 2));
+    }
+    for (final track in HomeRoadSchedule.eastTracks) {
+      expect(track, greaterThan(half));
+      expect(track, lessThan(HomeScenePainter.roadHeight));
+    }
+  });
 }

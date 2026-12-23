@@ -1,18 +1,16 @@
 import '../../../engine/model/bus_color.dart';
 
-/// One bus driving by on the home screen's road (roadmap 5): its look,
-/// which way it drives, how far down the road it keeps and how fast it
-/// goes. Each bus keeps its own speed and its own place across the road,
-/// so the faster ones overtake the slower ones, nearer the viewer or
-/// farther away.
+/// One bus driving by on the home screen's road (roadmap 5), as
+/// [HomeRoadSchedule] sends it: its look, which way it drives, the track
+/// across the road it keeps, its speed, and when it set off.
 final class HomeRoadBus {
-  const HomeRoadBus(
-    this.color,
-    this.length, {
+  const HomeRoadBus({
+    required this.color,
+    required this.length,
     required this.east,
     required this.wheels,
     required this.speed,
-    required this.start,
+    required this.born,
   });
 
   final BusColor color;
@@ -23,18 +21,15 @@ final class HomeRoadBus {
   /// Drives east (left to right) if true, else west.
   final bool east;
 
-  /// Bottom of its wheels, in pixels below the road's top edge.
+  /// Bottom of its wheels, in pixels below the road's top edge: its track.
   final double wheels;
 
   /// Pixels per second.
   final double speed;
 
-  /// Where it is at time 0, as a share of the round.
-  final double start;
+  /// Seconds on the clock when it set off, off the screen.
+  final double born;
 
-  /// How far it has driven at [time] seconds, in pixels, on a round of
-  /// [span] pixels (the screen and the room to come in and go out): grows
-  /// forever, so that the wheels can turn with it; take it modulo [span]
-  /// to place the bus on the screen.
-  double run(double span, double time) => start * span + speed * time;
+  /// Pixels driven at [time] since it set off.
+  double run(double time) => speed * (time - born);
 }

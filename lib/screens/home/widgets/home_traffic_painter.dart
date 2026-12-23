@@ -6,14 +6,16 @@ import 'bus_side_pixels.dart';
 import 'home_bus_sprites.dart';
 import 'home_headlight_painter.dart';
 import 'home_road_bus.dart';
+import 'home_road_schedule.dart';
 
 /// The buses driving by on the home screen's road (roadmap 5, 6.2), seen
 /// from the side: westbound in the far half of the road, eastbound in the
-/// near half, each bus ([HomeRoadBus]) at its own fixed speed and depth,
-/// the nearer ones drawn over the farther ones as they overtake. Their
-/// wheels turn with the road they cover and their bodies hop a pixel over
-/// the joints of the road; at night their headlamps light the road ahead.
-/// [unit] is one sprite pixel; the road's top edge is at y = [roadTop].
+/// near half, each on one of three tracks of its side at a steady speed,
+/// as [HomeRoadSchedule] sends them; nearer tracks drawn over farther
+/// ones, so overtaking buses pass in front or behind. Their wheels turn
+/// with the road they cover and their bodies hop a pixel over the joints
+/// of the road; at night their headlamps light the road ahead. [unit] is
+/// one sprite pixel; the road's top edge is at y = [roadTop].
 final class HomeTrafficPainter {
   const HomeTrafficPainter({
     required this.unit,
@@ -27,62 +29,29 @@ final class HomeTrafficPainter {
 
   static const _shadow = Color(0x59000000);
 
-  /// Room off each side of the screen where buses come in and go out.
-  static const double _offscreen = 60;
-
   /// Pixels between two joints of the road, where a bus hops.
   static const double _joint = 48;
 
-  /// The buses, from the farthest to the nearest: westbound in the far
-  /// half of the road (the farthest reaching up over the sidewalk's
-  /// edge), eastbound in the near half; each at its own speed and its own
-  /// depth, so that overtaking ones pass in front or behind.
-  static const buses = [
-    HomeRoadBus(
-      BusColor.orange,
-      2,
-      east: false,
-      wheels: 19,
-      speed: 15,
-      start: 0.6,
-    ),
-    HomeRoadBus(BusColor.blue, 2, east: false, wheels: 25, speed: 6, start: 0),
-    HomeRoadBus(
-      BusColor.purple,
-      3,
-      east: false,
-      wheels: 31,
-      speed: 10.5,
-      start: 0.3,
-    ),
-    HomeRoadBus(
-      BusColor.green,
-      2,
-      east: true,
-      wheels: 50,
-      speed: 12,
-      start: 0.15,
-    ),
-    HomeRoadBus(
-      BusColor.yellow,
-      3,
-      east: true,
-      wheels: 56,
-      speed: 7,
-      start: 0.5,
-    ),
-    HomeRoadBus(BusColor.red, 2, east: true, wheels: 62, speed: 18, start: 0.8),
-  ];
+  /// The schedules of the two sides, kept from frame to frame: by side
+  /// and screen width.
+  static final _schedules = <(bool, double), HomeRoadSchedule>{};
 
   void paint(Canvas canvas, Size size, double time) {
-    final span = size.width / unit + 2 * _offscreen;
+    final width = size.width / unit;
+    final buses = [
+      for (final east in [false, true])
+        ...(_schedules[(east, width)] ??= HomeRoadSchedule(
+          east,
+          width,
+        )).at(time),
+    ]..sort((a, b) => a.wheels.compareTo(b.wheels));
     final placed = [
       for (final bus in buses)
         (
           bus,
-          bus.run(span, time),
+          bus.run(time),
           Offset(
-            _screenX(size, bus.east, bus.run(span, time) % span),
+            _screenX(size, bus.east, bus.run(time) - HomeRoadSchedule.entry),
             roadTop + (bus.wheels - busSideHeight) * unit,
           ),
         ),
@@ -167,8 +136,8 @@ final class HomeTrafficPainter {
     );
   }
 
-  /// Where a bus [run] pixels along its side of the road is across the
-  /// screen.
-  double _screenX(Size size, bool east, double run) =>
-      east ? (run - _offscreen) * unit : size.width - (run - _offscreen) * unit;
+  /// Where a bus whose middle is [across] pixels from the edge where it
+  /// comes in is on the screen.
+  double _screenX(Size size, bool east, double across) =>
+      east ? across * unit : size.width - across * unit;
 }
