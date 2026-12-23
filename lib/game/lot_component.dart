@@ -9,6 +9,7 @@ import 'lot_game.dart';
 import 'motion/pose.dart';
 import 'painters/bus_sprite_painter.dart';
 import 'painters/effects_painter.dart';
+import 'painters/unlock_painter.dart';
 import 'painters/ground_painter.dart';
 import 'painters/passenger_painter.dart';
 import 'layout/scene_layout.dart';
@@ -59,6 +60,7 @@ class LotComponent extends PositionComponent
       lamps: _lamps,
       ambience: game.ambience,
     );
+    UnlockPainter(layout.tile).paint(canvas, scene.effects, scene.clock);
     for (final bus in game.board.lot.buses) {
       _lotBus(canvas, buses, bus);
     }

@@ -394,4 +394,16 @@ void main() {
       isTrue,
     );
   });
+
+  test('a bay opened breaks open on screen, over its place', () {
+    final board = Board.fromLevel(generated.level);
+    final scene = _scene(board);
+    final before = scene.bayCount;
+    scene.play(board.addBay());
+    expect(scene.bayCount, before + 1);
+    final unlock = scene.effects.unlocks.single;
+    expect(unlock.frame, scene.planner.layout.bayFrame(before));
+    _run(scene, 1);
+    expect(scene.effects.unlocks, isEmpty);
+  });
 }

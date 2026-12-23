@@ -7,6 +7,7 @@ import 'hop.dart';
 import 'particle.dart';
 import 'pop.dart';
 import 'pulse.dart';
+import 'unlock.dart';
 
 /// Short-lived effects of the scene (roadmap 4.8). Only pictures: they never
 /// change the game.
@@ -33,6 +34,14 @@ final class SceneEffects {
 
   /// Rings where passengers land.
   final List<Pop> pops = [];
+
+  /// Bay places breaking open.
+  final List<Unlock> unlocks = [];
+
+  /// Gray of a locked plate and of its pieces, and gold sparks.
+  static const Color plate = Color(0xFF3F434B);
+  static const Color piece = Color(0xFF9BA1AB);
+  static const Color gold = Color(0xFFF2C94C);
 
   /// How far a bounce squashes a bus at its strongest: a share of its
   /// size.
@@ -86,6 +95,19 @@ final class SceneEffects {
   void sparkle(int busId, double now) =>
       sparkles.add(Pulse(busId: busId, startAt: now, seconds: 0.6));
 
+  /// The locked bay place [frame] breaks open; [speed] sizes the burst.
+  void unlock(Rect frame, double now, double speed) =>
+      unlocks.add(Unlock(frame: frame, startAt: now, speed: speed));
+
+  /// The plate of [unlock] bursts: gray pieces, gold sparks, a ring.
+  void _burst(Unlock unlock, double now) {
+    final at = unlock.frame.center;
+    unlock.burst = true;
+    burst(at, piece, 16, unlock.speed);
+    burst(at, gold, 14, unlock.speed * 1.3);
+    pop(at, gold, unlock.frame.longestSide * 0.55, now);
+  }
+
   void say(
     String text,
     Offset position,
@@ -102,8 +124,6 @@ final class SceneEffects {
     ),
   );
 
-  /// [count] pixels of [color] flying out of [at]; [speed] in logical
-  /// pixels per second.
   /// A bus at [at] filled up: "FULL!", or [text] in gold for a [combo],
   /// and a burst of its [color] at [speed].
   void full(
@@ -124,6 +144,8 @@ final class SceneEffects {
     burst(at, color, 18, speed);
   }
 
+  /// [count] pixels of [color] flying out of [at]; [speed] in logical
+  /// pixels per second.
   void burst(Offset at, Color color, int count, double speed) {
     for (var i = 0; i < count; i++) {
       final angle = _random.nextDouble() * 2 * math.pi;
@@ -156,6 +178,11 @@ final class SceneEffects {
         ..life -= dt * 1.6;
     }
     particles.removeWhere((particle) => particle.life <= 0);
+    for (final unlock in unlocks) {
+      final k = unlock.progressAt(now);
+      if (!unlock.burst && k >= Unlock.burstShare) _burst(unlock, now);
+    }
+    unlocks.removeWhere((unlock) => unlock.progressAt(now) >= 1);
     texts.removeWhere((text) => now - text.startAt > FloatingText.seconds);
     for (final list in [shakes, flashes, sparkles, bounces]) {
       list.removeWhere((pulse) => pulse.progressAt(now) >= 1);
@@ -171,6 +198,7 @@ final class SceneEffects {
     sparkles.clear();
     bounces.clear();
     pops.clear();
+    unlocks.clear();
     stationAlarmAt = -10;
   }
 }

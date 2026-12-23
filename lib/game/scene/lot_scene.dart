@@ -73,7 +73,6 @@ final class LotScene {
 
   RoadDriver get _driver => RoadDriver(
     tile: planner.layout.tile,
-    // Where a bus stands; for a bus driving off, all its way out.
     footprint: (bus) => bus.phase == BusPhase.leaving
         ? planner.leaveWay(
             bus.bay,
@@ -113,6 +112,10 @@ final class LotScene {
             ..full = true
             ..chain = _chains;
         case BayAdded():
+          for (var bay = bayCount; bay < event.bayCount; bay++) {
+            final frame = planner.layout.bayFrame(bay);
+            effects.unlock(frame, clock, planner.layout.tile * 4);
+          }
           bayCount = event.bayCount;
         case BusesRecolored():
           for (final bus in event.buses) {
@@ -179,7 +182,7 @@ final class LotScene {
 
   void _move(RoadDriver driver, VisualBus bus, double dt) {
     if (bus.phase == BusPhase.driving) {
-      final stop = !_turnOf(bus) || _freePlace == null;
+      final stop = !BayPlaces.turnOf(buses, bus) || _freePlace == null;
       driver.move(bus, buses, dt, top: bus.cruise, stop: stop);
     } else if (bus.phase == BusPhase.entering) {
       driver.move(bus, buses, dt, top: planner.enterSpeed, stop: true);
@@ -219,7 +222,7 @@ final class LotScene {
   }
 
   BusPhase _liftIfClear(VisualBus bus) {
-    final place = _turnOf(bus) ? _freePlace : null;
+    final place = BayPlaces.turnOf(buses, bus) ? _freePlace : null;
     if (place == null) return BusPhase.waiting;
     bus.bay = place;
     return BusPhase.lifting;
@@ -228,7 +231,7 @@ final class LotScene {
   /// Turns [bus] from the gate towards its bay once the bay is clear,
   /// going on at the speed it has.
   BusPhase _enterIfClear(VisualBus bus) {
-    final place = _turnOf(bus) ? _freePlace : null;
+    final place = BayPlaces.turnOf(buses, bus) ? _freePlace : null;
     if (place == null) return BusPhase.atGate;
     final gate = bus.drive.poseAt(bus.drive.length);
     final enter = planner.enter(gate, place, bus.bus.length);
@@ -259,11 +262,7 @@ final class LotScene {
     return _driver.clear(bus, way, coming) ? BusPhase.leaving : BusPhase.parked;
   }
 
-  /// The leftmost bay place that shows free, or null.
   int? get _freePlace => BayPlaces.free(buses, bayCount, clock);
-
-  /// Buses park in the order tapped (see [BayPlaces]).
-  bool _turnOf(VisualBus bus) => BayPlaces.turnOf(buses, bus);
 
   /// Starts the next passenger of each column once their bus stands in its
   /// bay, one passenger every [boardGap] seconds across the station.

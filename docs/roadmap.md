@@ -595,6 +595,10 @@ lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
   (`open_bay`). Không có booster +1 Chỗ Đỗ nữa, nên cũng hết thông báo
   "mỗi màn 1 lần": giới hạn là số chỗ khoá còn lại. Mở từ màn 1. Thanh
   booster còn Cẩu Xe, Xáo Màu. Hồi sinh cũng mở một chỗ khoá.
+  **Hoạt cảnh mở khoá** (chủ dự án yêu cầu 2026-12-23): trả xu / xem quảng
+  cáo xong (cả hồi sinh), tấm khoá rung mạnh dần, ổ khoá phồng lên, rồi
+  tấm khoá vỡ tung (mảnh xám, tia vàng, vòng vàng, loé trắng) và ổ khoá bay
+  lên mờ dần, khoảng 0,8 giây. Chỉ là hình, không đổi luật.
 - **Chỗ VIP**: thêm **1 chỗ đỗ vĩnh viễn** cho người mua gói **Premium**
   (là gói `remove_ads` cũ, giữ mã sản phẩm; nay gồm bỏ quảng cáo xen kẽ +
   chỗ VIP; chủ dự án chọn 2026-12-21). Chưa mua thì khung cuối là khung
@@ -1362,6 +1366,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        lùi ra, xe chạm khi mọi khung có xe vẫn chạy ra đường; chạy ngẫu
        nhiên 50 màn × 3 cỡ màn hình: không kẹt, không đè nhau. Chưa kiểm
        trên máy thật.
+     - 🟡 Hoạt cảnh mở khoá chỗ đỗ (`fix/tap-order`, mục 4.10, góp ý
+       2026-12-23): tấm khoá rung rồi vỡ, ổ khoá bay lên. Test: hiệu ứng
+       rung rồi vỡ rồi hết; mở chỗ thì hiệu ứng nằm đúng khung đó.
   5. ✅ 11f (`feat/home-logo-redesign`): thiết kế lại trước khi lên store
      (mục 5, 6.2). Icon app tối giản, chủ dự án chọn trong 3 phương án:
      xe buýt vàng nhìn thẳng mặt trước, nền xanh sáng (thay
