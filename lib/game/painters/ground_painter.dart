@@ -11,14 +11,16 @@ import 'scenery_painter.dart';
 import 'station_painter.dart';
 import 'street_lamp_painter.dart';
 import 'terminal_painter.dart';
+import 'weather_detail_painter.dart';
 import 'zone_floor_painter.dart';
 
 /// The ground of the scene (roadmap 5, 6.2): the terminal, grass, the
 /// tiled passenger zone between two railings, curb line, station with its bay frames, roads, the
 /// lot grid, the fence between the road and the ring, and plants on the
-/// lawn around the ring, street lamps lit at night, in the light of the [Ambience] (roadmap 6.2): the
-/// bay frames are drawn after the light, so that their warning colors
-/// stay bright.
+/// lawn around the ring, street lamps lit at night, in the light of the
+/// [Ambience] (roadmap 6.2), snow lying in winter (no flakes falling over
+/// the buses): the bay frames are drawn after the light, so that their
+/// warning colors stay bright.
 final class GroundPainter {
   const GroundPainter(this.layout);
 
@@ -61,12 +63,13 @@ final class GroundPainter {
     _lotGrid(canvas);
     FencePainter(l).paint(canvas);
     final terminal = TerminalPainter(l)..paint(canvas, clock);
-    SceneryPainter(
-      scenery,
-      butterflies: ambience == Ambience.clearDay,
-    ).paint(canvas, clock);
-    final streetLamps = StreetLampPainter(lamps)..paintPosts(canvas);
     final air = AmbiencePainter(ambience, pixel: l.zoneTile / 16);
+    final decor = WeatherDetailPainter(l, ambience, scenery);
+    SceneryPainter([
+      for (final spot in scenery)
+        if (!decor.replaces(spot)) spot,
+    ], butterflies: air.isPlain).paint(canvas, clock);
+    final streetLamps = StreetLampPainter(lamps)..paintPosts(canvas);
     if (!air.isPlain) {
       air
         ..paintLight(canvas, Offset.zero & l.size)
@@ -75,13 +78,13 @@ final class GroundPainter {
           Rect.fromLTRB(0, 0, width, terminal.skyBottom),
           clock,
         );
-      if (ambience.phase == DayPhase.night) {
-        terminal.paintLights(canvas, clock);
-        streetLamps.paintGlow(canvas);
-      }
+    }
+    decor.paint(canvas, clock);
+    if (ambience.phase == DayPhase.night) {
+      terminal.paintLights(canvas, clock);
+      streetLamps.paintGlow(canvas);
     }
     StationPainter(l).paint(canvas, look, bayLine);
-    air.paintWeather(canvas, Offset.zero & l.size, clock);
   }
 
   /// The road Đ across the screen and the ring T, R, B, L around the lot.

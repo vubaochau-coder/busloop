@@ -83,7 +83,6 @@
   "sceneryDusk": "Akşam",
   "sceneryNight": "Gece",
   "sceneryClear": "Açık",
-  "sceneryRain": "Yağmur",
   "scenerySnow": "Kar",
   "sceneryAutoHint": "Otomatik, telefonun saatine uyar; hava birkaç saatte bir değişir."
 }

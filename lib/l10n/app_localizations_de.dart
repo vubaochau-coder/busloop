@@ -289,9 +289,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sceneryClear => 'Klar';
 
   @override
-  String get sceneryRain => 'Regen';
-
-  @override
   String get scenerySnow => 'Schnee';
 
   @override

@@ -18,6 +18,17 @@ final class Hop {
 
   bool get started => startedAt != null;
 
+  /// Who jumps: `column * 997` plus their place counted from the back of
+  /// the line, the number `PassengerPainter` gives them while they wait,
+  /// so that they keep their winter clothes in the air (roadmap 6.2).
+  int passenger = 0;
+
+  /// Leaves the column at scene time [now].
+  void start(double now, int who) {
+    startedAt = now;
+    passenger = who;
+  }
+
   /// Share of the jump done at scene time [now], from 0 to 1.
   double progressAt(double now) =>
       ((now - (startedAt ?? now)) / seconds).clamp(0.0, 1.0);

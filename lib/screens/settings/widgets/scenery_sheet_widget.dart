@@ -13,12 +13,15 @@ import 'scenery_tile_widget.dart';
 
 /// Picks the scenery (roadmap 6.2): the time of day and the weather the
 /// home screen and the levels are drawn in, each automatic or fixed. Each
-/// choice is a still of the scene it gives: the times in the weather
-/// picked, the weathers at the time picked.
+/// choice is a still of the scene it gives: the times in clear weather,
+/// whatever the weather picked; the weathers at the time picked.
 class ScenerySheetWidget extends StatelessWidget {
   const ScenerySheetWidget({super.key, required this.cubit});
 
   final SettingsCubit cubit;
+
+  /// Widest a tile gets, on tablets.
+  static const double _maxTile = 96;
 
   static Future<void> show(BuildContext context, SettingsCubit cubit) =>
       PixelSheetWidget.show<void>(
@@ -32,7 +35,6 @@ class ScenerySheetWidget extends StatelessWidget {
     'dusk' => l10n.sceneryDusk,
     'night' => l10n.sceneryNight,
     'clear' => l10n.sceneryClear,
-    'rain' => l10n.sceneryRain,
     'snow' => l10n.scenerySnow,
     _ => l10n.sceneryAuto,
   };
@@ -52,7 +54,10 @@ class ScenerySheetWidget extends StatelessWidget {
             Settings.scenePhases,
             settings.scenePhase,
             cubit.setScenePhase,
-            (name) => settings.copyWith(scenePhase: () => name),
+            (name) => settings.copyWith(
+              scenePhase: () => name,
+              sceneWeather: () => 'clear',
+            ),
           ),
           const SizedBox(height: 12),
           _group(
@@ -101,22 +106,30 @@ class ScenerySheetWidget extends StatelessWidget {
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 6),
-        Row(
-          children: [
-            for (final name in <String?>[null, ...names])
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: SceneryTileWidget(
-                    key: ValueKey('$id-${name ?? 'auto'}'),
-                    ambience: withChoice(name).ambienceAt(now),
-                    label: labelOf(l10n, name),
-                    selected: name == picked,
-                    onTap: () => onPick(name),
+        LayoutBuilder(
+          builder: (context, box) {
+            // Four tiles fit a row; a shorter row keeps the same size.
+            final side = (box.maxWidth / 4).clamp(0.0, _maxTile);
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (final name in <String?>[null, ...names])
+                  SizedBox(
+                    width: side,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: SceneryTileWidget(
+                        key: ValueKey('$id-${name ?? 'auto'}'),
+                        ambience: withChoice(name).ambienceAt(now),
+                        label: labelOf(l10n, name),
+                        selected: name == picked,
+                        onTap: () => onPick(name),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-          ],
+              ],
+            );
+          },
         ),
       ],
     );

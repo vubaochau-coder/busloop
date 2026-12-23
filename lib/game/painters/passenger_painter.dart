@@ -4,13 +4,24 @@ import 'dart:ui';
 import '../layout/scene_layout.dart';
 import '../scene/lot_scene.dart';
 import '../sprites/sprite_sheet.dart';
+import 'winter_wear_painter.dart';
 
 /// Draws the passenger columns, curb first, and the passengers jumping onto
 /// buses (roadmap 4.8, 5): six rows in full, a seventh faded.
 final class PassengerPainter {
-  const PassengerPainter(this.layout);
+  const PassengerPainter(
+    this.layout, {
+    this.winter = false,
+    this.holiday = false,
+  });
 
   final SceneLayout layout;
+
+  /// Snowing: passengers wear hats and scarves (roadmap 6.2).
+  final bool winter;
+
+  /// Christmas: some of the hats are Santa hats.
+  final bool holiday;
 
   void paintColumns(Canvas canvas, LotScene scene) {
     final l = layout;
@@ -24,13 +35,19 @@ final class PassengerPainter {
       final shown = math.min(column.length, SceneLayout.visibleRows + 1);
       for (var row = 0; row < shown; row++) {
         final top = l.curbY - (row + 1 + scene.drops[c]) * z;
-        final faded = row >= SceneLayout.visibleRows;
+        final opacity = row >= SceneLayout.visibleRows ? 0.35 : 1.0;
+        final box = Rect.fromLTWH(l.columnX(c) - z / 2, top, z, z);
         canvas.drawImageRect(
           sheet.passengers[column[row]]!,
           const Rect.fromLTWH(0, 0, 16, 16),
-          Rect.fromLTWH(l.columnX(c) - z / 2, top, z, z),
-          SpriteSheet.paintFor(faded ? 0.35 : 1),
+          box,
+          SpriteSheet.paintFor(opacity),
         );
+        if (winter) {
+          WinterWearPainter(
+            holiday: holiday,
+          ).paint(canvas, c * 997 + column.length - row, box, opacity);
+        }
       }
     }
     canvas.restore();
@@ -48,12 +65,16 @@ final class PassengerPainter {
       final at =
           Offset.lerp(from, to, k)! -
           Offset(0, math.sin(k * math.pi) * l.zoneTile * 0.9);
+      final box = Rect.fromCenter(center: at, width: size, height: size);
       canvas.drawImageRect(
         sheet.passengers[hop.color]!,
         const Rect.fromLTWH(0, 0, 16, 16),
-        Rect.fromCenter(center: at, width: size, height: size),
+        box,
         SpriteSheet.paintFor(),
       );
+      if (winter) {
+        WinterWearPainter(holiday: holiday).paint(canvas, hop.passenger, box);
+      }
     }
   }
 }

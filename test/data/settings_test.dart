@@ -72,4 +72,9 @@ void main() {
     expect(settings.scenePhase, isNull);
     expect(settings.sceneWeather, isNull);
   });
+
+  test('rain, no longer offered, reads as automatic weather', () {
+    final settings = Settings.fromJson({'v': 1, 'sceneWeather': 'rain'})!;
+    expect(settings.sceneWeather, isNull);
+  });
 }

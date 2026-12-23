@@ -10,8 +10,11 @@ import '../../../game/sprites/sprite_sheet.dart';
 import 'bus_side_pixels.dart';
 import 'home_bus_sprites.dart';
 import 'home_headlight_painter.dart';
+import 'home_holiday_painter.dart';
 import 'home_lamp_painter.dart';
+import 'home_passenger_painter.dart';
 import 'home_terminal_painter.dart';
+import 'home_weather_painter.dart';
 
 /// The home screen's picture, in the game's pixel art (roadmap 5, 6.2):
 /// sky with drifting clouds (the logo goes there), the terminal with
@@ -46,18 +49,6 @@ class HomeScenePainter extends CustomPainter {
   static const _road = Color(0xFF30343B);
   static const _dash = Color(0x8CE8E2CF);
   static const _shadow = Color(0x59000000);
-
-  /// Passengers at the doors, from the middle out (null: nobody there).
-  static const _waiting = [
-    BusColor.red,
-    BusColor.blue,
-    BusColor.yellow,
-    null,
-    BusColor.green,
-    BusColor.purple,
-    BusColor.orange,
-    null,
-  ];
 
   /// Buses on each lane: color and length in tiles.
   static const _eastbound = [
@@ -104,19 +95,44 @@ class HomeScenePainter extends CustomPainter {
       foot: roadTop - unit,
       unit: unit,
       width: size.width,
-    )..paintPosts(canvas);
-    final air = AmbiencePainter(ambience, pixel: unit)
-      ..paintLight(canvas, Offset.zero & size);
-    air.paintSky(
-      canvas,
-      Rect.fromLTRB(0, 0, size.width, base - HomeTerminalPainter.height * unit),
-      time,
     );
+    final air = AmbiencePainter(ambience, pixel: unit)
+      ..paintLight(canvas, Offset.zero & size)
+      ..paintSky(
+        canvas,
+        Rect.fromLTRB(
+          0,
+          0,
+          size.width,
+          base - HomeTerminalPainter.height * unit,
+        ),
+        time,
+      );
+    HomeWeatherPainter(
+      terminal: terminal,
+      roadTop: roadTop,
+      size: size,
+    ).paint(canvas, ambience);
+    final holiday = HomeHolidayPainter(
+      terminal: terminal,
+      roadTop: roadTop,
+      lampXs: lamps.xs,
+    )..paint(canvas, ambience, time);
+    // The posts stand in front of the terminal and its snow and garland:
+    // drawn now, in the same light as the rest of the ground.
+    canvas.saveLayer(Offset.zero & size, Paint());
+    lamps.paintPosts(canvas);
+    air.paintLightOnLayer(canvas, Offset.zero & size);
+    canvas.restore();
+    holiday.paintCandyPoles(canvas, ambience);
     if (ambience.phase == DayPhase.night) {
       terminal.paintLights(canvas, time);
       lamps.paintGlow(canvas);
     }
-    _passengers(canvas, terminal, roadTop - unit, time);
+    HomePassengerPainter(
+      terminal: terminal,
+      ambience: ambience,
+    ).paint(canvas, roadTop - unit, time);
     _traffic(canvas, size, roadTop, time);
     air.paintWeather(canvas, Offset.zero & size, time);
   }
@@ -139,35 +155,6 @@ class HomeScenePainter extends CustomPainter {
           fill,
         )
         ..drawRect(Rect.fromLTWH(x, y + 3 * unit, 22 * unit, 2 * unit), fill);
-    }
-  }
-
-  /// A passenger at most doors, feet on [feet], hopping now and then.
-  void _passengers(
-    Canvas canvas,
-    HomeTerminalPainter terminal,
-    double feet,
-    double time,
-  ) {
-    final sheet = SpriteSheet.instance;
-    final paint = SpriteSheet.paintFor();
-    for (final cell in terminal.cells) {
-      final turn = cell < 0 ? -cell * 2 - 1 : cell * 2;
-      final color = _waiting[turn % _waiting.length];
-      if (color == null) continue;
-      final beat = (time * 1.5 + turn * 0.37) % 4;
-      final hop = beat < 0.25 ? unit : 0.0;
-      canvas.drawImageRect(
-        sheet.passengers[color]!,
-        const Rect.fromLTWH(0, 0, 16, 16),
-        Rect.fromLTWH(
-          terminal.cellLeft(cell),
-          feet - 16 * unit - hop,
-          16 * unit,
-          16 * unit,
-        ),
-        paint,
-      );
     }
   }
 

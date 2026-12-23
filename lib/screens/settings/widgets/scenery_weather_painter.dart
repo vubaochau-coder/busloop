@@ -3,8 +3,8 @@ import 'package:flutter/rendering.dart';
 import '../../../game/ambience/ambience.dart';
 import '../../../game/painters/ambience_painter.dart';
 
-/// Extra rain or snow over a scenery still: the scene drawn that small
-/// has too few drops and flakes to tell the weather at a glance.
+/// Extra snow over a scenery still: the scene drawn that small has too
+/// few flakes to tell the weather at a glance.
 class SceneryWeatherPainter extends CustomPainter {
   const SceneryWeatherPainter(this.ambience);
 

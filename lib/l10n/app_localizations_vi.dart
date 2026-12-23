@@ -282,9 +282,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get sceneryClear => 'Nắng';
 
   @override
-  String get sceneryRain => 'Mưa';
-
-  @override
   String get scenerySnow => 'Tuyết';
 
   @override

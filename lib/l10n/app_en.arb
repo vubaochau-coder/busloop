@@ -231,10 +231,6 @@
   "@sceneryClear": {
     "description": "Weather choice: clear sky"
   },
-  "sceneryRain": "Rain",
-  "@sceneryRain": {
-    "description": "Weather choice"
-  },
   "scenerySnow": "Snow",
   "@scenerySnow": {
     "description": "Weather choice"

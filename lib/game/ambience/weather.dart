@@ -2,9 +2,6 @@
 enum Weather {
   clear,
 
-  /// Grey light and slanting rain.
-  rain,
-
   /// Cold light and drifting snowflakes; only in December to February.
   snow,
 }

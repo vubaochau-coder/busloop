@@ -40,13 +40,16 @@ void main() {
     await cubit.setSceneWeather('snow');
     await pumpSheet(tester);
     for (final (key, phase, weather) in [
-      ('scenery-time-day', DayPhase.day, Weather.snow),
-      ('scenery-time-dusk', DayPhase.dusk, Weather.snow),
-      ('scenery-weather-rain', DayPhase.night, Weather.rain),
+      ('scenery-time-day', DayPhase.day, Weather.clear),
+      ('scenery-time-dusk', DayPhase.dusk, Weather.clear),
+      ('scenery-weather-snow', DayPhase.night, Weather.snow),
+      ('scenery-weather-auto', DayPhase.night, null),
       ('scenery-weather-clear', DayPhase.night, Weather.clear),
     ]) {
       expect(tile(tester, key).ambience.phase, phase, reason: key);
-      expect(tile(tester, key).ambience.weather, weather, reason: key);
+      if (weather != null) {
+        expect(tile(tester, key).ambience.weather, weather, reason: key);
+      }
     }
     expect(tile(tester, 'scenery-time-night').selected, isTrue);
     expect(tile(tester, 'scenery-time-auto').selected, isFalse);
@@ -61,6 +64,6 @@ void main() {
     await tester.pump();
     expect(cubit.state.scenePhase, 'dusk');
     expect(tile(tester, 'scenery-time-dusk').selected, isTrue);
-    expect(tile(tester, 'scenery-weather-rain').ambience.phase, DayPhase.dusk);
+    expect(tile(tester, 'scenery-weather-snow').ambience.phase, DayPhase.dusk);
   });
 }

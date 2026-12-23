@@ -77,8 +77,8 @@ void main() {
     expect(night, lessThan(dusk));
   });
 
-  test('rain and snow fall with the clock and stay in the area', () async {
-    for (final weather in [Weather.rain, Weather.snow]) {
+  test('snow falls with the clock and stays in the area', () async {
+    for (final weather in [Weather.snow]) {
       Future<ByteData> at(double clock) => _render(120, 160, (canvas) {
         AmbiencePainter(
           Ambience(DayPhase.day, weather),

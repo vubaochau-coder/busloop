@@ -275,9 +275,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sceneryClear => '맑음';
 
   @override
-  String get sceneryRain => '비';
-
-  @override
   String get scenerySnow => '눈';
 
   @override

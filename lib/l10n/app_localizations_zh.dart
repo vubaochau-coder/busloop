@@ -274,9 +274,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sceneryClear => '晴';
 
   @override
-  String get sceneryRain => '雨';
-
-  @override
   String get scenerySnow => '雪';
 
   @override
@@ -551,9 +548,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get sceneryClear => '晴';
-
-  @override
-  String get sceneryRain => '雨';
 
   @override
   String get scenerySnow => '雪';

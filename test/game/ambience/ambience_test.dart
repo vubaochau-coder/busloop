@@ -26,7 +26,7 @@ void main() {
     }
   });
 
-  test('mostly clear, some rain; snow only in December to February', () {
+  test('mostly clear; snow only in December to February, never rain', () {
     for (var month = 1; month <= 12; month++) {
       final count = {for (final w in Weather.values) w: 0};
       for (var day = 1; day <= 28; day++) {
@@ -37,9 +37,8 @@ void main() {
       }
       final total = 28 * 8;
       final winter = month == 12 || month <= 2;
-      expect(count[Weather.rain]! / total, inInclusiveRange(0.1, 0.32));
       if (winter) {
-        expect(count[Weather.snow]! / total, inInclusiveRange(0.1, 0.32));
+        expect(count[Weather.snow]! / total, inInclusiveRange(0.18, 0.42));
       } else {
         expect(count[Weather.snow], 0, reason: 'month $month');
       }
@@ -59,12 +58,24 @@ void main() {
     final july = DateTime(2026, 7, 1, 12);
     expect(
       Ambience.at(july, phase: DayPhase.night, weather: Weather.snow),
-      const Ambience(DayPhase.night, Weather.snow),
+      const Ambience(DayPhase.night, Weather.snow, holiday: true),
     );
-    expect(Ambience.at(july, weather: Weather.rain).phase, DayPhase.day);
+    expect(Ambience.at(july, weather: Weather.clear).phase, DayPhase.day);
     expect(
       Ambience.at(DateTime(2026, 7, 1, 22), phase: DayPhase.day).phase,
       DayPhase.day,
     );
+  });
+
+  test('Christmas runs from December 1 to January 6', () {
+    expect(Ambience.holidayAt(DateTime(2026, 11, 30)), isFalse);
+    expect(Ambience.holidayAt(DateTime(2026, 12)), isTrue);
+    expect(Ambience.holidayAt(DateTime(2026, 12, 24, 23)), isTrue);
+    expect(Ambience.holidayAt(DateTime(2027, 1, 6, 22)), isTrue);
+    expect(Ambience.holidayAt(DateTime(2027, 1, 7)), isFalse);
+    expect(Ambience.at(DateTime(2026, 12, 24)).holiday, isTrue);
+    expect(Ambience.at(DateTime(2026, 7, 1)).holiday, isFalse);
+    final snow = Ambience.at(DateTime(2026, 7, 1), weather: Weather.snow);
+    expect(snow.holiday, isTrue);
   });
 }

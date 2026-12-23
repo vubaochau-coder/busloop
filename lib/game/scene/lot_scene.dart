@@ -273,7 +273,7 @@ final class LotScene {
       if (hop.bus.phase != BusPhase.parked) continue;
       if (clock < _lastBoarding + boardGap) return;
       _lastBoarding = clock;
-      hop.startedAt = clock;
+      hop.start(clock, hop.column * 997 + columns[hop.column].length);
       columns[hop.column].removeAt(0);
       drops[hop.column] += 1;
     }

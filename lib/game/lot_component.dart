@@ -7,6 +7,7 @@ import 'package:flame/events.dart';
 import '../engine/model/bus.dart';
 import 'lot_game.dart';
 import 'motion/pose.dart';
+import 'ambience/weather.dart';
 import 'painters/bus_sprite_painter.dart';
 import 'painters/effects_painter.dart';
 import 'painters/unlock_painter.dart';
@@ -76,7 +77,11 @@ class LotComponent extends PositionComponent
         squash: effects.squashOf(waiting.bus.id, scene.clock),
       );
     }
-    final passengers = PassengerPainter(layout)..paintColumns(canvas, scene);
+    final passengers = PassengerPainter(
+      layout,
+      winter: game.ambience.weather == Weather.snow,
+      holiday: game.ambience.holiday,
+    )..paintColumns(canvas, scene);
     for (final phase in [
       BusPhase.parked,
       BusPhase.atGate,
