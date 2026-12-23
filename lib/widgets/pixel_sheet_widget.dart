@@ -25,14 +25,20 @@ class PixelSheetWidget extends StatelessWidget {
 
   /// Opens [builder]'s sheet from the bottom of the screen, for popups
   /// over a whole screen (the play overlays sit in the arena instead).
-  static Future<T?> show<T>(BuildContext context, WidgetBuilder builder) =>
-      showModalBottomSheet<T>(
-        context: context,
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        isScrollControlled: true,
-        builder: builder,
-      );
+  /// A clear [barrierColor] keeps the screen behind bright, for sheets
+  /// that preview a change on it.
+  static Future<T?> show<T>(
+    BuildContext context,
+    WidgetBuilder builder, {
+    Color? barrierColor,
+  }) => showModalBottomSheet<T>(
+    context: context,
+    barrierColor: barrierColor,
+    backgroundColor: Colors.transparent,
+    elevation: 0,
+    isScrollControlled: true,
+    builder: builder,
+  );
 
   @override
   Widget build(BuildContext context) {

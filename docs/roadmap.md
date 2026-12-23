@@ -770,7 +770,9 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   Tự động / Nắng / Mưa / Tuyết, mỗi nhóm chọn riêng; mặc định Tự động như
   trên. Chọn tuyết thì có tuyết ở mọi tháng. Lưu trong `Settings`
   (`scenePhase`, `sceneWeather`, `null` là tự động), đổi là trang chủ và
-  màn chơi vẽ lại ngay (`SceneChoice`).
+  màn chơi vẽ lại ngay (`SceneChoice`). Mở bảng Cảnh vật thì bảng Cài đặt
+  tạm đóng và nền không bị làm tối, để xem trước cảnh ngay lúc chọn; bấm
+  Xong thì bảng Cài đặt hiện lại.
 - **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** ("Thắng!", "Kẹt!",
   tiêu đề bảng; tên game ở màn hình chính là logo chữ pixel vẽ trong code)
   dùng font pixel (`TitleFont` trong `lib/core/`), cỡ 0,8 lần cỡ cũ vì

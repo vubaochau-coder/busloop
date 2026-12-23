@@ -22,6 +22,7 @@ class ScenerySheetWidget extends StatelessWidget {
       PixelSheetWidget.show<void>(
         context,
         (_) => ScenerySheetWidget(cubit: cubit),
+        barrierColor: Colors.transparent,
       );
 
   /// What the player reads for each scenery name; `null` is automatic.
