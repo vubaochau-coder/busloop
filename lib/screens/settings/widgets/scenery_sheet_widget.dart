@@ -4,15 +4,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../core/l10n_ext.dart';
 import '../../../data/settings.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../settings/scene_choice.dart';
 import '../../../settings/settings_cubit.dart';
 import '../../../widgets/pixel_button_widget.dart';
 import '../../../widgets/pixel_palette.dart';
-import '../../../widgets/pixel_pressable_widget.dart';
 import '../../../widgets/pixel_sheet_widget.dart';
+import 'scenery_tile_widget.dart';
 
 /// Picks the scenery (roadmap 6.2): the time of day and the weather the
-/// home screen and the levels are drawn in, each automatic or fixed. A
-/// choice applies at once, so the scene behind the sheets changes.
+/// home screen and the levels are drawn in, each automatic or fixed. Each
+/// choice is a still of the scene it gives: the times in the weather
+/// picked, the weathers at the time picked.
 class ScenerySheetWidget extends StatelessWidget {
   const ScenerySheetWidget({super.key, required this.cubit});
 
@@ -22,7 +24,6 @@ class ScenerySheetWidget extends StatelessWidget {
       PixelSheetWidget.show<void>(
         context,
         (_) => ScenerySheetWidget(cubit: cubit),
-        barrierColor: Colors.transparent,
       );
 
   /// What the player reads for each scenery name; `null` is automatic.
@@ -51,6 +52,7 @@ class ScenerySheetWidget extends StatelessWidget {
             Settings.scenePhases,
             settings.scenePhase,
             cubit.setScenePhase,
+            (name) => settings.copyWith(scenePhase: () => name),
           ),
           const SizedBox(height: 12),
           _group(
@@ -60,6 +62,7 @@ class ScenerySheetWidget extends StatelessWidget {
             Settings.sceneWeathers,
             settings.sceneWeather,
             cubit.setSceneWeather,
+            (name) => settings.copyWith(sceneWeather: () => name),
           ),
           const SizedBox(height: 10),
           Text(
@@ -85,8 +88,10 @@ class ScenerySheetWidget extends StatelessWidget {
     List<String> names,
     String? picked,
     Future<void> Function(String? name) onPick,
+    Settings Function(String? name) withChoice,
   ) {
     final l10n = context.l10n;
+    final now = DateTime.now();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -101,10 +106,11 @@ class ScenerySheetWidget extends StatelessWidget {
             for (final name in <String?>[null, ...names])
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
-                  child: _choice(
-                    ValueKey('$id-${name ?? 'auto'}'),
-                    labelOf(l10n, name),
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: SceneryTileWidget(
+                    key: ValueKey('$id-${name ?? 'auto'}'),
+                    ambience: withChoice(name).ambienceAt(now),
+                    label: labelOf(l10n, name),
                     selected: name == picked,
                     onTap: () => onPick(name),
                   ),
@@ -113,35 +119,6 @@ class ScenerySheetWidget extends StatelessWidget {
           ],
         ),
       ],
-    );
-  }
-
-  Widget _choice(
-    Key key,
-    String label, {
-    required bool selected,
-    required VoidCallback onTap,
-  }) {
-    return PixelPressableWidget(
-      key: key,
-      color: selected ? PixelPressableWidget.pickedColor : null,
-      onTap: onTap,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 44),
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

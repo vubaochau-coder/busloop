@@ -770,9 +770,11 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   Tự động / Nắng / Mưa / Tuyết, mỗi nhóm chọn riêng; mặc định Tự động như
   trên. Chọn tuyết thì có tuyết ở mọi tháng. Lưu trong `Settings`
   (`scenePhase`, `sceneWeather`, `null` là tự động), đổi là trang chủ và
-  màn chơi vẽ lại ngay (`SceneChoice`). Mở bảng Cảnh vật thì bảng Cài đặt
-  tạm đóng và nền không bị làm tối, để xem trước cảnh ngay lúc chọn; bấm
-  Xong thì bảng Cài đặt hiện lại.
+  màn chơi vẽ lại ngay (`SceneChoice`). Mỗi lựa chọn là **một ô ảnh nhỏ**
+  của chính cảnh trang chủ (giữa nhà ga, hai cột đèn, dải trời; ảnh tĩnh)
+  kèm tên bên dưới, ô đang chọn viền vàng có dấu tích (góp ý chủ dự án):
+  ô giờ vẽ theo thời tiết đang chọn, ô thời tiết vẽ theo giờ đang chọn, ô
+  Tự động vẽ cảnh lúc này (`SceneryTileWidget`).
 - **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** ("Thắng!", "Kẹt!",
   tiêu đề bảng; tên game ở màn hình chính là logo chữ pixel vẽ trong code)
   dùng font pixel (`TitleFont` trong `lib/core/`), cỡ 0,8 lần cỡ cũ vì
@@ -1342,7 +1344,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
          2026-12-23): giờ (tự động, ngày, hoàng hôn, đêm) và thời tiết (tự
          động, nắng, mưa, tuyết), mục 6.2. Test: lưu / đọc JSON, giá trị
          lạ về tự động, chọn cố định thắng đồng hồ, chọn trong bảng lưu
-         ngay, bảng vừa 360×640 ở 15 ngôn ngữ.
+         ngay, ô ảnh vẽ đúng cảnh của lựa chọn, bảng vừa 360×640 ở 15
+         ngôn ngữ.
      - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
        hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
      - ✅ Hiệu ứng chạm xe và thắng màn (busloop#37, `feat/tap-win-effects`, mục

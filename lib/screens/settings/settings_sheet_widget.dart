@@ -30,21 +30,11 @@ class SettingsSheetWidget extends StatelessWidget {
 
   final AppServices services;
 
-  /// Opens the sheet; picking the scenery closes it so the screen behind
-  /// shows each choice clearly, then it comes back.
-  static Future<void> show(BuildContext context, AppServices services) async {
-    while (true) {
-      if (!context.mounted) return;
-      final next = await PixelSheetWidget.show<String>(
+  static Future<void> show(BuildContext context, AppServices services) =>
+      PixelSheetWidget.show<void>(
         context,
         (_) => SettingsSheetWidget(services: services),
       );
-      if (next != _sceneryRoute || !context.mounted) return;
-      await ScenerySheetWidget.show(context, services.settings);
-    }
-  }
-
-  static const _sceneryRoute = 'scenery';
 
   SettingsCubit get _cubit => services.settings;
 
@@ -162,7 +152,7 @@ class SettingsSheetWidget extends StatelessWidget {
       key: const ValueKey('settings-scenery'),
       icon: PixelIcon.scenery,
       label: l10n.settingsScenery,
-      onTap: () => Navigator.pop(context, _sceneryRoute),
+      onTap: () => ScenerySheetWidget.show(context, _cubit),
       trailing: _chosen(shown),
     );
   }
