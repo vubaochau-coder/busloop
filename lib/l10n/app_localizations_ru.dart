@@ -190,9 +190,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsDone => 'Готово';
 
   @override
-  String get settingsHaptics => 'Вибрация';
-
-  @override
   String get settingsLanguage => 'Язык';
 
   @override

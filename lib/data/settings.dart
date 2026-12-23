@@ -7,7 +7,6 @@ final class Settings extends Equatable {
     this.soundVolume = maxVolume,
     this.music = true,
     this.musicVolume = defaultMusicVolume,
-    this.haptics = true,
     this.language,
   });
 
@@ -21,20 +20,19 @@ final class Settings extends Equatable {
   /// that the tap is heard.
   static const minAudibleVolume = 10;
 
-  /// Reads `{"v":1,...}`; `null` when unreadable. Sound and vibration are
-  /// on when missing (saved before stage 6), the language follows the phone
-  /// when missing (saved before stage 11), the music and the volumes take
-  /// their defaults when missing (saved before the settings sheet). The
-  /// `speed` of the loop game (1x / 2x) may still be there and is ignored.
+  /// Reads `{"v":1,...}`; `null` when unreadable. Sound is on when
+  /// missing (saved before stage 6), the language follows the phone when
+  /// missing (saved before stage 11), the music and the volumes take their
+  /// defaults when missing (saved before the settings sheet). The `speed`
+  /// of the loop game (1x / 2x) and `haptics` (vibration, removed
+  /// 2026-12-23) may still be there and are ignored.
   static Settings? fromJson(Map<String, Object?> json) {
     final sound = json['sound'] ?? true;
     final soundVolume = json['soundVolume'] ?? maxVolume;
     final music = json['music'] ?? true;
     final musicVolume = json['musicVolume'] ?? defaultMusicVolume;
-    final haptics = json['haptics'] ?? true;
     final language = json['language'];
     if (json['v'] != 1 || sound is! bool || music is! bool) return null;
-    if (haptics is! bool) return null;
     if (!_isVolume(soundVolume) || !_isVolume(musicVolume)) return null;
     if (language != null && language is! String) return null;
     return Settings(
@@ -42,7 +40,6 @@ final class Settings extends Equatable {
       soundVolume: soundVolume as int,
       music: music,
       musicVolume: musicVolume as int,
-      haptics: haptics,
       language: language as String?,
     );
   }
@@ -61,7 +58,6 @@ final class Settings extends Equatable {
 
   /// Volume of the music, kept while it is off.
   final int musicVolume;
-  final bool haptics;
 
   /// The language tag picked by the player (`vi`, `zh-Hant`...); `null`
   /// follows the phone.
@@ -78,14 +74,12 @@ final class Settings extends Equatable {
     int? soundVolume,
     bool? music,
     int? musicVolume,
-    bool? haptics,
     String? Function()? language,
   }) => Settings(
     sound: sound ?? this.sound,
     soundVolume: soundVolume ?? this.soundVolume,
     music: music ?? this.music,
     musicVolume: musicVolume ?? this.musicVolume,
-    haptics: haptics ?? this.haptics,
     language: language == null ? this.language : language(),
   );
 
@@ -95,17 +89,9 @@ final class Settings extends Equatable {
     'soundVolume': soundVolume,
     'music': music,
     'musicVolume': musicVolume,
-    'haptics': haptics,
     if (language != null) 'language': language,
   };
 
   @override
-  List<Object?> get props => [
-    sound,
-    soundVolume,
-    music,
-    musicVolume,
-    haptics,
-    language,
-  ];
+  List<Object?> get props => [sound, soundVolume, music, musicVolume, language];
 }

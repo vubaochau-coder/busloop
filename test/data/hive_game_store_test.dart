@@ -63,13 +63,10 @@ void main() {
     final store = await HiveGameStore.open();
     expect(await store.progress(), const Progress());
   });
-  test(
-    'settings saved before sound existed keep sound and vibration on',
-    () async {
-      final box = await Hive.openBox<String>(HiveBoxes.settings);
-      await box.put(HiveGameStore.key, '{"v":1,"speed":2}');
-      final store = await HiveGameStore.open();
-      expect(await store.settings(), const Settings());
-    },
-  );
+  test('settings saved before sound existed keep sound on', () async {
+    final box = await Hive.openBox<String>(HiveBoxes.settings);
+    await box.put(HiveGameStore.key, '{"v":1,"speed":2}');
+    final store = await HiveGameStore.open();
+    expect(await store.settings(), const Settings());
+  });
 }

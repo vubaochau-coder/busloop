@@ -182,9 +182,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsDone => '完成';
 
   @override
-  String get settingsHaptics => '振动';
-
-  @override
   String get settingsLanguage => '语言';
 
   @override
@@ -429,9 +426,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsDone => '完成';
-
-  @override
-  String get settingsHaptics => '震動';
 
   @override
   String get settingsLanguage => '語言';

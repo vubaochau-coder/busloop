@@ -1,4 +1,4 @@
-/// Moments of play the screen answers with a sound or a vibration.
+/// Moments of play the screen answers with a sound.
 enum LotCue {
   /// A tap sent a bus to the station.
   tap,

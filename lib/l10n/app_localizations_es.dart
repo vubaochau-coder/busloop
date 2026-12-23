@@ -191,9 +191,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsDone => 'Listo';
 
   @override
-  String get settingsHaptics => 'Vibración';
-
-  @override
   String get settingsLanguage => 'Idioma';
 
   @override

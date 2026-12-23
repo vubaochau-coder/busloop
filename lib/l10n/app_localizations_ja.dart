@@ -182,9 +182,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsDone => '完了';
 
   @override
-  String get settingsHaptics => 'バイブ';
-
-  @override
   String get settingsLanguage => '言語';
 
   @override

@@ -189,9 +189,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsDone => 'Tamam';
 
   @override
-  String get settingsHaptics => 'Titreşim';
-
-  @override
   String get settingsLanguage => 'Dil';
 
   @override

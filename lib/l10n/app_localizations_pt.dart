@@ -192,9 +192,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsDone => 'Pronto';
 
   @override
-  String get settingsHaptics => 'Vibração';
-
-  @override
   String get settingsLanguage => 'Idioma';
 
   @override
