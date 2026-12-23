@@ -1,0 +1,64 @@
+import 'dart:ui';
+
+import 'package:busloop/game/ambience/day_phase.dart';
+import 'package:busloop/game/painters/snow_cover_painter.dart';
+import 'package:busloop/game/painters/weather_detail_painter.dart';
+import 'package:busloop/game/scene/scenery_kind.dart';
+import 'package:busloop/game/scene/scenery_spot.dart';
+import 'package:busloop/game/sprites/snowman_pixels.dart';
+import 'package:busloop/game/sprites/winter_wear_pixels.dart';
+import 'package:busloop/engine/model/bus_color.dart';
+import 'package:busloop/game/bus_palette.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('winter clothes are 16 × 16 and never in a bus color', () {
+    for (final rows in [beaniePixels, scarfPixels, coatPixels]) {
+      expect(rows, hasLength(16));
+      for (final row in rows) {
+        expect(row, hasLength(16));
+      }
+    }
+    final busColors = {
+      for (final color in BusColor.values) ...[color.fill, color.dark],
+    };
+    for (final knit in winterKnits) {
+      for (final color in knit.values) {
+        expect(busColors, isNot(contains(color)));
+      }
+    }
+  });
+
+  test('the hats are light, to stand out on the dark road', () {
+    for (final knit in winterKnits.take(2)) {
+      expect(knit['w']!.computeLuminance(), greaterThan(0.5));
+    }
+  });
+
+  test('the snowman fits its size', () {
+    expect(snowmanPixels.every((row) => row.length == 14), isTrue);
+    expect(snowmanPixels, hasLength(16));
+  });
+
+  test('the snowman takes the place of the lowest still plant', () {
+    ScenerySpot spot(double y, {Rect? roam}) => ScenerySpot(
+      kind: SceneryKind.values.first,
+      foot: Offset(10, y),
+      pixel: 1,
+      phase: 0,
+      roam: roam,
+    );
+    final low = spot(80);
+    final spots = [spot(20), low, spot(99, roam: Rect.largest)];
+    expect(WeatherDetailPainter.snowmanSpot(spots), same(low));
+    expect(WeatherDetailPainter.snowmanSpot(const []), isNull);
+  });
+
+  test('snow stays bright by day and darkens but stays light at night', () {
+    const white = Color(0xFFFFFFFF);
+    expect(SnowCoverPainter.lit(white, DayPhase.day), white);
+    final night = SnowCoverPainter.lit(white, DayPhase.night);
+    expect(night.computeLuminance(), greaterThan(0.4));
+    expect(night.computeLuminance(), lessThan(1));
+  });
+}

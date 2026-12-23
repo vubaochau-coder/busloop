@@ -3,9 +3,10 @@ import 'dart:ui';
 import '../sprites/sprite_sheet.dart';
 import 'pixel_noise.dart';
 
-/// Hats and scarves over passengers when it snows (roadmap 6.2): each
-/// passenger, known by a [seed] that stays theirs while they wait, wears a
-/// hat about half the time and a scarf about a third of the time.
+/// Winter clothes over passengers when it snows (roadmap 6.2): everyone
+/// wears a buttoned coat; each passenger, known by a seed that stays
+/// theirs while they wait, wears a hat about half the time and a scarf
+/// about a third of the time.
 final class WinterWearPainter {
   const WinterWearPainter();
 
@@ -14,6 +15,7 @@ final class WinterWearPainter {
     final knits = SpriteSheet.instance.winterWear;
     final paint = SpriteSheet.paintFor(opacity);
     const source = Rect.fromLTWH(0, 0, 16, 16);
+    canvas.drawImageRect(knits[3], source, box, paint);
     if (PixelNoise.unit(seed, 31) < 0.35) {
       canvas.drawImageRect(knits[2], source, box, paint);
     }

@@ -83,7 +83,6 @@
   "sceneryDusk": "Atardecer",
   "sceneryNight": "Noche",
   "sceneryClear": "Despejado",
-  "sceneryRain": "Lluvia",
   "scenerySnow": "Nieve",
   "sceneryAutoHint": "Auto sigue la hora del móvil; el clima cambia cada pocas horas."
 }

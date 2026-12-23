@@ -20,6 +20,9 @@ class ScenerySheetWidget extends StatelessWidget {
 
   final SettingsCubit cubit;
 
+  /// Widest a tile gets, on tablets.
+  static const double _maxTile = 96;
+
   static Future<void> show(BuildContext context, SettingsCubit cubit) =>
       PixelSheetWidget.show<void>(
         context,
@@ -32,7 +35,6 @@ class ScenerySheetWidget extends StatelessWidget {
     'dusk' => l10n.sceneryDusk,
     'night' => l10n.sceneryNight,
     'clear' => l10n.sceneryClear,
-    'rain' => l10n.sceneryRain,
     'snow' => l10n.scenerySnow,
     _ => l10n.sceneryAuto,
   };
@@ -101,22 +103,30 @@ class ScenerySheetWidget extends StatelessWidget {
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
         ),
         const SizedBox(height: 6),
-        Row(
-          children: [
-            for (final name in <String?>[null, ...names])
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: SceneryTileWidget(
-                    key: ValueKey('$id-${name ?? 'auto'}'),
-                    ambience: withChoice(name).ambienceAt(now),
-                    label: labelOf(l10n, name),
-                    selected: name == picked,
-                    onTap: () => onPick(name),
+        LayoutBuilder(
+          builder: (context, box) {
+            // Four tiles fit a row; a shorter row keeps the same size.
+            final side = (box.maxWidth / 4).clamp(0.0, _maxTile);
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (final name in <String?>[null, ...names])
+                  SizedBox(
+                    width: side,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: SceneryTileWidget(
+                        key: ValueKey('$id-${name ?? 'auto'}'),
+                        ambience: withChoice(name).ambienceAt(now),
+                        label: labelOf(l10n, name),
+                        selected: name == picked,
+                        onTap: () => onPick(name),
+                      ),
+                    ),
                   ),
-                ),
-              ),
-          ],
+              ],
+            );
+          },
         ),
       ],
     );

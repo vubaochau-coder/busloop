@@ -624,12 +624,6 @@ abstract class AppLocalizations {
   /// Weather choice
   ///
   /// In en, this message translates to:
-  /// **'Rain'**
-  String get sceneryRain;
-
-  /// Weather choice
-  ///
-  /// In en, this message translates to:
   /// **'Snow'**
   String get scenerySnow;
 

@@ -285,9 +285,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sceneryClear => 'Ясно';
 
   @override
-  String get sceneryRain => 'Дождь';
-
-  @override
   String get scenerySnow => 'Снег';
 
   @override

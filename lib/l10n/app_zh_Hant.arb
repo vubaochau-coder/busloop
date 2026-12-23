@@ -83,7 +83,6 @@
   "sceneryDusk": "黃昏",
   "sceneryNight": "夜晚",
   "sceneryClear": "晴",
-  "sceneryRain": "雨",
   "scenerySnow": "雪",
   "sceneryAutoHint": "自動：跟隨手機時間，天氣每隔幾小時變化。"
 }

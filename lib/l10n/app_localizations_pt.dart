@@ -287,9 +287,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get sceneryClear => 'Limpo';
 
   @override
-  String get sceneryRain => 'Chuva';
-
-  @override
   String get scenerySnow => 'Neve';
 
   @override

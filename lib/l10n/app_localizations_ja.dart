@@ -274,9 +274,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sceneryClear => '晴れ';
 
   @override
-  String get sceneryRain => '雨';
-
-  @override
   String get scenerySnow => '雪';
 
   @override

@@ -54,7 +54,7 @@ final class Settings extends Equatable {
   /// The times of day and weathers the player may fix (roadmap 6.2), by
   /// name; anything else means automatic.
   static const scenePhases = ['day', 'dusk', 'night'];
-  static const sceneWeathers = ['clear', 'rain', 'snow'];
+  static const sceneWeathers = ['clear', 'snow'];
 
   /// [value] when it is one of [names], else `null` (automatic): a choice
   /// this version does not know falls back to automatic.

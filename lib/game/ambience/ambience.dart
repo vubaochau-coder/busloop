@@ -28,8 +28,8 @@ final class Ambience {
         weather ?? weatherAt(local),
       );
 
-  /// Clear 60% of the time; rain 20%; snow 20% in December to February,
-  /// clear the rest of the year.
+  /// Snow 30% of the time in December to February, clear otherwise (rain
+  /// was dropped 2026-12-23: hard to make look good).
   static Weather weatherAt(DateTime local) {
     final roll =
         _hash(
@@ -37,8 +37,7 @@ final class Ambience {
           local.hour ~/ weatherHours,
         ) %
         100;
-    if (roll < 60) return Weather.clear;
-    if (roll < 80) return Weather.rain;
+    if (roll < 70) return Weather.clear;
     final winter = local.month == 12 || local.month <= 2;
     return winter ? Weather.snow : Weather.clear;
   }

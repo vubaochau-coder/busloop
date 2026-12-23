@@ -104,13 +104,13 @@ class HomeScenePainter extends CustomPainter {
       unit: unit,
       width: size.width,
     )..paintPosts(canvas);
+    final air = AmbiencePainter(ambience, pixel: unit)
+      ..paintLight(canvas, Offset.zero & size);
     HomeWeatherPainter(
       terminal: terminal,
       roadTop: roadTop,
       size: size,
-    ).paint(canvas, ambience.weather, time);
-    final air = AmbiencePainter(ambience, pixel: unit)
-      ..paintLight(canvas, Offset.zero & size);
+    ).paint(canvas, ambience);
     air.paintSky(
       canvas,
       Rect.fromLTRB(0, 0, size.width, base - HomeTerminalPainter.height * unit),

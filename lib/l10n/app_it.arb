@@ -83,7 +83,6 @@
   "sceneryDusk": "Tramonto",
   "sceneryNight": "Notte",
   "sceneryClear": "Sereno",
-  "sceneryRain": "Pioggia",
   "scenerySnow": "Neve",
   "sceneryAutoHint": "Auto segue l'ora del telefono; il meteo cambia ogni poche ore."
 }

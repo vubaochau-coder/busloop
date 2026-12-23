@@ -284,9 +284,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get sceneryClear => 'Cerah';
 
   @override
-  String get sceneryRain => 'Hujan';
-
-  @override
   String get scenerySnow => 'Salju';
 
   @override

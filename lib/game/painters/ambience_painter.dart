@@ -8,7 +8,7 @@ import '../ambience/weather.dart';
 /// The time of day and the weather over a scene (roadmap 6.2), in three
 /// layers drawn between the ground and the buses: [paintLight] tints the
 /// ground already drawn, [paintSky] adds the dusk glow or the stars and
-/// moon, [paintWeather] the rain or snow. Buses and passengers are drawn
+/// moon, [paintWeather] the snow. Buses and passengers are drawn
 /// after it, untouched, so their colors stay as easy to tell apart as by
 /// day. [pixel] is one sprite pixel.
 final class AmbiencePainter {
@@ -19,13 +19,11 @@ final class AmbiencePainter {
 
   static const _duskLight = Color(0xFFF4CDB4);
   static const _nightLight = Color(0xFF5A6AA0);
-  static const _rainLight = Color(0xFFB4BDCB);
-  static const _snowLight = Color(0xFFD2DCEA);
+  static const _snowLight = Color(0xFFE6ECF4);
   static const _duskGlow = Color(0xA6FF9A5C);
   static const _star = Color(0xFFFFF6D8);
   static const _moon = Color(0xFFF6EBC4);
   static const _moonShade = Color(0xFFD9C994);
-  static const _drop = Color(0xA6DCE8F6);
   static const _flake = Color(0xF0FFFFFF);
 
   /// Rows of the moon, 7 × 7 pixels: `#` lit, `+` a crater.
@@ -82,17 +80,13 @@ final class AmbiencePainter {
     }
   }
 
-  /// Rain streaks or snowflakes over [area], falling with [clock].
+  /// Snowflakes over [area], falling with [clock].
   void paintWeather(Canvas canvas, Rect area, double clock) {
     if (ambience.weather == Weather.clear) return;
     canvas
       ..save()
       ..clipRect(area);
-    if (ambience.weather == Weather.rain) {
-      _rain(canvas, area, clock);
-    } else {
-      _snow(canvas, area, clock);
-    }
+    _snow(canvas, area, clock);
     canvas.restore();
   }
 
@@ -104,7 +98,6 @@ final class AmbiencePainter {
 
   Color get _weatherLight => switch (ambience.weather) {
     Weather.clear => const Color(0xFFFFFFFF),
-    Weather.rain => _rainLight,
     Weather.snow => _snowLight,
   };
 
@@ -112,7 +105,7 @@ final class AmbiencePainter {
       Color.from(alpha: 1, red: a.r * b.r, green: a.g * b.g, blue: a.b * b.b);
 
   /// Pixels of the drawing, never thinner than one and a half logical
-  /// pixels so that rain and stars still show on small screens.
+  /// pixels so that flakes and stars still show on small screens.
   double get _dot => math.max(pixel, 1.5);
 
   /// About one star per 24 × 24 sprite pixels; each fades now and then.
@@ -144,29 +137,6 @@ final class AmbiencePainter {
           paint,
         );
       }
-    }
-  }
-
-  /// Short slanting streaks, about one per 22 × 22 sprite pixels.
-  void _rain(Canvas canvas, Rect area, double clock) {
-    final count = (area.width * area.height / (22 * 22 * pixel * pixel)).ceil();
-    final paint = Paint()
-      ..isAntiAlias = false
-      ..color = _drop;
-    final fall = area.height + 8 * pixel;
-    for (var i = 0; i < count; i++) {
-      final speed = (110 + 50 * _unit(i, 4)) * pixel;
-      final y = (_unit(i, 2) * fall + clock * speed) % fall - 6 * pixel;
-      final x =
-          area.left +
-          (_unit(i, 1) * area.width - (y / fall) * 30 * pixel) % area.width;
-      final top = area.top + y;
-      canvas
-        ..drawRect(Rect.fromLTWH(x, top, _dot, 3 * pixel), paint)
-        ..drawRect(
-          Rect.fromLTWH(x - _dot, top + 3 * pixel, _dot, 3 * pixel),
-          paint,
-        );
     }
   }
 

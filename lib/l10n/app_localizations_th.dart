@@ -280,9 +280,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get sceneryClear => 'แจ่มใส';
 
   @override
-  String get sceneryRain => 'ฝน';
-
-  @override
   String get scenerySnow => 'หิมะ';
 
   @override

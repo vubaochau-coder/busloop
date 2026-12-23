@@ -32,7 +32,7 @@ class SceneryTileWidget extends StatelessWidget {
   /// The part shown: the top, down to the first lane of the road.
   static const _shown = Size(84, 80);
 
-  /// Two seconds into the scene, when rain and snow are well spread.
+  /// Two seconds into the scene, when the snow is well spread.
   static const _moment = AlwaysStoppedAnimation<double>(2);
 
   static const _pickedFrame = Color(0xFFF2B630);

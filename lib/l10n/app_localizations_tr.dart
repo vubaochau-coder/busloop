@@ -284,9 +284,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sceneryClear => 'Açık';
 
   @override
-  String get sceneryRain => 'Yağmur';
-
-  @override
   String get scenerySnow => 'Kar';
 
   @override
