@@ -762,24 +762,43 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   lề, hai bên vòng đường, giữa vòng và bãi, dưới vòng (`LampPlanner`,
   `StreetLampPainter`, `HomeLampPainter`). Ánh đèn vẽ sau ánh sáng giờ và
   trước xe, khách nên không đổi màu xe, khách. Thời tiết gieo một lần mỗi 3 giờ từ
-  ngày giờ (hàm băm, máy nào cũng như nhau): 60% quang, 20% **mưa** (ánh
-  xám, vệt mưa xiên), 20% **tuyết** từ tháng 12 tới tháng 2 (ánh lạnh, bông
-  tuyết bay; các tháng khác là trời quang). Không có bướm khi trời tối hoặc
-  mưa tuyết. Ánh sáng chỉ **nhân lên phần nền đã vẽ** (chỉ làm tối đi);
-  xe, khách, khung chỗ đỗ (màu cảnh báo), icon khoá vẽ sau nên **giữ nguyên
-  màu**, nền tối đi nên xe còn nổi hơn ban ngày (có test). Mưa, tuyết rơi
-  dưới xe và khách trong màn chơi (`Ambience`, `AmbiencePainter`). Chỉ là
-  hình, không đổi luật.
+  ngày giờ (hàm băm, máy nào cũng như nhau): 30% **tuyết** từ tháng 12 tới
+  tháng 2, còn lại trời quang (không còn mưa: bỏ 2026-12-23 vì khó vẽ đẹp).
+  Không có bướm khi trời tối hoặc có tuyết. Ánh sáng chỉ **nhân lên phần
+  nền đã vẽ** (chỉ làm tối đi); xe, khách, khung chỗ đỗ (màu cảnh báo),
+  icon khoá vẽ sau nên **giữ nguyên màu**, nền tối đi nên xe còn nổi hơn
+  ban ngày (có test). Chỉ là hình, không đổi luật (`Ambience`,
+  `AmbiencePainter`).
+  **Cảnh tuyết (mùa đông)**: tuyết đọng gồ ghề trên mái, đồng hồ, bậu và
+  mép cửa sổ, mái hiên, thanh rào, dọc chân tường, mép vỉa hè và mép
+  đường, cột băng dưới mái, đống tuyết dưới chân cây (`SnowCoverPainter`);
+  tuyết vẽ sau ánh sáng giờ bằng ánh riêng (ngày trắng, hoàng hôn ửng hồng,
+  đêm xanh ánh trăng) cho khỏi xám. Bông tuyết rơi chỉ ở trang chủ, màn
+  chơi không có cho đỡ rối. Người tuyết ở trang chủ đứng ở cửa trống, hai
+  cửa bên cạnh để trống cho nổi. Khách mặc áo khoác có cúc, khoảng nửa số
+  khách đội mũ len có gân và quả bông (hồng hoặc nâu: không trắng vì lẫn
+  với nền ô khách, không trùng màu xe), khoảng một phần ba quàng khăn;
+  mỗi khách giữ nguyên đồ khi xếp hàng và khi nhảy lên xe
+  (`WinterWearPainter`).
+  **Giáng sinh**: từ 1/12 tới 6/1 với mọi thời tiết, và mọi lúc có tuyết
+  (`Ambience.holiday`). Trang chủ: dây đèn dọc mái hiên (ban đêm nhấp
+  nháy), vòng nguyệt quế hai bên đồng hồ, cột đèn quấn sọc kẹo gậy, cây
+  thông có sao và hộp quà cạnh người tuyết (`HomeHolidayPainter`). Màn
+  chơi: dây đèn dọc mái hiên và thanh rào, cứ cách một cây cỏ đứng yên lại
+  thay bằng người tuyết (khi có tuyết), cây thông kèm quà, hoặc chồng quà
+  (`WeatherDetailPainter`); không đè khách, ô đón khách hay xe. Khoảng một
+  phần ba số mũ là mũ ông già Noel. Cột đèn trang chủ vẽ sau trang trí của
+  nhà ga (đứng trước mái hiên, dây đèn).
   **Người chơi tự chọn cảnh vật** (dòng "Cảnh vật" trong bảng Cài đặt mở
   một bảng nhỏ): Thời gian Tự động / Ngày / Hoàng hôn / Đêm và Thời tiết
-  Tự động / Nắng / Mưa / Tuyết, mỗi nhóm chọn riêng; mặc định Tự động như
+  Tự động / Nắng / Tuyết, mỗi nhóm chọn riêng; mặc định Tự động như
   trên. Chọn tuyết thì có tuyết ở mọi tháng. Lưu trong `Settings`
   (`scenePhase`, `sceneWeather`, `null` là tự động), đổi là trang chủ và
   màn chơi vẽ lại ngay (`SceneChoice`). Mỗi lựa chọn là **một ô ảnh nhỏ**
   của chính cảnh trang chủ (giữa nhà ga, hai cột đèn, dải trời; ảnh tĩnh)
   kèm tên bên dưới, ô đang chọn viền vàng có dấu tích (góp ý chủ dự án):
-  ô giờ vẽ theo thời tiết đang chọn, ô thời tiết vẽ theo giờ đang chọn, ô
-  Tự động vẽ cảnh lúc này (`SceneryTileWidget`).
+  ô giờ luôn vẽ trời quang, không theo thời tiết; ô thời tiết vẽ theo giờ
+  đang chọn; ô Tự động vẽ cảnh lúc này (`SceneryTileWidget`).
 - **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** ("Thắng!", "Kẹt!",
   tiêu đề bảng; tên game ở màn hình chính là logo chữ pixel vẽ trong code)
   dùng font pixel (`TitleFont` trong `lib/core/`), cỡ 0,8 lần cỡ cũ vì
@@ -1345,12 +1364,19 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
          tắt ban ngày, bật sáng khi về đêm (mục 6.2). Test: đèn chỉ đứng
          trên nền trống (không đè đường, bãi, trạm, cột khách), mọi cỡ bãi
          và màn hình đều có đèn. Chủ dự án đã thử trên máy thật.
-       - 🟡 Tự chọn cảnh vật trong Cài đặt (`feat/scenery-setting`, góp ý
-         2026-12-23): giờ (tự động, ngày, hoàng hôn, đêm) và thời tiết (tự
-         động, nắng, mưa, tuyết), mục 6.2. Test: lưu / đọc JSON, giá trị
+       - 🟡 Tự chọn cảnh vật trong Cài đặt (busloop#57,
+         `feat/scenery-setting`, góp ý 2026-12-23): giờ (tự động, ngày,
+         hoàng hôn, đêm) và thời tiết (tự động, nắng, tuyết), mục 6.2. Test: lưu / đọc JSON, giá trị
          lạ về tự động, chọn cố định thắng đồng hồ, chọn trong bảng lưu
          ngay, ô ảnh vẽ đúng cảnh của lựa chọn, bảng vừa 360×640 ở 15
          ngôn ngữ.
+       - 🟡 Cảnh tuyết và Giáng sinh, bỏ mưa (`feat/weather-details`, góp
+         ý 2026-12-23): tuyết đọng, người tuyết, áo khoác, mũ len, khăn,
+         mũ Noel, dây đèn, vòng nguyệt quế, cây thông, hộp quà, cột kẹo
+         gậy (mục 6.2). Test: không còn mưa, tuyết chỉ tháng 12–2, mùa
+         Giáng sinh 1/12–6/1 hoặc khi có tuyết, đồ mùa đông không trùng
+         màu xe và không trắng, cây cỏ nhường chỗ xen kẽ cho trang trí,
+         tuyết đêm vẫn sáng.
      - ⬜ Đuôi xe quét qua ô bên cạnh khi rẽ từ bãi ra vòng (1–3 khung
        hình), xem [`dev_notes.md`](dev_notes.md) mục 5.
      - ✅ Hiệu ứng chạm xe và thắng màn (busloop#37, `feat/tap-win-effects`, mục
@@ -1584,6 +1610,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-23 | **Trạm trên màn hình tách khỏi engine, xe vào khung đúng thứ tự chạm** (chủ dự án chốt): engine vẫn quyết định ngay lúc chạm (chắn, trạm đầy, khách lên xe nào). Trên màn hình khung chỉ trống khi xe cũ lùi ra hẳn; xe chạm không giữ khung sẵn mà xếp hàng theo thứ tự chạm, xe đầu hàng vào khung trống trước. Tối đa số xe chờ bằng số khung đang mở, quá thì báo "Đường đầy". Xe ra R chờ ở đầu làn R; xe ra T vẫn chờ trong bãi (T bị quét đuôi). Thay luật "trạm trên màn hình cũng tính" (11d-5) |
 | 2026-12-23 | **Người chơi tự chọn cảnh vật** (chủ dự án yêu cầu): giữ bảng Cài đặt, thêm một dòng "Cảnh vật" mở bảng nhỏ chọn giờ (tự động / ngày / hoàng hôn / đêm) và thời tiết (tự động / nắng / mưa / tuyết) riêng; tuyết chọn tay được mọi tháng. Không tách màn hình cài đặt riêng vì mới có ít mục |
 | 2026-12-23 | **Xe ở màn hình chính nhìn ngang** (chủ dự án): người và nhà ga vẽ nhìn thẳng nên xe nhìn từ trên trông lạc; xe trong màn chơi giữ nhìn từ trên vì lối chơi cần thấy hướng xe |
+| 2026-12-23 | **Bỏ thời tiết mưa, thêm cảnh mùa đông và Giáng sinh** (chủ dự án yêu cầu): mưa khó vẽ đẹp nên bỏ; tuyết là cảnh mùa đông (tuyết đọng, người tuyết, áo khoác, mũ len hồng / nâu, khăn), không bắt buộc tuyết rơi nên màn chơi không có bông tuyết. Trang trí Giáng sinh khi có tuyết và từ 1/12 tới 6/1. Đồ của khách không trắng (lẫn nền ô khách) và không trùng màu xe |
 
 ## 13. Còn cần chốt
 

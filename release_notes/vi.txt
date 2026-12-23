@@ -4,5 +4,5 @@
 • Mũi tên chỉ hướng xe chạy; con số là số chỗ còn trống.
 • Booster: Cẩu Xe, Xáo Màu; chạm chỗ đỗ khoá để mở.
 • Nhạc nền êm dịu; Cài đặt chỉnh âm lượng, chọn cảnh vật, 15 ngôn ngữ.
-• Kiểu pixel đến cả nút, thanh kéo: xe nhún khi chạm, pháo giấy khi thắng; ngày đêm, mưa, tuyết.
+• Kiểu pixel đến cả nút: xe nhún khi chạm, pháo giấy khi thắng; ngày đêm, tuyết, Giáng sinh.
 • Quà hằng ngày: vào mỗi ngày nhận xu và booster.
