@@ -10,11 +10,14 @@ import '../../../game/motion/pose.dart';
 import '../../../game/painters/ambience_painter.dart';
 import '../../../game/painters/bus_sprite_painter.dart';
 import '../../../game/painters/terminal_painter.dart';
+import '../../../game/painters/winter_wear_painter.dart';
+import '../../../game/ambience/weather.dart';
 import '../../../game/sprites/bus_pixels.dart';
 import '../../../game/sprites/sprite_sheet.dart';
 import 'home_headlight_painter.dart';
 import 'home_lamp_painter.dart';
 import 'home_terminal_painter.dart';
+import 'home_weather_painter.dart';
 
 /// The home screen's picture, in the game's pixel art (roadmap 5, 6.2):
 /// sky with drifting clouds (the logo goes there), the terminal with
@@ -101,6 +104,11 @@ class HomeScenePainter extends CustomPainter {
       unit: unit,
       width: size.width,
     )..paintPosts(canvas);
+    HomeWeatherPainter(
+      terminal: terminal,
+      roadTop: roadTop,
+      size: size,
+    ).paint(canvas, ambience.weather, time);
     final air = AmbiencePainter(ambience, pixel: unit)
       ..paintLight(canvas, Offset.zero & size);
     air.paintSky(
@@ -153,17 +161,21 @@ class HomeScenePainter extends CustomPainter {
       if (color == null) continue;
       final beat = (time * 1.5 + turn * 0.37) % 4;
       final hop = beat < 0.25 ? unit : 0.0;
+      final box = Rect.fromLTWH(
+        terminal.cellLeft(cell),
+        feet - 16 * unit - hop,
+        16 * unit,
+        16 * unit,
+      );
       canvas.drawImageRect(
         sheet.passengers[color]!,
         const Rect.fromLTWH(0, 0, 16, 16),
-        Rect.fromLTWH(
-          terminal.cellLeft(cell),
-          feet - 16 * unit - hop,
-          16 * unit,
-          16 * unit,
-        ),
+        box,
         paint,
       );
+      if (ambience.weather == Weather.snow) {
+        const WinterWearPainter().paint(canvas, turn, box);
+      }
     }
   }
 

@@ -8,6 +8,7 @@ import 'pixel_baker.dart';
 import 'scenery_pixels.dart';
 import '../scene/scenery_kind.dart';
 import 'sprite_colors.dart';
+import 'winter_wear_pixels.dart';
 
 /// Every sprite of the scene, baked once from the pixel maps. Drawn with
 /// [paintFor], which keeps the pixels sharp at any zoom.
@@ -17,6 +18,7 @@ final class SpriteSheet {
     required this.buses,
     required this.lotBuses,
     required this.scenery,
+    required this.winterWear,
   });
 
   /// The sheet, baked on first use.
@@ -33,6 +35,9 @@ final class SpriteSheet {
 
   /// The frames of every plant and animal around the scene.
   final Map<SceneryKind, List<Image>> scenery;
+
+  /// Winter clothes over passengers: cream hat, charcoal hat, scarf.
+  final List<Image> winterWear;
 
   /// A paint for drawing sprites at [opacity], without smoothing.
   static Paint paintFor([double opacity = 1]) => Paint()
@@ -66,6 +71,11 @@ final class SpriteSheet {
             bakePixels(frame, _sceneryColors(kind)),
         ],
     },
+    winterWear: [
+      bakePixels(beaniePixels, winterKnits[0]),
+      bakePixels(beaniePixels, winterKnits[1]),
+      bakePixels(scarfPixels, winterKnits[2]),
+    ],
   );
 
   static List<List<String>> _sceneryFrames(SceneryKind kind) => switch (kind) {

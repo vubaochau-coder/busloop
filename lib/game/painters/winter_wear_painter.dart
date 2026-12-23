@@ -1,0 +1,25 @@
+import 'dart:ui';
+
+import '../sprites/sprite_sheet.dart';
+import 'pixel_noise.dart';
+
+/// Hats and scarves over passengers when it snows (roadmap 6.2): each
+/// passenger, known by a [seed] that stays theirs while they wait, wears a
+/// hat about half the time and a scarf about a third of the time.
+final class WinterWearPainter {
+  const WinterWearPainter();
+
+  /// Draws [seed]'s clothes over the passenger drawn in [box].
+  void paint(Canvas canvas, int seed, Rect box, [double opacity = 1]) {
+    final knits = SpriteSheet.instance.winterWear;
+    final paint = SpriteSheet.paintFor(opacity);
+    const source = Rect.fromLTWH(0, 0, 16, 16);
+    if (PixelNoise.unit(seed, 31) < 0.35) {
+      canvas.drawImageRect(knits[2], source, box, paint);
+    }
+    final hat = PixelNoise.unit(seed, 37);
+    if (hat < 0.55) {
+      canvas.drawImageRect(knits[hat < 0.3 ? 0 : 1], source, box, paint);
+    }
+  }
+}

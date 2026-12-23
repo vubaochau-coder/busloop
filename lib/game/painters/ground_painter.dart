@@ -11,6 +11,7 @@ import 'scenery_painter.dart';
 import 'station_painter.dart';
 import 'street_lamp_painter.dart';
 import 'terminal_painter.dart';
+import 'weather_detail_painter.dart';
 import 'zone_floor_painter.dart';
 
 /// The ground of the scene (roadmap 5, 6.2): the terminal, grass, the
@@ -61,6 +62,7 @@ final class GroundPainter {
     _lotGrid(canvas);
     FencePainter(l).paint(canvas);
     final terminal = TerminalPainter(l)..paint(canvas, clock);
+    WeatherDetailPainter(l).paint(canvas, ambience.weather, scenery, clock);
     SceneryPainter(
       scenery,
       butterflies: ambience == Ambience.clearDay,
