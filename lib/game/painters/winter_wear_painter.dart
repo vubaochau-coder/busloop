@@ -6,9 +6,12 @@ import 'pixel_noise.dart';
 /// Winter clothes over passengers when it snows (roadmap 6.2): everyone
 /// wears a buttoned coat; each passenger, known by a seed that stays
 /// theirs while they wait, wears a hat about half the time and a scarf
-/// about a third of the time.
+/// about a third of the time; at Christmas ([holiday]) about a third of
+/// the hats are Santa hats.
 final class WinterWearPainter {
-  const WinterWearPainter();
+  const WinterWearPainter({this.holiday = false});
+
+  final bool holiday;
 
   /// Draws [seed]'s clothes over the passenger drawn in [box].
   void paint(Canvas canvas, int seed, Rect box, [double opacity = 1]) {
@@ -20,8 +23,8 @@ final class WinterWearPainter {
       canvas.drawImageRect(knits[2], source, box, paint);
     }
     final hat = PixelNoise.unit(seed, 37);
-    if (hat < 0.55) {
-      canvas.drawImageRect(knits[hat < 0.3 ? 0 : 1], source, box, paint);
-    }
+    if (hat >= 0.6) return;
+    final pick = holiday && hat < 0.2 ? 4 : (hat < 0.4 ? 0 : 1);
+    canvas.drawImageRect(knits[pick], source, box, paint);
   }
 }

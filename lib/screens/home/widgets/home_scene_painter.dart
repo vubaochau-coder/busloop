@@ -10,6 +10,7 @@ import '../../../game/sprites/sprite_sheet.dart';
 import 'bus_side_pixels.dart';
 import 'home_bus_sprites.dart';
 import 'home_headlight_painter.dart';
+import 'home_holiday_painter.dart';
 import 'home_lamp_painter.dart';
 import 'home_passenger_painter.dart';
 import 'home_terminal_painter.dart';
@@ -102,6 +103,11 @@ class HomeScenePainter extends CustomPainter {
       roadTop: roadTop,
       size: size,
     ).paint(canvas, ambience);
+    HomeHolidayPainter(
+      terminal: terminal,
+      roadTop: roadTop,
+      lampXs: lamps.xs,
+    ).paint(canvas, ambience, time);
     air.paintSky(
       canvas,
       Rect.fromLTRB(0, 0, size.width, base - HomeTerminalPainter.height * unit),
@@ -113,7 +119,7 @@ class HomeScenePainter extends CustomPainter {
     }
     HomePassengerPainter(
       terminal: terminal,
-      weather: ambience.weather,
+      ambience: ambience,
     ).paint(canvas, roadTop - unit, time);
     _traffic(canvas, size, roadTop, time);
     air.paintWeather(canvas, Offset.zero & size, time);

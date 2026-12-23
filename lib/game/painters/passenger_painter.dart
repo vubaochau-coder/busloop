@@ -9,12 +9,19 @@ import 'winter_wear_painter.dart';
 /// Draws the passenger columns, curb first, and the passengers jumping onto
 /// buses (roadmap 4.8, 5): six rows in full, a seventh faded.
 final class PassengerPainter {
-  const PassengerPainter(this.layout, {this.winter = false});
+  const PassengerPainter(
+    this.layout, {
+    this.winter = false,
+    this.holiday = false,
+  });
 
   final SceneLayout layout;
 
   /// Snowing: passengers wear hats and scarves (roadmap 6.2).
   final bool winter;
+
+  /// Christmas: some of the hats are Santa hats.
+  final bool holiday;
 
   void paintColumns(Canvas canvas, LotScene scene) {
     final l = layout;
@@ -37,12 +44,9 @@ final class PassengerPainter {
           SpriteSheet.paintFor(opacity),
         );
         if (winter) {
-          const WinterWearPainter().paint(
-            canvas,
-            c * 997 + column.length - row,
-            box,
-            opacity,
-          );
+          WinterWearPainter(
+            holiday: holiday,
+          ).paint(canvas, c * 997 + column.length - row, box, opacity);
         }
       }
     }
@@ -69,7 +73,7 @@ final class PassengerPainter {
         SpriteSheet.paintFor(),
       );
       if (winter) {
-        const WinterWearPainter().paint(canvas, hop.passenger, box);
+        WinterWearPainter(holiday: holiday).paint(canvas, hop.passenger, box);
       }
     }
   }

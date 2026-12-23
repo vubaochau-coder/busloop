@@ -36,7 +36,8 @@ final class SpriteSheet {
   /// The frames of every plant and animal around the scene.
   final Map<SceneryKind, List<Image>> scenery;
 
-  /// Winter clothes over passengers: cream hat, grey hat, scarf, coat.
+  /// Winter clothes over passengers: pink hat, brown hat, scarf, coat,
+  /// Santa hat.
   final List<Image> winterWear;
 
   /// A paint for drawing sprites at [opacity], without smoothing.
@@ -76,6 +77,7 @@ final class SpriteSheet {
       bakePixels(beaniePixels, winterKnits[1]),
       bakePixels(scarfPixels, winterKnits[2]),
       bakePixels(coatPixels, winterKnits[3]),
+      bakePixels(santaHatPixels, winterKnits[4]),
     ],
   );
 

@@ -45,6 +45,27 @@ const scarfPixels = [
   '................',
 ];
 
+/// A Santa hat leaning right, its pompom up on the right: `r` red, `d`
+/// red in shadow, `t` white trim, `p` pompom.
+const santaHatPixels = [
+  '................',
+  '..........kkk...',
+  '.........kpppk..',
+  '......kkkkpppk..',
+  '.....krrdkkkk...',
+  '....krrrrrddk...',
+  '...kttttttttk...',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+  '................',
+];
+
 const coatPixels = [
   '................',
   '................',
@@ -64,7 +85,8 @@ const coatPixels = [
   '................',
 ];
 
-/// The knits: a pink hat, a brown hat, the scarf, the coat buttons.
+/// The knits: a pink hat, a brown hat, the scarf, the coat buttons, the
+/// Santa hat.
 const winterKnits = [
   {
     'k': Color(0xFF1E2128),
@@ -82,4 +104,11 @@ const winterKnits = [
   },
   {'k': Color(0xFF1E2128), 'w': Color(0xFFF29BC0), 'b': Color(0xFF8A5A3C)},
   {'o': Color(0xFF1E2128)},
+  {
+    'k': Color(0xFF1E2128),
+    'r': Color(0xFFC8303A),
+    'd': Color(0xFF962430),
+    't': Color(0xFFF4F1EA),
+    'p': Color(0xFFF4F1EA),
+  },
 ];

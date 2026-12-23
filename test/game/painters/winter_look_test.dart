@@ -6,6 +6,10 @@ import 'package:busloop/game/painters/weather_detail_painter.dart';
 import 'package:busloop/game/scene/scenery_kind.dart';
 import 'package:busloop/game/scene/scenery_spot.dart';
 import 'package:busloop/game/sprites/snowman_pixels.dart';
+import 'package:busloop/game/sprites/holiday_pixels.dart';
+import 'package:busloop/game/ambience/ambience.dart';
+import 'package:busloop/game/ambience/weather.dart';
+import 'package:busloop/game/layout/scene_layout.dart';
 import 'package:busloop/game/sprites/winter_wear_pixels.dart';
 import 'package:busloop/engine/model/bus_color.dart';
 import 'package:busloop/game/bus_palette.dart';
@@ -13,7 +17,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('winter clothes are 16 × 16 and never in a bus color', () {
-    for (final rows in [beaniePixels, scarfPixels, coatPixels]) {
+    for (final rows in [
+      beaniePixels,
+      scarfPixels,
+      coatPixels,
+      santaHatPixels,
+    ]) {
       expect(rows, hasLength(16));
       for (final row in rows) {
         expect(row, hasLength(16));
@@ -40,7 +49,7 @@ void main() {
     expect(snowmanPixels, hasLength(16));
   });
 
-  test('the snowman takes the place of the lowest still plant', () {
+  test('the snowman and, at Christmas, the tree replace the lowest plants', () {
     ScenerySpot spot(double y, {Rect? roam}) => ScenerySpot(
       kind: SceneryKind.values.first,
       foot: Offset(10, y),
@@ -48,10 +57,37 @@ void main() {
       phase: 0,
       roam: roam,
     );
+    final layout = SceneLayout.fit(
+      size: const Size(390, 760),
+      pixelRatio: 1,
+      lotWidth: 6,
+      lotHeight: 6,
+      columnCount: 6,
+    );
     final low = spot(80);
-    final spots = [spot(20), low, spot(99, roam: Rect.largest)];
-    expect(WeatherDetailPainter.snowmanSpot(spots), same(low));
-    expect(WeatherDetailPainter.snowmanSpot(const []), isNull);
+    final middle = spot(50);
+    final spots = [spot(20), low, middle, spot(99, roam: Rect.largest)];
+    WeatherDetailPainter at(Weather weather, {bool holiday = false}) =>
+        WeatherDetailPainter(
+          layout,
+          Ambience(DayPhase.day, weather, holiday: holiday),
+          spots,
+        );
+    final winter = at(Weather.snow, holiday: true);
+    expect(winter.snowman, same(low));
+    expect(winter.tree, same(middle));
+    expect(winter.replaces(spots.first), isFalse);
+    final christmas = at(Weather.clear, holiday: true);
+    expect(christmas.snowman, isNull);
+    expect(christmas.tree, same(low));
+    final plain = at(Weather.clear);
+    expect(spots.where(plain.replaces), isEmpty);
+  });
+
+  test('every prop map is a rectangle', () {
+    for (final rows in [christmasTreePixels, wreathPixels, santaHatPixels]) {
+      expect(rows.map((row) => row.length).toSet(), hasLength(1));
+    }
   });
 
   test('snow stays bright by day and darkens but stays light at night', () {

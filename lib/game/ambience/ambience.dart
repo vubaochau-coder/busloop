@@ -9,7 +9,7 @@ import 'weather.dart';
 /// Only the ground and the sky change: buses and passengers keep their
 /// colors.
 final class Ambience {
-  const Ambience(this.phase, this.weather);
+  const Ambience(this.phase, this.weather, {this.holiday = false});
 
   /// The scene as drawn: a clear day.
   static const clearDay = Ambience(DayPhase.day, Weather.clear);
@@ -17,16 +17,27 @@ final class Ambience {
   final DayPhase phase;
   final Weather weather;
 
+  /// Christmas decorations are up: from December 1 to January 6 in any
+  /// weather, and whenever it snows (roadmap 6.2).
+  final bool holiday;
+
+  /// Whether [local] falls in the Christmas season.
+  static bool holidayAt(DateTime local) =>
+      local.month == 12 || (local.month == 1 && local.day <= 6);
+
   /// Hours that share one weather roll.
   static const weatherHours = 3;
 
   /// The ambience at [local] time, unless the player fixed the [phase] or
   /// the [weather] (roadmap 6.2); a fixed snow falls in any month.
-  static Ambience at(DateTime local, {DayPhase? phase, Weather? weather}) =>
-      Ambience(
-        phase ?? DayPhase.ofHour(local.hour),
-        weather ?? weatherAt(local),
-      );
+  static Ambience at(DateTime local, {DayPhase? phase, Weather? weather}) {
+    final sky = weather ?? weatherAt(local);
+    return Ambience(
+      phase ?? DayPhase.ofHour(local.hour),
+      sky,
+      holiday: sky == Weather.snow || holidayAt(local),
+    );
+  }
 
   /// Snow 30% of the time in December to February, clear otherwise (rain
   /// was dropped 2026-12-23: hard to make look good).
@@ -52,10 +63,13 @@ final class Ambience {
 
   @override
   bool operator ==(Object other) =>
-      other is Ambience && other.phase == phase && other.weather == weather;
+      other is Ambience &&
+      other.phase == phase &&
+      other.weather == weather &&
+      other.holiday == holiday;
 
   @override
-  int get hashCode => Object.hash(phase, weather);
+  int get hashCode => Object.hash(phase, weather, holiday);
 
   @override
   String toString() => 'Ambience(${phase.name}, ${weather.name})';

@@ -38,7 +38,8 @@ final class AmbiencePainter {
   ];
 
   /// Whether nothing changes: a clear day.
-  bool get isPlain => ambience == Ambience.clearDay;
+  bool get isPlain =>
+      ambience.phase == DayPhase.day && ambience.weather == Weather.clear;
 
   /// The light of the hour and the weather, multiplied over what is
   /// already drawn in [area]: it only ever darkens, so buses, all brighter

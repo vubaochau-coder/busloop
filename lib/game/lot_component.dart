@@ -80,6 +80,7 @@ class LotComponent extends PositionComponent
     final passengers = PassengerPainter(
       layout,
       winter: game.ambience.weather == Weather.snow,
+      holiday: game.ambience.holiday,
     )..paintColumns(canvas, scene);
     for (final phase in [
       BusPhase.parked,

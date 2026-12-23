@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import '../ambience/ambience.dart';
 import '../ambience/day_phase.dart';
-import '../ambience/weather.dart';
 import '../station/station_look.dart';
 import '../layout/scene_layout.dart';
 import '../scene/scenery_spot.dart';
@@ -64,15 +63,13 @@ final class GroundPainter {
     _lotGrid(canvas);
     FencePainter(l).paint(canvas);
     final terminal = TerminalPainter(l)..paint(canvas, clock);
-    final snowman = ambience.weather == Weather.snow
-        ? WeatherDetailPainter.snowmanSpot(scenery)
-        : null;
+    final air = AmbiencePainter(ambience, pixel: l.zoneTile / 16);
+    final decor = WeatherDetailPainter(l, ambience, scenery);
     SceneryPainter([
       for (final spot in scenery)
-        if (!identical(spot, snowman)) spot,
-    ], butterflies: ambience == Ambience.clearDay).paint(canvas, clock);
+        if (!decor.replaces(spot)) spot,
+    ], butterflies: air.isPlain).paint(canvas, clock);
     final streetLamps = StreetLampPainter(lamps)..paintPosts(canvas);
-    final air = AmbiencePainter(ambience, pixel: l.zoneTile / 16);
     if (!air.isPlain) {
       air
         ..paintLight(canvas, Offset.zero & l.size)
@@ -81,11 +78,11 @@ final class GroundPainter {
           Rect.fromLTRB(0, 0, width, terminal.skyBottom),
           clock,
         );
-      WeatherDetailPainter(l).paint(canvas, ambience, scenery);
-      if (ambience.phase == DayPhase.night) {
-        terminal.paintLights(canvas, clock);
-        streetLamps.paintGlow(canvas);
-      }
+    }
+    decor.paint(canvas, clock);
+    if (ambience.phase == DayPhase.night) {
+      terminal.paintLights(canvas, clock);
+      streetLamps.paintGlow(canvas);
     }
     StationPainter(l).paint(canvas, look, bayLine);
   }

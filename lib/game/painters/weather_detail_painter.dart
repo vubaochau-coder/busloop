@@ -5,58 +5,90 @@ import '../ambience/weather.dart';
 import '../layout/scene_layout.dart';
 import '../scene/scenery_spot.dart';
 import 'fence_painter.dart';
+import 'gift_pile_painter.dart';
 import 'snow_cover_painter.dart';
-import 'snowman_painter.dart';
+import 'lit_sprite_painter.dart';
+import '../ambience/day_phase.dart';
+import '../sprites/holiday_pixels.dart';
+import '../sprites/snowman_pixels.dart';
 
-/// The winter look of a level's ground (roadmap 6.2): snow on the
-/// terminal's roof, clock, ledges and awning, on the fence rail and in
-/// drifts at the foot of the plants, and a snowman on the lawn in place of
-/// one plant. Never on the passenger zone, the station or the lot, so
+/// The winter and Christmas look of a level's ground (roadmap 6.2): snow
+/// on the terminal's roof, clock, ledges and awning, on the fence rail and
+/// in drifts at the foot of the plants, a snowman on the lawn in place of
+/// one plant; at Christmas a tree in place of another. Never on the passenger zone, the station or the lot, so
 /// passengers and buses keep their colors. Drawn after the light of the
 /// hour, in a light of its own, so the snow stays bright.
 final class WeatherDetailPainter {
-  const WeatherDetailPainter(this.layout);
-
-  final SceneLayout layout;
-
-  /// The plant that makes room for the snowman: the lowest one standing
-  /// still, if any.
-  static ScenerySpot? snowmanSpot(List<ScenerySpot> scenery) {
-    ScenerySpot? best;
-    for (final spot in scenery) {
-      if (spot.roam != null) continue;
-      if (best == null || spot.foot.dy > best.foot.dy) best = spot;
-    }
-    return best;
+  WeatherDetailPainter(this.layout, this.ambience, List<ScenerySpot> scenery)
+    : _scenery = scenery {
+    final still = [
+      for (final spot in scenery)
+        if (spot.roam == null) spot,
+    ]..sort((a, b) => b.foot.dy.compareTo(a.foot.dy));
+    final props = still.iterator;
+    snowman = _snow && props.moveNext() ? props.current : null;
+    tree = ambience.holiday && props.moveNext() ? props.current : null;
   }
 
-  void paint(Canvas canvas, Ambience ambience, List<ScenerySpot> scenery) {
-    if (ambience.weather != Weather.snow) return;
-    _terminalSnow(canvas, ambience);
+  final SceneLayout layout;
+  final Ambience ambience;
+  final List<ScenerySpot> _scenery;
+
+  /// The lowest plants standing still make room for the snowman and, at
+  /// Christmas, the tree.
+  late final ScenerySpot? snowman;
+  late final ScenerySpot? tree;
+
+  bool get _snow => ambience.weather == Weather.snow;
+
+  /// Whether a prop stands in [spot]'s place, so the plant is not drawn.
+  bool replaces(ScenerySpot spot) =>
+      identical(spot, snowman) || identical(spot, tree);
+
+  void paint(Canvas canvas, double clock) {
+    final phase = ambience.phase;
+    final tree = this.tree;
+    if (tree != null) {
+      LitSpritePainter(
+        christmasTreePixels,
+        holidayColors,
+        pixel: tree.pixel,
+        phase: phase,
+        glow: phase == DayPhase.night ? const {'y', 'r', 'o'} : const {},
+      ).paintOn(canvas, tree.foot + Offset(0, tree.pixel));
+      GiftPilePainter(
+        pixel: tree.pixel,
+        phase: phase,
+      ).paint(canvas, tree.foot + Offset(0, tree.pixel));
+    }
+    if (!_snow) return;
+    _terminalSnow(canvas);
     final px = layout.tile / 16;
     final (left, right) = FencePainter(layout).opening;
     final y = layout.roadBottom - px;
-    SnowCoverPainter(pixel: px, phase: ambience.phase)
+    SnowCoverPainter(pixel: px, phase: phase)
       ..layer(canvas, 0, left, y, seed: 20)
       ..layer(canvas, right, layout.size.width, y, seed: 21);
-    final snowman = snowmanSpot(scenery);
-    for (final spot in scenery) {
+    for (final spot in _scenery) {
+      if (identical(spot, this.tree)) continue;
       final foot = spot.foot + Offset(0, spot.pixel);
       if (identical(spot, snowman)) {
-        SnowmanPainter(
+        LitSpritePainter(
+          snowmanPixels,
+          snowmanColors,
           pixel: spot.pixel,
-          phase: ambience.phase,
-        ).paint(canvas, foot);
+          phase: phase,
+        ).paintOn(canvas, foot);
       } else {
         SnowCoverPainter(
           pixel: spot.pixel,
-          phase: ambience.phase,
+          phase: phase,
         ).drift(canvas, foot, 12);
       }
     }
   }
 
-  void _terminalSnow(Canvas canvas, Ambience ambience) {
+  void _terminalSnow(Canvas canvas) {
     final l = layout;
     final px = l.zoneTile / 16;
     final base = l.doorstepY;

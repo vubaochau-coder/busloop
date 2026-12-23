@@ -4,7 +4,8 @@ import '../../../game/ambience/ambience.dart';
 import '../../../game/ambience/weather.dart';
 import '../../../game/painters/pixel_noise.dart';
 import '../../../game/painters/snow_cover_painter.dart';
-import '../../../game/painters/snowman_painter.dart';
+import '../../../game/painters/lit_sprite_painter.dart';
+import '../../../game/sprites/snowman_pixels.dart';
 import 'home_passenger_painter.dart';
 import 'home_terminal_painter.dart';
 
@@ -70,7 +71,12 @@ final class HomeWeatherPainter {
       final y = roadTop + 4 * u + PixelNoise.unit(i, 13) * (road - 8 * u);
       canvas.drawRect(Rect.fromLTWH(x, y, u, u), fill);
     }
-    SnowmanPainter(pixel: u, phase: ambience.phase).paint(
+    LitSpritePainter(
+      snowmanPixels,
+      snowmanColors,
+      pixel: u,
+      phase: ambience.phase,
+    ).paintOn(
       canvas,
       Offset(
         terminal.cellLeft(HomePassengerPainter.snowmanCell) + 8 * u,
