@@ -467,8 +467,10 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   thẳng ra Đ; ra **R** thì lên R, rẽ trái chạy hết T rồi ra Đ. **Khung 1
   thẳng hàng với L**: xe lên hết L chạy thẳng vào khung 1; khung khác thì
   rẽ sang Đ, chạy sang phải rồi rẽ lên. Không quay đầu. T là đoạn đường
-  riêng (rộng 1,5 tile, trước là 1,2: xe rẽ từ T sang L cần chỗ quét đuôi)
-  giữa bãi và Đ.
+  riêng giữa bãi và Đ, **sâu 2,5 tile** (bản thử 2026-12-23, chờ chủ dự án
+  duyệt; trước là 1,5, trước nữa 1,2): làn T chạy cách mép bãi 1,2 tile để
+  xe dài rẽ từ T lên L không quét đuôi vào bãi, phía trên còn khoảng trống
+  để đuôi xe rẽ từ Đ vào khung không quét trúng xe đứng chờ trên T.
   **Hàng rào** (11d-5) chạy ngang màn hình ở mép Đ giáp T, chỉ chừa **một
   lối** đúng bằng làn L: nhìn là hiểu xe phải đi vòng T → R → B → L mới ra
   được Đ.
@@ -476,11 +478,11 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   `max(1,75 tile, (rộng bãi + 1,2) / 6)` để vòng luôn bao quanh bãi (bãi
   hẹp thì vòng rộng hơn bãi). **Cổng chung** (11d-5): đỉnh làn L, mũi xe
   sát lối mở của hàng rào, ngoài đường Đ. Xe ra L hoặc B xếp hàng ở đó;
-  **xe ra R** chạy lên R và chờ ở **đầu làn R** (mũi xe ngang mép trên bãi,
-  ngoài T). **Xe ra T** (và xe ra R ở hàng trên cùng, không đủ chỗ rẽ lên
-  R) **chờ ngay trong bãi**: T nằm dưới khung, chỗ xe rẽ vào khung quét
-  đuôi, không có chỗ đứng chờ (2026-12-23 đã thử cho xe chờ trên T: đuôi xe
-  rẽ vào khung 2 quét trúng). **Vào khung đúng thứ tự chạm** (chủ dự án
+  **xe ra T hoặc R chạy ra ngay** (lên T, hoặc lên R rồi rẽ trái vào T),
+  chạy sang trái trên T và **xếp hàng trên T**, mũi xe đầu hàng sát bên
+  phải làn L (bản thử theo góp ý 2026-12-23 của chủ dự án: trước đó xe ra
+  T chờ trong bãi tới khi cả đường vào khung trống, chạm rồi đứng im vài
+  giây). Tới lượt thì chạy tiếp sang trái, rẽ lên L, qua lối mở. **Vào khung đúng thứ tự chạm****Vào khung đúng thứ tự chạm** (chủ dự án
   chốt 2026-12-23; trước là theo thứ tự tới cổng, và xe ra T / R xuất phát
   trước rồi giữ cả đường khiến xe chạm trước phải nhường): xe chưa nhận
   khung lúc chạm mà xếp hàng theo thứ tự chạm; khi một khung **trống hẳn
@@ -1417,6 +1419,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        lùi ra, xe chạm khi mọi khung có xe vẫn chạy ra đường; chạy ngẫu
        nhiên 50 màn × 3 cỡ màn hình: không kẹt, không đè nhau. Chưa kiểm
        trên máy thật.
+     - 🟡 Xe ra T / R chạy ra ngay, xếp hàng trên T (`feat/up-bus-wait-lane`,
+       PR nháp chờ chủ dự án duyệt, mục 4.8, góp ý 2026-12-23): T sâu 2,5
+       tile, thanh booster bớt 4 dp đệm dưới. Chạy ngẫu nhiên 50 màn ở
+       360 × 640: không kẹt; xe hướng lên chờ trung bình 0,6 giây từ lúc
+       chạm tới lúc chạy (trước 6,3 giây), xe hướng phải 0,2 giây (trước
+       1,9). Bãi nhỏ đi 0–4 % trên máy dài, khoảng 4 % (có màn 11 % do làm
+       tròn pixel) trên máy ngắn. Chưa kiểm trên máy thật.
      - 🟡 Hoạt cảnh mở khoá chỗ đỗ (`fix/tap-order`, mục 4.10, góp ý
        2026-12-23): tấm khoá rung rồi vỡ, ổ khoá bay lên. Test: hiệu ứng
        rung rồi vỡ rồi hết; mở chỗ thì hiệu ứng nằm đúng khung đó.
@@ -1616,6 +1625,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-23 | **Người chơi tự chọn cảnh vật** (chủ dự án yêu cầu): giữ bảng Cài đặt, thêm một dòng "Cảnh vật" mở bảng nhỏ chọn giờ (tự động / ngày / hoàng hôn / đêm) và thời tiết (tự động / nắng / mưa / tuyết) riêng; tuyết chọn tay được mọi tháng. Không tách màn hình cài đặt riêng vì mới có ít mục |
 | 2026-12-23 | **Xe ở màn hình chính nhìn ngang** (chủ dự án): người và nhà ga vẽ nhìn thẳng nên xe nhìn từ trên trông lạc; xe trong màn chơi giữ nhìn từ trên vì lối chơi cần thấy hướng xe |
 | 2026-12-23 | **Bỏ thời tiết mưa, thêm cảnh mùa đông và Giáng sinh** (chủ dự án yêu cầu): mưa khó vẽ đẹp nên bỏ; tuyết là cảnh mùa đông (tuyết đọng, người tuyết, áo khoác, mũ len hồng / nâu, khăn), không bắt buộc tuyết rơi nên màn chơi không có bông tuyết. Trang trí Giáng sinh khi có tuyết và từ 1/12 tới 6/1. Đồ của khách không trắng (lẫn nền ô khách) và không trùng màu xe |
+| 2026-12-23 | Đề xuất, **chờ chủ dự án duyệt** (PR nháp `feat/up-bus-wait-lane`): **xe ra T / R xếp hàng trên T** (góp ý: chạm xe hướng lên mà xe đứng im vài giây). T sâu thêm 1 tile (1,5 → 2,5), làn T chạy cách mép bãi 1,2 tile; xe ra T hoặc R chạy ra ngay và chờ trên T, mũi xe sát bên phải L, thay cho chờ trong bãi (xe ra T) và chờ ở đầu làn R (xe ra R). Đổi lại bãi nhỏ đi vài phần trăm; thanh booster bớt đệm dưới để bù một phần |
 
 ## 13. Còn cần chốt
 

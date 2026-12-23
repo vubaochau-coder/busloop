@@ -43,7 +43,7 @@ class BoosterBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: const Color(0xFF6F9A52),
-      padding: const EdgeInsets.fromLTRB(8, 14, 12, 8),
+      padding: const EdgeInsets.fromLTRB(8, 14, 12, 4),
       child: Row(
         children: [
           for (final kind in BoosterKind.values)

@@ -142,7 +142,6 @@ final class LotScene {
         craned: craned,
         launchAt: launch,
         plan: planner.enter(gate, 0, bus.length),
-        lotWay: planner.lotWay(drive, 0, bus.length),
       ),
     );
   }
@@ -212,14 +211,9 @@ final class LotScene {
     if (next == BusPhase.atGate) _advance(bus);
   }
 
-  /// A bus facing up or right waits in its lot spot until it can drive
-  /// its whole way at once (roadmap 4.8); others set off for the gate.
-  BusPhase _start(VisualBus bus) {
-    if (bus.craned) return _liftIfClear(bus);
-    if (bus.lotWay == null) return BusPhase.driving;
-    final next = _enterIfClear(bus);
-    return next == BusPhase.entering ? next : BusPhase.waiting;
-  }
+  /// A tapped bus sets off at once, or waits for the crane.
+  BusPhase _start(VisualBus bus) =>
+      bus.craned ? _liftIfClear(bus) : BusPhase.driving;
 
   BusPhase _liftIfClear(VisualBus bus) {
     final place = BayPlaces.turnOf(buses, bus) ? _freePlace : null;
