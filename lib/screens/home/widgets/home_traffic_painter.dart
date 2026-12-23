@@ -9,11 +9,12 @@ import 'home_headlight_painter.dart';
 
 /// The buses driving by on the home screen's road (roadmap 5, 6.2), seen
 /// from the side: westbound in the far half of the road, eastbound in the
-/// near half, each bus in the middle of its half. They drive at changing
-/// paces ([HomeBusDrive]), their wheels turn with the road they cover and
-/// their bodies hop a pixel over the joints of the road; at night their
-/// headlamps light the road ahead. [unit] is one sprite pixel; the road's
-/// top edge is at y = [roadTop].
+/// near half, each bus near the middle of its half, a little higher or
+/// lower on each pass. They drive at changing paces ([HomeBusDrive]),
+/// their wheels turn with the road they cover and their bodies hop a pixel
+/// over the joints of the road; at night their headlamps light the road
+/// ahead. [unit] is one sprite pixel; the road's top edge is at
+/// y = [roadTop].
 final class HomeTrafficPainter {
   const HomeTrafficPainter({
     required this.unit,
@@ -29,6 +30,10 @@ final class HomeTrafficPainter {
 
   /// Room off each side of the screen where buses come in and go out.
   static const double _offscreen = 60;
+
+  /// How far each bus keeps off the middle of its half of the road, in
+  /// pixels down: each pass across the screen a little higher or lower.
+  static const _drifts = [0, 2, -1, 3, 1];
 
   /// Pixels between two joints of the road, where a bus hops.
   static const double _joint = 48;
@@ -85,7 +90,7 @@ final class HomeTrafficPainter {
             run,
             Offset(
               _screenX(size, east, run % span),
-              roadTop + (wheels - busSideHeight) * unit,
+              roadTop + (wheels + _drift(i, run, span) - busSideHeight) * unit,
             ),
           ),
     ];
@@ -152,6 +157,12 @@ final class HomeTrafficPainter {
       SpriteSheet.paintFor(),
     );
   }
+
+  /// How far down off the middle of its half of the road bus [i] keeps,
+  /// [run] pixels along a road of [span]: the same for a whole pass, the
+  /// next pass elsewhere.
+  static int _drift(int i, double run, double span) =>
+      _drifts[((run / span).floor() + 2 * i) % _drifts.length];
 
   /// How many pixels the body of a bus [run] pixels along the road is
   /// lifted off its wheels: one, just past each joint of the road.

@@ -634,7 +634,8 @@ ban đêm cửa sổ sáng vàng, đèn pha chiếu xuống đường, đèn h�
 chuyền: mỗi xe có nhịp riêng, lúc nhanh lúc chậm, khoảng cách giữa các xe
 không đều và thay đổi nhưng xe cùng làn không bao giờ chạm hay chạy xuyên
 nhau, không dừng hay lùi (`HomeBusDrive`); bánh xe quay theo quãng đường
-đi, thân xe nảy một pixel khi qua khe nối mặt đường (`HomeTrafficPainter`).
+đi, thân xe nảy một pixel khi qua khe nối mặt đường, mỗi lượt xe lệch
+lên / xuống vài pixel trong làn (`HomeTrafficPainter`).
 Dưới đường là hàng rào và bãi cỏ có hoa, trên đó nút lớn `Chơi · Màn N`
 và hàng nút Cửa hàng, Cài đặt. Cảnh đứng yên khi máy tắt hiệu ứng chuyển
 động. Từ màn chơi về màn hình chính bằng nút nhà trên HUD (hoặc nút Back).
@@ -1528,7 +1529,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   2026-12-23): bánh xe vẽ tách thân, quay hai hình (nan `+` / `×`) theo
   quãng đường; mỗi xe tốc độ dao động riêng, khoảng cách không đều,
   không bao giờ gần nhau dưới 6 pixel và không dừng / lùi; thân nảy một
-  pixel qua khe nối đường. Sửa lỗi đèn pha xe chạy sang trái ban đêm lúc
+  pixel qua khe nối đường; mỗi lượt qua màn hình xe lệch lên / xuống
+  1–3 pixel trong làn (không đè vạch giữa hay mép đường). Sửa lỗi đèn pha xe chạy sang trái ban đêm lúc
   ngắn lúc dài: luồng sáng vẽ thẳng trên màn hình, không lật canvas, không
   blur. Bản 0.4.1, ghi chú phát hành viết lại. Test: khoảng cách tối
   thiểu và không lùi với mọi độ rộng màn hình, tốc độ có thay đổi, hai
