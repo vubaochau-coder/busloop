@@ -102,6 +102,10 @@
       }
     }
   },
+  "gameRoadFull": "Road full!",
+  "@gameRoadFull": {
+    "description": "Shout when a tapped bus cannot go yet: as many buses already wait on the road as there are bays"
+  },
   "gameStationFull": "Station full!",
   "@gameStationFull": {
     "description": "Shout when a tapped bus cannot go: every bay is taken"

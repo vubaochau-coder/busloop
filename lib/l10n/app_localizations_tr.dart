@@ -154,6 +154,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get gameRoadFull => 'Yol dolu!';
+
+  @override
   String get gameStationFull => 'Durak dolu!';
 
   @override

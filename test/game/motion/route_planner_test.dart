@@ -76,9 +76,9 @@ void main() {
     }
   });
 
-  test('the shortest way out: down and left to the gate on L, up and '
-      'right wait in the lot, then along T, through the opening and right '
-      'along the road into the bay', () {
+  test('the shortest way out: down and left to the gate on L, right up R '
+      'to wait short of T, up waits in the lot; then along T, through the '
+      'opening and right along the road into the bay', () {
     final l = _layout(9);
     final planner = RoutePlanner(l);
     for (final heading in [Heading.down, Heading.left]) {
@@ -91,9 +91,15 @@ void main() {
         expect(at.dx, lessThan(l.ringRightX - l.tile), reason: 'not via R');
       }
     }
+    final up = planner.drive(_bus(Heading.up));
+    expect(up.length, lessThan(2), reason: 'waits in the lot');
+    final right = planner.drive(_bus(Heading.right));
+    final hold = right.poseAt(right.length);
+    expect(hold.center, planner.hold(2));
+    expect(hold.angle.abs(), lessThan(1e-6), reason: 'facing up');
+    expect(hold.center.dy, greaterThanOrEqualTo(l.lotTop), reason: 'off T');
     for (final heading in [Heading.up, Heading.right]) {
       final drive = planner.drive(_bus(heading));
-      expect(drive.length, lessThan(2), reason: 'waits in the lot');
       final enter = planner.enter(drive.poseAt(drive.length), 3, 2);
       var x = double.infinity;
       var leftOnT = false;

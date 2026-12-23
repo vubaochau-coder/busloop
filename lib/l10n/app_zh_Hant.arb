@@ -42,6 +42,7 @@
   "unlockPlay": "開始",
   "gameFull": "滿員！",
   "gameCombo": "連擊 x{count}！",
+  "gameRoadFull": "道路滿了！",
   "gameStationFull": "車站滿了！",
   "homePlay": "開始 · 第 {level} 關",
   "settingsTitle": "設定",

@@ -155,6 +155,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get gameRoadFull => 'Дорога забита!';
+
+  @override
   String get gameStationFull => 'Остановка заполнена!';
 
   @override

@@ -147,6 +147,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get gameRoadFull => '道路が満車！';
+
+  @override
   String get gameStationFull => '停留所が満車！';
 
   @override

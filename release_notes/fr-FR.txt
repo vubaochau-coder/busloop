@@ -1,5 +1,5 @@
 • La première version de Rumbus.
-• Débloquez le parking : touchez un bus à la route libre, il rejoint l'arrêt.
+• Débloquez le parking : touchez les bus à la route libre, ils se garent dans l'ordre.
 • Les passagers du trottoir montent dans le bus de leur couleur ; les pleins partent.
 • Flèches : où va le bus ; le nombre : places libres.
 • Bonus : Grue, Changer les couleurs ; places fermées à toucher.

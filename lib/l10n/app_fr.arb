@@ -42,6 +42,7 @@
   "unlockPlay": "Jouer",
   "gameFull": "PLEIN !",
   "gameCombo": "COMBO x{count} !",
+  "gameRoadFull": "Route pleine !",
   "gameStationFull": "Arrêt plein !",
   "homePlay": "Jouer · Niveau {level}",
   "settingsTitle": "Paramètres",

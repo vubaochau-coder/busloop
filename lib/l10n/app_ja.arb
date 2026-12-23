@@ -42,6 +42,7 @@
   "unlockPlay": "プレイ",
   "gameFull": "満員！",
   "gameCombo": "コンボ x{count}！",
+  "gameRoadFull": "道路が満車！",
   "gameStationFull": "停留所が満車！",
   "homePlay": "プレイ · レベル {level}",
   "settingsTitle": "設定",

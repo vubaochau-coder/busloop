@@ -1,5 +1,5 @@
 • La prima versione di Rumbus.
-• Libera il parcheggio: tocca un autobus con la strada libera e andrà alla fermata.
+• Libera il parcheggio: tocca i bus con strada libera, parcheggiano in quell'ordine.
 • I passeggeri sul marciapiede salgono sul bus del loro colore; quelli pieni partono.
 • Frecce: dove va ogni autobus; il numero: i posti liberi.
 • Potenziamenti: Gru, Cambia colori; tocca posti chiusi.

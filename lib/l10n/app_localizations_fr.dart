@@ -156,6 +156,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get gameRoadFull => 'Route pleine !';
+
+  @override
   String get gameStationFull => 'Arrêt plein !';
 
   @override

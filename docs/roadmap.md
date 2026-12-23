@@ -373,14 +373,15 @@ Chỉ xe trong bãi chạm được. Khi người chơi chạm một xe:
    cảnh xe rung về phía trước, xe chắn nháy đỏ. Không tính là một nước đi.
 2. **Trạm đầy**: không chỗ đỗ nào trống. Xe không đi; trạm nháy đỏ kèm chữ
    "Trạm đầy" hiện **ngay trên xe vừa chạm trong bãi** (chỗ mắt người chơi
-   đang nhìn; trước 2026-12-22 hiện ở vùng khách, không ai thấy). Không tính là một nước đi. **Trạm trên màn hình cũng tính**
-   (11d-5): engine trả chỗ ngay khi xe đầy, nhưng nếu trên màn hình mọi
-   khung còn xe đang tới, đang đón khách hay còn khách đang nhảy lên thì
-   chạm cũng bị từ chối như trạm đầy (Cẩu Xe cũng vậy, không trừ booster).
-   Chỉ khi một khung trống hẳn, hoặc xe trong khung đã đầy, đủ khách và sắp
-   / đang chạy đi, thì mới chạm được. Vì vậy không bao giờ có hai xe cùng
-   nhắm một khung, và xe không phải xếp hàng chờ quá lâu. Không đổi kết quả
-   màn: các chạm vẫn đi vào engine theo đúng thứ tự, chỉ chậm lại chút.
+   đang nhìn; trước 2026-12-22 hiện ở vùng khách, không ai thấy). Không tính là một nước đi.
+   **Đường đầy** (chủ dự án chốt 2026-12-23; thay luật "trạm trên màn hình
+   cũng tính" của 11d-5): engine trả chỗ ngay khi xe đầy, nên chạm vẫn được
+   nhận dù trên màn hình mọi khung còn xe. Xe đã chạm mà chưa có khung trên
+   màn hình thì **chờ ngoài đường**, tối đa **bằng số khung đang mở** (4
+   khung thì 4 xe chờ). Đủ số đó thì chạm bị từ chối ngay như trạm đầy
+   (trạm nháy đỏ, chữ "Đường đầy" trên xe vừa chạm; Cẩu Xe cũng vậy, không
+   trừ booster). Không đổi kết quả màn: các chạm vẫn đi vào engine đúng thứ
+   tự.
 3. **Đi được**: xe rời bãi ngay (ô của nó trống ngay cho các xe khác), đỗ vào
    **chỗ đỗ trống có số nhỏ nhất** (trái sang phải), nhận **số thứ tự tới
    trạm (`arrival`)** tăng dần. Sau đó engine chạy đón khách (4.3) và kiểm
@@ -470,13 +471,20 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   Làn L, R nằm thẳng dưới khung 1, khung 7; khoảng cách giữa hai khung
   `max(1,75 tile, (rộng bãi + 1,2) / 6)` để vòng luôn bao quanh bãi (bãi
   hẹp thì vòng rộng hơn bãi). **Cổng chung** (11d-5): đỉnh làn L, mũi xe
-  sát lối mở của hàng rào, ngoài đường Đ. Xe ra L hoặc B xếp hàng ở đó và
-  chỉ ra Đ khi khung của mình trống và cả đoạn đường từ cổng vào khung
-  không vướng xe nào; xe vào khung theo thứ tự tới cổng. **Xe ra T hoặc R
-  chờ ngay trong bãi** (T nằm dưới khung, chỗ xe rẽ vào quét đuôi, không có
-  chỗ đứng chờ) rồi chạy một mạch từ bãi vào khung khi khung trống và cả
-  đường không vướng xe; xe chạm sau không dừng trên đoạn đường đó trong
-  bãi, trừ khi đang đứng sẵn trên đó (thì xe đó đi trước). Bán kính cua
+  sát lối mở của hàng rào, ngoài đường Đ. Xe ra L hoặc B xếp hàng ở đó;
+  **xe ra R** chạy lên R và chờ ở **đầu làn R** (mũi xe ngang mép trên bãi,
+  ngoài T). **Xe ra T** (và xe ra R ở hàng trên cùng, không đủ chỗ rẽ lên
+  R) **chờ ngay trong bãi**: T nằm dưới khung, chỗ xe rẽ vào khung quét
+  đuôi, không có chỗ đứng chờ (2026-12-23 đã thử cho xe chờ trên T: đuôi xe
+  rẽ vào khung 2 quét trúng). **Vào khung đúng thứ tự chạm** (chủ dự án
+  chốt 2026-12-23; trước là theo thứ tự tới cổng, và xe ra T / R xuất phát
+  trước rồi giữ cả đường khiến xe chạm trước phải nhường): xe chưa nhận
+  khung lúc chạm mà xếp hàng theo thứ tự chạm; khi một khung **trống hẳn
+  trên màn hình** (xe cũ đã lùi ra), xe đầu hàng nhận khung trống trái
+  nhất rồi vào khi cả đường từ chỗ chờ vào khung không vướng xe. Xe chạm
+  sau không chen trước xe chạm trước ở chỗ nhập đường: nó dừng trước phần
+  đường còn lại của xe chạm trước (kể cả đường vào khung dự kiến) cho tới
+  khi xe đó đã đi qua, rồi bám theo. Bán kính cua
   0,6 tile trên vòng, 0,8 tile khi rẽ vào khung. **Tốc độ đều 8
   tile/giây** trên mọi đường, kể cả từ cổng vào khung (chủ dự án góp ý
   2026-12-21 và 2026-12-22; trước là 11,5 tile/giây, tăng tốc trên đường
@@ -523,8 +531,8 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   trên màn hình**, không theo thứ tự engine, để không hiện x3 trước x2),
   lùi ra khỏi chỗ đỗ, quay đầu sang
   phải rồi tăng tốc chạy khỏi màn hình (khoảng 1,3 giây). Chỗ đỗ trống trong
-  engine ngay; trên màn hình xe mới nhận khung trống hẳn (trái sang phải),
-  không có thì khung có xe chạy đi sớm nhất (mục 4.2).
+  engine ngay; trên màn hình khung chỉ trống khi xe đã lùi ra hẳn, và xe
+  đầu hàng chờ nhận khung đó (mục 4.2, 4.8).
 - **Cột tụt xuống** khi khách ở lề rời đi.
 - Thẻ kết quả (thắng / kẹt) chỉ hiện khi mọi hoạt cảnh đã xong.
 - **Hiệu ứng "đã tay"** (chủ dự án chọn 2026-12-22): xe **nhún** (bè ra
@@ -587,6 +595,10 @@ lấy ý tưởng lối chơi; hình vẽ vẫn là pixel của mình.
   (`open_bay`). Không có booster +1 Chỗ Đỗ nữa, nên cũng hết thông báo
   "mỗi màn 1 lần": giới hạn là số chỗ khoá còn lại. Mở từ màn 1. Thanh
   booster còn Cẩu Xe, Xáo Màu. Hồi sinh cũng mở một chỗ khoá.
+  **Hoạt cảnh mở khoá** (chủ dự án yêu cầu 2026-12-23): trả xu / xem quảng
+  cáo xong (cả hồi sinh), tấm khoá rung mạnh dần, ổ khoá phồng lên, rồi
+  tấm khoá vỡ tung (mảnh xám, tia vàng, vòng vàng, loé trắng) và ổ khoá bay
+  lên mờ dần, khoảng 0,8 giây. Chỉ là hình, không đổi luật.
 - **Chỗ VIP**: thêm **1 chỗ đỗ vĩnh viễn** cho người mua gói **Premium**
   (là gói `remove_ads` cũ, giữ mã sản phẩm; nay gồm bỏ quảng cáo xen kẽ +
   chỗ VIP; chủ dự án chọn 2026-12-21). Chưa mua thì khung cuối là khung
@@ -1345,6 +1357,18 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        tiếp ở màn 25 cùng chạy; chạy ngẫu nhiên 50 màn, ba cỡ màn hình:
        tổng thời gian hoạt cảnh giảm khoảng 12 %, không kẹt; đè nhau chỉ
        còn lỗi đuôi quét đã biết (thêm màn 85). Chủ dự án đã thử trên máy thật.
+     - 🟡 Xe vào khung đúng thứ tự chạm (`fix/tap-order`, mục 4.2, 4.8,
+       góp ý 2026-12-23): khung trên màn hình chỉ trống khi xe cũ lùi ra
+       hẳn; xe chạm xếp hàng theo thứ tự chạm, xe đầu hàng nhận khung trống
+       trước; xe ra R chờ ở đầu làn R; xe chạm sau không chen ở chỗ nhập
+       đường; tối đa số xe chờ bằng số khung, quá thì báo "Đường đầy".
+       Test: thứ tự nhận khung, giới hạn hàng chờ, khung chỉ trống khi xe
+       lùi ra, xe chạm khi mọi khung có xe vẫn chạy ra đường; chạy ngẫu
+       nhiên 50 màn × 3 cỡ màn hình: không kẹt, không đè nhau. Chưa kiểm
+       trên máy thật.
+     - 🟡 Hoạt cảnh mở khoá chỗ đỗ (`fix/tap-order`, mục 4.10, góp ý
+       2026-12-23): tấm khoá rung rồi vỡ, ổ khoá bay lên. Test: hiệu ứng
+       rung rồi vỡ rồi hết; mở chỗ thì hiệu ứng nằm đúng khung đó.
   5. ✅ 11f (`feat/home-logo-redesign`): thiết kế lại trước khi lên store
      (mục 5, 6.2). Icon app tối giản, chủ dự án chọn trong 3 phương án:
      xe buýt vàng nhìn thẳng mặt trước, nền xanh sáng (thay
@@ -1519,6 +1543,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-22 | **Font tiêu đề pixel đổi sang Pixel Bus Sans** (chủ dự án chọn trong 4 mẫu: Handjet hiện tại, Handjet Black, Pixel Bus Sans, Galmuri11): Handjet nét gầy, dấu tiếng Việt dính vào chữ. Pixel Bus Sans là Pixelify Sans tự thêm chữ tiếng Việt; tiếng Nhật, Hàn, Trung dùng Fusion Pixel (cắt theo chuỗi trong app), tiếng Thái giữ Nunito. Mọi font OFL |
 | 2026-12-22 | **Xe chạy sau bám theo xe đang rẽ vào khung** (chủ dự án chọn, sau góp ý "chạm lần lượt 2 xe, xe sau đứng im chờ xe đầu vào ô"): trước là xe đang rẽ vào giữ trọn đường còn lại với mọi xe, nên xe sau chỉ chạy khi xe đầu gần vào khung. Nay xe sau đi cùng chiều trên cùng đường thì bám theo như giao thông; chỗ cắt ngang vẫn giữ như cũ (mục 4.8) |
 | 2026-12-23 | **Bản phát hành công khai phải có tên phiên bản `1.x.x`** (chủ dự án yêu cầu): `0.x.x` chỉ dùng cho thử nội bộ / thử kín; trước bản production đầu tiên trên Play nâng lên `1.0.0` |
+| 2026-12-23 | **Trạm trên màn hình tách khỏi engine, xe vào khung đúng thứ tự chạm** (chủ dự án chốt): engine vẫn quyết định ngay lúc chạm (chắn, trạm đầy, khách lên xe nào). Trên màn hình khung chỉ trống khi xe cũ lùi ra hẳn; xe chạm không giữ khung sẵn mà xếp hàng theo thứ tự chạm, xe đầu hàng vào khung trống trước. Tối đa số xe chờ bằng số khung đang mở, quá thì báo "Đường đầy". Xe ra R chờ ở đầu làn R; xe ra T vẫn chờ trong bãi (T bị quét đuôi). Thay luật "trạm trên màn hình cũng tính" (11d-5) |
 
 ## 13. Còn cần chốt
 

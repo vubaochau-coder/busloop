@@ -154,6 +154,9 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get gameRoadFull => 'Jalan penuh!';
+
+  @override
   String get gameStationFull => 'Halte penuh!';
 
   @override

@@ -375,6 +375,12 @@ abstract class AppLocalizations {
   /// **'COMBO x{count}!'**
   String gameCombo(int count);
 
+  /// Shout when a tapped bus cannot go yet: as many buses already wait on the road as there are bays
+  ///
+  /// In en, this message translates to:
+  /// **'Road full!'**
+  String get gameRoadFull;
+
   /// Shout when a tapped bus cannot go: every bay is taken
   ///
   /// In en, this message translates to:
