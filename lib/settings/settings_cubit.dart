@@ -47,9 +47,6 @@ class SettingsCubit extends Cubit<Settings> {
     save: save,
   );
 
-  Future<void> toggleHaptics() =>
-      _update(state.copyWith(haptics: !state.haptics));
-
   /// `null` follows the phone language.
   Future<void> setLanguage(String? tag) =>
       _update(state.copyWith(language: () => tag));

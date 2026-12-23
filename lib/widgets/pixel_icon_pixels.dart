@@ -25,7 +25,6 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.check => _check,
     PixelIcon.musicOn => musicOnPixels,
     PixelIcon.musicOff => musicOffPixels,
-    PixelIcon.vibrate => vibratePixels,
     PixelIcon.language => languagePixels,
     PixelIcon.back => _back,
     PixelIcon.next => nextPixels,

@@ -183,9 +183,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsDone => '완료';
 
   @override
-  String get settingsHaptics => '진동';
-
-  @override
   String get settingsLanguage => '언어';
 
   @override
