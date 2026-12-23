@@ -1,2 +1,4 @@
 • Pantalla de inicio: cada autobús va a su velocidad y adelanta a los más lentos; las ruedas giran.
 • Corregido: de noche, los faros de los autobuses que van a la izquierda ya no se alargan y acortan.
+• Los autobuses tocados salen al instante: los que miran arriba o a la derecha hacen cola en la calle sobre el aparcamiento.
+• Mantén pulsado un potenciador para ver qué hace (sin "i"); barra de potenciadores más fina.
