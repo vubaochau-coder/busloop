@@ -1,2 +1,2 @@
-• Ana ekran: otobüsler kendi hızında gidiyor, hızlanıp yavaşlıyor, tekerlekleri dönüyor.
+• Ana ekran: her otobüs kendi hızında gidiyor ve yavaşları sollıyor; tekerlekler dönüyor.
 • Düzeltildi: gece sola giden otobüslerin farları artık uzayıp kısalmıyor.

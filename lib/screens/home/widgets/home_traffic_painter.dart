@@ -3,18 +3,17 @@ import 'dart:ui';
 import '../../../engine/model/bus_color.dart';
 import '../../../game/sprites/sprite_sheet.dart';
 import 'bus_side_pixels.dart';
-import 'home_bus_drive.dart';
 import 'home_bus_sprites.dart';
 import 'home_headlight_painter.dart';
+import 'home_road_bus.dart';
 
 /// The buses driving by on the home screen's road (roadmap 5, 6.2), seen
 /// from the side: westbound in the far half of the road, eastbound in the
-/// near half, each bus near the middle of its half, a little higher or
-/// lower on each pass. They drive at changing paces ([HomeBusDrive]),
-/// their wheels turn with the road they cover and their bodies hop a pixel
-/// over the joints of the road; at night their headlamps light the road
-/// ahead. [unit] is one sprite pixel; the road's top edge is at
-/// y = [roadTop].
+/// near half, each bus ([HomeRoadBus]) at its own fixed speed and depth,
+/// the nearer ones drawn over the farther ones as they overtake. Their
+/// wheels turn with the road they cover and their bodies hop a pixel over
+/// the joints of the road; at night their headlamps light the road ahead.
+/// [unit] is one sprite pixel; the road's top edge is at y = [roadTop].
 final class HomeTrafficPainter {
   const HomeTrafficPainter({
     required this.unit,
@@ -31,72 +30,66 @@ final class HomeTrafficPainter {
   /// Room off each side of the screen where buses come in and go out.
   static const double _offscreen = 60;
 
-  /// How far each bus keeps off the middle of its half of the road, in
-  /// pixels down: each pass across the screen a little higher or lower.
-  static const _drifts = [0, 2, -1, 3, 1];
-
   /// Pixels between two joints of the road, where a bus hops.
   static const double _joint = 48;
 
-  /// Each side of the road: buses (color, length in tiles), the leader
-  /// first; driving east or west; the wheels' bottom, in pixels below
-  /// [roadTop]; and how they drive.
-  static final _sides = [
-    _side(
-      [(BusColor.blue, 2), (BusColor.purple, 3), (BusColor.orange, 2)],
+  /// The buses, from the farthest to the nearest: westbound in the far
+  /// half of the road (the farthest reaching up over the sidewalk's
+  /// edge), eastbound in the near half; each at its own speed and its own
+  /// depth, so that overtaking ones pass in front or behind.
+  static const buses = [
+    HomeRoadBus(
+      BusColor.orange,
+      2,
       east: false,
-      wheels: 26,
-      speed: 9,
-      shares: [5, 2, 3],
-      paces: [(0.55, 1.3, 0), (0.7, 1.1, 2.1), (0.45, 1.5, 4.2)],
+      wheels: 19,
+      speed: 15,
+      start: 0.6,
     ),
-    _side(
-      [(BusColor.yellow, 3), (BusColor.red, 2), (BusColor.green, 2)],
+    HomeRoadBus(BusColor.blue, 2, east: false, wheels: 25, speed: 6, start: 0),
+    HomeRoadBus(
+      BusColor.purple,
+      3,
+      east: false,
+      wheels: 31,
+      speed: 10.5,
+      start: 0.3,
+    ),
+    HomeRoadBus(
+      BusColor.green,
+      2,
+      east: true,
+      wheels: 50,
+      speed: 12,
+      start: 0.15,
+    ),
+    HomeRoadBus(
+      BusColor.yellow,
+      3,
       east: true,
       wheels: 56,
-      speed: 13,
-      shares: [2, 4, 3],
-      paces: [(0.6, 1.2, 1), (0.5, 1.4, 3.3), (0.75, 1.05, 5.1)],
+      speed: 7,
+      start: 0.5,
     ),
+    HomeRoadBus(BusColor.red, 2, east: true, wheels: 62, speed: 18, start: 0.8),
   ];
-
-  static (List<(BusColor, int)>, bool, double, HomeBusDrive) _side(
-    List<(BusColor, int)> fleet, {
-    required bool east,
-    required double wheels,
-    required double speed,
-    required List<double> shares,
-    required List<(double, double, double)> paces,
-  }) => (
-    fleet,
-    east,
-    wheels,
-    HomeBusDrive(
-      lengths: [for (final (_, length) in fleet) busSideLength(length)],
-      speed: speed,
-      shares: shares,
-      paces: paces,
-    ),
-  );
 
   void paint(Canvas canvas, Size size, double time) {
     final span = size.width / unit + 2 * _offscreen;
-    final buses = [
-      for (final (fleet, east, wheels, drive) in _sides)
-        for (final (i, run) in drive.runs(span, time).indexed)
-          (
-            fleet[i],
-            east,
-            run,
-            Offset(
-              _screenX(size, east, run % span),
-              roadTop + (wheels + _drift(i, run, span) - busSideHeight) * unit,
-            ),
+    final placed = [
+      for (final bus in buses)
+        (
+          bus,
+          bus.run(span, time),
+          Offset(
+            _screenX(size, bus.east, bus.run(span, time) % span),
+            roadTop + (bus.wheels - busSideHeight) * unit,
           ),
+        ),
     ];
     final lights = HomeHeadlightPainter(unit);
     if (night) {
-      for (final ((_, length), east, run, at) in buses) {
+      for (final (HomeRoadBus(:length, :east), run, at) in placed) {
         lights.paintBeam(
           canvas,
           _lamps(at, length, east, run).$1,
@@ -106,7 +99,7 @@ final class HomeTrafficPainter {
         );
       }
     }
-    for (final ((color, length), east, run, at) in buses) {
+    for (final (HomeRoadBus(:color, :length, :east), run, at) in placed) {
       _bus(canvas, at, color, length, east, run);
       if (night) {
         final (bulb, tail) = _lamps(at, length, east, run);
@@ -157,12 +150,6 @@ final class HomeTrafficPainter {
       SpriteSheet.paintFor(),
     );
   }
-
-  /// How far down off the middle of its half of the road bus [i] keeps,
-  /// [run] pixels along a road of [span]: the same for a whole pass, the
-  /// next pass elsewhere.
-  static int _drift(int i, double run, double span) =>
-      _drifts[((run / span).floor() + 2 * i) % _drifts.length];
 
   /// How many pixels the body of a bus [run] pixels along the road is
   /// lifted off its wheels: one, just past each joint of the road.

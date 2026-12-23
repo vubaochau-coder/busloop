@@ -1,2 +1,2 @@
-• Écran d'accueil : les bus roulent à leur rythme, accélèrent et ralentissent, et leurs roues tournent.
+• Écran d'accueil : chaque bus roule à sa vitesse et double les plus lents ; les roues tournent.
 • Corrigé : la nuit, les phares des bus allant vers la gauche ne s'allongent plus puis raccourcissent.

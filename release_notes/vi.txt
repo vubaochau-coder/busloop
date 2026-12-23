@@ -1,2 +1,2 @@
-• Màn hình chính: xe chạy nhanh chậm khác nhau, bánh xe quay.
+• Màn hình chính: mỗi xe chạy một tốc độ riêng, vượt xe chậm hơn, bánh xe quay.
 • Sửa lỗi: ban đêm, đèn pha xe chạy sang trái không còn lúc ngắn lúc dài.

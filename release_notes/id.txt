@@ -1,2 +1,2 @@
-• Layar utama: bus melaju dengan kecepatannya sendiri, ngebut dan melambat, rodanya berputar.
+• Layar utama: tiap bus melaju dengan kecepatannya sendiri dan menyalip yang lebih lambat; rodanya berputar.
 • Diperbaiki: malam hari, lampu depan bus yang melaju ke kiri tidak lagi memanjang dan memendek.

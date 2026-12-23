@@ -1,2 +1,2 @@
-• Home screen: buses drive at their own pace, speeding up and slowing down, with turning wheels.
+• Home screen: each bus drives at its own speed and overtakes slower ones; wheels turn.
 • Fixed: at night, headlights of buses driving left no longer grow longer and shorter.

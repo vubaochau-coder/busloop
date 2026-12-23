@@ -1,2 +1,2 @@
-• Pantalla de inicio: los autobuses van a su ritmo, aceleran y frenan, y sus ruedas giran.
+• Pantalla de inicio: cada autobús va a su velocidad y adelanta a los más lentos; las ruedas giran.
 • Corregido: de noche, los faros de los autobuses que van a la izquierda ya no se alargan y acortan.

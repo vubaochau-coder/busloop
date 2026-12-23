@@ -1,2 +1,2 @@
-• Tela inicial: os ônibus andam no próprio ritmo, aceleram e freiam, e as rodas giram.
+• Tela inicial: cada ônibus anda na sua velocidade e ultrapassa os mais lentos; as rodas giram.
 • Corrigido: à noite, os faróis dos ônibus indo para a esquerda não aumentam e diminuem mais.

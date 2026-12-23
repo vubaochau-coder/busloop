@@ -1,2 +1,2 @@
-• Schermata iniziale: gli autobus vanno al loro ritmo, accelerano e rallentano, e le ruote girano.
+• Schermata iniziale: ogni autobus va alla sua velocità e sorpassa i più lenti; le ruote girano.
 • Corretto: di notte i fari degli autobus diretti a sinistra non si allungano e accorciano più.

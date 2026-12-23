@@ -1,2 +1,2 @@
-• Startbildschirm: Busse fahren in eigenem Tempo, beschleunigen und bremsen, ihre Räder drehen sich.
+• Startbildschirm: Jeder Bus fährt sein eigenes Tempo und überholt langsamere; die Räder drehen sich.
 • Behoben: Nachts werden die Scheinwerfer nach links fahrender Busse nicht mehr länger und kürzer.
