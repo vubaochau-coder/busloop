@@ -89,7 +89,8 @@ Rút ra từ lần chơi thử lối chơi cũ: người chơi không thấy tá
   request vào `main`. Merge xong thì workflow Distribute tự đẩy bản thử lên
   Firebase App Distribution; bản store build từ `main` bằng workflow
   `Store build` chạy tay (số build tự tính, ra file `.aab` đã ký, gắn tag
-  `v<version>+<build>`).
+  `v<version>+<build>`, lưu `.aab` thành artifact của lần chạy; chọn kênh
+  thì đẩy luôn lên Google Play).
 - Nhánh phụ được xoá sau khi pull request được merge.
 - Riêng giai đoạn 0 (file này, `CLAUDE.md`, `README.md`) đẩy thẳng lên `main`
   vì repo còn trống. Từ giai đoạn 1 trở đi luôn qua pull request.
@@ -1428,7 +1429,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
     thanh âm lượng phản hồi ngay khi chạm (trước chỉ nhảy khi nhấc tay);
     icon và tên âm lượng thẳng cột với các hàng khác. Test: núm nhảy khi
     chạm, lưu khi nhấc tay.
-- ⬜ Giai đoạn 12 theo bảng trên. Workflow `Store build` chép ở giai đoạn 12.
+- 🟡 Giai đoạn 12 theo bảng trên. ✅ Workflow `Store build`
+  (`.github/workflows/store_build.yml`): chạy tay, build `.aab` đã ký, gắn tag,
+  lưu artifact 30 ngày; `track` khác `none` thì đẩy lên kênh đó của Play
+  (`production` chặn bản 0.x). ⬜ Kiểm tra nhãn hiệu tên.
 
 ## 12. Nhật ký quyết định
 
