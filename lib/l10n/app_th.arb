@@ -38,6 +38,7 @@
   "jamOrUseBooster": "หรือใช้บูสเตอร์ด้านล่าง",
   "jamRestart": "เล่นอีกครั้ง",
   "unlockTitle": "บูสเตอร์ใหม่: {name}",
+  "unlockHoldHint": "กดค้างที่ปุ่มบูสเตอร์เพื่ออ่านอีกครั้ง",
   "unlockGift": "รับฟรี {count} ครั้ง",
   "unlockPlay": "เล่น",
   "gameFull": "เต็ม!",

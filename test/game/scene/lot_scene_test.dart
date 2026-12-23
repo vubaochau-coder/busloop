@@ -12,6 +12,7 @@ import 'package:busloop/game/lot_cue.dart';
 import 'package:busloop/game/motion/bus_box.dart';
 import 'package:busloop/game/motion/route_planner.dart';
 import 'package:busloop/game/scene/bus_phase.dart';
+import 'package:busloop/game/scene/clear_way.dart';
 import 'package:busloop/game/scene/lot_scene.dart';
 import 'package:busloop/game/scene/visual_bus.dart';
 import 'package:busloop/game/sprites/bus_pixels.dart';
@@ -137,9 +138,9 @@ void main() {
   });
 
   test('of two buses tapped one after the other, both set off at once and '
-      'the second turns in behind the first (roadmap 4.8)', () {
-    // Level 25: the first bus waits in the lot (facing up), the second
-    // drives up R and waits there, then follows the first along T.
+      'the second follows the first in without stopping (roadmap 4.8)', () {
+    // Level 25: the first bus faces up and drives along T to the opening,
+    // the second faces right and follows it up R and along T.
     final level = const LevelGenerator().generate(25, 0)!.level;
     final board = Board.fromLevel(level);
     final scene = _scene(board);
@@ -147,15 +148,14 @@ void main() {
       scene.play((board.tapBus(bus.id) as TapAccepted).events);
     }
     final [first, second, ...] = scene.buses;
-    _run(scene, 1);
-    expect(first.phase, BusPhase.entering);
+    _run(scene, 0.5);
+    expect(first.travelled, greaterThan(0));
     expect(second.travelled, greaterThan(0));
-    expect(second.bay, -1);
-    for (var i = 0; i < 60 * 3 && second.phase != BusPhase.entering; i++) {
+    for (var i = 0; i < 60 * 5 && second.phase != BusPhase.entering; i++) {
       scene.update(1 / 60);
+      expect(second.speed, greaterThan(0), reason: 'never stops');
     }
     expect(second.phase, BusPhase.entering);
-    expect(first.phase, BusPhase.entering, reason: 'not waiting for it');
     expect(second.bay, greaterThan(first.bay));
     _settle(scene);
   });
@@ -169,7 +169,7 @@ void main() {
       _tap(board, scene, busId);
       final last = scene.buses.last;
       final placed = scene.buses.where((bus) => bus.bay >= 0).length;
-      if (placed == scene.bayCount && last.lotWay == null && !last.craned) {
+      if (placed == scene.bayCount && !last.craned) {
         queued = last;
         break;
       }
@@ -287,7 +287,8 @@ void main() {
   });
 
   test('buses drive like traffic: tapped as fast as allowed, no two ever '
-      'overlap and every level plays out (roadmap 4.8)', () {
+      'run into each other (a back may swing over a bus round a corner) '
+      'and every level plays out (roadmap 4.8)', () {
     for (final levelNumber in [1, 6, 25, 80]) {
       var seed = 0;
       var level = const LevelGenerator().generate(levelNumber, seed);
@@ -297,10 +298,11 @@ void main() {
       final board = Board.fromLevel(level.level);
       final scene = _scene(board);
       final tile = scene.planner.layout.tile;
+      const swing = ClearWay.swingTiles;
       BusBox box(VisualBus bus) => BusBox(
         scene.poseOf(bus),
-        halfLength: busPixelLength(bus.bus.length) / 32 * tile - 1,
-        halfWidth: 15 / 32 * tile - 1,
+        halfLength: (busPixelLength(bus.bus.length) / 32 - swing) * tile,
+        halfWidth: (15 / 32 - swing) * tile,
       );
       void step() {
         scene.update(1 / 60);

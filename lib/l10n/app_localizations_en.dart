@@ -137,6 +137,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint =>
+      'Press and hold a booster button to read this again.';
+
+  @override
   String unlockGift(int count) {
     return 'A gift of $count free uses.';
   }

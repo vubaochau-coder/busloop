@@ -131,6 +131,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint => 'ブースターを長押しすると、もう一度読めます。';
+
+  @override
   String unlockGift(int count) {
     return '$count回分をプレゼント。';
   }

@@ -38,6 +38,7 @@
   "jamOrUseBooster": "o usa un potenciador abajo",
   "jamRestart": "Jugar de nuevo",
   "unlockTitle": "Nuevo potenciador: {name}",
+  "unlockHoldHint": "Mantén pulsado un potenciador para volver a leer esto.",
   "unlockGift": "Te regalamos {count} usos.",
   "unlockPlay": "Jugar",
   "gameFull": "¡LLENO!",

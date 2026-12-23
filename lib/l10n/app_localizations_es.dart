@@ -140,6 +140,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint =>
+      'Mantén pulsado un potenciador para volver a leer esto.';
+
+  @override
   String unlockGift(int count) {
     return 'Te regalamos $count usos.';
   }

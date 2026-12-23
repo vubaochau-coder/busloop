@@ -184,17 +184,6 @@ final class RoadDriver {
     // Buses go in the order tapped (see [TapOrder]).
     final kept = later ? _order.kept(bus, other, still: _atLotSpot(bus)) : null;
     if (kept != null) return kept;
-    // A bus sent earlier that waits in the lot keeps its way out to
-    // itself: buses sent after it never stop in that way, unless they
-    // already stand in it (then they drive off first).
-    final lotWay = other.lotWay;
-    if (later && lotWay != null && other.phase == BusPhase.waiting) {
-      final way = [
-        for (final pose in [..._feet(other), ...lotWay]) _box(other, pose),
-      ];
-      final here = _box(bus, _feet(bus).first);
-      if (!way.any(here.overlaps)) return way;
-    }
     final boxes = [
       for (final pose in _feet(other)) _box(other, pose),
       // Behind a bus turning in, keep off where it turns away from this

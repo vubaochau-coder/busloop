@@ -467,8 +467,12 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   thẳng ra Đ; ra **R** thì lên R, rẽ trái chạy hết T rồi ra Đ. **Khung 1
   thẳng hàng với L**: xe lên hết L chạy thẳng vào khung 1; khung khác thì
   rẽ sang Đ, chạy sang phải rồi rẽ lên. Không quay đầu. T là đoạn đường
-  riêng (rộng 1,5 tile, trước là 1,2: xe rẽ từ T sang L cần chỗ quét đuôi)
-  giữa bãi và Đ.
+  riêng giữa bãi và Đ, sâu 1,5 tile (trước là 1,2: xe rẽ từ T sang L cần
+  chỗ quét đuôi). **Đuôi xe quẹt qua xe khác khi vào cua là chấp nhận
+  được** (chủ dự án chốt 2026-12-23: làm hoạt cảnh quá khắt khe thì khó, và
+  đào sâu T thêm 1 tile làm bố cục mất cân bằng): xe chỉ chờ xe chạm sau
+  nó khi hai xe sẽ đâm thẳng vào nhau, tức phần giữa thân xe (bớt 0,35
+  tile mỗi phía) chạm nhau.
   **Hàng rào** (11d-5) chạy ngang màn hình ở mép Đ giáp T, chỉ chừa **một
   lối** đúng bằng làn L: nhìn là hiểu xe phải đi vòng T → R → B → L mới ra
   được Đ.
@@ -476,11 +480,11 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   `max(1,75 tile, (rộng bãi + 1,2) / 6)` để vòng luôn bao quanh bãi (bãi
   hẹp thì vòng rộng hơn bãi). **Cổng chung** (11d-5): đỉnh làn L, mũi xe
   sát lối mở của hàng rào, ngoài đường Đ. Xe ra L hoặc B xếp hàng ở đó;
-  **xe ra R** chạy lên R và chờ ở **đầu làn R** (mũi xe ngang mép trên bãi,
-  ngoài T). **Xe ra T** (và xe ra R ở hàng trên cùng, không đủ chỗ rẽ lên
-  R) **chờ ngay trong bãi**: T nằm dưới khung, chỗ xe rẽ vào khung quét
-  đuôi, không có chỗ đứng chờ (2026-12-23 đã thử cho xe chờ trên T: đuôi xe
-  rẽ vào khung 2 quét trúng). **Vào khung đúng thứ tự chạm** (chủ dự án
+  **xe ra T hoặc R chạy ra ngay** (lên T, hoặc lên R rồi rẽ trái vào T),
+  chạy sang trái trên T và **xếp hàng trên T**, mũi xe đầu hàng sát bên
+  phải làn L (bản thử theo góp ý 2026-12-23 của chủ dự án: trước đó xe ra
+  T chờ trong bãi tới khi cả đường vào khung trống, chạm rồi đứng im vài
+  giây). Tới lượt thì chạy tiếp sang trái, rẽ lên L, qua lối mở. **Vào khung đúng thứ tự chạm****Vào khung đúng thứ tự chạm** (chủ dự án
   chốt 2026-12-23; trước là theo thứ tự tới cổng, và xe ra T / R xuất phát
   trước rồi giữ cả đường khiến xe chạm trước phải nhường): xe chưa nhận
   khung lúc chạm mà xếp hàng theo thứ tự chạm; khi một khung **trống hẳn
@@ -672,7 +676,7 @@ không vào nền), và mờ dần vào khi phát lại.
 | Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
 | Đường ngang | ~6% | Đường rộng 2 tile có vạch giữa: nửa dưới cho xe tới, nửa trên cho xe đầy chạy đi; nối trạm với đường vòng quanh bãi |
 | Bãi xe | phần còn lại (~46%) | Lưới bãi xám có vạch ô mờ, đường vòng một chiều T, R, B, L quanh cả bốn phía (T nằm giữa bãi và đường ngang). Đất trống quanh vòng và giữa vòng với bãi (bãi hẹp hơn khoảng giữa khung 1 và 7) là bãi cỏ tối có cỏ, hoa, bụi cây, không còn nền đen |
-| Thanh booster | ~8% | 2 booster, mỗi nút **xếp ngang**: icon, tên, rồi số đang có (`x3`) ở cuối hàng; hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N`. Nút pixel nền giấy kem (khung, góc khuyết, bóng cứng như nút Xong), số lượt và giá trong ô tối; chưa mở thì nền xám. Góc trên mỗi nút có ô vuông vàng **"i"** (thông tin; trước 2026-12-22 là "!") mở bảng mô tả cả hai booster. Cẩu Xe đang chờ chọn xe thì nút chuyển vàng, ghi `Huỷ` (chạm để huỷ), lời nhắc "Chạm một xe trong bãi để cẩu" hiện thành thông báo nhanh (bỏ băng chỉ dẫn vàng trên bãi) |
+| Thanh booster | ~8% | 2 booster, mỗi nút **xếp ngang**: icon, tên, rồi số đang có (`x3`) ở cuối hàng; hết thì hiện giá xu, chưa mở thì hiện ổ khoá + `Màn N`. Nút pixel nền giấy kem (khung, góc khuyết, bóng cứng như nút Xong), số lượt và giá trong ô tối; chưa mở thì nền xám. **Nhấn giữ** một nút (kể cả nút chưa mở) mở bảng mô tả cả hai booster; bảng "mở khoá booster" nhắc cách này (2026-12-23: bỏ ô vuông vàng **"i"** ở góc nút cho thanh booster thấp hơn). Cẩu Xe đang chờ chọn xe thì nút chuyển vàng, ghi `Huỷ` (chạm để huỷ), lời nhắc "Chạm một xe trong bãi để cẩu" hiện thành thông báo nhanh (bỏ băng chỉ dẫn vàng trên bãi) |
 | Bảng trên màn chơi | — | Bảng trượt lên từ đáy vùng chơi (dễ bấm khi cầm máy một tay): mở khoá booster (kèm quà); thắng (xu; hàng 1 "Nhân đôi xu" bằng quảng cáo + "Màn tiếp" cạnh nhau, hàng 2 link "Trang chủ"); kẹt (hồi sinh, gợi ý booster, link "Chơi lại"). Bảng không che thanh booster |
 
 Máy dài hơn 9:16 thì phần thừa nới cho bãi xe, không kéo giãn hình. Bãi
@@ -856,8 +860,9 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   sách ngôn ngữ (`PixelCheckBoxPainter`), mũi tên `PixelIcon.next`.
   `PixelToastWidget`: thông báo nhanh nền giấy có khung (màn chơi: nổi trên
   thanh booster). `PixelLoadingWidget`: 8 khối pixel sáng lần lượt. Nút
-  booster: `BoosterButtonWidget`, ô số lượt / giá `BoosterChipWidget`, ô
-  "i" `BoosterHelpBadgeWidget`. Bản thiết kế:
+  booster: `BoosterButtonWidget`, ô số lượt / giá `BoosterChipWidget`
+  (bỏ ô "i" `BoosterHelpBadgeWidget` 2026-12-23: nhấn giữ nút để xem giải
+  thích). Bản thiết kế:
   `pixel-ui-components/` trong thư mục dự án.
 - **Biểu tượng trong app (11d-6)**: pixel art 16 × 16, bản đồ chữ cái trong
   code như sprite (`PixelIcon`, `lib/widgets/pixel_icon_pixels.dart`), vẽ
@@ -1425,6 +1430,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        lùi ra, xe chạm khi mọi khung có xe vẫn chạy ra đường; chạy ngẫu
        nhiên 50 màn × 3 cỡ màn hình: không kẹt, không đè nhau. Chưa kiểm
        trên máy thật.
+     - 🟡 Xe ra T / R chạy ra ngay, nối đuôi trên T (`feat/up-bus-wait-lane`,
+       chủ dự án chốt 2026-12-23, mục 4.8): giữ T sâu
+       1,5 tile, cho đuôi xe quẹt qua xe chạm sau khi vào cua; thanh booster
+       bỏ ô "i" (nhấn giữ nút để xem giải thích), đệm trên 14 → 6 dp, dưới
+       8 → 4 dp. Chạy ngẫu nhiên 50–75 màn ở 4 cỡ màn hình: không kẹt,
+       không xe nào chạy xuyên qua xe khác; xe hướng lên chờ trung bình
+       0,7–0,8 giây từ lúc chạm tới lúc chạy (trước 6,3 giây), xe hướng
+       phải 0,2 giây (trước 1,9). Chưa kiểm trên máy thật.
      - 🟡 Hoạt cảnh mở khoá chỗ đỗ (`fix/tap-order`, mục 4.10, góp ý
        2026-12-23): tấm khoá rung rồi vỡ, ổ khoá bay lên. Test: hiệu ứng
        rung rồi vỡ rồi hết; mở chỗ thì hiệu ứng nằm đúng khung đó.
@@ -1637,6 +1650,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-23 | **Xe ở màn hình chính nhìn ngang** (chủ dự án): người và nhà ga vẽ nhìn thẳng nên xe nhìn từ trên trông lạc; xe trong màn chơi giữ nhìn từ trên vì lối chơi cần thấy hướng xe |
 | 2026-12-23 | **Xe ở màn hình chính vào làn ngẫu nhiên, luôn có xe** (chủ dự án đề xuất): mỗi làn 3 vị trí trục Y cố định, 3 tốc độ chậm / vừa / nhanh; xe vào làn theo nhịp, vị trí, tốc độ, màu, độ dài ngẫu nhiên nhưng tất định theo số thứ tự xe; nhịp đủ dày để làn không bao giờ trống. Xe cùng vị trí không đâm nhau (xe mới đổi vị trí hoặc chạy chậm), vượt nhau ở vị trí khác, xe gần vẽ đè xe xa; xe làn trên được che khách trên vỉa hè. Thay cách cũ xe cách đều, cùng tốc độ (như băng chuyền) |
 | 2026-12-23 | **Bỏ thời tiết mưa, thêm cảnh mùa đông và Giáng sinh** (chủ dự án yêu cầu): mưa khó vẽ đẹp nên bỏ; tuyết là cảnh mùa đông (tuyết đọng, người tuyết, áo khoác, mũ len hồng / nâu, khăn), không bắt buộc tuyết rơi nên màn chơi không có bông tuyết. Trang trí Giáng sinh khi có tuyết và từ 1/12 tới 6/1. Đồ của khách không trắng (lẫn nền ô khách) và không trùng màu xe |
+| 2026-12-23 | Chủ dự án chốt (`feat/up-bus-wait-lane`): **xe ra T / R chạy ra ngay và nối đuôi trên T** (góp ý: chạm xe hướng lên mà xe đứng im vài giây), thay cho chờ trong bãi (xe ra T) và chờ ở đầu làn R (xe ra R); mũi xe đầu hàng cách làn L nửa tile. Chủ dự án chốt: **đuôi xe quẹt qua xe khác khi vào cua là bình thường**, không đào sâu T (bản thử T sâu 2,5 tile bị loại vì bố cục mất cân bằng). Thanh booster bỏ ô "i" (nhấn giữ nút để xem giải thích, bảng mở khoá booster nhắc cách này) và bớt đệm (trên 14 → 6, dưới 8 → 4 dp) |
 
 ## 13. Còn cần chốt
 

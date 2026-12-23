@@ -38,6 +38,7 @@
   "jamOrUseBooster": "또는 아래 부스터 사용",
   "jamRestart": "다시 하기",
   "unlockTitle": "새 부스터: {name}",
+  "unlockHoldHint": "부스터 버튼을 길게 누르면 다시 볼 수 있어요.",
   "unlockGift": "{count}회 무료 사용을 드려요.",
   "unlockPlay": "플레이",
   "gameFull": "만원!",

@@ -39,6 +39,10 @@ final class ClearWay {
     bool ways = false,
   }) {
     final boxes = [for (final pose in path) box(bus, pose)];
+    // A bus sent later only stops [bus] where they would run right into
+    // each other: a back swinging over it round a corner is let be
+    // (roadmap 4.8).
+    final cores = [for (final pose in path) _core(bus, pose)];
     var earlier = true;
     for (final other in others) {
       if (identical(other, bus)) earlier = false;
@@ -46,13 +50,30 @@ final class ClearWay {
       final (poses, reach) = ways
           ? _kept(bus, path, other, earlier: earlier)
           : ([feet(other).first], path.length);
+      final loose = ways && !earlier;
+      final mine = loose ? cores : boxes;
       for (final pose in poses) {
-        final there = box(other, pose);
-        if (boxes.take(reach).any(there.overlaps)) return false;
+        final there = loose ? _core(other, pose) : box(other, pose);
+        if (mine.take(reach).any(there.overlaps)) return false;
       }
     }
     return true;
   }
+
+  /// The middle of the ground [bus] covers at [pose]: [swingTiles] in
+  /// from every side.
+  BusBox _core(VisualBus bus, Pose pose) {
+    final full = box(bus, pose);
+    final cut = swingTiles * tile;
+    return BusBox(
+      pose,
+      halfLength: full.halfLength - cut,
+      halfWidth: full.halfWidth - cut,
+    );
+  }
+
+  /// How far a back may swing over a bus sent later, in tiles.
+  static const double swingTiles = 0.35;
 
   /// Where [other] keeps [bus], about to drive [path], off, and how many
   /// steps of [path] it minds: all the way still ahead of a bus turning

@@ -38,6 +38,7 @@
   "jamOrUseBooster": "ou use um reforço abaixo",
   "jamRestart": "Jogar de novo",
   "unlockTitle": "Novo reforço: {name}",
+  "unlockHoldHint": "Toque e segure um reforço para ler isto de novo.",
   "unlockGift": "Ganhe {count} usos grátis.",
   "unlockPlay": "Jogar",
   "gameFull": "CHEIO!",

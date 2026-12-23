@@ -38,6 +38,7 @@
   "jamOrUseBooster": "或使用下方的道具",
   "jamRestart": "再玩一次",
   "unlockTitle": "新道具：{name}",
+  "unlockHoldHint": "長按道具按鈕可再次查看說明。",
   "unlockGift": "贈送 {count} 次免費使用。",
   "unlockPlay": "開始",
   "gameFull": "滿員！",

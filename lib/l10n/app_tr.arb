@@ -38,6 +38,7 @@
   "jamOrUseBooster": "ya da aşağıdan bir güçlendirici kullan",
   "jamRestart": "Tekrar oyna",
   "unlockTitle": "Yeni güçlendirici: {name}",
+  "unlockHoldHint": "Bunu yeniden okumak için bir güçlendiriciye basılı tut.",
   "unlockGift": "Hediye: {count} ücretsiz kullanım.",
   "unlockPlay": "Oyna",
   "gameFull": "DOLU!",

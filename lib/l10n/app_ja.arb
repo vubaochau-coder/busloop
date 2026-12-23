@@ -38,6 +38,7 @@
   "jamOrUseBooster": "または下のブースターを使う",
   "jamRestart": "もう一度",
   "unlockTitle": "新しいブースター：{name}",
+  "unlockHoldHint": "ブースターを長押しすると、もう一度読めます。",
   "unlockGift": "{count}回分をプレゼント。",
   "unlockPlay": "プレイ",
   "gameFull": "満員！",

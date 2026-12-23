@@ -135,6 +135,9 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get unlockHoldHint => 'กดค้างที่ปุ่มบูสเตอร์เพื่ออ่านอีกครั้ง';
+
+  @override
   String unlockGift(int count) {
     return 'รับฟรี $count ครั้ง';
   }
