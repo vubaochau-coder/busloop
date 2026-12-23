@@ -1,7 +1,15 @@
 name: CI
 
 # Chạy cho push và pull request vào `main` (nhánh duy nhất, giống các game Pixel khác).
-# CI xanh trên push thì workflow Distribute đẩy bản thử nội bộ.
+#
+# Lượt push vào `main` (sau khi merge PR) thường kiểm lại đúng bộ file mà CI
+# của PR đã kiểm: PR được kiểm trên bản ghép thử với `main`, merge ngay sau đó
+# thì `main` có cùng cây file. Job `gate` (vài giây, không checkout) so mã cây
+# của commit trên `main` với các cây đã qua CI của PR (artifact
+# `ci-passed-<tree>`); trùng thì bỏ qua job kiểm tra. Chỉ chạy lại đầy đủ khi
+# `main` khác thật (vd. hai PR merge sát nhau, PR sau kiểm trên `main` cũ) hoặc
+# khi `pubspec.lock` / `.fvmrc` đổi (để cache Flutter / pub của `main` được làm
+# mới, các PR sau dùng lại).
 #
 # Chỉ chạy khi thay đổi có thể ảnh hưởng tới format / analyze / test (danh sách
 # `paths` bên dưới). Thay đổi chỉ ở tài liệu, icon, cấu hình nền tảng... không
@@ -43,9 +51,56 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  actions: read # gate: list artifacts
+
 jobs:
+  gate:
+    name: Skip if already tested in a PR
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - name: Decide
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          # Any API error: run the full check (safe default).
+          decide() {
+            tree=$(gh api "repos/$REPO/commits/$SHA" --jq .commit.tree.sha) || return 1
+            changed=$(gh api "repos/$REPO/compare/$BEFORE...$SHA" --jq '.files[].filename') || return 1
+            if printf '%s\n' "$changed" | grep -qxE 'pubspec\.lock|\.fvmrc'; then
+              echo "pubspec.lock or .fvmrc changed: full run to refresh the main cache."
+              return 1
+            fi
+            found=$(gh api "repos/$REPO/actions/artifacts?name=ci-passed-$tree&per_page=10" \
+              --jq '[.artifacts[] | select(.expired | not)] | length') || return 1
+            if [ "$found" -gt 0 ]; then
+              echo "Tree $tree already passed CI in a pull request: skipping."
+              return 0
+            fi
+            echo "Tree $tree was not tested by a pull request."
+            return 1
+          }
+          if decide; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   check:
     name: Format, analyze, test
+    needs: gate
+    # PR: always. Push: unless the gate found the same tree already tested
+    # (a failed gate leaves the output empty, so the check still runs).
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || needs.gate.outputs.run != 'false') }}
     runs-on: ubuntu-latest
     # Mặc định GitHub cho job chạy tới 6 tiếng; job bị treo sẽ ăn hết phút.
     timeout-minutes: 15
@@ -81,3 +136,19 @@ jobs:
       - run: flutter analyze
       - run: dart run tools/check_conventions.dart
       - run: flutter test
+
+      # Remember the tested tree so the push to main after merging can skip
+      # the same check (see the gate job).
+      - name: Read tested tree
+        id: tree
+        if: github.event_name == 'pull_request'
+        run: |
+          tree=$(git rev-parse 'HEAD^{tree}')
+          echo "sha=$tree" >> "$GITHUB_OUTPUT"
+          echo "$tree" > "$RUNNER_TEMP/ci-passed.txt"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: ci-passed-${{ steps.tree.outputs.sha }}
+          path: ${{ runner.temp }}/ci-passed.txt
+          retention-days: 7

@@ -20,7 +20,7 @@ chỗ nào mâu thuẫn thì `roadmap.md` thắng.
 - Commit message theo Conventional Commits, tiếng Anh. Tác giả commit lấy
   theo commit gần nhất của repo (`git log -1 --format='%an <%ae>'`).
 - Mỗi việc một PR nhỏ vào `main`. Chủ dự án duyệt rồi mới merge; nhánh tự
-  xoá sau khi merge. Merge vào `main` thì CI chạy; muốn gửi bản thử qua
+  xoá sau khi merge. Merge vào `main` thì CI chỉ chạy lại khi `main` khác bản PR đã kiểm; muốn gửi bản thử qua
   Firebase App Distribution thì chạy tay `Distribute` (tab Actions). Số build xem trong log
   (`build-number=`).
 - PR có thay đổi người chơi thấy được: cập nhật **15 file**
