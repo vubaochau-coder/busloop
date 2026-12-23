@@ -13,7 +13,10 @@ run-name: Store build · ${{ inputs.track }}
 #   internal    thêm: đẩy lên kênh thử nội bộ và gửi duyệt
 #   alpha       thêm: đẩy lên kênh thử kín và gửi duyệt
 #   production  thêm: đẩy lên kênh công khai (phiên bản phải là 1.x.x trở lên)
-# Đẩy lên Play dùng .github/scripts/play_upload.py với ghi chú ở release_notes/.
+# Đẩy lên Play dùng .github/scripts/play_upload.py với ghi chú ở release_notes/
+# (chỉ các ngôn ngữ trang cửa hàng đã có). App chưa phát hành lần nào (app
+# nháp) chỉ nhận bản phát hành nháp: bản build được lưu nháp, vào Play
+# Console bấm gửi duyệt.
 #
 # Secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
 # ANDROID_KEY_PASSWORD (như Distribute), FIREBASE_SERVICE_ACCOUNT_JSON (đọc số

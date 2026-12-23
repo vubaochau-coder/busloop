@@ -6,6 +6,8 @@ like fastlane supply: new edit → upload bundle → set the track's release
 Usage: play_upload.py <package> <aab> <track> <release-notes-dir>
        play_upload.py --check-notes <release-notes-dir>
   track: internal | alpha (closed testing) | production
+  An app never published yet only takes draft releases: the release is then
+  saved as a draft and has to be sent for review in Play Console.
   release-notes-dir: one <language>.txt per Play language in LANGUAGES
   (en-US.txt, vi.txt...). Notes go only to the languages the store listing
   has (others are skipped with a warning), so a file can be added before its
@@ -78,6 +80,13 @@ class Play:
         self.token = token
 
     def call(self, method: str, url: str, body=None, content_type="application/json"):
+        result, error = self.try_call(method, url, body, content_type)
+        if error:
+            sys.exit(f"::error::Play API {method} {url.split('?')[0]}: {error}")
+        return result
+
+    def try_call(self, method: str, url: str, body=None, content_type="application/json"):
+        """(response, None) on success, (None, "<code> <body>") on an HTTP error."""
         # Google answers 411 to a POST without a body: send an empty one.
         data = json.dumps(body).encode() if isinstance(body, dict) else body or b""
         request = urllib.request.Request(url, data=data, method=method, headers={
@@ -86,9 +95,8 @@ class Play:
             with urllib.request.urlopen(request, timeout=600) as response:
                 raw = response.read()
         except urllib.error.HTTPError as error:
-            sys.exit(f"::error::Play API {method} {url.split('?')[0]}: "
-                     f"{error.code} {error.read().decode(errors='replace')}")
-        return json.loads(raw) if raw else {}
+            return None, f"{error.code} {error.read().decode(errors='replace')}"
+        return (json.loads(raw) if raw else {}), None
 
     def publish(self, aab: Path, track: str, notes: list, priority: int = 0) -> None:
         base = f"{API}/{self.package}/edits"
@@ -100,14 +108,32 @@ class Play:
             aab.read_bytes(), "application/octet-stream")
         version_code = str(bundle["versionCode"])
         print(f"Uploaded bundle {version_code}")
-        self.call("PUT", f"{base}/{edit}/tracks/{track}", {
-            "track": track,
-            "releases": [{"versionCodes": [version_code], "status": "completed",
-                          "releaseNotes": notes, "inAppUpdatePriority": priority}],
-        })
+        status = self.set_release(f"{base}/{edit}/tracks/{track}", version_code, notes, priority)
         self.call("POST", f"{base}/{edit}:commit")
-        print(f"Committed: {version_code} on track {track}, sent for review "
+        done = ("sent for review" if status == "completed" else
+                "saved as a draft: send it for review in Play Console")
+        print(f"Committed: {version_code} on track {track}, {done} "
               f"(notes in {', '.join(note['language'] for note in notes)})")
+
+    def set_release(self, url: str, version_code: str, notes: list, priority: int) -> str:
+        """Puts the release on the track as completed (full rollout). An app
+        never published yet (draft app) only takes draft releases: falls back
+        to a draft, which the owner sends for review in Play Console.
+        Returns the status used."""
+        track = url.rsplit("/", 1)[1]
+        for status in ("completed", "draft"):
+            _, error = self.try_call("PUT", url, {
+                "track": track,
+                "releases": [{"versionCodes": [version_code], "status": status,
+                              "releaseNotes": notes, "inAppUpdatePriority": priority}],
+            })
+            if not error:
+                return status
+            if status == "draft" or "draft app" not in error.lower():
+                sys.exit(f"::error::Play API PUT {url}: {error}")
+            print("::warning::The app is not published yet (draft app): "
+                  "saving the release as a draft")
+        return "draft"
 
 
 def update_priority(raw: str) -> int:

@@ -6,7 +6,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from play_upload import LANGUAGES, notes_for_listing, release_notes, update_priority
+from play_upload import LANGUAGES, Play, notes_for_listing, release_notes, update_priority
 
 
 class ReleaseNotesTest(unittest.TestCase):
@@ -66,6 +66,44 @@ class UpdatePriorityTest(unittest.TestCase):
         for raw in ("6", "-1", "high"):
             with self.assertRaises(SystemExit):
                 update_priority(raw)
+
+
+class FakePlay(Play):
+    """Answers PUT with the queued errors (None = success), records bodies."""
+
+    def __init__(self, errors):
+        super().__init__("com.example", "token")
+        self.errors = list(errors)
+        self.statuses = []
+
+    def try_call(self, method, url, body=None, content_type="application/json"):
+        self.statuses.append(body["releases"][0]["status"])
+        return {}, self.errors.pop(0)
+
+
+class SetReleaseTest(unittest.TestCase):
+    URL = "https://example/edits/1/tracks/alpha"
+
+    def set_release(self, play):
+        with redirect_stdout(StringIO()):
+            return play.set_release(self.URL, "4", [], 0)
+
+    def test_published_app_gets_a_completed_release(self):
+        play = FakePlay([None])
+        self.assertEqual(self.set_release(play), "completed")
+        self.assertEqual(play.statuses, ["completed"])
+
+    def test_draft_app_falls_back_to_a_draft_release(self):
+        error = '400 {"message": "Only releases with status draft may be created on draft app."}'
+        play = FakePlay([error, None])
+        self.assertEqual(self.set_release(play), "draft")
+        self.assertEqual(play.statuses, ["completed", "draft"])
+
+    def test_other_errors_fail(self):
+        play = FakePlay(["403 The caller does not have permission"])
+        with self.assertRaises(SystemExit):
+            self.set_release(play)
+        self.assertEqual(play.statuses, ["completed"])
 
 
 if __name__ == "__main__":
