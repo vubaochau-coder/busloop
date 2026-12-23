@@ -1,5 +1,5 @@
 • Rumbus'un ilk sürümü.
-• Sıkışan otoparkı aç: önü boş bir otobüse dokun, durağa gitsin.
+• Otoparkı aç: önü boş otobüslere dokun, dokunduğun sırayla durağa girerler.
 • Kaldırımdaki yolcular kendi renklerindeki otobüslere biner; dolan otobüsler yola çıkar.
 • Oklar otobüsün gideceği yönü, sayı ise boş koltukları gösterir.
 • Güçlendiriciler: Vinç, Renk Karıştır; kilitli yerlere dokun.

@@ -4,6 +4,7 @@ final class LotTexts {
   const LotTexts({
     required this.full,
     required this.stationFull,
+    required this.roadFull,
     required this.combo,
   });
 
@@ -12,6 +13,7 @@ final class LotTexts {
   static const english = LotTexts(
     full: 'FULL!',
     stationFull: 'Station full!',
+    roadFull: 'Road full!',
     combo: _comboEnglish,
   );
 
@@ -20,6 +22,10 @@ final class LotTexts {
 
   /// When a tapped bus finds every bay taken.
   final String stationFull;
+
+  /// When a tapped bus finds as many buses waiting on the road as there
+  /// are bays.
+  final String roadFull;
 
   /// When [count] buses fill up from one tap.
   final String Function(int count) combo;

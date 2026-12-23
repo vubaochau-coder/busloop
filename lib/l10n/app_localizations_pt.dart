@@ -157,6 +157,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get gameRoadFull => 'Rua cheia!';
+
+  @override
   String get gameStationFull => 'Parada cheia!';
 
   @override

@@ -1,5 +1,5 @@
 • Die erste Version von Rumbus.
-• Löse den verstopften Parkplatz: tippe auf einen Bus mit freier Fahrt, er fährt zur Haltestelle.
+• Löse den Stau: tippe Busse mit freier Fahrt an, sie parken in Tipp-Reihenfolge.
 • Fahrgäste am Bordstein steigen in Busse ihrer Farbe; volle Busse fahren los.
 • Pfeile zeigen, wohin ein Bus fährt; Zahl = freie Plätze.
 • Booster: Kran, Farben tauschen; Sperrplätze antippen.

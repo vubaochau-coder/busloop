@@ -42,6 +42,7 @@
   "unlockPlay": "Chơi",
   "gameFull": "ĐẦY!",
   "gameCombo": "COMBO x{count}!",
+  "gameRoadFull": "Đường đầy!",
   "gameStationFull": "Trạm đầy!",
   "homePlay": "Chơi · Màn {level}",
   "settingsTitle": "Cài đặt",

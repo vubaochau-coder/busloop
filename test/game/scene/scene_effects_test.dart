@@ -43,4 +43,17 @@ void main() {
     expect(scene.pops, isEmpty);
     expect(scene.shakes, isEmpty);
   });
+
+  test('an opened bay shakes, then bursts into pieces and is gone', () {
+    final scene = effects()..unlock(const Rect.fromLTWH(0, 0, 20, 40), 0, 50);
+    scene.update(0.1, 0.1, 100);
+    expect(scene.unlocks.single.burst, isFalse, reason: 'still shaking');
+    expect(scene.particles, isEmpty);
+    scene.update(0.3, 0.4, 100);
+    expect(scene.unlocks.single.burst, isTrue);
+    expect(scene.particles, isNotEmpty, reason: 'pieces fly');
+    expect(scene.pops, hasLength(1), reason: 'a ring');
+    scene.update(0.5, 0.9, 100);
+    expect(scene.unlocks, isEmpty);
+  });
 }

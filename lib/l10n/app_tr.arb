@@ -42,6 +42,7 @@
   "unlockPlay": "Oyna",
   "gameFull": "DOLU!",
   "gameCombo": "KOMBO x{count}!",
+  "gameRoadFull": "Yol dolu!",
   "gameStationFull": "Durak dolu!",
   "homePlay": "Oyna · Seviye {level}",
   "settingsTitle": "Ayarlar",

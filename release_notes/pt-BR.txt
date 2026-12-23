@@ -1,5 +1,5 @@
 • A primeira versão de Rumbus.
-• Libere o estacionamento: toque em um ônibus com o caminho livre e ele vai até a parada.
+• Libere o estacionamento: toque nos ônibus com caminho livre; estacionam nessa ordem.
 • Os passageiros na calçada embarcam nos ônibus da sua cor; ônibus cheios vão embora.
 • Setas: para onde cada ônibus vai; o número: assentos livres.
 • Reforços: Guindaste, Trocar cores; toque em vagas fechadas.

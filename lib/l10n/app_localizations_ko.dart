@@ -148,6 +148,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get gameRoadFull => '도로 만차!';
+
+  @override
   String get gameStationFull => '정류장 만차!';
 
   @override

@@ -9,21 +9,21 @@ import 'bus_phase.dart';
 final class VisualBus {
   VisualBus({
     required this.bus,
-    required this.bay,
     required this.from,
     required this.drive,
     required this.cruise,
     required this.craned,
     required this.launchAt,
+    required this.plan,
     this.lotWay,
   });
 
   final Bus bus;
 
-  /// The bay place it is drawn in: a place free on screen, which may
-  /// differ from the engine's bay (where a bus parks never changes the
-  /// rules, roadmap 4.3).
-  final int bay;
+  /// The bay place it is drawn in, or -1 until its turn comes: the first
+  /// place free on screen, which may differ from the engine's bay (where a
+  /// bus parks never changes the rules, roadmap 4.3).
+  int bay = -1;
 
   /// Where it stood in the lot.
   final Pose from;
@@ -52,8 +52,16 @@ final class VisualBus {
   /// it keep clear of until it goes.
   final List<Pose>? lotWay;
 
-  /// From the gate into the bay, planned when the bus turns in.
+  /// From where it waits (the end of [drive]) into its bay; until it has
+  /// one, up through the opening into the first bay.
+  PathTrack plan;
+
+  /// From the gate into the bay, once the bus turns in: [plan].
   PathTrack? enter;
+
+  /// Where it goes from the lot into its bay ([drive], then [plan]), in
+  /// steps, as worked out once by the road driver.
+  List<Pose>? route;
 
   /// The road it is on: to the gate, then into the bay.
   PathTrack get track => enter ?? drive;
@@ -73,6 +81,28 @@ final class VisualBus {
 
   /// When it starts to leave, once full and seated.
   double? leaveAt;
+
+  /// How far it still drives along [track].
+  double get left => track.length - travelled;
+
+  /// Turning into a bay or driving off: its way is kept clear.
+  bool get turning => phase == BusPhase.entering || phase == BusPhase.leaving;
+
+  /// On its own wheels on the way to its bay.
+  bool get moves =>
+      phase == BusPhase.driving ||
+      phase == BusPhase.entering ||
+      phase == BusPhase.waiting;
+
+  /// On its way to its bay, not yet turning in (nor lifted by the crane).
+  bool get queued =>
+      !craned &&
+      (phase == BusPhase.waiting ||
+          phase == BusPhase.driving ||
+          phase == BusPhase.atGate);
+
+  /// Taking up room on the ground: not in the air nor gone.
+  bool get onGround => phase != BusPhase.lifting && phase != BusPhase.gone;
 
   /// Seconds into [phase] at scene time [now].
   double elapsed(double now) => now - phaseAt;

@@ -42,6 +42,7 @@
   "unlockPlay": "플레이",
   "gameFull": "만원!",
   "gameCombo": "콤보 x{count}!",
+  "gameRoadFull": "도로 만차!",
   "gameStationFull": "정류장 만차!",
   "homePlay": "플레이 · 레벨 {level}",
   "settingsTitle": "설정",

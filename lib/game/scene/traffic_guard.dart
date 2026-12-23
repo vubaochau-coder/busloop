@@ -1,7 +1,6 @@
 import 'dart:ui';
 
 import '../motion/pose.dart';
-import '../motion/route_planner.dart';
 import 'bus_phase.dart';
 import 'visual_bus.dart';
 
@@ -45,17 +44,4 @@ final class TrafficGuard {
   static const turning = {BusPhase.leaving};
 
   static double _gap(Offset a, Offset b) => (a - b).distance;
-
-  /// Whether every bus sent before [bus] (in [order]) to its bay has
-  /// backed out of it by [clock].
-  bool bayClear(VisualBus bus, List<VisualBus> order, double clock) {
-    for (final other in order) {
-      if (identical(other, bus)) return true;
-      if (other.bay != bus.bay) continue;
-      if (other.phase != BusPhase.leaving) return false;
-      final k = other.elapsed(clock) / RoutePlanner.leaveSeconds;
-      if (k < RoutePlanner.backingShare) return false;
-    }
-    return true;
-  }
 }

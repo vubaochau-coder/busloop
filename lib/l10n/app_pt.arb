@@ -42,6 +42,7 @@
   "unlockPlay": "Jogar",
   "gameFull": "CHEIO!",
   "gameCombo": "COMBO x{count}!",
+  "gameRoadFull": "Rua cheia!",
   "gameStationFull": "Parada cheia!",
   "homePlay": "Jogar · Nível {level}",
   "settingsTitle": "Configurações",

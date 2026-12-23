@@ -50,18 +50,21 @@ final class RoutePlanner {
   /// The bus parked in [bay], nose towards the zone.
   Pose parkPose(int bay, int length) => Pose(layout.parkCenter(bay, length), 0);
 
-  /// From the lot the shortest way to the opening in the fence (roadmap
-  /// 4.8). A bus facing down or left goes left along B and up L to the
-  /// gate on top of L, and waits there for its bay. The shortest way of a
-  /// bus facing up or right is along T (up R first when facing right),
-  /// under the bays, where buses turning in swing their back: no room to
-  /// wait. Such a bus waits in the lot (its road ends a pixel ahead) and
-  /// drives the whole way, [enter], once its bay and that way are clear.
+  /// From the lot the shortest way to where the bus waits for its turn to
+  /// drive into its bay (roadmap 4.8). A bus facing down or left goes left
+  /// along B and up L to the gate on top of L; a bus facing right goes up
+  /// R to [hold], just short of T. T runs under the bays, where buses
+  /// turning in swing their back: no room to wait. So a bus facing up, or
+  /// facing right in the top rows, waits in the lot (its road ends a pixel
+  /// ahead) and drives the whole way, [enter], once its turn comes.
   PathTrack drive(Bus bus) {
     final start = lotPose(bus).center;
     final l = layout;
     final points = <Offset>[start];
+    final hold = this.hold(bus.length);
     switch (bus.heading) {
+      case Heading.right when start.dy >= hold.dy + l.tile:
+        points.addAll([Offset(l.ringRightX, start.dy), hold]);
       case Heading.up || Heading.right:
         points.add(start + Offset(bus.heading.dx * 1.0, bus.heading.dy * 1.0));
       case Heading.down:
@@ -76,6 +79,13 @@ final class RoutePlanner {
     return PathTrack.through(points, l.tile * 0.6);
   }
 
+  /// Where a bus of [length] coming up R waits for its turn: its nose
+  /// level with the top of the lot, clear of T.
+  Offset hold(int length) => Offset(
+    layout.ringRightX,
+    layout.lotTop + busPixelLength(length) / 32 * layout.tile,
+  );
+
   /// Where a bus of [length] waits for its bay: at the top of the L lane,
   /// its nose at the opening in the fence, off the road (roadmap 4.8).
   /// It lies above every lot row, so buses only ever drive up to it.
@@ -84,8 +94,8 @@ final class RoutePlanner {
     layout.roadBottom + busPixelLength(length) / 32 * layout.tile,
   );
 
-  /// From where a bus waits ([from]: the gate, or its lot spot facing up
-  /// or right) through the opening, up onto the road and into [bay]:
+  /// From where a bus waits ([from]: the gate, [hold] on R, or its lot
+  /// spot) through the opening, up onto the road and into [bay]:
   /// straight up for bay 0, which lines up with the L lane; for the
   /// others right along the near half of the road, then up.
   PathTrack enter(Pose from, int bay, int length) {

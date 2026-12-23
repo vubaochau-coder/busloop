@@ -24,8 +24,9 @@ chỗ nào mâu thuẫn thì `roadmap.md` thắng.
   Firebase App Distribution thì chạy tay `Distribute` (tab Actions). Số build xem trong log
   (`build-number=`).
 - PR có thay đổi người chơi thấy được: cập nhật **15 file**
-  `release_notes/` (≤ 500 ký tự, mỗi ý một dòng `• `). Phiên bản hiện là
-  `0.3.0`, chưa có tag store, nên **chưa cần nâng** (đã nâng bậc minor).
+  `release_notes/` (≤ 500 ký tự, mỗi ý một dòng `• `). Tag store mới
+  nhất là `v0.3.0+6`; bản sửa lỗi nâng lên `0.3.1` (đã nâng thì PR sau
+  không nâng nữa).
 - Mỗi PR cập nhật Backlog (mục 11) và, nếu đổi quyết định, thêm một dòng
   "Nhật ký quyết định" (mục 12) trong `roadmap.md`.
 - **Bảo mật**: không bao giờ dán `firebase-sa.json`, file `.jks`, mật khẩu
@@ -77,7 +78,7 @@ Cảnh xe (`lib/game/scene/`) chạy được trong test, không cần vẽ:
 (11d-5):
 
 - Sinh màn `LevelGenerator().generate(n, seed)` (thử seed tiếp nếu trả
-  `null`), chạm ngẫu nhiên `board.lot.freeBuses` mỗi khi `scene.hasFreePlace`.
+  `null`), chạm ngẫu nhiên `board.lot.freeBuses` mỗi khi `!board.station.isFull && scene.hasRoom` (xem `_canSend` trong `lot_scene_test.dart`).
 - Mỗi khung hình, kiểm tra hộp `BusBox` (thu nhỏ 1 px) của mọi xe đang chạy.
   Nếu 20 giây không có khung trống thì coi là kẹt; khi đó in `phase`,
   `travelled`, `poseOf`, `full`, `pendingHops` của từng xe.
