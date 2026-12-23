@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Pixel Bus Loop';
+  String get appTitle => 'Rumbus';
 
   @override
   String hudLevel(int level) {
@@ -255,7 +255,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
 
   @override
-  String get appTitle => 'Pixel Bus Loop';
+  String get appTitle => 'Rumbus';
 
   @override
   String hudLevel(int level) {

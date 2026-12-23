@@ -1,4 +1,4 @@
-• La première version de Pixel Bus Loop.
+• La première version de Rumbus.
 • Débloquez le parking : touchez un bus à la route libre, il rejoint l'arrêt.
 • Les passagers du trottoir montent dans le bus de leur couleur ; les pleins partent.
 • Flèches : où va le bus ; le nombre : places libres.

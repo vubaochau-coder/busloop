@@ -1,4 +1,4 @@
-• Pixel Bus Loop'un ilk sürümü.
+• Rumbus'un ilk sürümü.
 • Sıkışan otoparkı aç: önü boş bir otobüse dokun, durağa gitsin.
 • Kaldırımdaki yolcular kendi renklerindeki otobüslere biner; dolan otobüsler yola çıkar.
 • Oklar otobüsün gideceği yönü, sayı ise boş koltukları gösterir.

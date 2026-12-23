@@ -1,4 +1,4 @@
-# Checklist cấu hình Firebase, AdMob, Play cho Pixel Bus Loop
+# Checklist cấu hình Firebase, AdMob, Play cho Rumbus
 
 Làm theo thứ tự. Mỗi bước có ô `[ ]` để đánh dấu. Lệnh viết cho macOS / Linux
 (Terminal); chỗ nào Windows khác thì có ghi riêng.
@@ -40,8 +40,8 @@ nhưng nếu đổi thì dùng đúng giá trị đó ở các bước sau.
    - **Google Analytics: bật**, chọn tài khoản Analytics (tạo mới cũng được),
      vùng **Vietnam**.
 2. [ ] Trong project: **Add app → Android**.
-   - Android package name: `com.chauvb.busloop` (phải đúng từng chữ).
-   - App nickname: `Pixel Bus Loop Android`.
+   - Android package name: `com.chauvb.rumbus` (phải đúng từng chữ; app cũ `com.chauvb.busloop` từ trước khi đổi tên).
+   - App nickname: `Rumbus Android`.
    - SHA-1: bỏ trống (thêm ở bước 2 nếu muốn).
    - Bấm **Register app** → **Download google-services.json** → các bước còn
      lại của trình hướng dẫn bấm **Next** / **Continue to console** (code đã
@@ -268,7 +268,7 @@ File này không phải bí mật (Akari / Tents cũng commit). Chọn một tro
 ## 7. AdMob
 
 1. [x] <https://apps.admob.com> → **Apps → Add app → Android** → "Is the app
-   listed on a supported app store?" chọn **No** → tên `Pixel Bus Loop`.
+   listed on a supported app store?" chọn **No** → tên `Rumbus`.
 2. [x] Ghi **App ID** dạng `ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY`.
 3. [x] **Ad units → Add ad unit**:
    - **Rewarded**, tên `revive_double` (dùng cho hồi sinh và nhân đôi xu).
@@ -285,7 +285,7 @@ File này không phải bí mật (Akari / Tents cũng commit). Chọn một tro
 
 ## 8. Google Play Console (khi tới giai đoạn 9)
 
-1. [ ] **Create app**: tên `Pixel Bus Loop`, Game, Free.
+1. [ ] **Create app**: tên `Rumbus: Color Bus Sort`, package `com.chauvb.rumbus`, Game, Free.
 2. [ ] Tải bản AAB đầu tiên lên **Testing → Internal testing** (Play chỉ cho
    tạo sản phẩm IAP sau khi có một bản chứa quyền billing). Chọn **Google
    quản lý khoá ký app** (Play App Signing); key ở bước 2 là upload key.

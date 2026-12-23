@@ -1,4 +1,4 @@
-• La primera versión de Pixel Bus Loop.
+• La primera versión de Rumbus.
 • Despeja el aparcamiento: toca un autobús con el camino libre y irá a la parada.
 • Los pasajeros junto al bordillo suben al autobús de su color; los llenos se van.
 • Flechas: adónde va cada autobús; el número: asientos libres.

@@ -1,4 +1,4 @@
-• The first version of Pixel Bus Loop.
+• The first version of Rumbus.
 • Clear the jammed lot: tap a bus with a clear road and it drives to the station.
 • Passengers at the curb board buses of their color; full buses drive off.
 • Arrows show where each bus drives; numbers show seats left.
