@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
 import '../../engine/model/bus.dart';
 import '../../engine/model/bus_color.dart';
@@ -22,8 +21,8 @@ import '../lot_texts.dart';
 /// What the screen shows of a level: the engine has already resolved every
 /// command, and the scene plays its events out in time. A tapped bus starts
 /// off at once and drives like traffic, queueing behind buses in its way;
-/// buses wait at the gate, the opening in the fence, until their bay is
-/// clear, and so park in the order they reach it (roadmap 3.4, 4.8).
+/// buses take bay places in the order tapped, each once a place shows
+/// free (roadmap 3.4, 4.8).
 final class LotScene {
   LotScene({required Board board, required this.planner, this.onCue})
     : columns = [
@@ -76,13 +75,14 @@ final class LotScene {
     tile: planner.layout.tile,
     // Where a bus stands; for a bus driving off, all its way out.
     footprint: (bus) => bus.phase == BusPhase.leaving
-        ? planner.leaveWay(bus.bay, bus.bus.length, _leaveShare(bus))
+        ? planner.leaveWay(
+            bus.bay,
+            bus.bus.length,
+            bus.elapsed(clock) / RoutePlanner.leaveSeconds,
+          )
         : [poseOf(bus)],
     inLotAt: (bus, pose) => planner.layout.lotHolds(pose, bus.bus.length),
   );
-
-  double _leaveShare(VisualBus bus) =>
-      bus.elapsed(clock) / RoutePlanner.leaveSeconds;
 
   /// Passengers not seated yet, as shown.
   int get passengersLeft =>
@@ -122,25 +122,24 @@ final class LotScene {
     }
   }
 
-  /// Whether a bay place shows free for one more bus (taps and Crane wait
-  /// for one, even when the engine already freed a bay).
-  bool get hasFreePlace => BayPlaces.free(buses, bayCount) != null;
+  /// Whether one more bus may queue for a place (roadmap 4.8).
+  bool get hasRoom => BayPlaces.hasRoom(buses, bayCount);
 
   void _park(Bus bus, bool craned) {
-    final bay = BayPlaces.free(buses, bayCount) ?? 0;
     final launch = math.max(clock, _lastLaunch + launchGap);
     _lastLaunch = launch;
     final drive = planner.drive(bus);
+    final gate = drive.poseAt(drive.length);
     buses.add(
       VisualBus(
         bus: bus,
-        bay: bay,
         from: planner.lotPose(bus),
         drive: drive,
         cruise: planner.cruiseSpeed(drive),
         craned: craned,
         launchAt: launch,
-        lotWay: planner.lotWay(drive, bay, bus.length),
+        plan: planner.enter(gate, 0, bus.length),
+        lotWay: planner.lotWay(drive, 0, bus.length),
       ),
     );
   }
@@ -180,7 +179,7 @@ final class LotScene {
 
   void _move(RoadDriver driver, VisualBus bus, double dt) {
     if (bus.phase == BusPhase.driving) {
-      final stop = !_bayClear(bus);
+      final stop = !_turnOf(bus) || _freePlace == null;
       driver.move(bus, buses, dt, top: bus.cruise, stop: stop);
     } else if (bus.phase == BusPhase.entering) {
       driver.move(bus, buses, dt, top: planner.enterSpeed, stop: true);
@@ -219,18 +218,26 @@ final class LotScene {
     return next == BusPhase.entering ? next : BusPhase.waiting;
   }
 
-  BusPhase _liftIfClear(VisualBus bus) =>
-      _bayClear(bus) ? BusPhase.lifting : BusPhase.waiting;
+  BusPhase _liftIfClear(VisualBus bus) {
+    final place = _turnOf(bus) ? _freePlace : null;
+    if (place == null) return BusPhase.waiting;
+    bus.bay = place;
+    return BusPhase.lifting;
+  }
 
   /// Turns [bus] from the gate towards its bay once the bay is clear,
   /// going on at the speed it has.
   BusPhase _enterIfClear(VisualBus bus) {
-    if (!_bayClear(bus)) return BusPhase.atGate;
+    final place = _turnOf(bus) ? _freePlace : null;
+    if (place == null) return BusPhase.atGate;
     final gate = bus.drive.poseAt(bus.drive.length);
-    final enter = planner.enter(gate, bus.bay, bus.bus.length);
+    final enter = planner.enter(gate, place, bus.bus.length);
     final way = enter.posesFrom(0, planner.layout.tile / 8);
     if (!_driver.clear(bus, way, buses, ways: true)) return BusPhase.atGate;
     bus
+      ..bay = place
+      ..plan = enter
+      ..route = null
       ..enter = enter
       ..travelled = 0;
     return BusPhase.entering;
@@ -252,7 +259,11 @@ final class LotScene {
     return _driver.clear(bus, way, coming) ? BusPhase.leaving : BusPhase.parked;
   }
 
-  bool _bayClear(VisualBus bus) => _guard.bayClear(bus, buses, clock);
+  /// The leftmost bay place that shows free, or null.
+  int? get _freePlace => BayPlaces.free(buses, bayCount, clock);
+
+  /// Buses park in the order tapped (see [BayPlaces]).
+  bool _turnOf(VisualBus bus) => BayPlaces.turnOf(buses, bus);
 
   /// Starts the next passenger of each column once their bus stands in its
   /// bay, one passenger every [boardGap] seconds across the station.
@@ -281,15 +292,9 @@ final class LotScene {
     final at = poseOf(bus).center;
     final count = _chainLeft[bus.chain] = (_chainLeft[bus.chain] ?? 0) + 1;
     final combo = count > 1;
-    effects
-      ..say(
-        combo ? texts.combo(count) : texts.full,
-        at,
-        clock,
-        color: combo ? const Color(0xFFFFE36B) : const Color(0xFFFFFFFF),
-        fontSize: combo ? 18 : 15,
-      )
-      ..burst(at, bus.bus.color.fill, 18, planner.layout.tile * 4);
+    final text = combo ? texts.combo(count) : texts.full;
+    final speed = planner.layout.tile * 4;
+    effects.full(text, at, clock, bus.bus.color.fill, speed, combo: combo);
     onCue?.call(LotCue.busFull);
   }
 }

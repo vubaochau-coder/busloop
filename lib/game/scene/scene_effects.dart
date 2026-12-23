@@ -104,6 +104,26 @@ final class SceneEffects {
 
   /// [count] pixels of [color] flying out of [at]; [speed] in logical
   /// pixels per second.
+  /// A bus at [at] filled up: "FULL!", or [text] in gold for a [combo],
+  /// and a burst of its [color] at [speed].
+  void full(
+    String text,
+    Offset at,
+    double now,
+    Color color,
+    double speed, {
+    required bool combo,
+  }) {
+    say(
+      text,
+      at,
+      now,
+      color: combo ? const Color(0xFFFFE36B) : const Color(0xFFFFFFFF),
+      fontSize: combo ? 18 : 15,
+    );
+    burst(at, color, 18, speed);
+  }
+
   void burst(Offset at, Color color, int count, double speed) {
     for (var i = 0; i < count; i++) {
       final angle = _random.nextDouble() * 2 * math.pi;

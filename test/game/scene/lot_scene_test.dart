@@ -44,13 +44,18 @@ void _settle(LotScene scene) {
   expect(scene.isSettled, isTrue);
 }
 
-/// Taps [busId] as soon as the screen shows a bay place free, as the game
-/// does (it refuses taps until then).
+/// Whether the game takes a tap now: the engine has a bay, and fewer buses
+/// queue on the road than there are places (`LotGame.canSendNow`).
+bool _canSend(Board board, LotScene scene) =>
+    !board.station.isFull && scene.hasRoom;
+
+/// Taps [busId] as soon as the game takes a tap (it refuses taps until
+/// then).
 void _tap(Board board, LotScene scene, int busId) {
-  for (var i = 0; i < 60 * 60 && !scene.hasFreePlace; i++) {
+  for (var i = 0; i < 60 * 60 && !_canSend(board, scene); i++) {
     scene.update(1 / 60);
   }
-  expect(scene.hasFreePlace, isTrue);
+  expect(_canSend(board, scene), isTrue);
   scene.play((board.tapBus(busId) as TapAccepted).events);
 }
 
@@ -65,29 +70,6 @@ List<List<Object>> _engineColumns(Board board) => [
   for (final column in board.columns)
     [for (final passenger in column.passengers) passenger.color],
 ];
-
-/// Taps the reference solution until a bus is sent to a bay that a bus
-/// before it still holds on screen.
-void _playUntilReuse(Board board, LotScene scene) {
-  final generated = const LevelGenerator().generate(6, 0)!;
-  for (final busId in generated.solution) {
-    _tap(board, scene, busId);
-    if (_reuseWatch(scene)) return;
-    _run(scene, 0.05);
-  }
-  fail('no bay reused');
-}
-
-/// Whether the last bus shares its bay with a bus still standing in it.
-bool _reuseWatch(LotScene scene) {
-  final last = scene.buses.last;
-  return scene.buses.any(
-    (bus) =>
-        !identical(bus, last) &&
-        bus.bay == last.bay &&
-        bus.phase == BusPhase.parked,
-  );
-}
 
 void main() {
   final generated = const LevelGenerator().generate(6, 0)!;
@@ -154,10 +136,10 @@ void main() {
     expect(second.phase, isIn(off));
   });
 
-  test('a bus tapped right after another follows it along the road like '
-      'traffic, not waiting for it to park (roadmap 4.8)', () {
-    // Level 25: the first bus turns in from T, the second from R comes up
-    // behind it along T while it is still on its way into its bay.
+  test('of two buses tapped one after the other, both set off at once and '
+      'the second turns in behind the first (roadmap 4.8)', () {
+    // Level 25: the first bus waits in the lot (facing up), the second
+    // drives up R and waits there, then follows the first along T.
     final level = const LevelGenerator().generate(25, 0)!.level;
     final board = Board.fromLevel(level);
     final scene = _scene(board);
@@ -165,20 +147,38 @@ void main() {
       scene.play((board.tapBus(bus.id) as TapAccepted).events);
     }
     final [first, second, ...] = scene.buses;
-    expect(first.bay, isNot(second.bay));
     _run(scene, 1);
     expect(first.phase, BusPhase.entering);
+    expect(second.travelled, greaterThan(0));
+    expect(second.bay, -1);
+    for (var i = 0; i < 60 * 3 && second.phase != BusPhase.entering; i++) {
+      scene.update(1 / 60);
+    }
     expect(second.phase, BusPhase.entering);
+    expect(first.phase, BusPhase.entering, reason: 'not waiting for it');
+    expect(second.bay, greaterThan(first.bay));
     _settle(scene);
   });
 
-  test('a bus sent to a busy bay starts off at once and waits at the gate', () {
+  test('a bus tapped while every place is taken starts off at once and '
+      'waits on the road for one (roadmap 4.8)', () {
     final board = Board.fromLevel(generated.level);
     final scene = _scene(board);
-    _playUntilReuse(board, scene);
-    final reused = scene.buses.last;
-    _run(scene, reused.launchAt - scene.clock + 0.6);
-    expect(reused.phase, anyOf(BusPhase.driving, BusPhase.atGate));
+    VisualBus? queued;
+    for (final busId in generated.solution) {
+      _tap(board, scene, busId);
+      final last = scene.buses.last;
+      final placed = scene.buses.where((bus) => bus.bay >= 0).length;
+      if (placed == scene.bayCount && last.lotWay == null && !last.craned) {
+        queued = last;
+        break;
+      }
+    }
+    expect(queued, isNotNull, reason: 'the case is played');
+    _run(scene, queued!.launchAt - scene.clock + 0.6);
+    expect(queued.travelled, greaterThan(0));
+    expect(queued.phase, anyOf(BusPhase.driving, BusPhase.atGate));
+    _settle(scene);
   });
 
   test('passengers jump one at a time, only onto parked buses', () {
@@ -196,7 +196,7 @@ void main() {
     }
 
     for (final busId in generated.solution) {
-      while (!scene.hasFreePlace) {
+      while (!_canSend(board, scene)) {
         step();
       }
       scene.play((board.tapBus(busId) as TapAccepted).events);
@@ -230,11 +230,17 @@ void main() {
     expect(scene.isSettled, isTrue);
   });
 
-  test('buses turning in or driving off keep clear of each other', () {
+  test('buses turning in or driving off keep clear of each other: they may '
+      'pass side by side on the two halves of the road, never touch', () {
     final board = Board.fromLevel(generated.level);
     final scene = _scene(board);
     _tapAll(board, scene, generated.solution);
     final tile = scene.planner.layout.tile;
+    BusBox box(VisualBus bus) => BusBox(
+      scene.poseOf(bus),
+      halfLength: busPixelLength(bus.bus.length) / 32 * tile,
+      halfWidth: 15 / 32 * tile,
+    );
     const moving = {BusPhase.entering, BusPhase.leaving};
     for (var i = 0; i < 60 * 60 && !scene.isSettled; i++) {
       scene.update(1 / 60);
@@ -242,40 +248,42 @@ void main() {
       for (final a in active) {
         for (final b in active) {
           if (identical(a, b)) continue;
-          final gap =
-              (scene.poseOf(a).center - scene.poseOf(b).center).distance;
-          expect(gap, greaterThan(tile * 1.2));
+          expect(box(a).overlaps(box(b)), isFalse, reason: '${scene.clock}');
         }
       }
     }
   });
 
-  test('while the screen shows every bay taken, no bus may leave the lot, '
-      'and no two buses head for one place', () {
+  test('buses take places in the order tapped, the first in line the first '
+      'place free; no more buses queue than there are places', () {
     final board = Board.fromLevel(generated.level);
     final scene = _scene(board);
-    const coming = {
-      BusPhase.waiting,
-      BusPhase.driving,
-      BusPhase.atGate,
-      BusPhase.entering,
-      BusPhase.lifting,
-    };
-    var refusedWhileEngineFree = false;
-    for (final busId in generated.solution) {
-      if (!scene.hasFreePlace && !board.station.isFull) {
-        refusedWhileEngineFree = true;
+    final placed = <VisualBus>[];
+    final sent = <VisualBus>[];
+    void step() {
+      final before = {for (final bus in scene.buses) bus: bus.bay};
+      scene.update(1 / 60);
+      for (final bus in scene.buses) {
+        if (before[bus] == -1 && bus.bay >= 0) placed.add(bus);
       }
-      _tap(board, scene, busId);
-      for (var bay = 0; bay < scene.bayCount; bay++) {
-        final heading = scene.buses.where(
-          (bus) => bus.bay == bay && coming.contains(bus.phase),
-        );
-        expect(heading.length, lessThanOrEqualTo(1), reason: 'bay $bay');
-      }
+      final queued = scene.buses.where((bus) => bus.bay < 0);
+      expect(queued.length, lessThanOrEqualTo(scene.bayCount));
     }
-    expect(refusedWhileEngineFree, isTrue, reason: 'the case is played');
-    _settle(scene);
+
+    var refused = false;
+    for (final busId in generated.solution) {
+      while (!_canSend(board, scene)) {
+        if (!board.station.isFull) refused = true;
+        step();
+      }
+      scene.play((board.tapBus(busId) as TapAccepted).events);
+      sent.add(scene.buses.last);
+    }
+    for (var i = 0; i < 60 * 60 && !scene.isSettled; i++) {
+      step();
+    }
+    expect(refused, isTrue, reason: 'a full queue is played');
+    expect(placed, sent);
   });
 
   test('buses drive like traffic: tapped as fast as allowed, no two ever '
@@ -296,9 +304,12 @@ void main() {
       );
       void step() {
         scene.update(1 / 60);
+        // A bus yet to move off its lot spot shows as one waiting there.
         final shown = [
           for (final bus in scene.buses)
-            if (bus.phase != BusPhase.waiting && bus.phase != BusPhase.lifting)
+            if (bus.phase != BusPhase.waiting &&
+                bus.phase != BusPhase.lifting &&
+                !(bus.phase == BusPhase.driving && bus.travelled == 0))
               bus,
         ];
         for (var i = 0; i < shown.length; i++) {
@@ -319,10 +330,10 @@ void main() {
 
       final rng = Rng(levelNumber);
       while (board.status == BoardStatus.playing) {
-        for (var i = 0; i < 60 * 20 && !scene.hasFreePlace; i++) {
+        for (var i = 0; i < 60 * 20 && !_canSend(board, scene); i++) {
           step();
         }
-        expect(scene.hasFreePlace, isTrue, reason: 'level $levelNumber');
+        expect(_canSend(board, scene), isTrue, reason: 'level $levelNumber');
         final free = board.lot.freeBuses;
         final result = board.tapBus(free[rng.nextInt(free.length)].id);
         if (result is TapAccepted) scene.play(result.events);

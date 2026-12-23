@@ -152,6 +152,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get gameRoadFull => 'Đường đầy!';
+
+  @override
   String get gameStationFull => 'Trạm đầy!';
 
   @override

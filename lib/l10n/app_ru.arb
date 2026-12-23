@@ -42,6 +42,7 @@
   "unlockPlay": "Играть",
   "gameFull": "ПОЛОН!",
   "gameCombo": "КОМБО x{count}!",
+  "gameRoadFull": "Дорога забита!",
   "gameStationFull": "Остановка заполнена!",
   "homePlay": "Играть · Уровень {level}",
   "settingsTitle": "Настройки",

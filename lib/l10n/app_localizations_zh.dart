@@ -147,6 +147,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get gameRoadFull => '道路满了！';
+
+  @override
   String get gameStationFull => '车站满了！';
 
   @override
@@ -391,6 +394,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String gameCombo(int count) {
     return '連擊 x$count！';
   }
+
+  @override
+  String get gameRoadFull => '道路滿了！';
 
   @override
   String get gameStationFull => '車站滿了！';

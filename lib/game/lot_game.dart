@@ -154,10 +154,10 @@ class LotGame extends FlameGame {
     _send(bus.id);
   }
 
-  /// Whether a bus may leave the lot now: a bay place shows free. While
-  /// the station looks full the tap is refused like a full station, even
-  /// if the engine already freed a bay (roadmap 4.2, 4.8).
-  bool get canSendNow => scene.hasFreePlace;
+  /// Whether a bus may leave the lot now: the engine has a bay for it and
+  /// fewer buses wait on the road than there are places. Otherwise the tap
+  /// is refused at once, like a full station (roadmap 4.2, 4.8).
+  bool get canSendNow => !board.station.isFull && scene.hasRoom;
 
   void _send(int busId) {
     final bus = board.lot.busById(busId)!;
@@ -178,7 +178,8 @@ class LotGame extends FlameGame {
     }
   }
 
-  /// Shows that the station has no bay for one more bus: the bays flash,
+  /// Shows that the station has no bay for one more bus, or (with a bay
+  /// free) that the road has no room for one more to wait: the bays flash,
   /// and the words show where the player looks, over the tapped bus
   /// [busId] (or the middle of the lot).
   void refuseStationFull({int? busId}) {
@@ -193,7 +194,7 @@ class LotGame extends FlameGame {
     scene.effects
       ..stationAlarmAt = scene.clock
       ..say(
-        texts.stationFull,
+        board.station.isFull ? texts.stationFull : texts.roadFull,
         Offset(x, at.dy),
         scene.clock,
         color: const Color(0xFFFF8A7A),

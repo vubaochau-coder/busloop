@@ -151,6 +151,9 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get gameRoadFull => 'ถนนเต็ม!';
+
+  @override
   String get gameStationFull => 'ป้ายเต็ม!';
 
   @override

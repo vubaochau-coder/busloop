@@ -1,49 +1,47 @@
+import '../motion/route_planner.dart';
 import 'bus_phase.dart';
 import 'visual_bus.dart';
 
-/// Picks the bay place a bus parks in on screen (roadmap 4.3, 4.10). The
-/// engine frees a bay as soon as its bus is full, while that bus may still
-/// be boarding on screen; a new bus is only sent to a place the screen
-/// shows free, so no two buses ever head for the same place and buses
-/// park in the order they were tapped. Where a bus parks never changes
-/// the rules.
+/// The bay places as the screen shows them (roadmap 4.3, 4.8). The engine
+/// decides every tap at once and frees a bay as soon as its bus is full;
+/// on screen a place is free only once its last bus has backed out of it.
+/// Buses on their way get no place when tapped: they queue in the order
+/// tapped, and the first in line takes the first place that shows free.
+/// Where a bus parks never changes the rules: passengers board by the
+/// order buses were tapped, not by place.
 abstract final class BayPlaces {
-  /// The place for the next bus among the [open] places, or null when the
-  /// screen shows none free (the tap is refused, as for a full station):
-  /// first the leftmost empty place, then the place whose bus is soonest
-  /// gone: driving off, then full, seated and about to drive off.
-  static int? free(List<VisualBus> buses, int open) {
-    int? best;
-    var bestRank = 0.0;
+  /// The leftmost of the [open] places that shows free at [clock], or
+  /// null when none does.
+  static int? free(List<VisualBus> buses, int open, double clock) {
     for (var place = 0; place < open; place++) {
-      final rank = _rank(buses, place);
-      if (rank != null && (best == null || rank < bestRank)) {
-        best = place;
-        bestRank = rank;
+      if (buses.every((bus) => bus.bay != place || _gone(bus, clock))) {
+        return place;
       }
     }
-    return best;
+    return null;
   }
 
-  /// How soon [place] is free, lower is sooner: empty first, then by the
-  /// time its bus started to drive off, then a bus about to drive off;
-  /// null when a bus stays there or is on its way.
-  static double? _rank(List<VisualBus> buses, int place) {
-    double? rank;
-    for (final bus in buses) {
-      if (bus.bay != place || bus.phase == BusPhase.gone) continue;
-      if (!_leavingSoon(bus)) return null;
-      final at = bus.phase == BusPhase.leaving ? bus.phaseAt - _later : _later;
-      if (rank == null || at > rank) rank = at;
+  /// Whether one more bus may queue for a place: no more buses wait for
+  /// one than there are [open] places, so the road never jams.
+  static bool hasRoom(List<VisualBus> buses, int open) =>
+      buses.where((bus) => bus.bay < 0).length < open;
+
+  /// Whether every bus in [buses] (earliest tapped first) tapped before
+  /// [bus] already has its place: [bus] is first in line.
+  static bool turnOf(List<VisualBus> buses, VisualBus bus) {
+    for (final other in buses) {
+      if (identical(other, bus)) return true;
+      if (other.bay < 0) return false;
     }
-    return rank ?? -2 * _later;
+    return true;
   }
 
-  /// Longer than any level lasts, in scene seconds.
-  static const double _later = 1e7;
-
-  /// Whether [bus] stands in its bay full and seated, or drives off.
-  static bool _leavingSoon(VisualBus bus) =>
-      bus.phase == BusPhase.leaving ||
-      (bus.phase == BusPhase.parked && bus.full && bus.pendingHops == 0);
+  /// Whether [bus] has left its place: gone, or backed out of it.
+  static bool _gone(VisualBus bus, double clock) => switch (bus.phase) {
+    BusPhase.gone => true,
+    BusPhase.leaving =>
+      bus.elapsed(clock) / RoutePlanner.leaveSeconds >=
+          RoutePlanner.backingShare,
+    _ => false,
+  };
 }

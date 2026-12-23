@@ -1,11 +1,10 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
 import '../motion/bus_box.dart';
 import '../motion/pose.dart';
-import '../sprites/bus_pixels.dart';
 import 'bus_phase.dart';
-import 'same_road.dart';
+import 'clear_way.dart';
+import 'tap_order.dart';
 import 'visual_bus.dart';
 
 /// Drives buses from the lot to the gate and into their bay like traffic
@@ -15,11 +14,21 @@ import 'visual_bus.dart';
 /// itself. A bus on the road goes before one still coming out of the lot:
 /// that one merges only where the road stays clear a little way back.
 final class RoadDriver {
-  const RoadDriver({
+  RoadDriver({
     required this.tile,
     required this.footprint,
     required this.inLotAt,
-  });
+  }) {
+    _order = TapOrder(
+      tile: tile,
+      step: lookStep * tile,
+      reach: (lotLookTiles + 3) * tile,
+      feet: _feet,
+      box: _box,
+    );
+  }
+
+  late final TapOrder _order;
 
   final double tile;
 
@@ -71,11 +80,21 @@ final class RoadDriver {
     final brake = math.sqrt(2 * accel * math.max(0, room));
     bus.speed = math.min(math.min(bus.speed + accel * dt, top), brake);
     bus.travelled += math.min(bus.speed * dt, room);
+    _looks.remove(bus);
+    _order.forget(bus);
+    _feets.remove(bus);
+    _inLot.remove(bus);
   }
 
   /// Whether [bus] has not put its nose out of the lot yet.
-  bool inLot(VisualBus bus) =>
-      bus.phase == BusPhase.waiting || inLotAt(bus, footprint(bus).first);
+  bool inLot(VisualBus bus) => _inLot[bus] ??=
+      bus.phase == BusPhase.waiting || inLotAt(bus, _feet(bus).first);
+
+  /// Where [bus] stands (see [footprint]), worked out once per driver.
+  List<Pose> _feet(VisualBus bus) => _feets[bus] ??= footprint(bus);
+
+  final Map<VisualBus, List<Pose>> _feets = {};
+  final Map<VisualBus, bool> _inLot = {};
 
   /// How far [bus] can drive before its nose leaves the lot.
   double _toLotEdge(VisualBus bus) {
@@ -90,63 +109,24 @@ final class RoadDriver {
 
   /// Whether [path] of [bus] stays clear of every bus in [others] (sent
   /// earliest first): of where it stands, or with [ways], of the way it
-  /// still has to go (see [_kept]).
+  /// still has to go (see [ClearWay]).
   bool clear(
     VisualBus bus,
     List<Pose> path,
     Iterable<VisualBus> others, {
     bool ways = false,
-  }) {
-    final boxes = [for (final pose in path) _box(bus, pose)];
-    var earlier = true;
-    for (final other in others) {
-      if (identical(other, bus)) earlier = false;
-      if (identical(other, bus) || !_onGround(other)) continue;
-      final (poses, reach) = ways
-          ? _kept(bus, path, other, earlier: earlier)
-          : ([footprint(other).first], path.length);
-      for (final pose in poses) {
-        final there = _box(other, pose);
-        if (boxes.take(reach).any(there.overlaps)) return false;
-      }
-    }
-    return true;
-  }
-
-  /// Where [other] keeps [bus], about to drive [path], off, and how many
-  /// steps of [path] it minds: all the way still ahead of a bus turning
-  /// in or driving off, else where it stands; nothing of a bus sent after
-  /// [bus] (not [earlier]) still in its lot spot, as in [_passes]. [bus]
-  /// follows a bus turning in ahead on [path] like traffic (roadmap 4.8):
-  /// that bus keeps clear only where [path] joins its road, and up to
-  /// where it stands, its way on from where it leaves [path].
-  (List<Pose>, int) _kept(
-    VisualBus bus,
-    List<Pose> path,
-    VisualBus other, {
-    required bool earlier,
-  }) {
-    if (!earlier && _atLotSpot(other)) return (const <Pose>[], 0);
-    final here = footprint(other).first;
-    final same = SameRoad(tile);
-    final at = other.phase == BusPhase.entering ? same.at(path, here) : -1;
-    if (at >= 0) {
-      final road = other.track.posesFrom(0, lookStep * tile);
-      final join = path.indexWhere((pose) => same.along(road, pose));
-      final spaced = _box(other, here, spaced: true);
-      final boxes = [for (final pose in path.take(join + 1)) _box(bus, pose)];
-      if (boxes.any(spaced.overlaps)) return ([here], join + 1);
-      final way = _way(other);
-      final apart = way.indexWhere((pose) => !same.along(path, pose));
-      return (apart < 0 ? const <Pose>[] : way.sublist(apart), at);
-    }
-    return (_turning(other) ? _way(other) : [here], path.length);
-  }
+  }) => ClearWay(
+    tile: tile,
+    feet: _feet,
+    way: _way,
+    box: _box,
+    atLotSpot: _atLotSpot,
+  ).check(bus, path, others, ways: ways);
 
   /// Everywhere [bus] still goes: the rest of its road, or for a bus
   /// driving off, its way out.
   List<Pose> _way(VisualBus bus) {
-    if (!_moves(bus)) return footprint(bus);
+    if (!bus.moves) return _feet(bus);
     return bus.track.posesFrom(bus.travelled, lookStep * tile);
   }
 
@@ -155,20 +135,20 @@ final class RoadDriver {
   /// bus) part with the one sent first driving on.
   double _room(VisualBus bus, List<VisualBus> order) {
     var room = double.infinity;
-    final here = _box(bus, footprint(bus).first);
+    final here = _box(bus, _feet(bus).first);
     final index = order.indexOf(bus);
     for (final other in order) {
-      if (identical(other, bus) || !_onGround(other)) continue;
+      if (identical(other, bus) || !other.onGround) continue;
       // A bus turning in only minds the others turning in or driving off:
       // the rest keep clear of its way.
-      if (_turning(bus) && !_turning(other)) continue;
+      if (bus.turning && !other.turning) continue;
       final first = index < order.indexOf(other);
       if (_passes(bus, other, first: first)) continue;
       final hit = _hit(bus, other, later: !first);
       if (hit == null || hit >= room) continue;
       // Never wait for a bus sent after this one that waits for it.
       if (first && _waitsFor(other, bus)) continue;
-      final touching = here.overlaps(_box(other, footprint(other).first));
+      final touching = here.overlaps(_box(other, _feet(other).first));
       if (touching && first) continue;
       room = hit;
     }
@@ -177,10 +157,10 @@ final class RoadDriver {
 
   /// Whether [bus] drives on past [other] as past a bus parked in the lot
   /// (the lot keeps every way out clear of those): [other] has not left
-  /// its lot spot yet, and was sent after [bus] or [bus] is out of the
-  /// lot. [other] waits for it.
+  /// its lot spot yet, and was sent after [bus], or waits for the crane
+  /// while [bus] is out of the lot. [other] waits for it.
   bool _passes(VisualBus bus, VisualBus other, {required bool first}) {
-    return _atLotSpot(other) && (first || !inLot(bus));
+    return _atLotSpot(other) && (first || (other.craned && !inLot(bus)));
   }
 
   /// Whether [bus] stands still in front of [other].
@@ -198,21 +178,30 @@ final class RoadDriver {
   /// still comes out of the lot and [other] drives on the road; except
   /// where [bus] already stands.
   List<BusBox> _obstacle(VisualBus bus, VisualBus other, bool later) {
-    if (other.phase == BusPhase.entering && !_turning(bus)) {
+    if (other.phase == BusPhase.entering && !bus.turning) {
       return [for (final pose in _way(other)) _box(other, pose)];
     }
+    // Buses go in the order tapped (see [TapOrder]).
+    final kept = later ? _order.kept(bus, other, still: _atLotSpot(bus)) : null;
+    if (kept != null) return kept;
     // A bus sent earlier that waits in the lot keeps its way out to
     // itself: buses sent after it never stop in that way, unless they
     // already stand in it (then they drive off first).
     final lotWay = other.lotWay;
     if (later && lotWay != null && other.phase == BusPhase.waiting) {
       final way = [
-        for (final pose in [...footprint(other), ...lotWay]) _box(other, pose),
+        for (final pose in [..._feet(other), ...lotWay]) _box(other, pose),
       ];
-      final here = _box(bus, footprint(bus).first);
+      final here = _box(bus, _feet(bus).first);
       if (!way.any(here.overlaps)) return way;
     }
-    final boxes = [for (final pose in footprint(other)) _box(other, pose)];
+    final boxes = [
+      for (final pose in _feet(other)) _box(other, pose),
+      // Behind a bus turning in, keep off where it turns away from this
+      // bus's road: there its back swings wide.
+      if (later && bus.turning && other.phase == BusPhase.entering)
+        ..._order.apart(bus, other),
+    ];
     final reach = _reach(bus, other, later);
     if (reach == 0) return boxes;
     final track = other.track;
@@ -222,7 +211,7 @@ final class RoadDriver {
         track.poseAt(d),
     ];
     // Where [bus] already stands in that way, [other] waits for it.
-    final here = _box(bus, footprint(bus).first);
+    final here = _box(bus, _feet(bus).first);
     final blocks = ahead.any(
       (p) => _box(other, p, spaced: true).overlaps(here),
     );
@@ -231,62 +220,64 @@ final class RoadDriver {
 
   /// How far ahead of [other] [bus] keeps clear, or 0 for none.
   double _reach(VisualBus bus, VisualBus other, bool later) {
-    if (!_moves(other)) return 0;
+    if (!other.moves) return 0;
     if (inLot(other)) return later && inLot(bus) ? swingTiles * tile : 0;
+    // Merging, a bus tapped earlier goes first: a later one yields to it.
     if (inLot(bus)) {
+      if (!later) return 0;
       return math.max(mergeTiles * tile, other.speed * mergeSeconds);
     }
     // A bus on the road minds the swing only of a bus ahead of it.
-    return _left(other) < _left(bus) ? swingTiles * tile : 0;
+    return other.left < bus.left ? swingTiles * tile : 0;
   }
 
   /// How far [bus] can drive along its road before touching [other], or
   /// null when [other] is not in the way.
   double? _hit(VisualBus bus, VisualBus other, {required bool later}) {
-    final there = _obstacle(bus, other, later);
-    final track = bus.track;
-    final look = inLot(bus) ? lotLookTiles : lookTiles;
-    final end = math.min(track.length, bus.travelled + look * tile);
-    for (var d = bus.travelled; d <= end; d += lookStep * tile) {
-      final box = _box(bus, track.poseAt(d), spaced: true);
+    final steps = _look(bus);
+    if (steps.isEmpty) return null;
+    // Only what lies within reach of the way looked along.
+    final at = steps.first.center;
+    final reach = steps.length * lookStep * tile + 4 * tile;
+    final there = [
+      for (final box in _obstacle(bus, other, later))
+        if ((box.center - at).distance <= reach) box,
+    ];
+    if (there.isEmpty) return null;
+    for (var i = 0; i < steps.length; i++) {
       // Stop short of the first touching step: the last clear one.
-      if (there.any(box.overlaps)) {
-        return math.max(0, d - bus.travelled - lookStep * tile);
+      if (there.any(steps[i].overlaps)) {
+        return math.max(0, (i - 1) * lookStep * tile);
       }
     }
     return null;
   }
 
+  /// The ground [bus] covers, with [spacing] in front, at each step of the
+  /// way it looks along; worked out once per driver.
+  List<BusBox> _look(VisualBus bus) => _looks[bus] ??= [
+    for (
+      var d = bus.travelled;
+      d <= math.min(bus.track.length, bus.travelled + _lookTiles(bus) * tile);
+      d += lookStep * tile
+    )
+      _box(bus, bus.track.poseAt(d), spaced: true),
+  ];
+
+  final Map<VisualBus, List<BusBox>> _looks = {};
+
+  double _lookTiles(VisualBus bus) => inLot(bus) ? lotLookTiles : lookTiles;
+
   /// The ground [bus] covers at [pose]; when [spaced], with [spacing]
   /// more in front.
-  BusBox _box(VisualBus bus, Pose pose, {bool spaced = false}) {
-    final extra = spaced ? spacing * tile / 2 : 0.0;
-    final front = Offset(math.sin(pose.angle), -math.cos(pose.angle));
-    return BusBox(
-      Pose(pose.center + front * extra, pose.angle),
-      halfLength: busPixelLength(bus.bus.length) / 32 * tile + extra,
-      halfWidth: 15 / 32 * tile,
-    );
-  }
+  BusBox _box(VisualBus bus, Pose pose, {bool spaced = false}) => BusBox.of(
+    bus.bus.length,
+    pose,
+    tile,
+    extra: spaced ? spacing * tile / 2 : 0,
+  );
 
   bool _atLotSpot(VisualBus bus) =>
       bus.phase == BusPhase.waiting ||
       (bus.phase == BusPhase.driving && bus.travelled == 0 && inLot(bus));
-
-  /// How far [bus] still drives along its road.
-  static double _left(VisualBus bus) => bus.track.length - bus.travelled;
-
-  /// Buses turning into a bay or driving off: their way is kept clear.
-  static bool _turning(VisualBus bus) =>
-      bus.phase == BusPhase.entering || bus.phase == BusPhase.leaving;
-
-  static bool _moves(VisualBus bus) =>
-      bus.phase == BusPhase.driving ||
-      bus.phase == BusPhase.entering ||
-      bus.phase == BusPhase.waiting;
-
-  /// Buses that take up room on the ground: all but those in the air or
-  /// gone.
-  static bool _onGround(VisualBus bus) =>
-      bus.phase != BusPhase.lifting && bus.phase != BusPhase.gone;
 }

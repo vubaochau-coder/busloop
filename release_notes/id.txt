@@ -1,5 +1,5 @@
 • Versi pertama Rumbus.
-• Urai parkiran yang macet: ketuk bus yang jalannya kosong, bus akan melaju ke halte.
+• Urai parkiran macet: ketuk bus yang jalannya kosong, bus parkir sesuai urutan ketuk.
 • Penumpang di tepi jalan naik ke bus yang warnanya sama; bus yang penuh langsung berangkat.
 • Panah menunjukkan arah bus; angkanya menunjukkan kursi yang masih kosong.
 • Booster: Derek, Acak Warna; ketuk tempat terkunci.

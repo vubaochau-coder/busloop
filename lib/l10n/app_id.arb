@@ -42,6 +42,7 @@
   "unlockPlay": "Main",
   "gameFull": "PENUH!",
   "gameCombo": "KOMBO x{count}!",
+  "gameRoadFull": "Jalan penuh!",
   "gameStationFull": "Halte penuh!",
   "homePlay": "Main · Level {level}",
   "settingsTitle": "Pengaturan",

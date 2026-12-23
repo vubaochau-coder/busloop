@@ -42,6 +42,7 @@
   "unlockPlay": "Spielen",
   "gameFull": "VOLL!",
   "gameCombo": "KOMBO x{count}!",
+  "gameRoadFull": "Straße voll!",
   "gameStationFull": "Haltestelle voll!",
   "homePlay": "Spielen · Level {level}",
   "settingsTitle": "Einstellungen",

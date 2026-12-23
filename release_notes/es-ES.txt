@@ -1,5 +1,5 @@
 • La primera versión de Rumbus.
-• Despeja el aparcamiento: toca un autobús con el camino libre y irá a la parada.
+• Despeja el aparcamiento: toca autobuses con camino libre; aparcan en ese orden.
 • Los pasajeros junto al bordillo suben al autobús de su color; los llenos se van.
 • Flechas: adónde va cada autobús; el número: asientos libres.
 • Potenciadores: Grúa y Cambiar colores; toca plazas bloqueadas.
