@@ -40,8 +40,9 @@ void main() {
     await cubit.setSceneWeather('snow');
     await pumpSheet(tester);
     for (final (key, phase, weather) in [
-      ('scenery-time-day', DayPhase.day, Weather.snow),
-      ('scenery-time-dusk', DayPhase.dusk, Weather.snow),
+      ('scenery-time-day', DayPhase.day, Weather.clear),
+      ('scenery-time-dusk', DayPhase.dusk, Weather.clear),
+      ('scenery-weather-snow', DayPhase.night, Weather.snow),
       ('scenery-weather-auto', DayPhase.night, null),
       ('scenery-weather-clear', DayPhase.night, Weather.clear),
     ]) {

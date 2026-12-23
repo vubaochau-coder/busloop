@@ -5,6 +5,7 @@ import '../../../game/ambience/weather.dart';
 import '../../../game/painters/pixel_noise.dart';
 import '../../../game/painters/snow_cover_painter.dart';
 import '../../../game/painters/snowman_painter.dart';
+import 'home_passenger_painter.dart';
 import 'home_terminal_painter.dart';
 
 /// The winter look of the home scene (roadmap 6.2): snow lying on the
@@ -50,8 +51,8 @@ final class HomeWeatherPainter {
   }
 
   /// Drifts against the wall and the curb, a bank on the road's edges, a
-  /// few flakes settled on the road and the snowman by door cell -2,
-  /// where nobody waits.
+  /// few flakes settled on the road and the snowman by a door where
+  /// nobody waits.
   void _ground(Canvas canvas, SnowCoverPainter snow, Ambience ambience) {
     final u = _u;
     final w = size.width;
@@ -69,9 +70,12 @@ final class HomeWeatherPainter {
       final y = roadTop + 4 * u + PixelNoise.unit(i, 13) * (road - 8 * u);
       canvas.drawRect(Rect.fromLTWH(x, y, u, u), fill);
     }
-    SnowmanPainter(
-      pixel: u,
-      phase: ambience.phase,
-    ).paint(canvas, Offset(terminal.cellLeft(-2) + 9 * u, roadTop - u));
+    SnowmanPainter(pixel: u, phase: ambience.phase).paint(
+      canvas,
+      Offset(
+        terminal.cellLeft(HomePassengerPainter.snowmanCell) + 8 * u,
+        roadTop - u,
+      ),
+    );
   }
 }

@@ -13,8 +13,8 @@ import 'scenery_tile_widget.dart';
 
 /// Picks the scenery (roadmap 6.2): the time of day and the weather the
 /// home screen and the levels are drawn in, each automatic or fixed. Each
-/// choice is a still of the scene it gives: the times in the weather
-/// picked, the weathers at the time picked.
+/// choice is a still of the scene it gives: the times in clear weather,
+/// whatever the weather picked; the weathers at the time picked.
 class ScenerySheetWidget extends StatelessWidget {
   const ScenerySheetWidget({super.key, required this.cubit});
 
@@ -54,7 +54,10 @@ class ScenerySheetWidget extends StatelessWidget {
             Settings.scenePhases,
             settings.scenePhase,
             cubit.setScenePhase,
-            (name) => settings.copyWith(scenePhase: () => name),
+            (name) => settings.copyWith(
+              scenePhase: () => name,
+              sceneWeather: () => 'clear',
+            ),
           ),
           const SizedBox(height: 12),
           _group(

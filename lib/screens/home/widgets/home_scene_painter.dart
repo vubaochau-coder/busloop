@@ -6,13 +6,12 @@ import '../../../game/ambience/ambience.dart';
 import '../../../game/ambience/day_phase.dart';
 import '../../../game/painters/ambience_painter.dart';
 import '../../../game/painters/terminal_painter.dart';
-import '../../../game/painters/winter_wear_painter.dart';
-import '../../../game/ambience/weather.dart';
 import '../../../game/sprites/sprite_sheet.dart';
 import 'bus_side_pixels.dart';
 import 'home_bus_sprites.dart';
 import 'home_headlight_painter.dart';
 import 'home_lamp_painter.dart';
+import 'home_passenger_painter.dart';
 import 'home_terminal_painter.dart';
 import 'home_weather_painter.dart';
 
@@ -49,18 +48,6 @@ class HomeScenePainter extends CustomPainter {
   static const _road = Color(0xFF30343B);
   static const _dash = Color(0x8CE8E2CF);
   static const _shadow = Color(0x59000000);
-
-  /// Passengers at the doors, from the middle out (null: nobody there).
-  static const _waiting = [
-    BusColor.red,
-    BusColor.blue,
-    BusColor.yellow,
-    null,
-    BusColor.green,
-    BusColor.purple,
-    BusColor.orange,
-    null,
-  ];
 
   /// Buses on each lane: color and length in tiles.
   static const _eastbound = [
@@ -124,7 +111,10 @@ class HomeScenePainter extends CustomPainter {
       terminal.paintLights(canvas, time);
       lamps.paintGlow(canvas);
     }
-    _passengers(canvas, terminal, roadTop - unit, time);
+    HomePassengerPainter(
+      terminal: terminal,
+      weather: ambience.weather,
+    ).paint(canvas, roadTop - unit, time);
     _traffic(canvas, size, roadTop, time);
     air.paintWeather(canvas, Offset.zero & size, time);
   }
@@ -147,35 +137,6 @@ class HomeScenePainter extends CustomPainter {
           fill,
         )
         ..drawRect(Rect.fromLTWH(x, y + 3 * unit, 22 * unit, 2 * unit), fill);
-    }
-  }
-
-  /// A passenger at most doors, feet on [feet], hopping now and then.
-  void _passengers(
-    Canvas canvas,
-    HomeTerminalPainter terminal,
-    double feet,
-    double time,
-  ) {
-    final sheet = SpriteSheet.instance;
-    final paint = SpriteSheet.paintFor();
-    for (final cell in terminal.cells) {
-      final turn = cell < 0 ? -cell * 2 - 1 : cell * 2;
-      final color = _waiting[turn % _waiting.length];
-      if (color == null) continue;
-      final beat = (time * 1.5 + turn * 0.37) % 4;
-      final hop = beat < 0.25 ? unit : 0.0;
-      final top = feet - 16 * unit - hop;
-      final box = Offset(terminal.cellLeft(cell), top) & Size.square(16 * unit);
-      canvas.drawImageRect(
-        sheet.passengers[color]!,
-        const Rect.fromLTWH(0, 0, 16, 16),
-        box,
-        paint,
-      );
-      if (ambience.weather == Weather.snow) {
-        const WinterWearPainter().paint(canvas, turn, box);
-      }
     }
   }
 

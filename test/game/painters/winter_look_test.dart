@@ -29,9 +29,9 @@ void main() {
     }
   });
 
-  test('the hats are light, to stand out on the dark road', () {
-    for (final knit in winterKnits.take(2)) {
-      expect(knit['w']!.computeLuminance(), greaterThan(0.5));
+  test('the hats and scarf are not white, lost on the passenger zone', () {
+    for (final knit in winterKnits.take(3)) {
+      expect(knit['w']!.computeLuminance(), lessThan(0.6));
     }
   });
 

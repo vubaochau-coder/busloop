@@ -4,9 +4,9 @@ import 'dart:ui';
 /// the same 16×16 grid as `passenger_pixels.dart`: a ribbed knitted hat
 /// with a pompom, a striped scarf with its end hanging at the side, and
 /// coat buttons down the shirt. Letters: `k` outline, `w` knit, `r` rib,
-/// `b` cuff or stripe, `p` pompom, `o` button; `.` is transparent. Light,
-/// neutral colors, never a bus color: they stand out on the dark road and
-/// the shirt still tells which bus the passenger waits for.
+/// `b` cuff or stripe, `p` pompom, `o` button; `.` is transparent. Pink
+/// and brown, never white (lost on the pale passenger zone) nor a bus
+/// color, so the shirt still tells which bus the passenger waits for.
 const beaniePixels = [
   '.......kk.......',
   '......kppk......',
@@ -64,22 +64,22 @@ const coatPixels = [
   '................',
 ];
 
-/// The knits: a cream hat, a pale grey hat, the scarf, the coat buttons.
+/// The knits: a pink hat, a brown hat, the scarf, the coat buttons.
 const winterKnits = [
   {
     'k': Color(0xFF1E2128),
-    'w': Color(0xFFF6F1E4),
-    'r': Color(0xFFDCD2BE),
-    'b': Color(0xFFC8BBA0),
-    'p': Color(0xFFFFFFFF),
+    'w': Color(0xFFF29BC0),
+    'r': Color(0xFFDA7AA4),
+    'b': Color(0xFFC05C88),
+    'p': Color(0xFFFFD6E6),
   },
   {
     'k': Color(0xFF1E2128),
-    'w': Color(0xFFDDE2E8),
-    'r': Color(0xFFBEC5CF),
-    'b': Color(0xFFA3ACB8),
-    'p': Color(0xFFFFFFFF),
+    'w': Color(0xFF9A6A48),
+    'r': Color(0xFF7F5436),
+    'b': Color(0xFFD9B48A),
+    'p': Color(0xFFD9B48A),
   },
-  {'k': Color(0xFF1E2128), 'w': Color(0xFFF6F1E4), 'b': Color(0xFF9AA1AC)},
+  {'k': Color(0xFF1E2128), 'w': Color(0xFFF29BC0), 'b': Color(0xFF8A5A3C)},
   {'o': Color(0xFF1E2128)},
 ];
