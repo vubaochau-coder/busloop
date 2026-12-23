@@ -623,7 +623,8 @@ cửa sổ, đồng hồ, mái hiên sọc xanh kem, cửa mở), khách đủ m
 cửa và thỉnh thoảng nhún; rồi đường hai làn, xe đủ màu **nhìn ngang** (cùng
 góc nhìn với người và nhà ga, khác xe nhìn từ trên trong màn chơi) chạy qua
 hai chiều: làn xa đi sang trái, làn gần đi sang phải, đè lên một chút.
-Xe có hàng cửa sổ, cửa lên xuống, kính lái, vài khách mặc áo cùng màu xe;
+Xe nhìn hơi từ trên cho có khối: thấy nóc, mặt trước trong bóng, thân
+sáng dần xuống tối; có hàng cửa sổ, cửa lên xuống, vài khách mặc áo cùng màu xe;
 ban đêm cửa sổ sáng vàng, đèn pha chiếu xuống đường, đèn hậu đỏ
 (`bus_side_pixels.dart`, `HomeBusSprites`).
 Dưới đường là hàng rào và bãi cỏ có hoa, trên đó nút lớn `Chơi · Màn N`
@@ -1481,8 +1482,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 - 🟡 Xe nhìn ngang ở màn hình chính (`feat/home-side-buses`, chủ dự án
   2026-12-23): xe trên đường màn hình chính vẽ nhìn ngang cho cùng góc
   nhìn với khách và nhà ga (xe trong màn chơi vẫn nhìn từ trên). Sprite
-  `busSidePixels` (cửa sổ, cửa, kính lái, khách áo cùng màu xe, hai bánh),
-  đường cao 40 pixel, làn gần che làn xa một chút; đêm cửa sổ sáng, đèn pha
+  `busSidePixels` nhìn ngang hơi từ trên (thấy nóc có cục điều hoà, mặt trước
+  trong bóng với kính lái xiên, thân sáng dần xuống tối, hốc bánh tối; cửa
+  sổ, cửa, khách áo cùng màu xe, hai bánh) cho có hình khối,
+  đường cao 46 pixel, làn gần che làn xa một chút; đêm cửa sổ sáng, đèn pha
   một luồng ra phía trước. Ghi chú phát hành không thêm ý (đã có "kiểu
   pixel", các file sát 500 ký tự). Test: sprite đúng kích thước, đủ chữ
   cái, khách trong cửa sổ.

@@ -10,7 +10,7 @@ void main() {
         expect(rows, hasLength(busSideHeight));
         for (final row in rows) {
           expect(row.length, busSideLength(length));
-          expect(row, matches(RegExp(r'^[.kcdlgwyrbmhs]+$')));
+          expect(row, matches(RegExp(r'^[.ktlcdDgGwyrbmhs]+$')));
         }
       });
 
@@ -24,7 +24,7 @@ void main() {
         final bottom = rows.last;
         for (final x in busSideWheels(length)) {
           expect(bottom[x], 'k');
-          expect(rows[busSideHeight - 5][x], 'm'); // hubcap
+          expect(rows[busSideHeight - 7][x], 'm'); // hubcap
         }
       });
 
