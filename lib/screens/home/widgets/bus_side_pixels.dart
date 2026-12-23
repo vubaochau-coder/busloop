@@ -5,12 +5,13 @@
 /// shows its roof (with an air conditioner), its side shaded from a light
 /// top edge to a dark skirt, and its front face in shade with a sloped
 /// windshield; windows with an inner shadow, a door behind the front
-/// wheel, dark wheel wells, two wheels, passengers in some windows.
+/// wheel, dark wheel wells, passengers in some windows. The wheels are
+/// drawn apart ([busSideWheelPixels]) so that they can turn.
 ///
 /// Letters: `k` outline, `t` roof, `l` light edge and stripe, `c` body,
 /// `d` dark body, `D` darkest body and wheel wells, `g` glass, `G` glass
-/// shadow, `w` glass shine, `y` headlight, `r` tail light, `b` tire,
-/// `m` hub and roof unit, `h` hair, `s` skin; `.` is transparent.
+/// shadow, `w` glass shine, `y` headlight, `r` tail light, `m` roof unit
+/// and bumper, `h` hair, `s` skin; `.` is transparent.
 List<String> busSidePixels(int length) {
   final long = busSideLength(length);
   final rows = List.generate(busSideHeight, (_) => List.filled(long, '.'));
@@ -20,12 +21,13 @@ List<String> busSidePixels(int length) {
   _door(rows, long);
   _front(rows, long);
   for (final x in busSideWheels(length)) {
-    _wheel(rows, x);
+    _well(rows, x);
   }
   return [for (final row in rows) row.join()];
 }
 
-/// Height of the sprite in pixels, wheels included.
+/// Height of the sprite in pixels, wheels included (they reach the bottom
+/// row).
 const busSideHeight = 24;
 
 /// Row of the headlight and the tail light, from the top.
@@ -33,6 +35,16 @@ const busSideLampRow = 14;
 
 /// Length of the sprite of a bus [length] tiles long.
 int busSideLength(int length) => 16 * length + 8;
+
+/// Row of the top of each wheel, from the top of the bus.
+const busSideWheelTop = 15;
+
+/// Size of a wheel, in pixels.
+const busSideWheelSize = 9;
+
+/// Pixels a bus drives while its wheels turn from one picture to the
+/// next: an eighth of a wheel's round, the spokes turning by 45°.
+const busSideTurnRun = 3.5;
 
 /// Middles of the rear and front wheels, in pixels from the back.
 List<int> busSideWheels(int length) => [9, busSideLength(length) - 11];
@@ -149,7 +161,12 @@ void _front(List<List<String>> rows, int long) {
   rows[7][long - 3] = 'w';
 }
 
-const _wheel9 = [
+/// A wheel seen from the side, [turn] 0 with its spokes upright (`+`),
+/// 1 with them turned by 45° (`×`). Letters: `k` outline, `b` tire,
+/// `m` hub; `.` is transparent.
+List<String> busSideWheelPixels(int turn) => turn.isEven ? _upright : _turned;
+
+const _upright = [
   '..kkkkk..',
   '.kbbbbbk.',
   'kbbmmmbbk',
@@ -161,19 +178,25 @@ const _wheel9 = [
   '..kkkkk..',
 ];
 
-/// A wheel in a dark wheel well, its middle [middle] pixels from the back.
-void _wheel(List<List<String>> rows, int middle) {
+const _turned = [
+  '..kkkkk..',
+  '.kbbbbbk.',
+  'kbbmmmbbk',
+  'kbmbmbmbk',
+  'kbmmbmmbk',
+  'kbmbmbmbk',
+  'kbbmmmbbk',
+  '.kbbbbbk.',
+  '..kkkkk..',
+];
+
+/// The dark wheel well around the wheel whose middle is [middle] pixels
+/// from the back.
+void _well(List<List<String>> rows, int middle) {
   for (var y = 14; y <= 18; y++) {
     final reach = y == 14 ? 4 : 5;
     for (var x = middle - reach; x <= middle + reach; x++) {
       rows[y][x] = 'D';
-    }
-  }
-  for (var y = 0; y < _wheel9.length; y++) {
-    for (var x = 0; x < _wheel9[y].length; x++) {
-      final letter = _wheel9[y][x];
-      if (letter == '.') continue;
-      rows[15 + y][middle - 4 + x] = letter;
     }
   }
 }

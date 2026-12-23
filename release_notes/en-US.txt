@@ -1,8 +1,2 @@
-• The first version of Rumbus.
-• Clear the jammed lot: tap buses with a clear road; they park in the order tapped.
-• Passengers at the curb board buses of their color; full buses drive off.
-• Arrows show where each bus drives; numbers show seats left.
-• Boosters: Crane, Recolor; tap locked bays to open.
-• Soft music; volumes, scenery and 15 languages in Settings.
-• Pixel look, even sliders: bouncy buses, confetti; day, night, snow, Christmas.
-• Daily reward: coins and boosters every day.
+• Home screen: buses drive at their own pace, speeding up and slowing down, with turning wheels.
+• Fixed: at night, headlights of buses driving left no longer grow longer and shorter.

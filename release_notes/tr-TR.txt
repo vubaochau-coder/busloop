@@ -1,8 +1,2 @@
-• Rumbus'un ilk sürümü.
-• Otoparkı aç: önü boş otobüslere dokun, dokunduğun sırayla durağa girerler.
-• Kaldırımdaki yolcular kendi renklerindeki otobüslere biner; dolan otobüsler yola çıkar.
-• Oklar otobüsün gideceği yönü, sayı ise boş koltukları gösterir.
-• Güçlendiriciler: Vinç, Renk Karıştır; kilitli yerlere dokun.
-• Sakin müzik; Ayarlar'da ses seviyesi, manzara, 15 dil.
-• Düğmelere dek piksel stil: zıplayan otobüsler, konfeti; gece, gündüz, kar, Noel.
-• Günlük ödül: altın ve güçlendirici.
+• Ana ekran: otobüsler kendi hızında gidiyor, hızlanıp yavaşlıyor, tekerlekleri dönüyor.
+• Düzeltildi: gece sola giden otobüslerin farları artık uzayıp kısalmıyor.

@@ -1,8 +1,2 @@
-• Phiên bản đầu tiên của Rumbus.
-• Giải cứu bãi xe kẹt: chạm xe có đường trống, xe vào trạm đúng thứ tự chạm.
-• Khách đứng sát lề lên xe cùng màu, xe đầy thì chạy đi.
-• Mũi tên chỉ hướng xe chạy; con số là số chỗ còn trống.
-• Booster: Cẩu Xe, Xáo Màu; chạm chỗ đỗ khoá để mở.
-• Nhạc nền êm dịu; Cài đặt chỉnh âm lượng, chọn cảnh vật, 15 ngôn ngữ.
-• Kiểu pixel đến cả nút: xe nhún khi chạm, pháo giấy khi thắng; ngày đêm, tuyết, Giáng sinh.
-• Quà hằng ngày: vào mỗi ngày nhận xu và booster.
+• Màn hình chính: xe chạy nhanh chậm khác nhau, bánh xe quay.
+• Sửa lỗi: ban đêm, đèn pha xe chạy sang trái không còn lúc ngắn lúc dài.

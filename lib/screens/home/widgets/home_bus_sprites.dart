@@ -7,9 +7,11 @@ import '../../../game/sprites/sprite_colors.dart';
 import 'bus_side_pixels.dart';
 
 /// The home screen's buses seen from the side ([busSidePixels]), baked once
-/// per color, length and light: at night the windows glow warm.
+/// per color, length and light: at night the windows glow warm. Their
+/// wheels ([busSideWheelPixels]) are baked apart, one picture per turn.
 abstract final class HomeBusSprites {
   static final _baked = <(BusColor, int, bool), Image>{};
+  static final _wheels = <int, Image>{};
 
   static const _tire = Color(0xFF2A2D34);
   static const _hub = Color(0xFF9AA0A8);
@@ -27,6 +29,12 @@ abstract final class HomeBusSprites {
         _colors(color, lit),
       );
 
+  /// A wheel, its spokes at [turn] (0 or 1).
+  static Image wheel(int turn) => _wheels[turn] ??= bakePixels(
+    busSideWheelPixels(turn),
+    const {'k': spriteOutline, 'b': _tire, 'm': _hub},
+  );
+
   static Map<String, Color> _colors(BusColor color, bool lit) => {
     'k': spriteOutline,
     'c': color.fill,
@@ -39,7 +47,6 @@ abstract final class HomeBusSprites {
     'w': lit ? _litShine : spriteGlassShine,
     'y': spriteHeadlight,
     'r': spriteTailLight,
-    'b': _tire,
     'm': _hub,
     'h': spriteHair,
     's': spriteSkin,

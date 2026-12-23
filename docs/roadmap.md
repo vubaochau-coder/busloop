@@ -630,7 +630,11 @@ hai chiều: làn xa đi sang trái, làn gần đi sang phải, mỗi xe giữa
 Xe nhìn hơi từ trên cho có khối: thấy nóc, mặt trước trong bóng, thân
 sáng dần xuống tối; có hàng cửa sổ, cửa lên xuống, vài khách mặc áo cùng màu xe;
 ban đêm cửa sổ sáng vàng, đèn pha chiếu xuống đường, đèn hậu đỏ
-(`bus_side_pixels.dart`, `HomeBusSprites`).
+(`bus_side_pixels.dart`, `HomeBusSprites`). Xe chạy không như trên băng
+chuyền: mỗi xe có nhịp riêng, lúc nhanh lúc chậm, khoảng cách giữa các xe
+không đều và thay đổi nhưng xe cùng làn không bao giờ chạm hay chạy xuyên
+nhau, không dừng hay lùi (`HomeBusDrive`); bánh xe quay theo quãng đường
+đi, thân xe nảy một pixel khi qua khe nối mặt đường (`HomeTrafficPainter`).
 Dưới đường là hàng rào và bãi cỏ có hoa, trên đó nút lớn `Chơi · Màn N`
 và hàng nút Cửa hàng, Cài đặt. Cảnh đứng yên khi máy tắt hiệu ứng chuyển
 động. Từ màn chơi về màn hình chính bằng nút nhà trên HUD (hoặc nút Back).
@@ -1520,6 +1524,15 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   một luồng ra phía trước. Ghi chú phát hành không thêm ý (đã có "kiểu
   pixel", các file sát 500 ký tự). Test: sprite đúng kích thước, đủ chữ
   cái, khách trong cửa sổ.
+- 🟡 Xe chạy tự nhiên ở màn hình chính (`feat/home-bus-motion`, chủ dự án
+  2026-12-23): bánh xe vẽ tách thân, quay hai hình (nan `+` / `×`) theo
+  quãng đường; mỗi xe tốc độ dao động riêng, khoảng cách không đều,
+  không bao giờ gần nhau dưới 6 pixel và không dừng / lùi; thân nảy một
+  pixel qua khe nối đường. Sửa lỗi đèn pha xe chạy sang trái ban đêm lúc
+  ngắn lúc dài: luồng sáng vẽ thẳng trên màn hình, không lật canvas, không
+  blur. Bản 0.4.1, ghi chú phát hành viết lại. Test: khoảng cách tối
+  thiểu và không lùi với mọi độ rộng màn hình, tốc độ có thay đổi, hai
+  hình bánh xe khác nhau.
 - 🟡 Giai đoạn 12 theo bảng trên. ✅ Workflow `Store build`
   (`.github/workflows/store_build.yml`): chạy tay, build `.aab` đã ký, gắn tag,
   lưu artifact 30 ngày; `track` khác `none` thì đẩy lên kênh đó của Play
@@ -1615,6 +1628,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-23 | **Trạm trên màn hình tách khỏi engine, xe vào khung đúng thứ tự chạm** (chủ dự án chốt): engine vẫn quyết định ngay lúc chạm (chắn, trạm đầy, khách lên xe nào). Trên màn hình khung chỉ trống khi xe cũ lùi ra hẳn; xe chạm không giữ khung sẵn mà xếp hàng theo thứ tự chạm, xe đầu hàng vào khung trống trước. Tối đa số xe chờ bằng số khung đang mở, quá thì báo "Đường đầy". Xe ra R chờ ở đầu làn R; xe ra T vẫn chờ trong bãi (T bị quét đuôi). Thay luật "trạm trên màn hình cũng tính" (11d-5) |
 | 2026-12-23 | **Người chơi tự chọn cảnh vật** (chủ dự án yêu cầu): giữ bảng Cài đặt, thêm một dòng "Cảnh vật" mở bảng nhỏ chọn giờ (tự động / ngày / hoàng hôn / đêm) và thời tiết (tự động / nắng / mưa / tuyết) riêng; tuyết chọn tay được mọi tháng. Không tách màn hình cài đặt riêng vì mới có ít mục |
 | 2026-12-23 | **Xe ở màn hình chính nhìn ngang** (chủ dự án): người và nhà ga vẽ nhìn thẳng nên xe nhìn từ trên trông lạc; xe trong màn chơi giữ nhìn từ trên vì lối chơi cần thấy hướng xe |
+| 2026-12-23 | **Xe ở màn hình chính chạy nhịp riêng, bánh quay** (chủ dự án): xe cách đều, cùng tốc độ trông như trượt trên băng chuyền. Vị trí xe vẫn là hàm của thời gian (không giữ trạng thái), mỗi xe lệch quanh chỗ trung bình theo hai sóng sin, biên độ giới hạn để xe cùng làn không chạm nhau và không lùi |
 | 2026-12-23 | **Bỏ thời tiết mưa, thêm cảnh mùa đông và Giáng sinh** (chủ dự án yêu cầu): mưa khó vẽ đẹp nên bỏ; tuyết là cảnh mùa đông (tuyết đọng, người tuyết, áo khoác, mũ len hồng / nâu, khăn), không bắt buộc tuyết rơi nên màn chơi không có bông tuyết. Trang trí Giáng sinh khi có tuyết và từ 1/12 tới 6/1. Đồ của khách không trắng (lẫn nền ô khách) và không trùng màu xe |
 
 ## 13. Còn cần chốt
