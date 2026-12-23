@@ -142,6 +142,10 @@ Chép nguyên mục "Số phiên bản" của Akari:
 ### CI
 - Chép từ Akari: chạy cho push / pull request vào `main`, **chỉ khi có thay
   đổi code** (danh sách `paths` trong `ci.yml`).
+- Lượt push vào `main` sau khi merge **bỏ qua job kiểm tra** nếu cây file trên
+  `main` trùng cây đã qua CI của PR (artifact `ci-passed-<tree>`, job `gate`
+  vài giây). Chỉ chạy đầy đủ khi `main` khác thật (hai PR merge sát nhau) hoặc
+  khi `pubspec.lock` / `.fvmrc` đổi (làm mới cache của `main`).
 - Các bước: `flutter pub get --enforce-lockfile` →
   `dart format --output=none --set-exit-if-changed lib test tools` →
   `flutter analyze` → `dart run tools/check_conventions.dart` →
@@ -1525,6 +1529,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-23 | **CI trên `main` không kiểm lại bộ file PR đã kiểm** (chủ dự án yêu cầu): sau khi merge, job `gate` so mã cây file của `main` với các cây đã qua CI của PR; trùng thì bỏ qua, tiết kiệm ~3 phút Actions mỗi lần merge. Vẫn chạy đầy đủ khi hai PR merge sát nhau làm `main` khác bản đã kiểm |
 | 2026-12-23 | **`Distribute` chỉ chạy tay** (chủ dự án chọn): tài khoản GitHub đã dùng 90% phút Actions của tháng, mỗi lần build bản thử mất 9–16 phút nên không tự chạy sau mỗi lần merge nữa |
 | 2026-12-23 | **Icon app mới vui nhộn hơn** (chủ dự án chọn ảnh): xe buýt vàng nghiêng đang nhảy, ba khách giơ tay, nền tia nắng xanh, thay xe nhìn thẳng tối giản. Dùng thẳng ảnh gốc `assets/branding/icon_source.png`, `tools/generate_icons.py` chỉ thu nhỏ / bo góc, không chép thành sprite (ảnh không có lưới pixel nên chép sẽ nhoè) |
 | 2026-12-23 | **Đổi tên game thành Rumbus** (chủ dự án chọn): "Bus Loop" có đơn nhãn hiệu Mỹ đang chờ xét và nhiều game trùng. Tên store "Rumbus: Color Bus Sort", tên dưới icon "Rumbus", logo trang chủ chỉ chữ `RUMBUS` (bỏ bảng `PIXEL`). Package đổi sang `com.chauvb.rumbus` vì app chưa lên Play (cần app mới trên Firebase; app AdMob chưa liên kết store nên giữ ID). Tên package Dart `busloop`, box `busloop_*_v1`, tên repo giữ nguyên |
