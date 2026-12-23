@@ -1,8 +1,2 @@
-• La prima versione di Rumbus.
-• Libera il parcheggio: tocca i bus con strada libera, parcheggiano in quell'ordine.
-• I passeggeri sul marciapiede salgono sul bus del loro colore; quelli pieni partono.
-• Frecce: dove va ogni autobus; il numero: i posti liberi.
-• Potenziamenti: Gru, Cambia colori; tocca posti chiusi.
-• Musica soft; volume, scenario e 15 lingue.
-• Tutto pixel: bus che rimbalzano, coriandoli; giorno, notte, neve, Natale.
-• Premio giornaliero: monete e potenziamenti.
+• Schermata iniziale: ogni autobus va alla sua velocità e sorpassa i più lenti; le ruote girano.
+• Corretto: di notte i fari degli autobus diretti a sinistra non si allungano e accorciano più.

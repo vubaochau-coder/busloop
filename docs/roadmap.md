@@ -630,7 +630,15 @@ hai chiều: làn xa đi sang trái, làn gần đi sang phải, mỗi xe giữa
 Xe nhìn hơi từ trên cho có khối: thấy nóc, mặt trước trong bóng, thân
 sáng dần xuống tối; có hàng cửa sổ, cửa lên xuống, vài khách mặc áo cùng màu xe;
 ban đêm cửa sổ sáng vàng, đèn pha chiếu xuống đường, đèn hậu đỏ
-(`bus_side_pixels.dart`, `HomeBusSprites`).
+(`bus_side_pixels.dart`, `HomeBusSprites`). Xe chạy không như trên băng
+chuyền: mỗi làn có 3 vị trí cố định trên trục Y và 3 tốc độ (chậm, vừa,
+nhanh); cứ vài giây một xe mới vào làn với vị trí, tốc độ, màu, độ dài
+chọn ngẫu nhiên (tất định theo số thứ tự xe) và vào trước khi xe trước
+kịp ra hết, nên làn luôn có xe; xe không bao giờ đâm xe phía trước cùng vị
+trí (đổi vị trí hoặc chạy chậm), xe nhanh vượt xe chậm ở vị trí khác, xe
+gần người xem vẽ đè xe xa; xe làn trên có thể che chân khách trên vỉa hè
+(`HomeRoadSchedule`). Bánh xe quay theo quãng đường đi, thân xe nảy một
+pixel khi qua khe nối mặt đường (`HomeTrafficPainter`).
 Dưới đường là hàng rào và bãi cỏ có hoa, trên đó nút lớn `Chơi · Màn N`
 và hàng nút Cửa hàng, Cài đặt. Cảnh đứng yên khi máy tắt hiệu ứng chuyển
 động. Từ màn chơi về màn hình chính bằng nút nhà trên HUD (hoặc nút Back).
@@ -1520,6 +1528,18 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   một luồng ra phía trước. Ghi chú phát hành không thêm ý (đã có "kiểu
   pixel", các file sát 500 ký tự). Test: sprite đúng kích thước, đủ chữ
   cái, khách trong cửa sổ.
+- 🟡 Xe chạy tự nhiên ở màn hình chính (`feat/home-bus-motion`, chủ dự án
+  2026-12-23): bánh xe vẽ tách thân, quay hai hình (nan `+` / `×`) theo
+  quãng đường; mỗi làn 3 vị trí trục Y và 3 tốc độ, xe vào làn ngẫu nhiên
+  (vị trí, tốc độ, màu, độ dài) theo nhịp đủ dày để làn luôn có xe, không
+  đâm xe trước cùng vị trí, xe nhanh vượt xe chậm, vẽ từ xa tới gần; xe
+  làn trên xa nhất che mép vỉa hè; thân nảy một pixel qua khe nối đường.
+  Sửa lỗi đèn pha xe chạy sang trái ban đêm lúc ngắn lúc dài (phần đèn bị
+  cắt ở mép phải rồi lộ dần): luồng sáng vẽ thẳng trên màn hình, không lật
+  canvas, không blur. Bản 0.4.1, ghi chú phát hành viết lại. Test: với mọi độ
+  rộng màn hình, lúc nào mỗi làn cũng có xe hiện và xe cùng vị trí không
+  chạm nhau; dùng đủ vị trí, tốc độ, màu, độ dài; tất định; hai hình bánh
+  xe khác nhau.
 - 🟡 Giai đoạn 12 theo bảng trên. ✅ Workflow `Store build`
   (`.github/workflows/store_build.yml`): chạy tay, build `.aab` đã ký, gắn tag,
   lưu artifact 30 ngày; `track` khác `none` thì đẩy lên kênh đó của Play
@@ -1615,6 +1635,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-23 | **Trạm trên màn hình tách khỏi engine, xe vào khung đúng thứ tự chạm** (chủ dự án chốt): engine vẫn quyết định ngay lúc chạm (chắn, trạm đầy, khách lên xe nào). Trên màn hình khung chỉ trống khi xe cũ lùi ra hẳn; xe chạm không giữ khung sẵn mà xếp hàng theo thứ tự chạm, xe đầu hàng vào khung trống trước. Tối đa số xe chờ bằng số khung đang mở, quá thì báo "Đường đầy". Xe ra R chờ ở đầu làn R; xe ra T vẫn chờ trong bãi (T bị quét đuôi). Thay luật "trạm trên màn hình cũng tính" (11d-5) |
 | 2026-12-23 | **Người chơi tự chọn cảnh vật** (chủ dự án yêu cầu): giữ bảng Cài đặt, thêm một dòng "Cảnh vật" mở bảng nhỏ chọn giờ (tự động / ngày / hoàng hôn / đêm) và thời tiết (tự động / nắng / mưa / tuyết) riêng; tuyết chọn tay được mọi tháng. Không tách màn hình cài đặt riêng vì mới có ít mục |
 | 2026-12-23 | **Xe ở màn hình chính nhìn ngang** (chủ dự án): người và nhà ga vẽ nhìn thẳng nên xe nhìn từ trên trông lạc; xe trong màn chơi giữ nhìn từ trên vì lối chơi cần thấy hướng xe |
+| 2026-12-23 | **Xe ở màn hình chính vào làn ngẫu nhiên, luôn có xe** (chủ dự án đề xuất): mỗi làn 3 vị trí trục Y cố định, 3 tốc độ chậm / vừa / nhanh; xe vào làn theo nhịp, vị trí, tốc độ, màu, độ dài ngẫu nhiên nhưng tất định theo số thứ tự xe; nhịp đủ dày để làn không bao giờ trống. Xe cùng vị trí không đâm nhau (xe mới đổi vị trí hoặc chạy chậm), vượt nhau ở vị trí khác, xe gần vẽ đè xe xa; xe làn trên được che khách trên vỉa hè. Thay cách cũ xe cách đều, cùng tốc độ (như băng chuyền) |
 | 2026-12-23 | **Bỏ thời tiết mưa, thêm cảnh mùa đông và Giáng sinh** (chủ dự án yêu cầu): mưa khó vẽ đẹp nên bỏ; tuyết là cảnh mùa đông (tuyết đọng, người tuyết, áo khoác, mũ len hồng / nâu, khăn), không bắt buộc tuyết rơi nên màn chơi không có bông tuyết. Trang trí Giáng sinh khi có tuyết và từ 1/12 tới 6/1. Đồ của khách không trắng (lẫn nền ô khách) và không trùng màu xe |
 
 ## 13. Còn cần chốt

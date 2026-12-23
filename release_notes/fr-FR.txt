@@ -1,8 +1,2 @@
-• La première version de Rumbus.
-• Débloquez le parking : touchez les bus à la route libre, ils se garent dans l'ordre.
-• Les passagers du trottoir montent dans le bus de leur couleur ; les pleins partent.
-• Flèches : où va le bus ; le nombre : places libres.
-• Bonus : Grue, Changer les couleurs ; places fermées à toucher.
-• Musique douce ; volumes, décor, 15 langues.
-• Tout en pixels : bus qui rebondissent, confettis ; jour, nuit, neige, Noël.
-• Cadeau du jour : pièces et bonus.
+• Écran d'accueil : chaque bus roule à sa vitesse et double les plus lents ; les roues tournent.
+• Corrigé : la nuit, les phares des bus allant vers la gauche ne s'allongent plus puis raccourcissent.

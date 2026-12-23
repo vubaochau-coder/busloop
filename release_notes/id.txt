@@ -1,8 +1,2 @@
-• Versi pertama Rumbus.
-• Urai parkiran macet: ketuk bus yang jalannya kosong, bus parkir sesuai urutan ketuk.
-• Penumpang di tepi jalan naik ke bus yang warnanya sama; bus yang penuh langsung berangkat.
-• Panah menunjukkan arah bus; angkanya menunjukkan kursi yang masih kosong.
-• Booster: Derek, Acak Warna; ketuk tempat terkunci.
-• Musik lembut; atur volume, pemandangan, 15 bahasa.
-• Serba piksel: bus memantul, konfeti; siang, malam, salju, Natal.
-• Hadiah harian: koin dan booster.
+• Layar utama: tiap bus melaju dengan kecepatannya sendiri dan menyalip yang lebih lambat; rodanya berputar.
+• Diperbaiki: malam hari, lampu depan bus yang melaju ke kiri tidak lagi memanjang dan memendek.

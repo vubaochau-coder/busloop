@@ -1,8 +1,2 @@
-• Die erste Version von Rumbus.
-• Löse den Stau: tippe Busse mit freier Fahrt an, sie parken in Tipp-Reihenfolge.
-• Fahrgäste am Bordstein steigen in Busse ihrer Farbe; volle Busse fahren los.
-• Pfeile zeigen, wohin ein Bus fährt; Zahl = freie Plätze.
-• Booster: Kran, Farben tauschen; Sperrplätze antippen.
-• Sanfte Musik; Lautstärke, Kulisse, 15 Sprachen.
-• Pixel-Look bis zu Reglern: Busse federn, Konfetti; Tag, Nacht, Schnee, Weihnachten.
-• Tagesbonus: täglich Münzen und Booster.
+• Startbildschirm: Jeder Bus fährt sein eigenes Tempo und überholt langsamere; die Räder drehen sich.
+• Behoben: Nachts werden die Scheinwerfer nach links fahrender Busse nicht mehr länger und kürzer.

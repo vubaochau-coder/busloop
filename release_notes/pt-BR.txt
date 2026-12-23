@@ -1,8 +1,2 @@
-• A primeira versão de Rumbus.
-• Libere o estacionamento: toque nos ônibus com caminho livre; estacionam nessa ordem.
-• Os passageiros na calçada embarcam nos ônibus da sua cor; ônibus cheios vão embora.
-• Setas: para onde cada ônibus vai; o número: assentos livres.
-• Reforços: Guindaste, Trocar cores; toque em vagas fechadas.
-• Música suave; volume, cenário e 15 idiomas.
-• Tudo em pixel, até os botões: ônibus saltitantes, confete; dia, noite, neve, Natal.
-• Prêmio diário: moedas e reforços.
+• Tela inicial: cada ônibus anda na sua velocidade e ultrapassa os mais lentos; as rodas giram.
+• Corrigido: à noite, os faróis dos ônibus indo para a esquerda não aumentam e diminuem mais.

@@ -1,19 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 
-import '../../../engine/model/bus_color.dart';
 import '../../../game/ambience/ambience.dart';
 import '../../../game/ambience/day_phase.dart';
 import '../../../game/painters/ambience_painter.dart';
 import '../../../game/painters/terminal_painter.dart';
-import '../../../game/sprites/sprite_sheet.dart';
-import 'bus_side_pixels.dart';
-import 'home_bus_sprites.dart';
-import 'home_headlight_painter.dart';
 import 'home_holiday_painter.dart';
 import 'home_lamp_painter.dart';
 import 'home_passenger_painter.dart';
 import 'home_terminal_painter.dart';
+import 'home_traffic_painter.dart';
 import 'home_weather_painter.dart';
 
 /// The home screen's picture, in the game's pixel art (roadmap 5, 6.2):
@@ -48,19 +44,6 @@ class HomeScenePainter extends CustomPainter {
   static const _curb = Color(0xFFC9B98F);
   static const _road = Color(0xFF30343B);
   static const _dash = Color(0x8CE8E2CF);
-  static const _shadow = Color(0x59000000);
-
-  /// Buses on each lane: color and length in tiles.
-  static const _eastbound = [
-    (BusColor.yellow, 3),
-    (BusColor.red, 2),
-    (BusColor.green, 2),
-  ];
-  static const _westbound = [
-    (BusColor.blue, 2),
-    (BusColor.purple, 3),
-    (BusColor.orange, 2),
-  ];
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -133,7 +116,11 @@ class HomeScenePainter extends CustomPainter {
       terminal: terminal,
       ambience: ambience,
     ).paint(canvas, roadTop - unit, time);
-    _traffic(canvas, size, roadTop, time);
+    HomeTrafficPainter(
+      unit: unit,
+      roadTop: roadTop,
+      night: ambience.phase == DayPhase.night,
+    ).paint(canvas, size, time);
     air.paintWeather(canvas, Offset.zero & size, time);
   }
 
@@ -174,103 +161,6 @@ class HomeScenePainter extends CustomPainter {
       canvas.drawRect(Rect.fromLTWH(x, y, 6 * unit, unit), fill);
     }
   }
-
-  /// Buses seen from the side, driving west on the far lane and east on
-  /// the near one, evenly spaced, each lane at its own speed; at night
-  /// with their lights on and their windows lit.
-  void _traffic(Canvas canvas, Size size, double roadTop, double time) {
-    final span = size.width + 120 * unit;
-    final night = ambience.phase == DayPhase.night;
-    final lights = HomeHeadlightPainter(unit);
-    final buses = [
-      for (final (lane, east, speed, wheels) in [
-        (_westbound, false, 9.0, 26.0),
-        (_eastbound, true, 13.0, 56.0),
-      ])
-        for (var i = 0; i < lane.length; i++)
-          (
-            lane[i],
-            east,
-            Offset(
-              _laneX(
-                size,
-                east,
-                (i / lane.length * span + time * speed * unit) % span,
-              ),
-              roadTop + (wheels - busSideHeight) * unit,
-            ),
-          ),
-    ];
-    if (night) {
-      for (final ((_, length), east, at) in buses) {
-        final (bulb, _) = _lamps(at, length, east);
-        lights.paintBeam(
-          canvas,
-          bulb,
-          east,
-          top: at.dy,
-          bottom: at.dy + (busSideHeight + 1) * unit,
-        );
-      }
-    }
-    for (final ((color, length), east, at) in buses) {
-      _bus(canvas, at, color, length, east, night);
-      if (night) {
-        final (bulb, tail) = _lamps(at, length, east);
-        lights.paintLamps(canvas, bulb, tail);
-      }
-    }
-  }
-
-  /// A bus with its top middle at [at], facing east or west, and its
-  /// shadow on the road.
-  void _bus(
-    Canvas canvas,
-    Offset at,
-    BusColor color,
-    int length,
-    bool east,
-    bool night,
-  ) {
-    final long = busSideLength(length) * unit;
-    final high = busSideHeight * unit;
-    canvas.drawRect(
-      Rect.fromLTWH(
-        at.dx - long / 2 + 2 * unit,
-        at.dy + high - 2 * unit,
-        long - 4 * unit,
-        2 * unit,
-      ),
-      Paint()..color = _shadow,
-    );
-    final image = HomeBusSprites.of(color, length, lit: night);
-    canvas
-      ..save()
-      ..translate(at.dx, at.dy)
-      ..scale(east ? 1 : -1, 1)
-      ..drawImageRect(
-        image,
-        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
-        Rect.fromLTWH(-long / 2, 0, long, high),
-        SpriteSheet.paintFor(),
-      )
-      ..restore();
-  }
-
-  /// The headlamp and the tail lamp of a bus with its top middle at [at].
-  (Offset, Offset) _lamps(Offset at, int length, bool east) {
-    final dir = east ? 1.0 : -1.0;
-    final half = busSideLength(length) / 2;
-    final y = at.dy + (busSideLampRow + 1) * unit;
-    return (
-      Offset(at.dx + dir * (half - 1.5) * unit, y),
-      Offset(at.dx - dir * (half - 1.5) * unit, y),
-    );
-  }
-
-  /// Where a bus [run] pixels along its lane is across the screen.
-  double _laneX(Size size, bool east, double run) =>
-      east ? run - 60 * unit : size.width + 60 * unit - run;
 
   @override
   bool shouldRepaint(HomeScenePainter old) =>
