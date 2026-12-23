@@ -86,7 +86,7 @@ final class RoutePlanner {
   Offset hold(int length) => Offset(
     layout.ringLeftX +
         layout.ring / 2 +
-        (busPixelLength(length) / 32 + 0.15) * layout.tile,
+        (busPixelLength(length) / 32 + 0.5) * layout.tile,
     layout.ringTopY,
   );
 

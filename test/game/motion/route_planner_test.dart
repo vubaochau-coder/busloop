@@ -100,7 +100,8 @@ void main() {
         reason: '$heading',
       );
       expect(hold.angle, closeTo(-math.pi / 2, 1e-6), reason: 'facing left');
-      expect(hold.center.dy, lessThan(l.lotTop - l.tile), reason: 'on T');
+      expect(hold.center.dy, lessThan(l.lotTop), reason: 'on T');
+      expect(hold.center.dy, greaterThan(l.roadBottom), reason: 'on T');
       final enter = planner.enter(hold, 3, 2);
       var x = double.infinity;
       var leftOnT = false;

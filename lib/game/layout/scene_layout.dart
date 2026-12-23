@@ -60,13 +60,12 @@ final class SceneLayout {
   static const double ringTiles = 1.2;
 
   /// Height of the ring's T side, between the road and the lot, in lot
-  /// tiles. Its lane, where buses facing up or right queue for their turn,
-  /// runs [tLaneDepthTiles] above the lot: deep enough that a long bus
-  /// turning from it up into the L lane keeps its back out of the lot, and
-  /// far enough under the road that the backs of buses turning into a bay
-  /// swing clear of it (roadmap 4.8).
-  static const double tLaneTiles = 2.5;
-  static const double tLaneDepthTiles = 1.2;
+  /// tiles: deeper than [ringTiles], with buses driving near the fence, so
+  /// that a long bus turning from T up through the opening swings its back
+  /// less into the lot. Buses facing up or right queue on it, following
+  /// one another; a back swinging over another bus is drawn as it is
+  /// (roadmap 4.8).
+  static const double tLaneTiles = 1.5;
 
   /// Width of the road under the station, in lot tiles: buses drive in
   /// on the lower half and drive off on the upper half.
@@ -158,8 +157,8 @@ final class SceneLayout {
   double get roadOutY => roadTop + roadHeight * 0.25;
   double get roadBottom => roadTop + roadHeight;
 
-  /// Middle of the ring's T lane, along the top of the lot.
-  double get ringTopY => lotTop - tLaneDepthTiles * tile;
+  /// Middle of the ring's T lane, between the road and the lot.
+  double get ringTopY => roadBottom + ring / 2;
 
   /// Middle of the ring's B lane, under the lot.
   double get ringBottomY => lotBottom + ring / 2;

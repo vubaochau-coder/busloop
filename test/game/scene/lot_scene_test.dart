@@ -12,6 +12,7 @@ import 'package:busloop/game/lot_cue.dart';
 import 'package:busloop/game/motion/bus_box.dart';
 import 'package:busloop/game/motion/route_planner.dart';
 import 'package:busloop/game/scene/bus_phase.dart';
+import 'package:busloop/game/scene/clear_way.dart';
 import 'package:busloop/game/scene/lot_scene.dart';
 import 'package:busloop/game/scene/visual_bus.dart';
 import 'package:busloop/game/sprites/bus_pixels.dart';
@@ -286,7 +287,8 @@ void main() {
   });
 
   test('buses drive like traffic: tapped as fast as allowed, no two ever '
-      'overlap and every level plays out (roadmap 4.8)', () {
+      'run into each other (a back may swing over a bus round a corner) '
+      'and every level plays out (roadmap 4.8)', () {
     for (final levelNumber in [1, 6, 25, 80]) {
       var seed = 0;
       var level = const LevelGenerator().generate(levelNumber, seed);
@@ -296,10 +298,11 @@ void main() {
       final board = Board.fromLevel(level.level);
       final scene = _scene(board);
       final tile = scene.planner.layout.tile;
+      const swing = ClearWay.swingTiles;
       BusBox box(VisualBus bus) => BusBox(
         scene.poseOf(bus),
-        halfLength: busPixelLength(bus.bus.length) / 32 * tile - 1,
-        halfWidth: 15 / 32 * tile - 1,
+        halfLength: (busPixelLength(bus.bus.length) / 32 - swing) * tile,
+        halfWidth: (15 / 32 - swing) * tile,
       );
       void step() {
         scene.update(1 / 60);

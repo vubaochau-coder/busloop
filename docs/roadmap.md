@@ -467,10 +467,12 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   thẳng ra Đ; ra **R** thì lên R, rẽ trái chạy hết T rồi ra Đ. **Khung 1
   thẳng hàng với L**: xe lên hết L chạy thẳng vào khung 1; khung khác thì
   rẽ sang Đ, chạy sang phải rồi rẽ lên. Không quay đầu. T là đoạn đường
-  riêng giữa bãi và Đ, **sâu 2,5 tile** (bản thử 2026-12-23, chờ chủ dự án
-  duyệt; trước là 1,5, trước nữa 1,2): làn T chạy cách mép bãi 1,2 tile để
-  xe dài rẽ từ T lên L không quét đuôi vào bãi, phía trên còn khoảng trống
-  để đuôi xe rẽ từ Đ vào khung không quét trúng xe đứng chờ trên T.
+  riêng giữa bãi và Đ, sâu 1,5 tile (trước là 1,2: xe rẽ từ T sang L cần
+  chỗ quét đuôi). **Đuôi xe quẹt qua xe khác khi vào cua là chấp nhận
+  được** (chủ dự án chốt 2026-12-23: làm hoạt cảnh quá khắt khe thì khó, và
+  đào sâu T thêm 1 tile làm bố cục mất cân bằng): xe chỉ chờ xe chạm sau
+  nó khi hai xe sẽ đâm thẳng vào nhau, tức phần giữa thân xe (bớt 0,35
+  tile mỗi phía) chạm nhau.
   **Hàng rào** (11d-5) chạy ngang màn hình ở mép Đ giáp T, chỉ chừa **một
   lối** đúng bằng làn L: nhìn là hiểu xe phải đi vòng T → R → B → L mới ra
   được Đ.
@@ -1420,14 +1422,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        lùi ra, xe chạm khi mọi khung có xe vẫn chạy ra đường; chạy ngẫu
        nhiên 50 màn × 3 cỡ màn hình: không kẹt, không đè nhau. Chưa kiểm
        trên máy thật.
-     - 🟡 Xe ra T / R chạy ra ngay, xếp hàng trên T (`feat/up-bus-wait-lane`,
-       PR nháp chờ chủ dự án duyệt, mục 4.8, góp ý 2026-12-23): T sâu 2,5
-       tile; thanh booster bỏ ô "i" (nhấn giữ nút để xem giải thích), đệm
-       trên 14 → 6 dp, dưới 8 → 4 dp. Chạy ngẫu nhiên 50 màn ở
-       360 × 640: không kẹt; xe hướng lên chờ trung bình 0,6 giây từ lúc
-       chạm tới lúc chạy (trước 6,3 giây), xe hướng phải 0,2 giây (trước
-       1,9). Bãi nhỏ đi 0–4 % trên máy dài, khoảng 4 % (có màn 11 % do làm
-       tròn pixel) trên máy ngắn. Chưa kiểm trên máy thật.
+     - 🟡 Xe ra T / R chạy ra ngay, nối đuôi trên T (`feat/up-bus-wait-lane`,
+       PR nháp chờ chủ dự án duyệt, mục 4.8, góp ý 2026-12-23): giữ T sâu
+       1,5 tile, cho đuôi xe quẹt qua xe chạm sau khi vào cua; thanh booster
+       bỏ ô "i" (nhấn giữ nút để xem giải thích), đệm trên 14 → 6 dp, dưới
+       8 → 4 dp. Chạy ngẫu nhiên 50–75 màn ở 4 cỡ màn hình: không kẹt,
+       không xe nào chạy xuyên qua xe khác; xe hướng lên chờ trung bình
+       0,7–0,8 giây từ lúc chạm tới lúc chạy (trước 6,3 giây), xe hướng
+       phải 0,2 giây (trước 1,9). Chưa kiểm trên máy thật.
      - 🟡 Hoạt cảnh mở khoá chỗ đỗ (`fix/tap-order`, mục 4.10, góp ý
        2026-12-23): tấm khoá rung rồi vỡ, ổ khoá bay lên. Test: hiệu ứng
        rung rồi vỡ rồi hết; mở chỗ thì hiệu ứng nằm đúng khung đó.
@@ -1627,7 +1629,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-23 | **Người chơi tự chọn cảnh vật** (chủ dự án yêu cầu): giữ bảng Cài đặt, thêm một dòng "Cảnh vật" mở bảng nhỏ chọn giờ (tự động / ngày / hoàng hôn / đêm) và thời tiết (tự động / nắng / mưa / tuyết) riêng; tuyết chọn tay được mọi tháng. Không tách màn hình cài đặt riêng vì mới có ít mục |
 | 2026-12-23 | **Xe ở màn hình chính nhìn ngang** (chủ dự án): người và nhà ga vẽ nhìn thẳng nên xe nhìn từ trên trông lạc; xe trong màn chơi giữ nhìn từ trên vì lối chơi cần thấy hướng xe |
 | 2026-12-23 | **Bỏ thời tiết mưa, thêm cảnh mùa đông và Giáng sinh** (chủ dự án yêu cầu): mưa khó vẽ đẹp nên bỏ; tuyết là cảnh mùa đông (tuyết đọng, người tuyết, áo khoác, mũ len hồng / nâu, khăn), không bắt buộc tuyết rơi nên màn chơi không có bông tuyết. Trang trí Giáng sinh khi có tuyết và từ 1/12 tới 6/1. Đồ của khách không trắng (lẫn nền ô khách) và không trùng màu xe |
-| 2026-12-23 | Đề xuất, **chờ chủ dự án duyệt** (PR nháp `feat/up-bus-wait-lane`): **xe ra T / R xếp hàng trên T** (góp ý: chạm xe hướng lên mà xe đứng im vài giây). T sâu thêm 1 tile (1,5 → 2,5), làn T chạy cách mép bãi 1,2 tile; xe ra T hoặc R chạy ra ngay và chờ trên T, mũi xe sát bên phải L, thay cho chờ trong bãi (xe ra T) và chờ ở đầu làn R (xe ra R). Đổi lại bãi nhỏ đi vài phần trăm; để bù, thanh booster bỏ ô "i" (nhấn giữ nút để xem giải thích, bảng mở khoá booster nhắc cách này) và bớt đệm (trên 14 → 6, dưới 8 → 4 dp) |
+| 2026-12-23 | Đề xuất, **chờ chủ dự án duyệt** (PR nháp `feat/up-bus-wait-lane`): **xe ra T / R chạy ra ngay và nối đuôi trên T** (góp ý: chạm xe hướng lên mà xe đứng im vài giây), thay cho chờ trong bãi (xe ra T) và chờ ở đầu làn R (xe ra R); mũi xe đầu hàng cách làn L nửa tile. Chủ dự án chốt: **đuôi xe quẹt qua xe khác khi vào cua là bình thường**, không đào sâu T (bản thử T sâu 2,5 tile bị loại vì bố cục mất cân bằng). Thanh booster bỏ ô "i" (nhấn giữ nút để xem giải thích, bảng mở khoá booster nhắc cách này) và bớt đệm (trên 14 → 6, dưới 8 → 4 dp) |
 
 ## 13. Còn cần chốt
 
