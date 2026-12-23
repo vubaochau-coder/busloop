@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import '../../../game/ambience/ambience.dart';
 import '../../../game/ambience/day_phase.dart';
+import '../../../game/painters/garland_painter.dart';
 import '../../../game/painters/gift_pile_painter.dart';
 import '../../../game/painters/lit_sprite_painter.dart';
 import '../../../game/painters/snow_cover_painter.dart';
@@ -42,7 +43,10 @@ final class HomeHolidayPainter {
         phase: phase,
       ).paintAt(canvas, Offset(left, base - 33 * u));
     }
-    _garland(canvas, base - 21 * u, phase, clock);
+    GarlandPainter(
+      pixel: u,
+      phase: phase,
+    ).paint(canvas, 0, terminal.width, base - 21 * u, clock);
     final tree = Offset(
       terminal.cellLeft(HomePassengerPainter.treeCell) + 8 * u,
       roadTop - u,
@@ -55,11 +59,13 @@ final class HomeHolidayPainter {
       glow: night ? const {'y', 'r', 'o'} : const {},
     ).paintOn(canvas, tree);
     GiftPilePainter(pixel: u, phase: phase).paint(canvas, tree);
-    _candyPoles(canvas, phase);
   }
 
-  /// Red stripes wound round the lamp posts, every third pixel.
-  void _candyPoles(Canvas canvas, DayPhase phase) {
+  /// Red stripes wound round the lamp posts, every third pixel; drawn
+  /// after the posts, which stand in front of the rest.
+  void paintCandyPoles(Canvas canvas, Ambience ambience) {
+    if (!ambience.holiday) return;
+    final phase = ambience.phase;
     final u = terminal.unit;
     final fill = Paint()
       ..isAntiAlias = false
@@ -68,30 +74,6 @@ final class HomeHolidayPainter {
       for (var up = 5; up < 52; up += 3) {
         canvas.drawRect(Rect.fromLTWH(x - u, roadTop - up * u, 2 * u, u), fill);
       }
-    }
-  }
-
-  /// A green rope along the top of the awning with tufts, and a bulb every
-  /// six pixels, colors in turn; at night every other bulb dims in turn.
-  void _garland(Canvas canvas, double y, DayPhase phase, double clock) {
-    final u = terminal.unit;
-    final width = terminal.width;
-    final fill = Paint()..isAntiAlias = false;
-    fill.color = SnowCoverPainter.lit(holidayColors['g']!, phase);
-    canvas.drawRect(Rect.fromLTWH(0, y - u, width, u), fill);
-    fill.color = SnowCoverPainter.lit(holidayColors['G']!, phase);
-    for (var x = 0.0; x < width; x += 3 * u) {
-      canvas.drawRect(Rect.fromLTWH(x, y - 2 * u, u, u), fill);
-    }
-    final beat = (clock * 1.5).floor();
-    var i = 0;
-    for (var x = 2 * u; x < width; x += 6 * u, i++) {
-      final color = garlandBulbs[i % garlandBulbs.length];
-      final dim = phase == DayPhase.night && (i + beat).isEven;
-      fill.color = phase == DayPhase.night
-          ? color.withValues(alpha: dim ? 0.45 : 1)
-          : SnowCoverPainter.lit(color, phase);
-      canvas.drawRect(Rect.fromLTWH(x, y, u, u), fill);
     }
   }
 }

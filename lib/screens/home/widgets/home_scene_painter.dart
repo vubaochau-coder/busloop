@@ -95,24 +95,36 @@ class HomeScenePainter extends CustomPainter {
       foot: roadTop - unit,
       unit: unit,
       width: size.width,
-    )..paintPosts(canvas);
+    );
     final air = AmbiencePainter(ambience, pixel: unit)
-      ..paintLight(canvas, Offset.zero & size);
+      ..paintLight(canvas, Offset.zero & size)
+      ..paintSky(
+        canvas,
+        Rect.fromLTRB(
+          0,
+          0,
+          size.width,
+          base - HomeTerminalPainter.height * unit,
+        ),
+        time,
+      );
     HomeWeatherPainter(
       terminal: terminal,
       roadTop: roadTop,
       size: size,
     ).paint(canvas, ambience);
-    HomeHolidayPainter(
+    final holiday = HomeHolidayPainter(
       terminal: terminal,
       roadTop: roadTop,
       lampXs: lamps.xs,
-    ).paint(canvas, ambience, time);
-    air.paintSky(
-      canvas,
-      Rect.fromLTRB(0, 0, size.width, base - HomeTerminalPainter.height * unit),
-      time,
-    );
+    )..paint(canvas, ambience, time);
+    // The posts stand in front of the terminal and its snow and garland:
+    // drawn now, in the same light as the rest of the ground.
+    canvas.saveLayer(Offset.zero & size, Paint());
+    lamps.paintPosts(canvas);
+    air.paintLightOnLayer(canvas, Offset.zero & size);
+    canvas.restore();
+    holiday.paintCandyPoles(canvas, ambience);
     if (ambience.phase == DayPhase.night) {
       terminal.paintLights(canvas, time);
       lamps.paintGlow(canvas);

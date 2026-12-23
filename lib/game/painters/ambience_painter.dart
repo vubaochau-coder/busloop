@@ -55,6 +55,18 @@ final class AmbiencePainter {
     );
   }
 
+  /// The same light over a layer of its own (`saveLayer`): only what is
+  /// drawn in the layer darkens, the transparent rest stays clear.
+  void paintLightOnLayer(Canvas canvas, Rect area) {
+    if (isPlain) return;
+    canvas.drawRect(
+      area,
+      Paint()
+        ..color = _times(_phaseLight, _weatherLight)
+        ..blendMode = BlendMode.modulate,
+    );
+  }
+
   /// The dusk glow along the horizon at the bottom of [sky], or the moon
   /// and twinkling stars of a clear night.
   void paintSky(Canvas canvas, Rect sky, double clock) {
