@@ -812,13 +812,16 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   nhạc trắng / dấu X đỏ), rung (điện thoại rung), ngôn ngữ (quả địa cầu), quay lại (mũi tên trắng), mở danh sách (mũi tên xám nhỏ). Thay icon Material ở HUD,
   thanh booster, banner chọn xe, bảng mở khoá / thắng / kẹt, màn hình chính,
   Cài đặt. Biểu tượng mới vẽ cùng cách, không dùng icon Material.
-- **Icon, splash**: `tools/generate_icons.py` (Pillow, khuôn của Akari),
-  pixel art **tối giản** để sắc nét ở 48 × 48: một xe buýt vàng lớn nhìn
-  thẳng mặt trước (biển tuyến, kính lái hai ô, gương, đèn pha, lưới tản
-  nhiệt, cản), nền xanh sáng có quầng sáng tròn và bóng dưới bánh.
-  Bối cảnh lối chơi (bãi kẹt, khách theo màu) để cho Feature Graphic và ảnh
-  chụp store. Adaptive icon kéo dài nền ra lề, xe nằm trong vùng an toàn
-  66/108. Sinh
+- **Icon, splash**: `tools/generate_icons.py` (Pillow) dựng mọi ảnh từ một
+  ảnh gốc `assets/branding/icon_source.png` (1024 × 1024, chủ dự án chọn
+  2026-12-23): xe buýt vàng nghiêng 3/4 đang nhảy, ba khách giơ tay (nóc
+  xe, hai cửa sổ), khói, lấp lánh, nền tia nắng xanh trời, cho cảm giác vui
+  nhộn, năng động. Ảnh gốc chỉ trông giống pixel art (các "pixel" không nằm
+  trên một lưới), nên **không chép thành sprite** (chép sẽ nhoè, đứt viền):
+  script chỉ thu nhỏ (Lanczos), bo góc, đặt lên khung. Đổi logo thì thay
+  ảnh gốc rồi chạy lại script. Adaptive icon: cả ảnh nằm ở lớp nền, rộng
+  70/108 (xe trong vùng an toàn 66/108), vòng ngoài kéo dài các tia nắng
+  ra lề; lớp trước để trống. Sinh
   icon Android (kèm adaptive icon), splash Android ≤ 11 và 12+ (nền tối
   `#2A2F36`, màu tối của app), logo `assets/branding/`.
 
@@ -1356,6 +1359,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      có chữ nên giữ nguyên. Package `com.chauvb.rumbus` (app Firebase mới,
      `google-services.json` có cả hai app). Còn lại: chủ dự án đổi biến
      `FIREBASE_APP_ID` lúc merge, đổi tên app AdMob, gỡ bản cũ trên máy thử.
+  8. ✅ Icon app vui nhộn hơn (`feat/playful-app-icon`, mục 6.2): xe nghiêng
+     đang nhảy, ba khách giơ tay, nền tia nắng; icon, adaptive icon,
+     splash, logo store dựng từ ảnh gốc `assets/branding/icon_source.png`.
 - ✅ Quà hằng ngày (busloop#34, `feat/daily-reward`, việc nhỏ trước khi lên store):
   vòng 7 ngày xu + booster theo chuỗi (lỡ ngày về ngày 1), "Nhận x2" bằng
   quảng cáo, bảng ở màn hình chính từ khi thắng màn 1, nút hộp quà mở lại
@@ -1428,6 +1434,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-23 | **Icon app mới vui nhộn hơn** (chủ dự án chọn ảnh): xe buýt vàng nghiêng đang nhảy, ba khách giơ tay, nền tia nắng xanh, thay xe nhìn thẳng tối giản. Dùng thẳng ảnh gốc `assets/branding/icon_source.png`, `tools/generate_icons.py` chỉ thu nhỏ / bo góc, không chép thành sprite (ảnh không có lưới pixel nên chép sẽ nhoè) |
 | 2026-12-23 | **Đổi tên game thành Rumbus** (chủ dự án chọn): "Bus Loop" có đơn nhãn hiệu Mỹ đang chờ xét và nhiều game trùng. Tên store "Rumbus: Color Bus Sort", tên dưới icon "Rumbus", logo trang chủ chỉ chữ `RUMBUS` (bỏ bảng `PIXEL`). Package đổi sang `com.chauvb.rumbus` vì app chưa lên Play (cần app mới trên Firebase; app AdMob chưa liên kết store nên giữ ID). Tên package Dart `busloop`, box `busloop_*_v1`, tên repo giữ nguyên |
 | 2026-12-22 | **Component UI kiểu pixel** (chủ dự án duyệt bản thiết kế): thanh kéo, toggle, nút icon, hàng bấm, thông báo nhanh, đang tải và nút booster tự vẽ theo lưới 3 dp như nút và bảng, không dùng component Material mặc định. Cẩu Xe chờ chọn xe thì nút chuyển vàng ghi `Huỷ`, bỏ băng chỉ dẫn trên bãi; lời nhắc hiện thành thông báo nhanh |
 | 2026-12-19 | Game thứ 4 của họ Pixel, thể loại hyper casual: **Pixel Bus Loop**, `com.chauvb.busloop`, Android trước, chỉ màn hình dọc. Nguồn: spec "Bus Loop 2D" của chủ dự án |
