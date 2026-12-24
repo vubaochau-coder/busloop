@@ -4,7 +4,7 @@ import '../../../core/l10n_ext.dart';
 import '../../../widgets/pixel_click.dart';
 import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_widget.dart';
-import '../../../widgets/pixel_palette.dart';
+import '../../../widgets/pixel_badge_dot_widget.dart';
 
 /// The gift on the home screen that opens the daily reward at any time,
 /// with a red dot while today's prize is still to claim.
@@ -37,17 +37,10 @@ class DailyRewardButtonWidget extends StatelessWidget {
             children: [
               const PixelIconWidget(PixelIcon.gift, size: 32),
               if (ready)
-                Positioned(
+                const Positioned(
                   top: 4,
                   right: 4,
-                  child: Container(
-                    width: 12,
-                    height: 12,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFE33C32),
-                      border: Border.all(color: PixelPalette.outline, width: 2),
-                    ),
-                  ),
+                  child: PixelBadgeDotWidget(),
                 ),
             ],
           ),

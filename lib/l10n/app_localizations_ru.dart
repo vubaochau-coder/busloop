@@ -101,6 +101,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopBack => 'Назад';
 
   @override
+  String shopItemSingle(int count, String booster) {
+    return 'x$count $booster';
+  }
+
+  @override
+  String shopItemCombo(int count, String booster) {
+    return 'Набор x$count $booster';
+  }
+
+  @override
+  String get shopWeeklyTitle => 'Скидка недели';
+
+  @override
   String get winTitle => 'Победа!';
 
   @override

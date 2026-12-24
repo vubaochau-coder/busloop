@@ -19,6 +19,10 @@ class RemoteEconomy {
     unlockGift: values.intOf(RemoteKeys.unlockGift),
     packBoosters: values.intOf(RemoteKeys.packBoosters),
     packCoins: values.intOf(RemoteKeys.packCoins),
+    comboBoosters: values.intOf(RemoteKeys.comboBoosters),
+    comboPrice: values.intOf(RemoteKeys.comboPrice),
+    weeklyBoosters: values.intOf(RemoteKeys.weeklyBoosters),
+    weeklyPrice: values.intOf(RemoteKeys.weeklyPrice),
   );
 
   InterstitialPolicyConfig get interstitial => InterstitialPolicyConfig(

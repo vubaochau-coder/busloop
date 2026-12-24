@@ -160,6 +160,12 @@ class PlayCubit extends Cubit<PlayState> {
     await _saveInventory(inventory);
   }
 
+  /// Reads the inventory again, after the shop spent coins on boosters.
+  Future<void> reloadInventory() async {
+    final inventory = await store.inventory();
+    if (!isClosed) emit(state.copyWith(inventory: inventory));
+  }
+
   /// After a win: the next level.
   Future<void> nextLevel() => _startLevel(_progress.levelNumber);
 

@@ -8,21 +8,21 @@ import '../../app_services.dart';
 import '../../audio/game_sound.dart';
 import '../../audio/sound_player.dart';
 import '../../core/l10n_ext.dart';
+import '../../economy/coin_shop.dart';
 import '../../economy/daily_rewards.dart';
+import '../../engine/commands/booster_kind.dart';
 import '../../game/ambience/ambience.dart';
 import '../../settings/scene_choice.dart';
 import '../play/play_screen.dart';
 import '../settings/settings_sheet_widget.dart';
 import '../shop/shop_screen.dart';
-import '../../widgets/pixel_button_variant.dart';
 import '../../widgets/pixel_button_widget.dart';
-import '../../widgets/pixel_icon.dart';
-import '../../widgets/pixel_icon_widget.dart';
 import 'widgets/daily_reward_button_widget.dart';
 import 'widgets/daily_reward_sheet_widget.dart';
 import 'widgets/home_clock_widget.dart';
 import 'widgets/home_lawn_painter.dart';
 import 'widgets/home_logo_widget.dart';
+import 'widgets/home_menu_widget.dart';
 import 'widgets/home_scene_painter.dart';
 import 'widgets/home_wallet_widget.dart';
 
@@ -57,6 +57,10 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Today's daily reward is still to claim; `null` before level 1 is won
   /// (no daily reward button yet).
   bool? _dailyReady;
+
+  /// A weekly deal of the coin shop is still to buy (red dot on the shop),
+  /// once the first booster is unlocked.
+  bool _weeklyReady = false;
 
   /// The lawn behind the buttons, also under the system navigation bar.
   static const _lawn = Color(0xFF3D6B4F);
@@ -93,8 +97,15 @@ class _HomeScreenState extends State<HomeScreen> {
       store: _services.store,
       economy: _services.economy,
     ).round();
+    final weekly =
+        _services.economy.isUnlocked(BoosterKind.crane, progress.levelNumber) &&
+        await CoinShop(
+          store: _services.store,
+          economy: _services.economy,
+        ).weeklyOpen();
     if (!mounted) return;
     setState(() {
+      _weeklyReady = weekly;
       _levelNumber = progress.levelNumber;
       _coins = inventory.coins;
       _dailyReady = daily?.canClaim;
@@ -250,7 +261,15 @@ class _HomeScreenState extends State<HomeScreen> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [_play(context), const SizedBox(height: 12), _menu(context)],
+      children: [
+        _play(context),
+        const SizedBox(height: 12),
+        HomeMenuWidget(
+          shopBadge: _weeklyReady,
+          onShop: _openShop,
+          onSettings: () => SettingsSheetWidget.show(context, _services),
+        ),
+      ],
     );
   }
 
@@ -265,32 +284,6 @@ class _HomeScreenState extends State<HomeScreen> {
           ? null
           : () => _open(PlayScreen(services: _services)),
       label: context.l10n.homePlay(levelNumber ?? 1),
-    );
-  }
-
-  Widget _menu(BuildContext context) {
-    final l10n = context.l10n;
-    return Row(
-      children: [
-        Expanded(child: _menuButton(PixelIcon.shop, l10n.shopTitle, _openShop)),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _menuButton(
-            PixelIcon.settings,
-            l10n.settingsTitle,
-            () => SettingsSheetWidget.show(context, _services),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _menuButton(PixelIcon icon, String label, VoidCallback onPressed) {
-    return PixelButtonWidget(
-      variant: PixelButtonVariant.neutral,
-      icon: PixelIconWidget(icon),
-      label: label,
-      onPressed: onPressed,
     );
   }
 }

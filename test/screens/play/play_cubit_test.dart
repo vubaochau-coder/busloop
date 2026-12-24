@@ -56,6 +56,18 @@ void main() {
     expect(cubit.isUnlocked(BoosterKind.crane), isFalse);
   });
 
+  test('the inventory is read again after the shop', () async {
+    final store = MemoryGameStore(savedInventory: const Inventory(coins: 300));
+    final cubit = await loaded(store);
+    store.savedInventory = const Inventory(
+      coins: 30,
+      boosters: {BoosterKind.crane: 3},
+    );
+    await cubit.reloadInventory();
+    expect(cubit.state.inventory.coins, 30);
+    expect(cubit.state.inventory.countOf(BoosterKind.crane), 3);
+  });
+
   test('a win pays coins once and saves the next level', () async {
     final store = MemoryGameStore();
     final cubit = await loaded(store);

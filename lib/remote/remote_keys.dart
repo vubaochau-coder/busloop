@@ -12,6 +12,10 @@ abstract final class RemoteKeys {
   static const unlockGift = 'unlock_gift';
   static const packBoosters = 'pack_boosters';
   static const packCoins = 'pack_coins';
+  static const comboBoosters = 'combo_boosters';
+  static const comboPrice = 'combo_price';
+  static const weeklyBoosters = 'weekly_boosters';
+  static const weeklyPrice = 'weekly_price';
   static const interstitialFirstLevel = 'interstitial_first_level';
   static const interstitialEveryWins = 'interstitial_every_wins';
   static const interstitialMinSeconds = 'interstitial_min_seconds';
@@ -30,6 +34,10 @@ abstract final class RemoteKeys {
       unlockGift: economy.unlockGift,
       packBoosters: economy.packBoosters,
       packCoins: economy.packCoins,
+      comboBoosters: economy.comboBoosters,
+      comboPrice: economy.comboPrice,
+      weeklyBoosters: economy.weeklyBoosters,
+      weeklyPrice: economy.weeklyPrice,
       interstitialFirstLevel: ads.firstLevel,
       interstitialEveryWins: ads.everyWins,
       interstitialMinSeconds: ads.minInterval.inSeconds,

@@ -58,8 +58,13 @@ final class PlayShop {
     feedback.coins();
   }
 
-  void openShop(BuildContext context) =>
-      unawaited(ShopScreen.open(context, services));
+  /// Opens the shop; coins spent there are read back on return.
+  void openShop(BuildContext context) => unawaited(_openShop(context));
+
+  Future<void> _openShop(BuildContext context) async {
+    await ShopScreen.open(context, services);
+    await cubit.reloadInventory();
+  }
 
   /// The Premium offer; [tell] says when there is no shop here.
   void openPremium(BuildContext context, void Function(String text) tell) {

@@ -2,3 +2,4 @@
 • Sisa booster dan harga koin memakai angka piksel baru yang lebih jelas: x2 tak lagi mirip x8.
 • Tombol Hadiah harian di layar utama kini berbunyi saat diketuk.
 • Hadiah harian: putaran 7 hari baru berisi koin, paling banyak di hari 7.
+• Toko: tukar koin dengan booster, ada kombo dan promo mingguan setengah harga.

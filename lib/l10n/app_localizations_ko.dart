@@ -94,6 +94,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shopBack => '뒤로';
 
   @override
+  String shopItemSingle(int count, String booster) {
+    return '$booster x$count';
+  }
+
+  @override
+  String shopItemCombo(int count, String booster) {
+    return '묶음 $booster x$count';
+  }
+
+  @override
+  String get shopWeeklyTitle => '주간 특가';
+
+  @override
   String get winTitle => '클리어!';
 
   @override

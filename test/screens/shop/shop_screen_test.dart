@@ -4,6 +4,9 @@ import 'package:busloop/app_services.dart';
 import 'package:busloop/data/memory_game_store.dart';
 import 'package:busloop/data/premium.dart';
 import 'package:busloop/data/progress.dart';
+import 'package:busloop/data/weekly_deals.dart';
+import 'package:busloop/economy/coin_shop.dart';
+import 'package:busloop/economy/daily_rewards.dart';
 import 'package:busloop/l10n/app_localizations.dart';
 import 'package:busloop/main.dart';
 import 'package:busloop/premium/purchase_gateway.dart';
@@ -199,5 +202,48 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('shop-back')));
     await pumpHome(tester);
     expect(find.byType(ShopScreen), findsNothing);
+  });
+
+  group('the red dot on the home shop button', () {
+    Future<void> home(WidgetTester tester, MemoryGameStore store) async {
+      await tester.pumpWidget(
+        BusLoopApp(
+          services: AppServices(store: store),
+          locale: const Locale('en'),
+        ),
+      );
+      await pumpUntil(tester, find.byType(HomeScreen));
+      await pumpHome(tester);
+    }
+
+    final badge = find.byKey(const ValueKey('home-shop-badge'));
+
+    testWidgets('shows while a weekly deal is open, once Crane unlocks', (
+      tester,
+    ) async {
+      final store = MemoryGameStore(
+        savedProgress: const Progress(levelNumber: 3, levelsWon: 2),
+      );
+      await home(tester, store);
+      expect(badge, findsOneWidget);
+    });
+
+    testWidgets('hides before Crane unlocks', (tester) async {
+      final store = MemoryGameStore(
+        savedProgress: const Progress(levelNumber: 2, levelsWon: 1),
+      );
+      await home(tester, store);
+      expect(badge, findsNothing);
+    });
+
+    testWidgets('hides once the weekly pack is bought', (tester) async {
+      final week = CoinShop.weekOf(DailyRewards.dayOf(DateTime.now()));
+      final store = MemoryGameStore(
+        savedProgress: const Progress(levelNumber: 3, levelsWon: 2),
+        savedWeeklyDeals: WeeklyDeals(boughtWeek: week),
+      );
+      await home(tester, store);
+      expect(badge, findsNothing);
+    });
   });
 }

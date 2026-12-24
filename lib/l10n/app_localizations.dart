@@ -285,6 +285,24 @@ abstract class AppLocalizations {
   /// **'Back'**
   String get shopBack;
 
+  /// A coin shop item: boosters of one kind, e.g. x1 Crane
+  ///
+  /// In en, this message translates to:
+  /// **'x{count} {booster}'**
+  String shopItemSingle(int count, String booster);
+
+  /// A coin shop item: a cheaper combo of boosters of one kind, e.g. Combo x3 Crane
+  ///
+  /// In en, this message translates to:
+  /// **'Combo x{count} {booster}'**
+  String shopItemCombo(int count, String booster);
+
+  /// No description provided for @shopWeeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly deal'**
+  String get shopWeeklyTitle;
+
   /// No description provided for @winTitle.
   ///
   /// In en, this message translates to:

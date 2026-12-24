@@ -20,6 +20,9 @@ abstract final class HiveBoxes {
   /// The last daily reward claimed and how many so far.
   static const daily = 'busloop_daily_v1';
 
+  /// The week the weekly pack of the coin shop was last bought.
+  static const shop = 'busloop_shop_v1';
+
   /// The last "not now" to a Google Play update (`lib/update/`).
   static const update = 'busloop_update_v1';
 }

@@ -94,6 +94,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopBack => '返回';
 
   @override
+  String shopItemSingle(int count, String booster) {
+    return '$booster x$count';
+  }
+
+  @override
+  String shopItemCombo(int count, String booster) {
+    return '组合 $booster x$count';
+  }
+
+  @override
+  String get shopWeeklyTitle => '每周特惠';
+
+  @override
   String get winTitle => '过关！';
 
   @override
@@ -371,6 +384,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shopBack => '返回';
+
+  @override
+  String shopItemSingle(int count, String booster) {
+    return '$booster x$count';
+  }
+
+  @override
+  String shopItemCombo(int count, String booster) {
+    return '組合 $booster x$count';
+  }
+
+  @override
+  String get shopWeeklyTitle => '每週特惠';
 
   @override
   String get winTitle => '過關！';

@@ -9,8 +9,9 @@ import 'inventory.dart';
 import 'premium.dart';
 import 'progress.dart';
 import 'settings.dart';
+import 'weekly_deals.dart';
 
-/// [GameStore] in five Hive boxes (roadmap 3.3), one JSON string with a
+/// [GameStore] in six Hive boxes (roadmap 3.3), one JSON string with a
 /// `"v"` field per box under the key `data`. An unreadable value counts as
 /// a new player.
 final class HiveGameStore implements GameStore {
@@ -20,6 +21,7 @@ final class HiveGameStore implements GameStore {
     this._inventory,
     this._premium,
     this._daily,
+    this._shop,
   );
 
   static const key = 'data';
@@ -31,6 +33,7 @@ final class HiveGameStore implements GameStore {
     await Hive.openBox<String>(HiveBoxes.inventory),
     await Hive.openBox<String>(HiveBoxes.premium),
     await Hive.openBox<String>(HiveBoxes.daily),
+    await Hive.openBox<String>(HiveBoxes.shop),
   );
 
   final Box<String> _settings;
@@ -38,6 +41,7 @@ final class HiveGameStore implements GameStore {
   final Box<String> _inventory;
   final Box<String> _premium;
   final Box<String> _daily;
+  final Box<String> _shop;
 
   @override
   Future<Progress> progress() async =>
@@ -78,6 +82,14 @@ final class HiveGameStore implements GameStore {
   @override
   Future<void> saveDailyReward(DailyReward dailyReward) =>
       _daily.put(key, jsonEncode(dailyReward.toJson()));
+
+  @override
+  Future<WeeklyDeals> weeklyDeals() async =>
+      _read(_shop, WeeklyDeals.fromJson) ?? const WeeklyDeals();
+
+  @override
+  Future<void> saveWeeklyDeals(WeeklyDeals weeklyDeals) =>
+      _shop.put(key, jsonEncode(weeklyDeals.toJson()));
 
   static T? _read<T>(Box<String> box, T? Function(Map<String, Object?>) read) {
     final raw = box.get(key);

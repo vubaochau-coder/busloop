@@ -102,6 +102,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get shopBack => 'Indietro';
 
   @override
+  String shopItemSingle(int count, String booster) {
+    return 'x$count $booster';
+  }
+
+  @override
+  String shopItemCombo(int count, String booster) {
+    return 'Combo x$count $booster';
+  }
+
+  @override
+  String get shopWeeklyTitle => 'Offerta settimanale';
+
+  @override
   String get winTitle => 'Hai vinto!';
 
   @override

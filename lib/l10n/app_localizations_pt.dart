@@ -103,6 +103,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shopBack => 'Voltar';
 
   @override
+  String shopItemSingle(int count, String booster) {
+    return 'x$count $booster';
+  }
+
+  @override
+  String shopItemCombo(int count, String booster) {
+    return 'Combo x$count $booster';
+  }
+
+  @override
+  String get shopWeeklyTitle => 'Oferta semanal';
+
+  @override
   String get winTitle => 'Você venceu!';
 
   @override

@@ -54,6 +54,31 @@
   "shopComingSoon": "Coming soon",
   "shopComingSoonNote": "Some items aren't on sale yet. Check back later!",
   "shopBack": "Back",
+  "shopItemSingle": "x{count} {booster}",
+  "@shopItemSingle": {
+    "description": "A coin shop item: boosters of one kind, e.g. x1 Crane",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "shopItemCombo": "Combo x{count} {booster}",
+  "@shopItemCombo": {
+    "description": "A coin shop item: a cheaper combo of boosters of one kind, e.g. Combo x3 Crane",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "shopWeeklyTitle": "Weekly deal",
   "winTitle": "You win!",
   "winSubtitle": "Every passenger is on their way.",
   "winDoubleCoins": "Double coins",
@@ -80,7 +105,9 @@
     }
   },
   "unlockHoldHint": "Press and hold a booster button to read this again.",
-  "@unlockHoldHint": {"description": "Under a booster unlocked card: how to see the booster help again."},
+  "@unlockHoldHint": {
+    "description": "Under a booster unlocked card: how to see the booster help again."
+  },
   "unlockGift": "A gift of {count} free uses.",
   "@unlockGift": {
     "description": "Free uses given with a newly unlocked booster (2 or more)",
