@@ -13,6 +13,7 @@ List<String> play(List<int> taps) {
         TapBlocked(:final blocker) => 'blocked by ${blocker.id}',
         TapStationFull() => 'full',
         TapLocked(:final bus) => 'locked ${bus.id}',
+        TapBarred(:final barrier) => 'barred $barrier',
       },
   ];
 }

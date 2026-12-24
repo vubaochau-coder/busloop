@@ -8,6 +8,7 @@ import '../engine/model/bus.dart';
 import 'lot_game.dart';
 import 'motion/pose.dart';
 import 'ambience/weather.dart';
+import 'painters/barrier_painter.dart';
 import 'painters/bus_sprite_painter.dart';
 import 'painters/effects_painter.dart';
 import 'painters/lock_painter.dart';
@@ -53,7 +54,7 @@ class LotComponent extends PositionComponent
     final layout = game.layout;
     if (layout == null) return;
     final scene = game.scene;
-    final buses = BusSpritePainter(layout.tile);
+    final buses = BusSpritePainter(layout.busTile);
     GroundPainter(layout).paint(
       canvas,
       game.stationLook,
@@ -63,7 +64,10 @@ class LotComponent extends PositionComponent
       lamps: _lamps,
       ambience: game.ambience,
     );
-    UnlockPainter(layout.tile).paint(canvas, scene.effects, scene.clock);
+    UnlockPainter(layout.busTile).paint(canvas, scene.effects, scene.clock);
+    BarrierPainter.of(
+      layout,
+    ).paint(canvas, layout, scene.barriers, scene.clock);
     for (final bus in game.board.lot.buses) {
       _lotBus(canvas, buses, bus);
     }
@@ -107,7 +111,8 @@ class LotComponent extends PositionComponent
       }
     }
     passengers.paintHops(canvas, scene);
-    LockPainter(layout.tile).paintMoving(canvas, scene.locks, scene.clock);
+    LockPainter(layout.busTile).paintMoving(canvas, scene.locks, scene.clock);
+    BarrierPainter.of(layout).paintFlights(canvas, scene.barriers, scene.clock);
     const EffectsPainter().paint(canvas, scene.effects, scene.clock);
   }
 
@@ -149,7 +154,7 @@ class LotComponent extends PositionComponent
       hidden: scene.hidden.isHidden(bus, game.board.lot, now),
     );
     if (lock != null) {
-      LockPainter(game.layout!.tile).paintOnBus(
+      LockPainter(game.layout!.busTile).paintOnBus(
         canvas,
         pose,
         bus.length,

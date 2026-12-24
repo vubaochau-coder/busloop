@@ -375,5 +375,15 @@
   },
   "@jamLockedBody": {
     "description": "Jam card text when bays are free but every bus that could leave is locked and nobody can board"
+  },
+  "barrierTitle": "Barrier",
+  "barrierHelp": "A red and white barrier stops every bus behind it.",
+  "barrierHint": "One passenger holds a card over their head. When they get on a bus, the card opens the barrier of its color.",
+  "jamBarredBody": "Every bus that could drive out is stuck behind a barrier, and nobody can get on to bring a card.\nUse the Crane to lift a bus past it, or play again.",
+  "@barrierTitle": {
+    "description": "Name of the red and white barrier on a lot edge: buses cannot drive across it until the passenger holding its card gets on a bus"
+  },
+  "@jamBarredBody": {
+    "description": "Jam card text when bays are free but every bus that could leave is behind a barrier and nobody can board"
   }
 }

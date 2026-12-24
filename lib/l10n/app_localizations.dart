@@ -812,6 +812,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every bus that can drive out is locked, and nobody can get on to bring a key.\nUse the Crane to lift a locked bus, or play again.'**
   String get jamLockedBody;
+
+  /// Name of the red and white barrier on a lot edge: buses cannot drive across it until the passenger holding its card gets on a bus
+  ///
+  /// In en, this message translates to:
+  /// **'Barrier'**
+  String get barrierTitle;
+
+  /// No description provided for @barrierHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A red and white barrier stops every bus behind it.'**
+  String get barrierHelp;
+
+  /// No description provided for @barrierHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One passenger holds a card over their head. When they get on a bus, the card opens the barrier of its color.'**
+  String get barrierHint;
+
+  /// Jam card text when bays are free but every bus that could leave is behind a barrier and nobody can board
+  ///
+  /// In en, this message translates to:
+  /// **'Every bus that could drive out is stuck behind a barrier, and nobody can get on to bring a card.\nUse the Crane to lift a bus past it, or play again.'**
+  String get jamBarredBody;
 }
 
 class _AppLocalizationsDelegate

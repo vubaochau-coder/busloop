@@ -1,7 +1,9 @@
 import 'dart:convert';
 
+import '../model/barrier.dart';
 import '../model/bus.dart';
 import '../model/bus_color.dart';
+import '../model/card_spot.dart';
 import '../model/heading.dart';
 import '../model/key_spot.dart';
 import '../model/lock_kind.dart';
@@ -31,6 +33,14 @@ final class LevelSpecCodec {
       keys: [
         for (final json in ((json['keys'] as List?) ?? const []))
           _keySpot(json as Map<String, dynamic>),
+      ],
+      barriers: [
+        for (final json in ((json['barriers'] as List?) ?? const []))
+          _barrier(json as Map<String, dynamic>),
+      ],
+      cards: [
+        for (final json in ((json['cards'] as List?) ?? const []))
+          _cardSpot(json as Map<String, dynamic>),
       ],
     );
   }
@@ -62,6 +72,21 @@ final class LevelSpecCodec {
           for (final spot in level.keys)
             {'column': spot.column, 'row': spot.row, 'lock': spot.lock.name},
         ],
+      if (level.barriers.isNotEmpty)
+        'barriers': [
+          for (final barrier in level.barriers)
+            {
+              'x': barrier.x,
+              'y': barrier.y,
+              'side': barrier.side.name,
+              'lock': barrier.lock.name,
+            },
+        ],
+      if (level.cards.isNotEmpty)
+        'cards': [
+          for (final spot in level.cards)
+            {'column': spot.column, 'row': spot.row, 'lock': spot.lock.name},
+        ],
     };
     return const JsonEncoder.withIndent('  ').convert(json);
   }
@@ -81,6 +106,19 @@ final class LevelSpecCodec {
   );
 
   KeySpot _keySpot(Map<String, dynamic> json) => KeySpot(
+    column: json['column'] as int,
+    row: json['row'] as int,
+    lock: LockKind.values.byName(json['lock'] as String),
+  );
+
+  Barrier _barrier(Map<String, dynamic> json) => Barrier(
+    x: json['x'] as int,
+    y: json['y'] as int,
+    side: Heading.values.byName(json['side'] as String),
+    lock: LockKind.values.byName(json['lock'] as String),
+  );
+
+  CardSpot _cardSpot(Map<String, dynamic> json) => CardSpot(
     column: json['column'] as int,
     row: json['row'] as int,
     lock: LockKind.values.byName(json['lock'] as String),

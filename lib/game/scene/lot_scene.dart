@@ -14,10 +14,12 @@ import 'bus_poser.dart';
 import 'road_driver.dart';
 import 'hidden_buses.dart';
 import 'hop.dart';
+import 'lot_scene_landing.dart';
 import 'scene_effects.dart';
 import 'traffic_guard.dart';
 import 'visual_bus.dart';
 import '../lot_texts.dart';
+import 'scene_barriers.dart';
 import 'scene_locks.dart';
 
 export 'lot_scene_status.dart';
@@ -34,7 +36,8 @@ final class LotScene {
           [for (final passenger in column.passengers) passenger.color],
       ],
       bayCount = board.station.bayCount,
-      locks = SceneLocks(board) {
+      locks = SceneLocks(board),
+      barriers = SceneBarriers(board) {
     drops = List.filled(columns.length, 0);
   }
 
@@ -70,6 +73,9 @@ final class LotScene {
   /// Locks, keys and keys in flight (roadmap 4.12).
   final SceneLocks locks;
 
+  /// Barriers, cards and cards in flight (roadmap 4.12).
+  final SceneBarriers barriers;
+
   /// Scene seconds since the level started.
   double clock = 0;
   double _lastLaunch = -10;
@@ -100,6 +106,7 @@ final class LotScene {
     for (final event in events) {
       switch (event) {
         case BusParked():
+          barriers.passing(event.bus, clock);
           _park(event.bus, event.craned);
         case PassengerBoarded():
           final bus = _active(event.busId)..pendingHops += 1;
@@ -122,6 +129,8 @@ final class LotScene {
           hidden.reveal(event.buses, math.max(clock, _lastLaunch), effects);
         case BusUnlocked() || KeyDropped():
           locks.play(event, hops);
+        case BarrierOpened():
+          barriers.play(event);
       }
     }
   }
@@ -168,13 +177,14 @@ final class LotScene {
     buses.removeWhere((bus) => bus.phase == BusPhase.gone);
     _startHops();
     for (final hop in hops) {
-      if (hop.started && hop.progressAt(clock) >= 1) _land(hop);
+      if (hop.started && hop.progressAt(clock) >= 1) landHop(hop);
     }
     hops.removeWhere((hop) => hop.started && hop.progressAt(clock) >= 1);
     for (var c = 0; c < drops.length; c++) {
       drops[c] = math.max(0, drops[c] - dt * 8);
     }
     locks.update(clock, effects, planner.layout.tile);
+    barriers.update(clock, effects, planner.layout.tile);
     effects.update(dt, clock, planner.layout.tile * 30);
   }
 
@@ -269,18 +279,9 @@ final class LotScene {
       hop.start(clock, hop.column * 997 + columns[hop.column].length);
       columns[hop.column].removeAt(0);
       locks.keys[hop.column].removeAt(0);
+      barriers.cards[hop.column].removeAt(0);
       drops[hop.column] += 1;
     }
-  }
-
-  void _land(Hop hop) {
-    hop.bus
-      ..seats += 1
-      ..pendingHops -= 1;
-    final at = poseOf(hop.bus).center;
-    effects.landed(hop, at, planner.layout.tile, clock);
-    locks.landed(hop, at, planner, clock);
-    onCue?.call(LotCue.board);
   }
 
   void _announceFull(VisualBus bus) {

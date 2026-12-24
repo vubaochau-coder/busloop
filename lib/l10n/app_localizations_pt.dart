@@ -397,4 +397,19 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get jamLockedBody =>
       'Todos os ônibus que podem sair estão trancados e ninguém pode embarcar para trazer uma chave.\nUse o Guindaste para levantar um ônibus trancado ou jogue de novo.';
+
+  @override
+  String get barrierTitle => 'Cancela';
+
+  @override
+  String get barrierHelp =>
+      'Uma cancela vermelha e branca para todos os ônibus atrás dela.';
+
+  @override
+  String get barrierHint =>
+      'Um passageiro leva um cartão sobre a cabeça. Quando ele entra num ônibus, o cartão abre a cancela da mesma cor.';
+
+  @override
+  String get jamBarredBody =>
+      'Todos os ônibus que podem sair estão presos atrás de uma cancela e ninguém pode embarcar para trazer um cartão.\nUse o Guindaste para levantar um ônibus por cima ou jogue de novo.';
 }

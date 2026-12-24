@@ -1,11 +1,17 @@
+import 'barrier.dart';
 import 'bus.dart';
 import 'lock_kind.dart';
 
 /// The parking lot: a [width] × [height] grid where each tile is empty or
 /// covered by exactly one bus (roadmap 4.1).
 final class Lot {
-  Lot({required this.width, required this.height, required Iterable<Bus> buses})
-    : _owner = List.filled(width * height, -1) {
+  Lot({
+    required this.width,
+    required this.height,
+    required Iterable<Bus> buses,
+    Iterable<Barrier> barriers = const [],
+  }) : _owner = List.filled(width * height, -1),
+       _barriers = List.of(barriers) {
     for (final bus in buses) {
       _add(bus);
     }
@@ -19,6 +25,13 @@ final class Lot {
 
   /// Id of the bus covering each tile (row by row), or -1.
   final List<int> _owner;
+
+  /// Barriers still closed (roadmap 4.12).
+  final List<Barrier> _barriers;
+
+  List<Barrier> get barriers => List.unmodifiable(_barriers);
+
+  bool get hasBarrier => _barriers.isNotEmpty;
 
   List<Bus> get buses => List.unmodifiable(_buses.values);
 
@@ -48,10 +61,28 @@ final class Lot {
     }
   }
 
-  /// Whether [bus] still hides its color: it is a hidden bus and a bus
-  /// stands in its way (roadmap 4.11). Once shown it never hides again,
-  /// since buses only leave the lot.
-  bool isHidden(Bus bus) => bus.hidden && blockerOf(bus) != null;
+  /// The closed barrier [bus] meets on its way out before any bus, or
+  /// null (roadmap 4.12).
+  Barrier? barrierOf(Bus bus) {
+    if (_barriers.isEmpty) return null;
+    var (x, y) = bus.front;
+    while (true) {
+      for (final barrier in _barriers) {
+        if (barrier.stops(x, y, bus.heading)) return barrier;
+      }
+      x += bus.heading.dx;
+      y += bus.heading.dy;
+      if (!contains(x, y) || busAt(x, y) != null) return null;
+    }
+  }
+
+  /// Whether [bus] can drive out now: no bus and no barrier in its way.
+  bool canLeave(Bus bus) => blockerOf(bus) == null && barrierOf(bus) == null;
+
+  /// Whether [bus] still hides its color: it is a hidden bus that cannot
+  /// drive out yet (roadmap 4.11, 4.12). Once shown it never hides again,
+  /// since buses only leave the lot and barriers only open.
+  bool isHidden(Bus bus) => bus.hidden && !canLeave(bus);
 
   /// Buses hiding their color now.
   List<Bus> get hiddenBuses => [
@@ -62,14 +93,14 @@ final class Lot {
   /// Buses that can drive out now.
   List<Bus> get freeBuses => [
     for (final bus in _buses.values)
-      if (blockerOf(bus) == null) bus,
+      if (canLeave(bus)) bus,
   ];
 
   /// Buses a tap sends to the station now: free and not locked (roadmap
   /// 4.12).
   List<Bus> get tappableBuses => [
     for (final bus in _buses.values)
-      if (bus.lock == null && blockerOf(bus) == null) bus,
+      if (bus.lock == null && canLeave(bus)) bus,
   ];
 
   /// Whether some bus is still locked.
@@ -100,8 +131,20 @@ final class Lot {
     _buses[bus.id] = bus;
   }
 
+  /// Opens the barrier of [lock]; the barrier, or null when there is none.
+  Barrier? openBarrier(LockKind lock) {
+    final index = _barriers.indexWhere((barrier) => barrier.lock == lock);
+    if (index < 0) return null;
+    return _barriers.removeAt(index);
+  }
+
   /// An independent copy, for the generator to try moves.
-  Lot copy() => Lot(width: width, height: height, buses: _buses.values);
+  Lot copy() => Lot(
+    width: width,
+    height: height,
+    buses: _buses.values,
+    barriers: _barriers,
+  );
 
   void _add(Bus bus) {
     for (final (x, y) in bus.tiles) {

@@ -5,11 +5,22 @@ import 'visual_bus.dart';
 
 /// A passenger jumping from the curb of [column] onto [bus] (roadmap 4.8).
 final class Hop {
-  Hop({required this.column, required this.color, required this.bus, this.key});
+  Hop({
+    required this.column,
+    required this.color,
+    required this.bus,
+    this.key,
+    this.card,
+  });
 
   /// The passenger of [event] jumping onto [bus].
-  factory Hop.boarding(PassengerBoarded event, VisualBus bus) =>
-      Hop(column: event.column, color: event.color, bus: bus, key: event.key);
+  factory Hop.boarding(PassengerBoarded event, VisualBus bus) => Hop(
+    column: event.column,
+    color: event.color,
+    bus: bus,
+    key: event.key,
+    card: event.card,
+  );
 
   /// Seconds in the air.
   static const double seconds = 0.3;
@@ -20,6 +31,9 @@ final class Hop {
 
   /// The key the passenger carries (roadmap 4.12).
   final LockKind? key;
+
+  /// The card the passenger carries (roadmap 4.12).
+  final LockKind? card;
 
   /// Scene seconds when the passenger left the column, or null while
   /// still standing at the curb.

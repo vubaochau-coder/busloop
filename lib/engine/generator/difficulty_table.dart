@@ -112,6 +112,17 @@ abstract final class DifficultyTable {
     return 1 + rng.nextInt(LockKind.values.length);
   }
 
+  /// Level that brings barriers (roadmap 4.12).
+  static const int barrierFrom = 40;
+
+  /// Barriers of level [n], drawn from [rng]: 1 on the level that brings
+  /// them, then 1 or 2 on every level, at random.
+  static int barrierCountFor(int n, Rng rng) {
+    if (n < barrierFrom) return 0;
+    if (n == barrierFrom) return 1;
+    return 1 + rng.nextInt(LockKind.values.length);
+  }
+
   static int hiddenCountFor(int n) {
     if (n < hiddenFrom) return 0;
     if (n == hiddenFrom) return 3;

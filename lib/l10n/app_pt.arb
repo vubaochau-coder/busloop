@@ -114,5 +114,9 @@
   "lockedBusTitle": "Ônibus trancado",
   "lockedBusHelp": "Um ônibus acorrentado não anda.",
   "lockedBusHint": "Um passageiro leva a chave sobre a cabeça. Quando ele entra num ônibus, a chave abre o cadeado.",
-  "jamLockedBody": "Todos os ônibus que podem sair estão trancados e ninguém pode embarcar para trazer uma chave.\nUse o Guindaste para levantar um ônibus trancado ou jogue de novo."
+  "jamLockedBody": "Todos os ônibus que podem sair estão trancados e ninguém pode embarcar para trazer uma chave.\nUse o Guindaste para levantar um ônibus trancado ou jogue de novo.",
+  "barrierTitle": "Cancela",
+  "barrierHelp": "Uma cancela vermelha e branca para todos os ônibus atrás dela.",
+  "barrierHint": "Um passageiro leva um cartão sobre a cabeça. Quando ele entra num ônibus, o cartão abre a cancela da mesma cor.",
+  "jamBarredBody": "Todos os ônibus que podem sair estão presos atrás de uma cancela e ninguém pode embarcar para trazer um cartão.\nUse o Guindaste para levantar um ônibus por cima ou jogue de novo."
 }

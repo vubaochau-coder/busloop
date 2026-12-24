@@ -30,7 +30,7 @@ final class FencePainter {
   /// A stretch of fence from [left] to [right], with a post at both ends.
   void _run(Canvas canvas, double left, double right) {
     if (right - left < 1) return;
-    final px = layout.tile / 16;
+    final px = layout.pixel;
     final y = layout.roadBottom;
     final paint = Paint()..color = _shade;
     canvas.drawRect(Rect.fromLTRB(left, y + px, right, y + 2 * px), paint);

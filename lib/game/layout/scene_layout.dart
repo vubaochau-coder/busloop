@@ -10,10 +10,13 @@ import '../sprites/bus_pixels.dart';
 /// the lot inside a one-way ring road (sides T, R, B, L). The ring's L and
 /// R lanes line up with the first and last bay places. The zone and the
 /// lot are zoomed apart, each to whole multiples of its 16-pixel sprites.
+/// Lot tiles may be up to [maxCellPixels] sprite pixels wide around buses
+/// drawn 16 to a tile, to leave room for barriers (roadmap 4.12, 6.1).
 final class SceneLayout {
   SceneLayout._({
     required this.size,
     required this.tile,
+    required this.busTile,
     required this.zoneTile,
     required this.columnCount,
     required this.lotWidth,
@@ -39,12 +42,19 @@ final class SceneLayout {
       tile *= shrink;
       zone *= shrink;
     }
-    tile = _snap(tile, pixelRatio);
+    final busTile = _snap(tile, pixelRatio);
     zone = _snap(zone, pixelRatio);
+    final room = math.min(
+      (usable - bayFramePixels * busTile / 16) / (6 * pitchTiles(lotWidth)),
+      (size.height - _height(0, zone, lotHeight)) / _height(1, 0, lotHeight),
+    );
+    final cell = (room / busTile * 16).floor().clamp(16, maxCellPixels);
+    tile = busTile * cell / 16;
     final spare = size.height - _height(tile, zone, lotHeight);
     return SceneLayout._(
       size: size,
       tile: tile,
+      busTile: busTile,
       zoneTile: zone,
       columnCount: columnCount,
       lotWidth: lotWidth,
@@ -105,6 +115,14 @@ final class SceneLayout {
   /// Size of a lot tile and of a zone tile.
   final double tile;
   final double zoneTile;
+
+  /// Size of 16 sprite pixels in the lot: buses, locks, bays and the
+  /// pixel art around the lot are drawn at `busTile / 16` a pixel. Lot
+  /// tiles are as wide or wider (roadmap 6.1).
+  final double busTile;
+
+  /// One sprite pixel of the lot.
+  double get pixel => busTile / 16;
   final int columnCount;
   final int lotWidth;
   final int lotHeight;
@@ -183,12 +201,12 @@ final class SceneLayout {
 
   /// The dashed frame of bay place [bay].
   Rect bayFrame(int bay) => Rect.fromCenter(
-    center: Offset(bayX(bay), _frameTop + bayDepthPixels * tile / 32),
-    width: bayFramePixels * tile / 16,
-    height: bayDepthPixels * tile / 16,
+    center: Offset(bayX(bay), _frameTop + bayDepthPixels * pixel / 2),
+    width: bayFramePixels * pixel,
+    height: bayDepthPixels * pixel,
   );
 
-  double get _frameTop => stationTop + tile / 8;
+  double get _frameTop => stationTop + pixel * 2;
 
   /// The bay place under [point], or null.
   int? bayAt(Offset point) {
@@ -200,10 +218,8 @@ final class SceneLayout {
 
   /// Center of a bus of [length] parked in [bay]: its nose 3 pixels below
   /// the top of the frame, whatever its length (roadmap 4.10).
-  Offset parkCenter(int bay, int length) => Offset(
-    bayX(bay),
-    _frameTop + (3 + busPixelLength(length) / 2) * tile / 16,
-  );
+  Offset parkCenter(int bay, int length) =>
+      Offset(bayX(bay), _frameTop + (3 + busPixelLength(length) / 2) * pixel);
 
   /// Center of the lot tile ([x], [y]).
   Offset tileCenter(double x, double y) =>
@@ -219,7 +235,7 @@ final class SceneLayout {
 
   /// Whether a bus of [length] standing at [pose] is all in the lot.
   bool lotHolds(Pose pose, int length) {
-    final reach = busPixelLength(length) / 32 * tile;
+    final reach = busPixelLength(length) / 2 * pixel;
     final nose = Offset(math.sin(pose.angle), -math.cos(pose.angle)) * reach;
     return tileAt(pose.center + nose) != null &&
         tileAt(pose.center - nose) != null;
@@ -245,6 +261,10 @@ final class SceneLayout {
     final snapped = steps * 16 / pixelRatio;
     return snapped >= logical * (1 - maxSnapLoss) ? snapped : logical;
   }
+
+  /// Widest lot tile, in sprite pixels: buses are 16 to a tile, so two
+  /// buses nose to tail leave a gap a barrier fits in (roadmap 4.12).
+  static const int maxCellPixels = 18;
 
   /// Largest share of a tile given up to keep sprite pixels whole.
   static const double maxSnapLoss = 0.1;

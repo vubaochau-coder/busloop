@@ -8,4 +8,8 @@ enum Mechanic {
   /// A bus in chains that stays until the passenger holding its key gets
   /// on a bus (roadmap 4.12).
   lockedBus,
+
+  /// A red and white barrier on a lot edge that stays shut until the
+  /// passenger holding its card gets on a bus (roadmap 4.12).
+  barrier,
 }

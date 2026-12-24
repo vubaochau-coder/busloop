@@ -399,4 +399,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get jamLockedBody =>
       'Jeder Bus, der losfahren könnte, ist verschlossen, und niemand kann einsteigen, um einen Schlüssel zu bringen.\nHeb mit dem Kran einen verschlossenen Bus heraus oder spiel nochmal.';
+
+  @override
+  String get barrierTitle => 'Schranke';
+
+  @override
+  String get barrierHelp =>
+      'Eine rot-weiße Schranke hält jeden Bus dahinter auf.';
+
+  @override
+  String get barrierHint =>
+      'Ein Fahrgast hält eine Karte über dem Kopf. Steigt er in einen Bus, öffnet die Karte die Schranke in ihrer Farbe.';
+
+  @override
+  String get jamBarredBody =>
+      'Jeder Bus, der losfahren könnte, steht hinter einer Schranke, und niemand kann einsteigen, um eine Karte zu bringen.\nHeb mit dem Kran einen Bus darüber oder spiel nochmal.';
 }

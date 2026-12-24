@@ -24,7 +24,7 @@ final class StationPainter {
 
   static final Map<String, TextPainter> _texts = {};
 
-  double get _pixel => layout.tile / 16;
+  double get _pixel => layout.pixel;
 
   void paint(Canvas canvas, StationLook look, Color line) {
     for (var bay = 0; bay < Station.maxBays; bay++) {

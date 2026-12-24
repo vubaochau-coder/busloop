@@ -612,7 +612,7 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 | Thử thách hằng ngày | ✅ 0.6.0 | 10 | Mục 9 |
 | Xe "?" (Xe bí ẩn) | ✅ 0.6.0 | 30 | 4.11 |
 | Khoá + chìa do khách cầm (trên xe) | ✅ 0.6.0 | 35 | 4.12 |
-| Barie mở bằng thẻ từ | ⬜ trước 1.0 | 40 | 4.12 |
+| Barie mở bằng thẻ từ | ✅ 0.6.0 | 40 | 4.12 |
 | Nhà xe (ô chứa vài xe xếp hàng, xe đầu ra thì xe sau hiện ở cửa) | ⬜ sau 1.0 | — | Cần xem xét kỹ |
 | Khách đổi cột (khách cột đông sang cột vừa trống) | ⬜ sau 1.0 | — | Chưa chốt luật |
 | Đoàn khách (2–3 khách cùng màu nối dây, chỉ lên khi một xe còn đủ ghế cho cả đoàn) | ⬜ sau 1.0 | — | Đổi luật 4.3 |
@@ -652,7 +652,7 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
   thách hằng ngày (mở từ màn 10, có thể gặp trước màn 30); lưu
   `mechanicsSeen` trong tiến độ để chỉ hiện một lần.
 
-### 4.12. Khoá, chìa, thẻ từ và barie (chốt 2026-12-24; xe khoá làm ở 0.6.0, barie chưa làm)
+### 4.12. Khoá, chìa, thẻ từ và barie (chốt 2026-12-24; làm ở 0.6.0)
 
 - **Xe khoá**: một xe trong bãi có ổ khoá; một khách trong vùng khách cầm
   **chìa** cùng màu khoá. Khách đó lên xe thì khoá mở (hoạt cảnh chìa bay
@@ -690,8 +690,9 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 - **Không đặt barie ngoài bãi**: đường vòng quanh bãi có xe chạy (hoạt
   cảnh), barie ở đó vướng xe. Barie cỡ cũ, nằm trong bãi; chỗ cho barie lấy
   bằng cách **phóng to ô bãi, giữ cỡ xe** (mục 6.1).
-- **Tần suất**: barie mở ở **màn 40** (đề xuất, nối tiếp xe "?" màn 30 và
-  xe khoá màn 35), rải ngẫu nhiên **1–2 barie** mỗi màn như xe khoá, chọn
+- **Tần suất**: barie mở ở **màn 40** (chủ dự án chốt, nối tiếp xe "?" màn
+  30 và xe khoá màn 35), màn 40 có 1 barie, từ màn 41 **mỗi màn 1–2 barie**
+  ngẫu nhiên (`DifficultyTable.barrierCountFor`, `generatorVersion` 4), chọn
   bằng `Rng` riêng sau khi dựng màn nên bãi, cột khách, lời giải mẫu giữ
   nguyên. Kiểm tra trên mockup (màn 35–300, bãi giữ nguyên): mọi màn đều có
   chỗ đặt barie chặn ít nhất 2 xe mà lần đầu bị chặn không nằm trong một
@@ -1523,8 +1524,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   2. ✅ Khoá + chìa trên xe, luật kẹt mở rộng, Cẩu Xe nhấc xe khoá (4.12,
      `feat/locked-bus`). Định làm bản 0.7, nhưng chưa có tag store nào sau
      0.5.1 nên vẫn là 0.6.0 (mục 2, số phiên bản).
-  3. ⬜ Bản 0.8: barie mở bằng thẻ từ, xe khoá phủ tối + viền hồng, ô bãi
-     rộng tới 18 px (4.12, 6.1). Đã chốt mockup.
+  3. ✅ Barie mở bằng thẻ từ, xe khoá phủ tối + viền hồng, ô bãi rộng tới
+     18 px (4.12, 6.1, `feat/barrier-card`, `generatorVersion` 4). Chưa có
+     tag store nào sau 0.5.1 nên vẫn là 0.6.0.
   4. ⬜ Chỉnh bảng độ khó theo số liệu thử kín, chạy lại `build_seeds` lần
      cuối, đóng băng màn, nâng `1.0.0`.
 - ⛔ ~~Chơi thử lối chơi cũ trên máy thật, chốt `SimConfig`~~: bỏ, vì đổi
@@ -1985,6 +1987,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Lưu giao dịch Play kèm mã trước, rồi mới đóng đơn** (chủ dự án duyệt): bỏ `autoConsume` của plugin vì app tắt giữa chừng thì mất gói đã trả tiền; giao dịch còn dở được nhận lại khi mở app. Quà ngày, ưu đãi tuần ghi cùng một lần với xu |
 | 2026-12-24 | **Thử thách hằng ngày thành lịch tháng** (chủ dự án duyệt mockup): nút lịch vuông cạnh nút Chơi, màn lịch có sao / bỏ lỡ / khoá / hôm nay, tự lùi về ngày bỏ lỡ gần nhất trong tháng sau khi giải hôm nay, mọi ngày +20 xu (cả chơi bù), cúp đồng 10 / bạc 20 / vàng đủ tháng và bộ sưu tập cúp. Sao dùng icon Flutter thay pixel. Ngày đã giải lưu trong `Inventory.received` cùng lần ghi với xu (mục 9) |
 | 2026-12-24 | **Barie mở bằng thẻ từ, chìa chỉ mở xe khoá** (chủ dự án chốt sau mockup màn 48): thay "barie dùng chung chìa" để một màn có đủ 2 xe khoá và 2 barie; thẻ vàng / bạc hình chữ nhật. Barie cỡ cũ trong bãi (không đặt ngoài bãi vì vướng xe chạy vòng), mở từ màn 40 (đề xuất), 1–2 mỗi màn. **Ô bãi rộng tới 18 px sprite, xe giữ 16** (bỏ dải trời, đất hai bên) để barie không sát xe; không bớt hàng khách; màn hình thấp giữ ô 16. **Xe khoá phủ tối + viền hồng vuông góc**, ổ khoá cỡ cũ (ổ to gấp đôi trông như xe vàng / xe "?") |
+| 2026-12-24 | **Barie từ màn 40, mỗi màn 1–2 cái** (chủ dự án chốt): màn 40 có 1 barie, từ màn 41 mọi màn có 1 hoặc 2 barie ngẫu nhiên (không có màn nào từ 40 thiếu barie); `generatorVersion` 4 chỉ thêm barie và thẻ, bãi và lời giải mẫu giữ nguyên |
 
 ## 13. Còn cần chốt
 

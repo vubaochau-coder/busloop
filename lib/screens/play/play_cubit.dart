@@ -190,6 +190,7 @@ class PlayCubit extends Cubit<PlayState> {
     final mechanic = [
       if (level.buses.any((bus) => bus.hidden)) Mechanic.hiddenBus,
       if (level.keys.isNotEmpty) Mechanic.lockedBus,
+      if (level.barriers.isNotEmpty) Mechanic.barrier,
     ].where((mechanic) => !_progress.mechanicsSeen.contains(mechanic));
     if (mechanic.isEmpty) return;
     emit(state.copyWith(mechanic: () => mechanic.first));

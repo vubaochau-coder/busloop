@@ -396,4 +396,19 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get jamLockedBody =>
       'Tous les bus qui peuvent sortir sont cadenassés et personne ne peut monter pour apporter une clé.\nUtilisez la Grue pour soulever un bus cadenassé, ou rejouez.';
+
+  @override
+  String get barrierTitle => 'Barrière';
+
+  @override
+  String get barrierHelp =>
+      'Une barrière rouge et blanche arrête tous les bus derrière elle.';
+
+  @override
+  String get barrierHint =>
+      'Un passager tient une carte au-dessus de sa tête. Quand il monte dans un bus, la carte ouvre la barrière de sa couleur.';
+
+  @override
+  String get jamBarredBody =>
+      'Tous les bus qui peuvent sortir sont bloqués par une barrière et personne ne peut monter pour apporter une carte.\nUtilisez la Grue pour faire passer un bus, ou rejouez.';
 }

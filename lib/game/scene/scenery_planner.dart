@@ -58,7 +58,7 @@ final class SceneryPlanner {
       if (butterfly != null) spots.add(butterfly);
     }
     for (final rect in lotSides) {
-      spots.addAll(_fill(rect, l.tile / 16, region++, plants: _lotPlants));
+      spots.addAll(_fill(rect, l.pixel, region++, plants: _lotPlants));
     }
     return spots;
   }

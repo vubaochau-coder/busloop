@@ -114,5 +114,9 @@
   "lockedBusTitle": "Bus terkunci",
   "lockedBusHelp": "Bus yang dirantai tidak bisa jalan.",
   "lockedBusHint": "Seorang penumpang memegang kuncinya di atas kepala. Saat ia naik bus, kunci itu membuka gemboknya.",
-  "jamLockedBody": "Semua bus yang bisa keluar terkunci, dan tidak ada yang bisa naik untuk membawa kunci.\nAngkat bus terkunci dengan Derek, atau main lagi."
+  "jamLockedBody": "Semua bus yang bisa keluar terkunci, dan tidak ada yang bisa naik untuk membawa kunci.\nAngkat bus terkunci dengan Derek, atau main lagi.",
+  "barrierTitle": "Palang",
+  "barrierHelp": "Palang merah putih menahan semua bus di belakangnya.",
+  "barrierHint": "Seorang penumpang memegang kartu di atas kepala. Saat ia naik bus, kartu itu membuka palang dengan warna yang sama.",
+  "jamBarredBody": "Semua bus yang bisa keluar tertahan palang, dan tidak ada yang bisa naik untuk membawa kartu.\nAngkat bus melewatinya dengan Derek, atau main lagi."
 }

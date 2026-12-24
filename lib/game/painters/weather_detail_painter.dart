@@ -95,7 +95,7 @@ final class WeatherDetailPainter {
 
   void _snowCover(Canvas canvas) {
     _terminalSnow(canvas);
-    final px = layout.tile / 16;
+    final px = layout.pixel;
     final (left, right) = FencePainter(layout).opening;
     final y = layout.roadBottom - px;
     SnowCoverPainter(pixel: px, phase: ambience.phase)
@@ -109,7 +109,7 @@ final class WeatherDetailPainter {
     final zone = GarlandPainter(pixel: l.zoneTile / 16, phase: ambience.phase);
     final awning = l.doorstepY - 21 * l.zoneTile / 16;
     zone.paint(canvas, 0, l.size.width, awning, clock);
-    final px = l.tile / 16;
+    final px = l.pixel;
     final fence = GarlandPainter(pixel: px, phase: ambience.phase);
     final (left, right) = FencePainter(l).opening;
     final y = l.roadBottom - (_snow ? 2 : 1) * px;

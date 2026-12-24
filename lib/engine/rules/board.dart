@@ -1,5 +1,6 @@
 import '../level/level_spec.dart';
 import '../model/bus.dart';
+import '../model/card_spot.dart';
 import '../model/column.dart';
 import '../model/key_spot.dart';
 import '../model/lock_kind.dart';
@@ -38,7 +39,12 @@ final class Board {
       throw ArgumentError.value(problems.join('; '), 'level', 'invalid level');
     }
     return Board._(
-      lot: Lot(width: level.width, height: level.height, buses: level.buses),
+      lot: Lot(
+        width: level.width,
+        height: level.height,
+        buses: level.buses,
+        barriers: level.barriers,
+      ),
       columns: _columnsOf(level),
       station: Station(
         bayCount: level.bayCount + (vip ? 1 : 0),
@@ -50,7 +56,7 @@ final class Board {
     );
   }
 
-  /// The passengers of [level], keys in hand (roadmap 4.12).
+  /// The passengers of [level], keys and cards in hand (roadmap 4.12).
   static List<Column> _columnsOf(LevelSpec level) => [
     for (var column = 0; column < level.columns.length; column++)
       Column([
@@ -58,12 +64,20 @@ final class Board {
           Passenger(
             level.columns[column][row],
             key: _keyAt(level.keys, column, row),
+            card: _cardAt(level.cards, column, row),
           ),
       ]),
   ];
 
   static LockKind? _keyAt(List<KeySpot> keys, int column, int row) {
     for (final spot in keys) {
+      if (spot.column == column && spot.row == row) return spot.lock;
+    }
+    return null;
+  }
+
+  static LockKind? _cardAt(List<CardSpot> cards, int column, int row) {
+    for (final spot in cards) {
       if (spot.column == column && spot.row == row) return spot.lock;
     }
     return null;
@@ -112,6 +126,8 @@ final class Board {
       throw ArgumentError.value(busId, 'busId', 'not in the lot');
     }
     if (bus.lock != null) return TapLocked(bus);
+    final barrier = lot.barrierOf(bus);
+    if (barrier != null) return TapBarred(barrier);
     final blocker = lot.blockerOf(bus);
     if (blocker != null) return TapBlocked(blocker);
     return sendToStation(bus);
@@ -142,14 +158,30 @@ final class Board {
   }
 
   /// Passengers get on (roadmap 4.3); a key carried on a bus opens its
-  /// lock right after (roadmap 4.12).
+  /// lock right after, a card its barrier (roadmap 4.12).
   List<BoardEvent> _board() => [
     for (final event in Boarding.run(columns, station)) ...[
       event,
       if (event is PassengerBoarded && event.key != null)
         ..._unlock(event.key!, event.bay),
+      if (event is PassengerBoarded && event.card != null)
+        ..._openBarrier(event.card!, event.bay),
     ],
   ];
+
+  List<BoardEvent> _openBarrier(LockKind lock, int bay) {
+    final hidden = lot.hiddenBuses;
+    final barrier = lot.openBarrier(lock);
+    if (barrier == null) return const [];
+    final revealed = [
+      for (final other in hidden)
+        if (!lot.isHidden(other)) other,
+    ];
+    return [
+      BarrierOpened(barrier: barrier, bay: bay),
+      if (revealed.isNotEmpty) BusesRevealed(revealed),
+    ];
+  }
 
   List<BoardEvent> _unlock(LockKind lock, int bay) {
     final bus = lot.lockedWith(lock);

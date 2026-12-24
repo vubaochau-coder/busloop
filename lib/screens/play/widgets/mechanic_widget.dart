@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/l10n_ext.dart';
 import '../../../data/mechanic.dart';
 import '../../../widgets/pixel_button_widget.dart';
+import 'barrier_demo_painter.dart';
 import 'hidden_bus_demo_painter.dart';
 import 'locked_bus_demo_painter.dart';
 import 'sheet_overlay_widget.dart';
@@ -37,6 +38,12 @@ class MechanicWidget extends StatelessWidget {
         l10n.lockedBusHelp,
         l10n.lockedBusHint,
         const LockedBusDemoPainter(),
+      ),
+      Mechanic.barrier => (
+        l10n.barrierTitle,
+        l10n.barrierHelp,
+        l10n.barrierHint,
+        const BarrierDemoPainter(),
       ),
     };
     return SheetOverlayWidget(

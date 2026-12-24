@@ -391,4 +391,18 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get jamLockedBody =>
       'Mọi xe đi được đều đang khoá, và không khách nào lên xe để mang chìa tới.\nDùng Cẩu Xe nhấc một xe khoá, hoặc chơi lại.';
+
+  @override
+  String get barrierTitle => 'Barie';
+
+  @override
+  String get barrierHelp => 'Barie sọc đỏ trắng chặn mọi xe phía sau nó.';
+
+  @override
+  String get barrierHint =>
+      'Một khách giơ thẻ từ trên đầu. Khách đó lên xe là thẻ bay tới mở barie cùng màu.';
+
+  @override
+  String get jamBarredBody =>
+      'Mọi xe đi được đều bị barie chặn, và không khách nào lên xe để mang thẻ tới.\nDùng Cẩu Xe nhấc một xe qua barie, hoặc chơi lại.';
 }

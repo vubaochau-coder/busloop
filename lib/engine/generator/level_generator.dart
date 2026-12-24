@@ -4,6 +4,7 @@ import '../model/bus.dart';
 import '../model/bus_color.dart';
 import '../model/lot.dart';
 import '../difficulty/solution_check.dart';
+import 'barrier_placer.dart';
 import 'column_builder.dart';
 import 'difficulty_table.dart';
 import 'generated_level.dart';
@@ -21,8 +22,10 @@ final class LevelGenerator {
   /// keep the code of their version (roadmap 8.5). Version 2 adds hidden
   /// buses from level 30 and leaves levels 1–29 as version 1 built them.
   /// Version 3 adds locked buses from level 35 (roadmap 4.12) and leaves
-  /// levels without locks as version 2 built them.
-  static const int version = 3;
+  /// levels without locks as version 2 built them. Version 4 adds
+  /// barriers from level 40 and leaves levels without barriers as version
+  /// 3 built them.
+  static const int version = 4;
 
   /// Lot attempts per seed before giving up on it.
   final int maxAttempts;
@@ -42,7 +45,13 @@ final class LevelGenerator {
         );
         final lockRng = Rng(_mix(levelNumber, seed, -2));
         final locks = DifficultyTable.lockCountFor(levelNumber, lockRng);
-        return const LockPlacer().place(hidden, locks, lockRng);
+        final locked = const LockPlacer().place(hidden, locks, lockRng);
+        final barrierRng = Rng(_mix(levelNumber, seed, -3));
+        final barriers = DifficultyTable.barrierCountFor(
+          levelNumber,
+          barrierRng,
+        );
+        return const BarrierPlacer().place(locked, barriers, barrierRng);
       }
     }
     return null;

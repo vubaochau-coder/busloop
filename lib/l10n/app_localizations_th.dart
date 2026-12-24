@@ -389,4 +389,18 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get jamLockedBody =>
       'รถบัสทุกคันที่ออกได้ติดกุญแจอยู่ และไม่มีใครขึ้นรถเพื่อนำกุญแจมาได้\nใช้เครนยกรถบัสที่ติดกุญแจ หรือเล่นอีกครั้ง';
+
+  @override
+  String get barrierTitle => 'ไม้กั้น';
+
+  @override
+  String get barrierHelp => 'ไม้กั้นสีแดงขาวกั้นรถบัสทุกคันที่อยู่ข้างหลัง';
+
+  @override
+  String get barrierHint =>
+      'ผู้โดยสารคนหนึ่งชูบัตรไว้เหนือหัว เมื่อเขาขึ้นรถบัส บัตรจะเปิดไม้กั้นสีเดียวกัน';
+
+  @override
+  String get jamBarredBody =>
+      'รถบัสทุกคันที่ออกได้ติดไม้กั้นอยู่ และไม่มีใครขึ้นรถเพื่อนำบัตรมาได้\nใช้เครนยกรถบัสข้ามไป หรือเล่นอีกครั้ง';
 }

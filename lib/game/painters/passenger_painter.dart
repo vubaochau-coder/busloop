@@ -4,6 +4,7 @@ import 'dart:ui';
 import '../layout/scene_layout.dart';
 import '../scene/lot_scene.dart';
 import '../sprites/sprite_sheet.dart';
+import 'barrier_painter.dart';
 import 'lock_painter.dart';
 import 'winter_wear_painter.dart';
 
@@ -49,7 +50,7 @@ final class PassengerPainter {
             holiday: holiday,
           ).paint(canvas, c * 997 + column.length - row, box, opacity);
         }
-        _key(canvas, scene, c, row, box, opacity);
+        _held(canvas, scene, c, row, box, opacity);
       }
     }
     canvas.restore();
@@ -63,7 +64,7 @@ final class PassengerPainter {
       final k = hop.progressAt(scene.clock);
       final from = Offset(l.columnX(hop.column), l.curbY - l.zoneTile / 2);
       final to = scene.poseOf(hop.bus).center;
-      final size = l.zoneTile + (l.tile - l.zoneTile) * k;
+      final size = l.zoneTile + (l.busTile - l.zoneTile) * k;
       final at =
           Offset.lerp(from, to, k)! -
           Offset(0, math.sin(k * math.pi) * l.zoneTile * 0.9);
@@ -79,14 +80,19 @@ final class PassengerPainter {
       }
       final key = hop.key;
       if (key != null) {
-        LockPainter(l.tile).paintKeyOver(canvas, box, key, scene.clock);
+        LockPainter(l.busTile).paintKeyOver(canvas, box, key, scene.clock);
+      }
+      final card = hop.card;
+      if (card != null) {
+        BarrierPainter.of(l).paintCardOver(canvas, box, card, scene.clock);
       }
     }
   }
 
-  /// The key held by the passenger at [row] of [column], if any, floating
-  /// over their head; it rings while their locked bus is tapped.
-  void _key(
+  /// The key or card held by the passenger at [row] of [column], if any,
+  /// floating over their head; it rings while their locked bus, or a bus
+  /// behind their barrier, is tapped.
+  void _held(
     Canvas canvas,
     LotScene scene,
     int column,
@@ -94,9 +100,20 @@ final class PassengerPainter {
     Rect box,
     double opacity,
   ) {
+    final card = scene.barriers.cards[column][row];
+    if (card != null) {
+      BarrierPainter.of(layout).paintCardOver(
+        canvas,
+        box,
+        card,
+        scene.clock,
+        glow: scene.barriers.nudgeOf(card, scene.clock),
+        opacity: opacity,
+      );
+    }
     final key = scene.locks.keys[column][row];
     if (key == null) return;
-    LockPainter(layout.tile).paintKeyOver(
+    LockPainter(layout.busTile).paintKeyOver(
       canvas,
       box,
       key,

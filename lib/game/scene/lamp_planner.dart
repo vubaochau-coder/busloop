@@ -21,7 +21,7 @@ final class LampPlanner {
     final l = layout;
     final scenery = SceneryPlanner(l);
     final zone = l.zoneTile / 16;
-    final lot = l.tile / 16;
+    final lot = l.pixel;
     final lamps = <({Offset at, double pixel})>[];
     for (final side in scenery.zoneSides) {
       final at = Offset(side.center.dx, l.curbY - 0.5 * l.zoneTile);

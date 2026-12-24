@@ -14,4 +14,7 @@ enum Heading {
 
   /// Whether a bus with this heading lies along a row.
   bool get isHorizontal => dy == 0;
+
+  /// The heading facing the other way.
+  Heading get opposite => values[(index + 2) % 4];
 }

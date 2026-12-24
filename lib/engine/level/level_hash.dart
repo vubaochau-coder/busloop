@@ -51,6 +51,18 @@ final class LevelHash {
         add(value);
       }
     }
+    // Barriers and cards only add to the hash when there are some, so
+    // levels without them keep their hash (roadmap 4.12).
+    for (final b in level.barriers) {
+      for (final value in [0x42, b.x, b.y, b.side.index, b.lock.index]) {
+        add(value);
+      }
+    }
+    for (final spot in level.cards) {
+      for (final value in [0x43, spot.column, spot.row, spot.lock.index]) {
+        add(value);
+      }
+    }
     return hash;
   }
 }

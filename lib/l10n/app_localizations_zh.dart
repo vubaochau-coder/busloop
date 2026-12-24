@@ -378,6 +378,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get jamLockedBody => '能开出的巴士都上了锁，也没有乘客能上车送钥匙。\n用吊车吊起一辆上锁巴士，或者再玩一次。';
+
+  @override
+  String get barrierTitle => '道闸';
+
+  @override
+  String get barrierHelp => '红白道闸会拦住它后面的所有巴士。';
+
+  @override
+  String get barrierHint => '有一位乘客头顶举着卡片。他上车后，卡片就会打开同色的道闸。';
+
+  @override
+  String get jamBarredBody => '能开出的巴士都被道闸拦住，也没有乘客能上车送卡片。\n用吊车吊起一辆巴士，或者再玩一次。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -754,4 +766,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get jamLockedBody => '能開出的巴士都上了鎖，也沒有乘客能上車送鑰匙。\n用吊車吊起一輛上鎖巴士，或者再玩一次。';
+
+  @override
+  String get barrierTitle => '柵欄';
+
+  @override
+  String get barrierHelp => '紅白柵欄會擋住它後面的所有巴士。';
+
+  @override
+  String get barrierHint => '有一位乘客頭頂舉著卡片。他上車後，卡片就會打開同色的柵欄。';
+
+  @override
+  String get jamBarredBody => '能開出的巴士都被柵欄擋住，也沒有乘客能上車送卡片。\n用吊車吊起一輛巴士，或者再玩一次。';
 }
