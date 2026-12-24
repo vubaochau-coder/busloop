@@ -5,7 +5,7 @@ import '../../../widgets/pixel_icon_button_widget.dart';
 import 'coin_label_widget.dart';
 import '../../../core/l10n_ext.dart';
 
-/// Top bar: home, level number, coins and settings
+/// Top bar: back (to the home screen), level number, coins and settings
 /// (roadmap 5). Playing again is on the jam card only.
 class HudWidget extends StatelessWidget {
   const HudWidget({
@@ -54,7 +54,8 @@ class HudWidget extends StatelessWidget {
       children: [
         const SizedBox(width: 8),
         PixelIconButtonWidget(
-          icon: PixelIcon.home,
+          key: const ValueKey('hud-back'),
+          icon: PixelIcon.back,
           tooltip: context.l10n.hudHome,
           onPressed: onHome,
         ),

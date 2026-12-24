@@ -1,4 +1,3 @@
-• Startbildschirm: Jeder Bus fährt sein eigenes Tempo und überholt langsamere; die Räder drehen sich.
-• Behoben: Nachts werden die Scheinwerfer nach links fahrender Busse nicht mehr länger und kürzer.
-• Angetippte Busse fahren sofort los: Busse nach oben oder rechts reihen sich auf der Straße über dem Parkplatz ein.
-• Booster-Taste gedrückt halten für die Erklärung (kein "i" mehr); schmalere Booster-Leiste.
+• Die Taste, die dich aus einem Level zurück zum Start bringt, ist jetzt ein Zurück-Pfeil wie im Shop.
+• Verbleibende Booster und Münzpreise nutzen neue, klarere Pixelziffern: x2 sieht nicht mehr wie x8 aus.
+• Die Tagesbonus-Taste auf dem Startbildschirm klickt jetzt beim Tippen.

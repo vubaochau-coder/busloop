@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n_ext.dart';
+import '../../../widgets/pixel_click.dart';
 import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_widget.dart';
 import '../../../widgets/pixel_palette.dart';
@@ -25,7 +26,10 @@ class DailyRewardButtonWidget extends StatelessWidget {
       child: GestureDetector(
         key: const ValueKey('home-daily'),
         behavior: HitTestBehavior.opaque,
-        onTap: onPressed,
+        onTap: () {
+          PixelClick.play();
+          onPressed();
+        },
         child: SizedBox.square(
           dimension: 48,
           child: Stack(

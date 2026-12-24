@@ -831,6 +831,10 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   - Cả hai font dựng bằng `assets/fonts/source/build_title_fonts.py`.
     Thêm / sửa chuỗi tiếng Nhật, Hàn, Trung thì chạy lại script, không thì
     chữ mới rơi về font hệ thống.
+  - **Số trên thẻ booster** (số lượt `x2`, giá xu) không dùng font: chữ số
+    pixel vẽ tay 7 hàng × 3–4 cột (`PixelDigitsWidget`, `pixel_digit_pixels.dart`),
+    mỗi ô 2 dp, nét đậm 2 ô ngang (riêng `x` nét mảnh). Ở cỡ thẻ, số 2 của
+    Pixel Bus Sans trông như số 8.
 - **Hàng rào** giữa Đ và vòng quanh bãi (11d-5): thanh ngang be `#D9C9A0`
   cao 2 px, cọc gỗ `#6B5A3E` 2 × 4 px cách nhau khoảng 8 px, bóng tối 1 px
   dưới chân; hở đúng làn L (`FencePainter`).
@@ -1553,6 +1557,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   rộng màn hình, lúc nào mỗi làn cũng có xe hiện và xe cùng vị trí không
   chạm nhau; dùng đủ vị trí, tốc độ, màu, độ dài; tất định; hai hình bánh
   xe khác nhau.
+- 🟡 Sửa nút màn chơi và trang chủ (`fix/play-back-and-booster-count`, chủ
+  dự án 2026-12-24): nút về trang chủ trên HUD màn chơi thành mũi tên quay
+  lại như Cửa hàng; số lượt và giá xu trên nút booster vẽ bằng chữ số pixel
+  vẽ tay (x2 không còn giống x8); nút Quà hằng ngày ở màn hình chính có
+  tiếng bấm. Bản 0.4.2, ghi chú phát hành viết lại. Test: bộ chữ số đủ 0–9 và
+  `x`, không hai số trùng hình, đo cỡ; nút quà có tiếng bấm; thanh booster
+  hiện số lượt và giá.
 - 🟡 Giai đoạn 12 theo bảng trên. ✅ Workflow `Store build`
   (`.github/workflows/store_build.yml`): chạy tay, build `.aab` đã ký, gắn tag,
   lưu artifact 30 ngày; `track` khác `none` thì đẩy lên kênh đó của Play
@@ -1651,6 +1662,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-23 | **Xe ở màn hình chính vào làn ngẫu nhiên, luôn có xe** (chủ dự án đề xuất): mỗi làn 3 vị trí trục Y cố định, 3 tốc độ chậm / vừa / nhanh; xe vào làn theo nhịp, vị trí, tốc độ, màu, độ dài ngẫu nhiên nhưng tất định theo số thứ tự xe; nhịp đủ dày để làn không bao giờ trống. Xe cùng vị trí không đâm nhau (xe mới đổi vị trí hoặc chạy chậm), vượt nhau ở vị trí khác, xe gần vẽ đè xe xa; xe làn trên được che khách trên vỉa hè. Thay cách cũ xe cách đều, cùng tốc độ (như băng chuyền) |
 | 2026-12-23 | **Bỏ thời tiết mưa, thêm cảnh mùa đông và Giáng sinh** (chủ dự án yêu cầu): mưa khó vẽ đẹp nên bỏ; tuyết là cảnh mùa đông (tuyết đọng, người tuyết, áo khoác, mũ len hồng / nâu, khăn), không bắt buộc tuyết rơi nên màn chơi không có bông tuyết. Trang trí Giáng sinh khi có tuyết và từ 1/12 tới 6/1. Đồ của khách không trắng (lẫn nền ô khách) và không trùng màu xe |
 | 2026-12-23 | Chủ dự án chốt (`feat/up-bus-wait-lane`): **xe ra T / R chạy ra ngay và nối đuôi trên T** (góp ý: chạm xe hướng lên mà xe đứng im vài giây), thay cho chờ trong bãi (xe ra T) và chờ ở đầu làn R (xe ra R); mũi xe đầu hàng cách làn L nửa tile. Chủ dự án chốt: **đuôi xe quẹt qua xe khác khi vào cua là bình thường**, không đào sâu T (bản thử T sâu 2,5 tile bị loại vì bố cục mất cân bằng). Thanh booster bỏ ô "i" (nhấn giữ nút để xem giải thích, bảng mở khoá booster nhắc cách này) và bớt đệm (trên 14 → 6, dưới 8 → 4 dp) |
+| 2026-12-24 | **Số trên thẻ booster vẽ bằng chữ số pixel tay** thay cho font Pixel Bus Sans (chủ dự án góp ý x2 trông như x8); nút về trang chủ trong màn chơi thành mũi tên quay lại như Cửa hàng |
 
 ## 13. Còn cần chốt
 

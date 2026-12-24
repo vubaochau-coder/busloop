@@ -1,4 +1,3 @@
-• Tela inicial: cada ônibus anda na sua velocidade e ultrapassa os mais lentos; as rodas giram.
-• Corrigido: à noite, os faróis dos ônibus indo para a esquerda não aumentam e diminuem mais.
-• Ônibus tocados saem na hora: os virados para cima ou à direita fazem fila na rua acima do estacionamento.
-• Toque e segure um reforço para ver o que faz (sem "i"); barra de reforços mais fina.
+• O botão de voltar ao início numa fase agora é uma seta de voltar, como na Loja.
+• Reforços restantes e preços em moedas usam novos dígitos pixel mais nítidos: x2 não parece mais x8.
+• O botão Prêmio diário na tela inicial agora faz som ao tocar.

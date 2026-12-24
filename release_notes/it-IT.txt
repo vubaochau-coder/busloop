@@ -1,4 +1,3 @@
-• Schermata iniziale: ogni autobus va alla sua velocità e sorpassa i più lenti; le ruote girano.
-• Corretto: di notte i fari degli autobus diretti a sinistra non si allungano e accorciano più.
-• I bus toccati partono subito: quelli rivolti in alto o a destra si mettono in fila sulla strada sopra il parcheggio.
-• Tieni premuto un potenziamento per leggere cosa fa (niente più "i"); barra più sottile.
+• Il pulsante per tornare alla home da un livello ora è una freccia indietro, come nel Negozio.
+• Potenziamenti rimasti e prezzi in monete usano nuove cifre pixel più chiare: x2 non sembra più x8.
+• Il pulsante Premio giornaliero nella schermata iniziale ora fa clic.

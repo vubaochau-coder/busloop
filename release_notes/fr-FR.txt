@@ -1,4 +1,3 @@
-• Écran d'accueil : chaque bus roule à sa vitesse et double les plus lents ; les roues tournent.
-• Corrigé : la nuit, les phares des bus allant vers la gauche ne s'allongent plus puis raccourcissent.
-• Les bus touchés partent aussitôt : ceux tournés vers le haut ou la droite font la queue sur la route au-dessus du parking.
-• Appuyez longuement sur un bonus pour voir ce qu'il fait (plus de « i ») ; barre de bonus plus fine.
+• Le bouton pour revenir à l'accueil depuis un niveau est maintenant une flèche retour, comme dans la Boutique.
+• Les bonus restants et les prix en pièces utilisent de nouveaux chiffres pixel plus lisibles : x2 ne ressemble plus à x8.
+• Le bouton Cadeau du jour de l'écran d'accueil fait maintenant un clic.

@@ -1,4 +1,3 @@
-• Ana ekran: her otobüs kendi hızında gidiyor ve yavaşları sollıyor; tekerlekler dönüyor.
-• Düzeltildi: gece sola giden otobüslerin farları artık uzayıp kısalmıyor.
-• Dokunulan otobüs hemen yola çıkar: yukarı ya da sağa bakanlar otoparkın üstündeki yolda sıraya girer.
-• Açıklama için güçlendiriciye basılı tut ("i" kalktı); güçlendirici çubuğu daha ince.
+• Bölümden ana ekrana dönme düğmesi artık Mağaza'daki gibi bir geri oku.
+• Kalan güçlendiriciler ve altın fiyatları yeni, daha net piksel rakamlarla: x2 artık x8'e benzemiyor.
+• Ana ekrandaki Günlük ödül düğmesi artık dokununca ses çıkarıyor.
