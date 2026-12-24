@@ -5,6 +5,7 @@ import 'analytics/no_analytics_sink.dart';
 import 'audio/game_sound_engine.dart';
 import 'data/game_store.dart';
 import 'economy/economy_config.dart';
+import 'economy/wallet.dart';
 import 'premium/shop_cubit.dart';
 import 'settings/settings_cubit.dart';
 import 'update/app_update_cubit.dart';
@@ -22,9 +23,13 @@ class AppServices {
     this.sound,
     this.update,
   }) : ads = ads ?? NoAdService(),
-       settings = SettingsCubit(store);
+       settings = SettingsCubit(store),
+       wallet = Wallet(store);
 
   final GameStore store;
+
+  /// The player's coins and boosters: every change goes through it.
+  final Wallet wallet;
 
   /// Sound, music and language; `main()` loads the saved ones.
   final SettingsCubit settings;

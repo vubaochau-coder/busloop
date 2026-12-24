@@ -51,15 +51,18 @@ class _ShopScreenState extends State<ShopScreen> {
 
   ShopCubit? get _shop => widget.services.shop;
 
-  /// The player's coins on the app bar, kept by the coin shop and by
-  /// [_claimBought].
-  final ValueNotifier<int?> _coins = ValueNotifier(null);
+  /// The player's coins on the app bar, as the wallet has them.
+  late final ValueNotifier<int?> _coins = ValueNotifier(
+    widget.services.wallet.inventory.coins,
+  );
+  StreamSubscription<void>? _walletChanges;
 
   /// Adds a pack (or the Premium coins) as soon as it is paid for.
   StreamSubscription<ShopState>? _shopChanges;
 
   @override
   void dispose() {
+    unawaited(_walletChanges?.cancel());
     unawaited(_shopChanges?.cancel());
     _coins.dispose();
     super.dispose();
@@ -68,18 +71,16 @@ class _ShopScreenState extends State<ShopScreen> {
   @override
   void initState() {
     super.initState();
+    final wallet = widget.services.wallet;
+    _walletChanges = wallet.changes.listen((i) => _coins.value = i.coins);
+    unawaited(wallet.load().then((i) => mounted ? _coins.value = i.coins : 0));
     final shop = _shop;
     if (shop == null) return;
-    _shopChanges = shop.stream.listen((_) => _claimBought());
-    unawaited(_claimBought());
+    _shopChanges = shop.stream.listen(
+      (_) => ShopRewards.claim(widget.services),
+    );
+    unawaited(ShopRewards.claim(widget.services));
     unawaited(shop.refresh());
-  }
-
-  /// Adds what was paid for to the inventory and shows the new coins.
-  Future<void> _claimBought() async {
-    if (await ShopRewards.claim(widget.services) == 0) return;
-    final coins = (await widget.services.store.inventory()).coins;
-    if (mounted) _coins.value = coins;
   }
 
   @override
@@ -156,11 +157,7 @@ class _ShopScreenState extends State<ShopScreen> {
           const SizedBox(height: 16),
         ],
         const SizedBox(height: 8),
-        CoinShopSectionWidget(
-          services: widget.services,
-          coins: _coins,
-          clock: widget.clock,
-        ),
+        CoinShopSectionWidget(services: widget.services, clock: widget.clock),
       ],
     );
   }

@@ -2,6 +2,7 @@ import '../data/daily_reward.dart';
 import '../data/game_store.dart';
 import 'daily_prize.dart';
 import 'economy_config.dart';
+import 'wallet.dart';
 
 /// The daily reward (roadmap 10): one prize per calendar day of the phone,
 /// going round [EconomyConfig.dailyPrizes], the best ones last. A streak:
@@ -10,11 +11,13 @@ import 'economy_config.dart';
 final class DailyRewards {
   DailyRewards({
     required this.store,
+    required this.wallet,
     required this.economy,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
   final GameStore store;
+  final Wallet wallet;
   final EconomyConfig economy;
   final DateTime Function() _clock;
 
@@ -53,18 +56,25 @@ final class DailyRewards {
   }
 
   /// Gives today's prize [factor] times over (2 after an ad) and returns
-  /// it; `null` when there is none to claim. The coins and boosters are
-  /// saved before the claim, so closing the app in between never loses
+  /// it; `null` when there is none to claim. Checked and given in one turn
+  /// of the [wallet], so a double tap gives it once. The coins and boosters
+  /// are saved before the claim, so closing the app in between never loses
   /// them.
   Future<DailyPrize?> claim({int factor = 1}) async {
-    final index = await todayIndex();
-    if (index == null) return null;
-    final prize = economy.dailyPrizes[index].times(factor);
-    await store.saveInventory(prize.addTo(await store.inventory()));
-    final saved = await store.dailyReward();
-    final today = dayOf(_clock());
-    await store.saveDailyReward(
-      DailyReward(lastDay: today, claims: _streak(saved, today) + 1),
+    DailyPrize? prize;
+    await wallet.update(
+      (_) async {
+        final index = await todayIndex();
+        if (index == null) return null;
+        return (prize = economy.dailyPrizes[index].times(factor)).change;
+      },
+      afterSave: () async {
+        final saved = await store.dailyReward();
+        final today = dayOf(_clock());
+        await store.saveDailyReward(
+          DailyReward(lastDay: today, claims: _streak(saved, today) + 1),
+        );
+      },
     );
     return prize;
   }

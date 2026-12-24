@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-import '../data/inventory.dart';
 import '../engine/commands/booster_kind.dart';
+import 'wallet_change.dart';
 
 /// What one day of the daily reward gives (roadmap 10).
 final class DailyPrize extends Equatable {
@@ -18,14 +18,8 @@ final class DailyPrize extends Equatable {
     boosters: {for (final e in boosters.entries) e.key: e.value * factor},
   );
 
-  /// [inventory] with this prize added.
-  Inventory addTo(Inventory inventory) {
-    var result = inventory.copyWith(coins: inventory.coins + coins);
-    for (final e in boosters.entries) {
-      result = result.withBooster(e.key, e.value);
-    }
-    return result;
-  }
+  /// The change to the wallet that gives this prize.
+  WalletChange get change => WalletChange(coins: coins, boosters: boosters);
 
   @override
   List<Object?> get props => [

@@ -53,17 +53,13 @@ final class PlayShop {
     final lot = game();
     if (shop.premium.adsRemoved && lot != null && !lot.vip) lot.openVip();
     if (await ShopRewards.claim(services) == 0) return;
-    await cubit.reloadInventory();
     feedback.coins();
   }
 
-  /// Opens the shop; coins spent there are read back on return.
-  void openShop(BuildContext context) => unawaited(_openShop(context));
-
-  Future<void> _openShop(BuildContext context) async {
-    await ShopScreen.open(context, services);
-    await cubit.reloadInventory();
-  }
+  /// Opens the shop (coins spent there show on the HUD through the
+  /// wallet).
+  void openShop(BuildContext context) =>
+      unawaited(ShopScreen.open(context, services));
 
   /// The Premium offer; [tell] says when there is no shop here.
   void openPremium(BuildContext context, void Function(String text) tell) {

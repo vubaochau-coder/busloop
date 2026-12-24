@@ -1,3 +1,4 @@
+import 'package:busloop/economy/wallet.dart';
 import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/memory_game_store.dart';
 import 'package:busloop/economy/coin_buy_result.dart';
@@ -20,7 +21,12 @@ void main() {
     store = MemoryGameStore(savedInventory: const Inventory(coins: 1000));
     // A Thursday.
     now = DateTime(2026, 12, 24, 9);
-    shop = CoinShop(store: store, economy: economy, clock: () => now);
+    shop = CoinShop(
+      store: store,
+      wallet: Wallet(store),
+      economy: economy,
+      clock: () => now,
+    );
   });
 
   int week(DateTime time) => CoinShop.weekOf(DailyRewards.dayOf(time));
@@ -74,6 +80,18 @@ void main() {
     expect(store.savedInventory.coins, 900);
     // Thursday: Monday is in 4 days.
     expect(await shop.weeklyWait(), 4);
+  });
+
+  test('two taps at once buy the weekly pack once', () async {
+    final results = await Future.wait([
+      shop.buy(CoinItem.weeklyPack),
+      shop.buy(CoinItem.weeklyPack),
+    ]);
+    expect(results, [CoinBuyResult.bought, CoinBuyResult.notThisWeek]);
+    expect(
+      store.savedInventory.coins,
+      1000 - CoinItem.weeklyPack.priceIn(economy),
+    );
   });
 
   test('the pack opens again on Monday', () async {

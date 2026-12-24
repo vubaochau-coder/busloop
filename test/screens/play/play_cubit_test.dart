@@ -1,3 +1,5 @@
+import 'package:busloop/economy/wallet.dart';
+import 'package:busloop/economy/wallet_change.dart';
 import 'package:busloop/ads/ad_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:busloop/data/inventory.dart';
@@ -41,7 +43,11 @@ final class FakeAds extends AdService {
 }
 
 Future<PlayCubit> loaded(MemoryGameStore store, {AdService? ads}) async {
-  final cubit = PlayCubit(store: store, ads: ads ?? FakeAds());
+  final cubit = PlayCubit(
+    store: store,
+    wallet: Wallet(store),
+    ads: ads ?? FakeAds(),
+  );
   await cubit.load();
   return cubit;
 }
@@ -56,16 +62,18 @@ void main() {
     expect(cubit.isUnlocked(BoosterKind.crane), isFalse);
   });
 
-  test('the inventory is read again after the shop', () async {
+  test('coins and boosters changed elsewhere show at once', () async {
     final store = MemoryGameStore(savedInventory: const Inventory(coins: 300));
-    final cubit = await loaded(store);
-    store.savedInventory = const Inventory(
-      coins: 30,
-      boosters: {BoosterKind.crane: 3},
+    final wallet = Wallet(store);
+    final cubit = PlayCubit(store: store, wallet: wallet, ads: FakeAds());
+    await cubit.load();
+    await wallet.apply(
+      const WalletChange(coins: -270, boosters: {BoosterKind.crane: 3}),
     );
-    await cubit.reloadInventory();
+    await Future<void>.delayed(Duration.zero);
     expect(cubit.state.inventory.coins, 30);
     expect(cubit.state.inventory.countOf(BoosterKind.crane), 3);
+    await cubit.close();
   });
 
   test('a win pays coins once and saves the next level', () async {

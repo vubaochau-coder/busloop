@@ -320,6 +320,27 @@ Mỗi box lưu **một** chuỗi JSON dưới khoá `data` (ví dụ `{"v":1,"le
 Code đọc / ghi qua một interface `GameStore` (Hive trong app, bộ nhớ trong
 test), gọn hơn Akari (mỗi box một store) vì dữ liệu còn ít.
 
+**Xu và booster chỉ đổi qua `Wallet`** (`lib/economy/wallet.dart`, một ví
+cho cả app, giữ trong `AppServices`). Ví là chỗ duy nhất đọc / ghi
+`busloop_inventory_v1` (qua interface hẹp `InventoryStore`; trong `lib/`,
+ngoài ví và `lib/data/` mà gọi `saveInventory` thì `check_conventions` báo
+lỗi). API công khai:
+
+- `inventory` (số hiện tại), `changes` (stream mỗi lần lưu), `load()`.
+- `apply(WalletChange)`: cộng / trừ xu, booster, đánh dấu quà mở khoá; trừ
+  quá số đang có thì từ chối, không đổi gì (`null`).
+- `update(decide, beforeSave, afterSave)`: `decide` chọn thay đổi dựa trên
+  kho **tại lượt của mình** (ví dụ còn booster thì dùng, hết thì trả xu);
+  `beforeSave` / `afterSave` ghi phần đi kèm ở box khác trong cùng lượt
+  (đánh dấu ưu đãi tuần đã mua, gói Play đã cộng, quà ngày đã nhận).
+
+Mọi yêu cầu xếp hàng, chạy **lần lượt** theo thứ tự gọi: yêu cầu sau thấy
+kho đúng như yêu cầu trước để lại, kiểm tra rồi mới lưu. Vì vậy hai yêu cầu
+cùng lúc (dùng booster đúng lúc gói Play về, chạm đúp nút nhận quà) không
+ghi đè nhau, không tiêu cùng một số xu hai lần, không nhận quà hai lần. Màn
+chơi, cửa hàng, màn hình chính chỉ gửi yêu cầu và vẽ lại theo `changes`,
+không giữ bản kho riêng để ghi.
+
 ### 3.4. Tất định (bắt buộc)
 
 Cùng một `(levelNumber, phiên bản bộ sinh)` phải ra **đúng một màn giống hệt
@@ -1613,7 +1634,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mãi mãi", đã mua thì bỏ dòng "Đã mua" ở cuối, thay bằng thẻ "Đã kích
   hoạt" cạnh chữ Premium (chuỗi mới `shopActive`, 15 ngôn ngữ). Test thêm:
   Premium đã mua có "Đã kích hoạt", không có nút, không có dòng mô tả.
-- ✅ Sửa xu và booster của gói mua bằng tiền không hiện ngay
+- ✅ Sửa xu và booster của gói mua bằng tiền không hiện ngay, gom tiền về một ví
   (`fix/shop-pack-coins-now`, chủ dự án báo 2026-12-24, mục 10): trước đây
   chỉ màn chơi cộng gói `booster_pack` vào kho nên mua ở cửa hàng mở từ màn
   hình chính phải bấm "Chơi" mới thấy xu. Nay `ShopRewards` (thay
@@ -1623,7 +1644,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   Mở app mà còn gói chưa cộng thì màn hình chính cộng luôn. Test: cộng gói
   và xu Premium một lần, gọi cùng lúc không cộng đôi, gói giao giữa lúc đang
   cộng vẫn được cộng, cửa hàng hiện số xu mới ngay sau khi mua, màn hình
-  chính cộng gói còn treo.
+  chính cộng gói còn treo. Cùng PR (chủ dự án yêu cầu): **mọi thay đổi xu
+  và booster gom về `Wallet`** (mục 3.3): `PlayCubit`, `CoinShop`,
+  `DailyRewards`, `ShopRewards` không tự đọc - sửa - ghi kho nữa; luật
+  `check_conventions` chặn `saveInventory` ngoài ví. Test: 20 yêu cầu cùng
+  lúc đều được cộng, hai lần tiêu cùng lúc chỉ một lần qua, quyết định thấy
+  kết quả của yêu cầu trước, hook chạy trong cùng lượt, yêu cầu lỗi không
+  chặn hàng, chạm đúp nhận quà ngày / mua ưu đãi tuần chỉ được một lần, màn
+  chơi hiện ngay thay đổi từ nơi khác, luật mới của `check_conventions`.
 - 🟡 Thông báo cập nhật của Google Play (`feat/play-in-app-update`, mục
   10): `in_app_update`, `AppUpdateCubit` (linh hoạt, bắt buộc khi độ ưu tiên
   ≥ 4, từ chối thì 3 ngày sau mới hỏi lại bản đó), bảng "Có bản mới!" trên
@@ -1816,6 +1844,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Huy hiệu VIP ở màn hình chính** (chủ dự án chọn phương án C trong 3 mockup): huy hiệu pixel vàng vương miện + "VIP" cạnh nút quà điểm danh, chạm mở bảng Premium. **Premium tặng ngay 500 xu** (chủ dự án hỏi 1000 có nhiều không, chọn 500 để không lệch kinh tế xu: bằng 5 booster lẻ); chỉ tặng lúc mua, khôi phục không tặng |
 | 2026-12-24 | **Số dùng Nunito ở mọi chỗ** (chủ dự án: chữ số pixel vẽ tay xấu, chỗ Nunito chỗ pixel mất đồng bộ), bỏ `PixelDigitsWidget`; tiêu đề pixel giữ nguyên. Biểu tượng pixel vẽ theo ô nguyên pixel vật lý để không vỡ ở cỡ nhỏ. **Huy hiệu VIP bỏ vương miện** (vỡ ở cỡ huy hiệu): chữ "VIP" Nunito giãn rộng trên khung vàng, 2 đốm lấp lánh pixel (chủ dự án chọn kiểu C trong 3 mockup). Nút quà ở màn hình chính thành nút pixel nổi; Cửa hàng bỏ icon ở tiêu đề, thẻ Premium bỏ mô tả, đã mua thì thẻ "Đã kích hoạt" cạnh tên thay dòng "Đã mua" |
 | 2026-12-24 | **Gói mua bằng tiền cộng vào kho ngay khi Play giao hàng**, ở bất kỳ màn nào đang mở (màn hình chính, cửa hàng, màn chơi), thay vì chỉ màn chơi cộng (chủ dự án báo xu không hiện ngay sau khi mua). Thay quyết định 2026-12-21 "xu trên màn hình chính cập nhật sau lần chơi kế tiếp" |
+| 2026-12-24 | **Xu và booster chỉ đổi qua một `Wallet`** (chủ dự án yêu cầu: một khối xử lý tiền trong game, chỉ công khai vài API, hai yêu cầu cùng lúc không được gây lỗi): mọi thay đổi xếp hàng chạy lần lượt, quyết định dựa trên kho tại lượt của mình, phần ghi đi kèm chạy trong cùng lượt; `check_conventions` chặn ghi kho ngoài ví (mục 3.3). Chống sửa save trên máy root / giả giao dịch Play cần server, chưa làm |
 
 ## 13. Còn cần chốt
 

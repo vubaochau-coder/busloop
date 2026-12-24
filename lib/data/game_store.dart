@@ -1,5 +1,5 @@
 import 'daily_reward.dart';
-import 'inventory.dart';
+import 'inventory_store.dart';
 import 'premium.dart';
 import 'progress.dart';
 import 'settings.dart';
@@ -7,16 +7,11 @@ import 'weekly_deals.dart';
 
 /// Saved progress, inventory, settings, purchases, daily rewards and
 /// weekly deals. Hive in the app, memory in tests.
-abstract interface class GameStore {
+abstract interface class GameStore implements InventoryStore {
   /// Saved progress, or a new player's.
   Future<Progress> progress();
 
   Future<void> saveProgress(Progress progress);
-
-  /// Saved inventory, or a new player's.
-  Future<Inventory> inventory();
-
-  Future<void> saveInventory(Inventory inventory);
 
   /// Saved settings, or the defaults.
   Future<Settings> settings();

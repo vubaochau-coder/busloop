@@ -49,6 +49,7 @@ class _PlayScreenState extends State<PlayScreen> {
   AppServices get _services => widget.services;
   late final PlayCubit _cubit = PlayCubit(
     store: _services.store,
+    wallet: _services.wallet,
     ads: _services.ads,
     economy: _services.economy,
   );

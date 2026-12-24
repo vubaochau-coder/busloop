@@ -52,7 +52,7 @@ void main() {
       ShopRewards.claim(services),
       ShopRewards.claim(services),
     ]);
-    expect(got, [300, 300, 300], reason: 'every caller waits for the save');
+    expect(got..sort(), [0, 0, 300], reason: 'one of them adds it');
     expect(store.savedInventory.coins, 300);
     expect(store.savedPremium.unclaimedPacks, 0);
   });
@@ -62,11 +62,14 @@ void main() {
     final services = await _services(store);
     final shop = services.shop!;
     final sub = shop.stream.listen((_) => ShopRewards.claim(services));
+    // As many screens following the shop at once as there can be.
+    final sub2 = shop.stream.listen((_) => ShopRewards.claim(services));
     await shop.buy(ShopProduct.boosterPack);
     for (var i = 0; i < 5; i++) {
       await settle();
     }
     await sub.cancel();
+    await sub2.cancel();
     expect(store.savedInventory.coins, 300);
     expect(store.savedPremium.unclaimedPacks, 0);
   });

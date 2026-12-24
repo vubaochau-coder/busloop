@@ -4,6 +4,8 @@ import 'coin_buy_result.dart';
 import 'coin_item.dart';
 import 'daily_rewards.dart';
 import 'economy_config.dart';
+import 'wallet.dart';
+import 'wallet_change.dart';
 
 /// The coin shop (roadmap 10): boosters bought with coins, as [CoinItem]s.
 ///
@@ -15,11 +17,13 @@ import 'economy_config.dart';
 final class CoinShop {
   CoinShop({
     required this.store,
+    required this.wallet,
     required this.economy,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
   final GameStore store;
+  final Wallet wallet;
   final EconomyConfig economy;
   final DateTime Function() _clock;
 
@@ -48,17 +52,21 @@ final class CoinShop {
   /// gives it twice.
   Future<CoinBuyResult> buy(CoinItem item) async {
     final price = item.priceIn(economy);
-    var inventory = await store.inventory();
-    if (inventory.coins < price) return CoinBuyResult.notEnoughCoins;
-    if (item.weekly) {
-      if (await weeklyWait() > 0) return CoinBuyResult.notThisWeek;
-      await store.saveWeeklyDeals(WeeklyDeals(boughtWeek: weekOf(_today)));
-    }
-    inventory = inventory.copyWith(coins: inventory.coins - price);
-    for (final e in item.boostersIn(economy).entries) {
-      inventory = inventory.withBooster(e.key, e.value);
-    }
-    await store.saveInventory(inventory);
-    return CoinBuyResult.bought;
+    var result = CoinBuyResult.notEnoughCoins;
+    await wallet.update(
+      (inventory) async {
+        if (inventory.coins < price) return null;
+        if (item.weekly && await weeklyWait() > 0) {
+          result = CoinBuyResult.notThisWeek;
+          return null;
+        }
+        result = CoinBuyResult.bought;
+        return WalletChange(coins: -price, boosters: item.boostersIn(economy));
+      },
+      beforeSave: item.weekly
+          ? () => store.saveWeeklyDeals(WeeklyDeals(boughtWeek: weekOf(_today)))
+          : null,
+    );
+    return result;
   }
 }

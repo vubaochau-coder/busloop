@@ -1,3 +1,4 @@
+import 'package:busloop/economy/wallet.dart';
 import 'package:busloop/data/daily_reward.dart';
 import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/memory_game_store.dart';
@@ -21,6 +22,7 @@ void main() {
     now = DateTime(2026, 12, 22, 9);
     rewards = DailyRewards(
       store: store,
+      wallet: Wallet(store),
       economy: const EconomyConfig(),
       clock: () => now,
     );
@@ -64,6 +66,12 @@ void main() {
     },
   );
 
+  test('a double tap gives the prize once', () async {
+    final given = await Future.wait([rewards.claim(), rewards.claim()]);
+    expect(given.whereType<DailyPrize>(), hasLength(1));
+    expect(store.savedInventory.coins, 5 + 10);
+  });
+
   test('a missed day starts the round over at day 1', () async {
     store.savedDailyReward = DailyReward(
       lastDay: DailyRewards.dayOf(DateTime(2026, 12, 20)),
@@ -96,6 +104,7 @@ void main() {
   // The default round is coins only; a config may still give boosters.
   DailyRewards withBoosters() => DailyRewards(
     store: store,
+    wallet: Wallet(store),
     economy: const EconomyConfig(
       dailyPrizes: [
         DailyPrize(boosters: {BoosterKind.crane: 1}),

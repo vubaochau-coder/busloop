@@ -111,15 +111,17 @@ class _HomeScreenState extends State<HomeScreen> {
       _sounds.play(GameSound.coin);
     }
     final progress = await _services.store.progress();
-    final inventory = await _services.store.inventory();
+    final inventory = await _services.wallet.load();
     final daily = await DailyRewards(
       store: _services.store,
+      wallet: _services.wallet,
       economy: _services.economy,
     ).round();
     final weekly =
         _services.economy.isUnlocked(BoosterKind.crane, progress.levelNumber) &&
         await CoinShop(
           store: _services.store,
+          wallet: _services.wallet,
           economy: _services.economy,
         ).weeklyOpen();
     if (!mounted) return;
