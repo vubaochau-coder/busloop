@@ -1,4 +1,1 @@
-• Ana ekran: her otobüs kendi hızında gidiyor ve yavaşları sollıyor; tekerlekler dönüyor.
-• Düzeltildi: gece sola giden otobüslerin farları artık uzayıp kısalmıyor.
-• Dokunulan otobüs hemen yola çıkar: yukarı ya da sağa bakanlar otoparkın üstündeki yolda sıraya girer.
-• Açıklama için güçlendiriciye basılı tut ("i" kalktı); güçlendirici çubuğu daha ince.
+• Günlük ödül: altınlarla yeni 7 günlük tur, en büyüğü 7. gün.

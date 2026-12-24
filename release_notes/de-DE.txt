@@ -1,4 +1,1 @@
-• Startbildschirm: Jeder Bus fährt sein eigenes Tempo und überholt langsamere; die Räder drehen sich.
-• Behoben: Nachts werden die Scheinwerfer nach links fahrender Busse nicht mehr länger und kürzer.
-• Angetippte Busse fahren sofort los: Busse nach oben oder rechts reihen sich auf der Straße über dem Parkplatz ein.
-• Booster-Taste gedrückt halten für die Erklärung (kein "i" mehr); schmalere Booster-Leiste.
+• Tagesbonus: neue 7-Tage-Runde mit Münzen, die meisten an Tag 7.

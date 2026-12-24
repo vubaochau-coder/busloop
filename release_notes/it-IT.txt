@@ -1,4 +1,1 @@
-• Schermata iniziale: ogni autobus va alla sua velocità e sorpassa i più lenti; le ruote girano.
-• Corretto: di notte i fari degli autobus diretti a sinistra non si allungano e accorciano più.
-• I bus toccati partono subito: quelli rivolti in alto o a destra si mettono in fila sulla strada sopra il parcheggio.
-• Tieni premuto un potenziamento per leggere cosa fa (niente più "i"); barra più sottile.
+• Premio giornaliero: nuovo giro di 7 giorni di monete, il più ricco il giorno 7.
