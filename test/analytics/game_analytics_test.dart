@@ -44,15 +44,11 @@ void main() {
     expect(sink.events[4].$2['booster'], 'recolor');
   });
 
-  test('coin shop purchases carry the offer, booster and price', () {
+  test('coin shop purchases carry the item and price', () {
     final sink = RecordingSink();
-    GameAnalytics(sink).coinShopBuy('weekly', BoosterKind.crane, price: 50);
+    GameAnalytics(sink).coinShopBuy('weeklyPack', price: 100);
     expect(sink.events.single.$1, 'coin_shop_buy');
-    expect(sink.events.single.$2, {
-      'offer': 'weekly',
-      'booster': 'crane',
-      'price': 50,
-    });
+    expect(sink.events.single.$2, {'item': 'weeklyPack', 'price': 100});
   });
 
   test('ads report shows per placement and the revenue of impressions', () {

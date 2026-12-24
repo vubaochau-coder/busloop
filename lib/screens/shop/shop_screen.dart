@@ -20,6 +20,7 @@ import 'shop_product_labels.dart';
 import 'coin_shop_section_widget.dart';
 import 'shop_purchase.dart';
 import 'widgets/shop_offer_widget.dart';
+import 'widgets/shop_wallet_widget.dart';
 import 'widgets/shop_perk_widget.dart';
 
 /// The shop (roadmap 10), a screen of its own so that it can grow: one
@@ -48,6 +49,15 @@ class _ShopScreenState extends State<ShopScreen> {
   static const _background = Color(0xFF2A2F36);
 
   ShopCubit? get _shop => widget.services.shop;
+
+  /// The player's coins on the app bar, kept by the coin shop.
+  final ValueNotifier<int?> _coins = ValueNotifier(null);
+
+  @override
+  void dispose() {
+    _coins.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -104,6 +114,15 @@ class _ShopScreenState extends State<ShopScreen> {
               style: TitleFont.of(context, size: 40, color: PixelPalette.paper),
             ),
           ),
+          ValueListenableBuilder<int?>(
+            valueListenable: _coins,
+            builder: (context, coins, _) => coins == null
+                ? const SizedBox.shrink()
+                : ShopWalletWidget(
+                    key: const ValueKey('shop-wallet'),
+                    coins: coins,
+                  ),
+          ),
         ],
       ),
     );
@@ -123,7 +142,11 @@ class _ShopScreenState extends State<ShopScreen> {
           const SizedBox(height: 16),
         ],
         const SizedBox(height: 8),
-        CoinShopSectionWidget(services: widget.services, clock: widget.clock),
+        CoinShopSectionWidget(
+          services: widget.services,
+          coins: _coins,
+          clock: widget.clock,
+        ),
       ],
     );
   }

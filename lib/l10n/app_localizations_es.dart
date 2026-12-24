@@ -102,40 +102,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shopBack => 'Atrás';
 
   @override
-  String get shopCoinSection => 'Gastar monedas';
+  String shopItemSingle(int count, String booster) {
+    return 'x$count $booster';
+  }
 
   @override
-  String get shopSingleTitle => 'Potenciadores sueltos';
-
-  @override
-  String get shopSingleDetail => 'De uno en uno';
-
-  @override
-  String get shopComboTitle => 'Combos';
-
-  @override
-  String shopComboDetail(int count, int percent) {
-    return '$count del mismo tipo, ahorra un $percent %';
+  String shopItemCombo(int count, String booster) {
+    return 'Combo x$count $booster';
   }
 
   @override
   String get shopWeeklyTitle => 'Oferta semanal';
-
-  @override
-  String shopWeeklyDetail(int percent) {
-    return '$percent % de descuento, uno de cada por semana';
-  }
-
-  @override
-  String shopWeeklyWait(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'Faltan $days días',
-      one: 'Falta 1 día',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get winTitle => '¡Has ganado!';

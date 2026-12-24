@@ -100,39 +100,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shopBack => 'Geri';
 
   @override
-  String get shopCoinSection => 'Altın harca';
+  String shopItemSingle(int count, String booster) {
+    return 'x$count $booster';
+  }
 
   @override
-  String get shopSingleTitle => 'Tekli güçlendiriciler';
-
-  @override
-  String get shopSingleDetail => 'Tek tek al';
-
-  @override
-  String get shopComboTitle => 'Kombolar';
-
-  @override
-  String shopComboDetail(int count, int percent) {
-    return 'Aynı türden $count, %$percent tasarruf';
+  String shopItemCombo(int count, String booster) {
+    return 'Kombo x$count $booster';
   }
 
   @override
   String get shopWeeklyTitle => 'Haftalık fırsat';
-
-  @override
-  String shopWeeklyDetail(int percent) {
-    return '%$percent indirim, her birinden haftada bir';
-  }
-
-  @override
-  String shopWeeklyWait(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days gün kaldı',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get winTitle => 'Kazandın!';

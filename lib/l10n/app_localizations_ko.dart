@@ -94,39 +94,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shopBack => '뒤로';
 
   @override
-  String get shopCoinSection => '코인으로 구매';
+  String shopItemSingle(int count, String booster) {
+    return '$booster x$count';
+  }
 
   @override
-  String get shopSingleTitle => '부스터 낱개';
-
-  @override
-  String get shopSingleDetail => '하나씩 구매';
-
-  @override
-  String get shopComboTitle => '묶음';
-
-  @override
-  String shopComboDetail(int count, int percent) {
-    return '같은 종류 $count개, $percent% 할인';
+  String shopItemCombo(int count, String booster) {
+    return '묶음 $booster x$count';
   }
 
   @override
   String get shopWeeklyTitle => '주간 특가';
-
-  @override
-  String shopWeeklyDetail(int percent) {
-    return '$percent% 할인, 종류별 주 1회';
-  }
-
-  @override
-  String shopWeeklyWait(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: '$days일 남음',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get winTitle => '클리어!';

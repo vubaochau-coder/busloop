@@ -5,27 +5,38 @@ import '../../audio/game_sound.dart';
 import '../../audio/sound_player.dart';
 import '../../core/l10n_ext.dart';
 import '../../economy/coin_buy_result.dart';
-import '../../economy/coin_offer.dart';
+import '../../economy/coin_item.dart';
 import '../../economy/coin_shop.dart';
-import '../../engine/commands/booster_kind.dart';
-import '../../widgets/pixel_palette.dart';
 import '../../widgets/pixel_toast_widget.dart';
 import '../play/booster_labels.dart';
-import '../play/widgets/coin_label_widget.dart';
-import 'coin_offer_labels.dart';
-import 'widgets/coin_offer_card_widget.dart';
-import 'widgets/coin_offer_tile_widget.dart';
+import 'coin_item_labels.dart';
+import 'widgets/coin_item_row_widget.dart';
 
-/// The coin part of the shop (roadmap 10): the player's coins, then one
-/// card per [CoinOffer] (single boosters, combos, the weekly deal), each
-/// with a tile per booster kind.
+/// The coin part of the shop (roadmap 10): one row per [CoinItem], the
+/// weekly pack first. The player's coins go to [coins] (shown on the app
+/// bar), read on opening and after every purchase.
 class CoinShopSectionWidget extends StatefulWidget {
-  const CoinShopSectionWidget({super.key, required this.services, this.clock});
+  const CoinShopSectionWidget({
+    super.key,
+    required this.services,
+    required this.coins,
+    this.clock,
+  });
 
   final AppServices services;
+  final ValueNotifier<int?> coins;
 
   /// The phone's clock; tests set their own.
   final DateTime Function()? clock;
+
+  /// The order of the rows.
+  static const items = [
+    CoinItem.weeklyPack,
+    CoinItem.crane,
+    CoinItem.recolor,
+    CoinItem.craneCombo,
+    CoinItem.recolorCombo,
+  ];
 
   @override
   State<CoinShopSectionWidget> createState() => _CoinShopSectionState();
@@ -42,8 +53,7 @@ class _CoinShopSectionState extends State<CoinShopSectionWidget> {
     engine: widget.services.sound,
   );
 
-  int? _coins;
-  Map<BoosterKind, int> _waits = const {};
+  bool _weeklyOwned = false;
   bool _busy = false;
 
   @override
@@ -54,34 +64,30 @@ class _CoinShopSectionState extends State<CoinShopSectionWidget> {
 
   Future<void> _load() async {
     final coins = (await widget.services.store.inventory()).coins;
-    final waits = {
-      for (final kind in BoosterKind.values) kind: await _shop.weeklyWait(kind),
-    };
+    final owned = !await _shop.weeklyOpen();
     if (!mounted) return;
-    setState(() {
-      _coins = coins;
-      _waits = waits;
-    });
+    widget.coins.value = coins;
+    setState(() => _weeklyOwned = owned);
   }
 
-  Future<void> _buy(CoinOffer offer, BoosterKind kind) async {
+  Future<void> _buy(CoinItem item) async {
     if (_busy) return;
     _busy = true;
     final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
-    final result = await _shop.buy(offer, kind);
+    final economy = widget.services.economy;
+    final result = await _shop.buy(item);
     _busy = false;
     if (!mounted) return;
     if (result == CoinBuyResult.bought) {
-      final count = offer.countIn(widget.services.economy);
-      final price = offer.priceIn(widget.services.economy);
+      final price = item.priceIn(economy);
       _sounds.play(GameSound.coin);
-      widget.services.analytics.coinShopBuy(offer.name, kind, price: price);
-      PixelToastWidget.show(
-        messenger,
-        '+$count ${kind.titleIn(l10n)}',
-        icon: kind.icon,
-      );
+      widget.services.analytics.coinShopBuy(item.name, price: price);
+      final got = [
+        for (final e in item.boostersIn(economy).entries)
+          '+${e.value} ${e.key.titleIn(l10n)}',
+      ].join('  ');
+      PixelToastWidget.show(messenger, got, icon: item.icon);
     } else {
       _sounds.play(GameSound.refused);
       if (result == CoinBuyResult.notEnoughCoins) {
@@ -93,69 +99,25 @@ class _CoinShopSectionState extends State<CoinShopSectionWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final economy = widget.services.economy;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _heading(context),
-        const SizedBox(height: 12),
-        for (final offer in CoinOffer.values) ...[
-          _card(context, offer),
+        for (final item in CoinShopSectionWidget.items) ...[
+          CoinItemRowWidget(
+            key: ValueKey('coin-${item.name}'),
+            icon: item.icon,
+            title: item.titleIn(l10n, economy),
+            contents: item.contentsIn(l10n, economy),
+            price: item.priceIn(economy),
+            discount: item.discountIn(economy),
+            featured: item.weekly,
+            owned: item.weekly && _weeklyOwned,
+            onBuy: () => _buy(item),
+          ),
           const SizedBox(height: 16),
         ],
-      ],
-    );
-  }
-
-  Widget _heading(BuildContext context) {
-    final coins = _coins;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: DefaultTextStyle.merge(
-        style: const TextStyle(color: PixelPalette.paper),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                context.l10n.shopCoinSection,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-            ),
-            if (coins != null)
-              CoinLabelWidget(
-                key: const ValueKey('coin-shop-wallet'),
-                coins: coins,
-                size: 20,
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _card(BuildContext context, CoinOffer offer) {
-    final l10n = context.l10n;
-    final economy = widget.services.economy;
-    final weekly = offer == CoinOffer.weekly;
-    return CoinOfferCardWidget(
-      key: ValueKey('coin-offer-${offer.name}'),
-      title: offer.titleIn(l10n),
-      detail: offer.detailIn(l10n, economy),
-      discount: offer.discountIn(economy),
-      featured: weekly,
-      tiles: [
-        for (final kind in BoosterKind.values)
-          CoinOfferTileWidget(
-            key: ValueKey('coin-${offer.name}-${kind.name}'),
-            icon: kind.icon,
-            name: kind.titleIn(l10n),
-            count: offer.countIn(economy),
-            price: offer.priceIn(economy),
-            waitDays: weekly ? _waits[kind] ?? 0 : 0,
-            onBuy: () => _buy(offer, kind),
-          ),
       ],
     );
   }

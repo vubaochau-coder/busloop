@@ -7,7 +7,6 @@ import 'package:busloop/data/progress.dart';
 import 'package:busloop/data/weekly_deals.dart';
 import 'package:busloop/economy/coin_shop.dart';
 import 'package:busloop/economy/daily_rewards.dart';
-import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:busloop/l10n/app_localizations.dart';
 import 'package:busloop/main.dart';
 import 'package:busloop/premium/purchase_gateway.dart';
@@ -237,13 +236,11 @@ void main() {
       expect(badge, findsNothing);
     });
 
-    testWidgets('hides once every weekly deal is bought', (tester) async {
+    testWidgets('hides once the weekly pack is bought', (tester) async {
       final week = CoinShop.weekOf(DailyRewards.dayOf(DateTime.now()));
       final store = MemoryGameStore(
         savedProgress: const Progress(levelNumber: 3, levelsWon: 2),
-        savedWeeklyDeals: WeeklyDeals(
-          boughtWeek: {for (final kind in BoosterKind.values) kind: week},
-        ),
+        savedWeeklyDeals: WeeklyDeals(boughtWeek: week),
       );
       await home(tester, store);
       expect(badge, findsNothing);

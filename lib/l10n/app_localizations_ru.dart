@@ -101,42 +101,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopBack => 'Назад';
 
   @override
-  String get shopCoinSection => 'Потратить монеты';
+  String shopItemSingle(int count, String booster) {
+    return 'x$count $booster';
+  }
 
   @override
-  String get shopSingleTitle => 'Бустеры поштучно';
-
-  @override
-  String get shopSingleDetail => 'По одному';
-
-  @override
-  String get shopComboTitle => 'Наборы';
-
-  @override
-  String shopComboDetail(int count, int percent) {
-    return '$count одного вида, выгода $percent%';
+  String shopItemCombo(int count, String booster) {
+    return 'Набор x$count $booster';
   }
 
   @override
   String get shopWeeklyTitle => 'Скидка недели';
-
-  @override
-  String shopWeeklyDetail(int percent) {
-    return '−$percent%, по одному каждого в неделю';
-  }
-
-  @override
-  String shopWeeklyWait(int days) {
-    String _temp0 = intl.Intl.pluralLogic(
-      days,
-      locale: localeName,
-      other: 'Ещё $days дня',
-      many: 'Ещё $days дней',
-      few: 'Ещё $days дня',
-      one: 'Ещё $days день',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get winTitle => 'Победа!';

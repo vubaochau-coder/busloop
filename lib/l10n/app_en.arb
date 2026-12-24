@@ -54,42 +54,31 @@
   "shopComingSoon": "Coming soon",
   "shopComingSoonNote": "Some items aren't on sale yet. Check back later!",
   "shopBack": "Back",
-  "shopCoinSection": "Spend coins",
-  "@shopCoinSection": {
-    "description": "Heading of the part of the shop where boosters are bought with in-game coins"
-  },
-  "shopSingleTitle": "Single boosters",
-  "shopSingleDetail": "One at a time",
-  "shopComboTitle": "Combos",
-  "shopComboDetail": "{count} of a kind, save {percent}%",
-  "@shopComboDetail": {
+  "shopItemSingle": "x{count} {booster}",
+  "@shopItemSingle": {
+    "description": "A coin shop item: boosters of one kind, e.g. x1 Crane",
     "placeholders": {
       "count": {
         "type": "int"
       },
-      "percent": {
+      "booster": {
+        "type": "String"
+      }
+    }
+  },
+  "shopItemCombo": "Combo x{count} {booster}",
+  "@shopItemCombo": {
+    "description": "A coin shop item: a cheaper combo of boosters of one kind, e.g. Combo x3 Crane",
+    "placeholders": {
+      "count": {
         "type": "int"
+      },
+      "booster": {
+        "type": "String"
       }
     }
   },
   "shopWeeklyTitle": "Weekly deal",
-  "shopWeeklyDetail": "{percent}% off, one of each per week",
-  "@shopWeeklyDetail": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      }
-    }
-  },
-  "shopWeeklyWait": "{days, plural, =1{1 day left} other{{days} days left}}",
-  "@shopWeeklyWait": {
-    "description": "On the button of a weekly deal already bought: days until it can be bought again",
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
   "winTitle": "You win!",
   "winSubtitle": "Every passenger is on their way.",
   "winDoubleCoins": "Double coins",

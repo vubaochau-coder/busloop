@@ -285,53 +285,23 @@ abstract class AppLocalizations {
   /// **'Back'**
   String get shopBack;
 
-  /// Heading of the part of the shop where boosters are bought with in-game coins
+  /// A coin shop item: boosters of one kind, e.g. x1 Crane
   ///
   /// In en, this message translates to:
-  /// **'Spend coins'**
-  String get shopCoinSection;
+  /// **'x{count} {booster}'**
+  String shopItemSingle(int count, String booster);
 
-  /// No description provided for @shopSingleTitle.
+  /// A coin shop item: a cheaper combo of boosters of one kind, e.g. Combo x3 Crane
   ///
   /// In en, this message translates to:
-  /// **'Single boosters'**
-  String get shopSingleTitle;
-
-  /// No description provided for @shopSingleDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'One at a time'**
-  String get shopSingleDetail;
-
-  /// No description provided for @shopComboTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Combos'**
-  String get shopComboTitle;
-
-  /// No description provided for @shopComboDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} of a kind, save {percent}%'**
-  String shopComboDetail(int count, int percent);
+  /// **'Combo x{count} {booster}'**
+  String shopItemCombo(int count, String booster);
 
   /// No description provided for @shopWeeklyTitle.
   ///
   /// In en, this message translates to:
   /// **'Weekly deal'**
   String get shopWeeklyTitle;
-
-  /// No description provided for @shopWeeklyDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}% off, one of each per week'**
-  String shopWeeklyDetail(int percent);
-
-  /// On the button of a weekly deal already bought: days until it can be bought again
-  ///
-  /// In en, this message translates to:
-  /// **'{days, plural, =1{1 day left} other{{days} days left}}'**
-  String shopWeeklyWait(int days);
 
   /// No description provided for @winTitle.
   ///

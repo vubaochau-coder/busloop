@@ -1,7 +1,7 @@
 import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/memory_game_store.dart';
 import 'package:busloop/economy/coin_buy_result.dart';
-import 'package:busloop/economy/coin_offer.dart';
+import 'package:busloop/economy/coin_item.dart';
 import 'package:busloop/economy/coin_shop.dart';
 import 'package:busloop/economy/daily_rewards.dart';
 import 'package:busloop/economy/economy_config.dart';
@@ -25,15 +25,16 @@ void main() {
 
   int week(DateTime time) => CoinShop.weekOf(DailyRewards.dayOf(time));
 
-  test('the offers and their prices', () {
-    expect(CoinOffer.single.priceIn(economy), 100);
-    expect(CoinOffer.combo.countIn(economy), 3);
-    expect(CoinOffer.combo.priceIn(economy), 270);
-    expect(CoinOffer.combo.discountIn(economy), 10);
-    expect(CoinOffer.weekly.countIn(economy), 1);
-    expect(CoinOffer.weekly.priceIn(economy), 50);
-    expect(CoinOffer.weekly.discountIn(economy), 50);
-    expect(CoinOffer.single.discountIn(economy), 0);
+  test('the items, their boosters and prices', () {
+    expect(CoinItem.crane.boostersIn(economy), {crane: 1});
+    expect(CoinItem.crane.priceIn(economy), 100);
+    expect(CoinItem.crane.discountIn(economy), 0);
+    expect(CoinItem.recolorCombo.boostersIn(economy), {recolor: 3});
+    expect(CoinItem.recolorCombo.priceIn(economy), 270);
+    expect(CoinItem.recolorCombo.discountIn(economy), 10);
+    expect(CoinItem.weeklyPack.boostersIn(economy), {crane: 1, recolor: 1});
+    expect(CoinItem.weeklyPack.priceIn(economy), 100);
+    expect(CoinItem.weeklyPack.discountIn(economy), 50);
   });
 
   test('weeks run from Monday to Sunday', () {
@@ -44,72 +45,64 @@ void main() {
   });
 
   test('a single booster costs its price', () async {
-    expect(await shop.buy(CoinOffer.single, crane), CoinBuyResult.bought);
+    expect(await shop.buy(CoinItem.crane), CoinBuyResult.bought);
     expect(store.savedInventory.coins, 900);
     expect(store.savedInventory.countOf(crane), 1);
   });
 
   test('a combo gives three of a kind', () async {
-    expect(await shop.buy(CoinOffer.combo, recolor), CoinBuyResult.bought);
+    expect(await shop.buy(CoinItem.recolorCombo), CoinBuyResult.bought);
     expect(store.savedInventory.coins, 730);
     expect(store.savedInventory.countOf(recolor), 3);
   });
 
   test('short of coins nothing changes', () async {
-    store.savedInventory = const Inventory(coins: 269);
-    expect(
-      await shop.buy(CoinOffer.combo, crane),
-      CoinBuyResult.notEnoughCoins,
-    );
-    expect(store.savedInventory, const Inventory(coins: 269));
-    expect(store.savedWeeklyDeals.boughtWeek, isEmpty);
+    store.savedInventory = const Inventory(coins: 99);
+    expect(await shop.buy(CoinItem.weeklyPack), CoinBuyResult.notEnoughCoins);
+    expect(store.savedInventory, const Inventory(coins: 99));
+    expect(store.savedWeeklyDeals.boughtWeek, isNull);
   });
 
-  test('the weekly deal of each kind sells once a week', () async {
+  test('the weekly pack sells once a week', () async {
     expect(await shop.weeklyOpen(), isTrue);
-    expect(await shop.buy(CoinOffer.weekly, crane), CoinBuyResult.bought);
-    expect(store.savedInventory.coins, 950);
+    expect(await shop.buy(CoinItem.weeklyPack), CoinBuyResult.bought);
+    expect(store.savedInventory.coins, 900);
     expect(store.savedInventory.countOf(crane), 1);
-    expect(await shop.buy(CoinOffer.weekly, crane), CoinBuyResult.notThisWeek);
-    expect(store.savedInventory.coins, 950);
-    // Thursday: Monday is in 4 days.
-    expect(await shop.weeklyWait(crane), 4);
-    expect(await shop.weeklyWait(recolor), 0);
-    expect(await shop.weeklyOpen(), isTrue);
-    expect(await shop.buy(CoinOffer.weekly, recolor), CoinBuyResult.bought);
+    expect(store.savedInventory.countOf(recolor), 1);
     expect(await shop.weeklyOpen(), isFalse);
+    expect(await shop.buy(CoinItem.weeklyPack), CoinBuyResult.notThisWeek);
+    expect(store.savedInventory.coins, 900);
+    // Thursday: Monday is in 4 days.
+    expect(await shop.weeklyWait(), 4);
   });
 
-  test('the deal opens again on Monday', () async {
-    await shop.buy(CoinOffer.weekly, crane);
+  test('the pack opens again on Monday', () async {
+    await shop.buy(CoinItem.weeklyPack);
     now = DateTime(2026, 12, 27, 23, 59);
-    expect(await shop.weeklyWait(crane), 1);
+    expect(await shop.weeklyWait(), 1);
     now = DateTime(2026, 12, 28, 0, 1);
-    expect(await shop.weeklyWait(crane), 0);
-    expect(await shop.buy(CoinOffer.weekly, crane), CoinBuyResult.bought);
+    expect(await shop.weeklyOpen(), isTrue);
+    expect(await shop.buy(CoinItem.weeklyPack), CoinBuyResult.bought);
   });
 
-  test('setting the clock back gives no extra deal', () async {
-    await shop.buy(CoinOffer.weekly, crane);
+  test('setting the clock back gives no extra pack', () async {
+    await shop.buy(CoinItem.weeklyPack);
     now = DateTime(2026, 12, 10);
-    expect(await shop.buy(CoinOffer.weekly, crane), CoinBuyResult.notThisWeek);
+    expect(await shop.buy(CoinItem.weeklyPack), CoinBuyResult.notThisWeek);
     expect(store.savedInventory.countOf(crane), 1);
   });
 
   test(
-    'a deal bought with the clock ahead holds until that week is over',
+    'a pack bought with the clock ahead holds until that week is over',
     () async {
       now = DateTime(2027, 1, 6);
-      await shop.buy(CoinOffer.weekly, crane);
+      await shop.buy(CoinItem.weeklyPack);
       // Back to the real date: two weeks early, nothing to buy.
       now = DateTime(2026, 12, 24, 9);
-      expect(
-        await shop.buy(CoinOffer.weekly, crane),
-        CoinBuyResult.notThisWeek,
-      );
-      expect(await shop.weeklyWait(crane), 18);
+      expect(await shop.buy(CoinItem.weeklyPack), CoinBuyResult.notThisWeek);
+      expect(await shop.weeklyWait(), 18);
       now = DateTime(2027, 1, 11);
-      expect(await shop.buy(CoinOffer.weekly, crane), CoinBuyResult.bought);
+      expect(await shop.buy(CoinItem.weeklyPack), CoinBuyResult.bought);
       expect(store.savedInventory.countOf(crane), 2);
     },
   );

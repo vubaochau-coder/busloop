@@ -47,9 +47,7 @@ void main() {
     await store.saveSettings(const Settings(sound: false));
     await store.savePremium(const Premium(adsRemoved: true));
     await store.saveDailyReward(const DailyReward(lastDay: 20809, claims: 3));
-    await store.saveWeeklyDeals(
-      const WeeklyDeals(boughtWeek: {BoosterKind.crane: 2973}),
-    );
+    await store.saveWeeklyDeals(const WeeklyDeals(boughtWeek: 2973));
     await Hive.close();
     final again = await HiveGameStore.open();
     expect((await again.progress()).levelNumber, 12);
@@ -60,10 +58,7 @@ void main() {
       await again.dailyReward(),
       const DailyReward(lastDay: 20809, claims: 3),
     );
-    expect(
-      await again.weeklyDeals(),
-      const WeeklyDeals(boughtWeek: {BoosterKind.crane: 2973}),
-    );
+    expect(await again.weeklyDeals(), const WeeklyDeals(boughtWeek: 2973));
   });
 
   test('an unreadable value counts as a new player', () async {

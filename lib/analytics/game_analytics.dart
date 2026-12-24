@@ -38,14 +38,10 @@ class GameAnalytics {
   void dailyReward(int day, {required bool doubled}) =>
       sink.log('daily_reward', {'day': day, 'doubled': doubled ? 1 : 0});
 
-  /// A coin shop [offer] (`single`, `combo`, `weekly`) of [kind] was bought
-  /// for [price] coins.
-  void coinShopBuy(String offer, BoosterKind kind, {required int price}) =>
-      sink.log('coin_shop_buy', {
-        'offer': offer,
-        'booster': kind.name,
-        'price': price,
-      });
+  /// A coin shop [item] (`crane`, `craneCombo`, `weeklyPack`...) was
+  /// bought for [price] coins.
+  void coinShopBuy(String item, {required int price}) =>
+      sink.log('coin_shop_buy', {'item': item, 'price': price});
 
   Map<String, Object> _level(int levelNumber) => {
     'level_number': levelNumber,
