@@ -7,6 +7,7 @@ import '../../core/l10n_ext.dart';
 import '../../game/lot_game.dart';
 import '../../premium/shop_state.dart';
 import '../shop/premium_sheet_widget.dart';
+import '../shop/shop_rewards.dart';
 import '../shop/shop_screen.dart';
 import 'play_cubit.dart';
 import 'play_feedback.dart';
@@ -46,29 +47,19 @@ final class PlayShop {
   void dispose() => _sub?.cancel();
 
   /// Adds booster packs paid for and the coins given with Premium to the
-  /// inventory, and opens the VIP bay once Premium is bought.
+  /// inventory and shows them on the HUD, and opens the VIP bay once
+  /// Premium is bought.
   Future<void> _claim(ShopState shop) async {
     final lot = game();
     if (shop.premium.adsRemoved && lot != null && !lot.vip) lot.openVip();
-    if (shop.premium.coinsDue) {
-      await cubit.grantCoins(services.economy.premiumCoins);
-      await services.shop?.claimPremiumCoins();
-      feedback.coins();
-    }
-    final packs = shop.premium.unclaimedPacks;
-    if (packs == 0) return;
-    await cubit.grantPacks(packs);
-    await services.shop?.claimPacks(packs);
+    if (await ShopRewards.claim(services) == 0) return;
     feedback.coins();
   }
 
-  /// Opens the shop; coins spent there are read back on return.
-  void openShop(BuildContext context) => unawaited(_openShop(context));
-
-  Future<void> _openShop(BuildContext context) async {
-    await ShopScreen.open(context, services);
-    await cubit.reloadInventory();
-  }
+  /// Opens the shop (coins spent there show on the HUD through the
+  /// wallet).
+  void openShop(BuildContext context) =>
+      unawaited(ShopScreen.open(context, services));
 
   /// The Premium offer; [tell] says when there is no shop here.
   void openPremium(BuildContext context, void Function(String text) tell) {

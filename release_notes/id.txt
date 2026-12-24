@@ -2,3 +2,4 @@
 • Angka di tombol booster dan di Toko memakai font jelas yang sama dengan bagian lain game.
 • Lencana VIP di layar utama tampil baru dan lebih rapi.
 • Toko: kartu Premium lebih ringkas dan menampilkan Aktif jika sudah dibeli; hadiah harian kini tombol timbul.
+• Koin dan booster dari Paket booster langsung masuk setelah dibeli, tanpa harus mulai level.

@@ -65,6 +65,7 @@ class DailyRewardSheetWidget extends StatefulWidget {
   }) async {
     final rewards = DailyRewards(
       store: services.store,
+      wallet: services.wallet,
       economy: services.economy,
       clock: clock,
     );

@@ -1,3 +1,4 @@
+import 'package:busloop/economy/wallet.dart';
 import 'package:busloop/app_services.dart';
 import 'package:busloop/core/app_locale.dart';
 import 'package:busloop/data/memory_game_store.dart';
@@ -118,6 +119,7 @@ void main() {
           DailyRewardSheetWidget(
             rewards: DailyRewards(
               store: MemoryGameStore(),
+              wallet: Wallet(MemoryGameStore()),
               economy: const EconomyConfig(),
             ),
             ads: NoAdService(),

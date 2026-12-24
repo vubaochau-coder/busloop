@@ -1,9 +1,14 @@
+import 'dart:math';
+
 import '../data/game_store.dart';
+import '../data/inventory.dart';
 import '../data/weekly_deals.dart';
 import 'coin_buy_result.dart';
 import 'coin_item.dart';
 import 'daily_rewards.dart';
 import 'economy_config.dart';
+import 'wallet.dart';
+import 'wallet_change.dart';
 
 /// The coin shop (roadmap 10): boosters bought with coins, as [CoinItem]s.
 ///
@@ -15,11 +20,17 @@ import 'economy_config.dart';
 final class CoinShop {
   CoinShop({
     required this.store,
+    required this.wallet,
     required this.economy,
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
+  /// The `Inventory.received` source of the weekly pack: the week of the
+  /// last one, saved in the same write as its coins and boosters.
+  static const weeklySource = 'weekly_pack';
+
   final GameStore store;
+  final Wallet wallet;
   final EconomyConfig economy;
   final DateTime Function() _clock;
 
@@ -31,9 +42,16 @@ final class CoinShop {
 
   /// Days until the weekly pack can be bought again; 0 when it can be
   /// bought now.
-  Future<int> weeklyWait() async {
-    final bought = (await store.weeklyDeals()).boughtWeek;
-    if (bought == null || weekOf(_today) > bought) return 0;
+  Future<int> weeklyWait() async => _weeklyWait(await wallet.load());
+
+  /// The week bought is the later of the inventory's and the shop box's
+  /// (the only one in older saves, behind if the app closed in between).
+  Future<int> _weeklyWait(Inventory inventory) async {
+    final bought = max(
+      (await store.weeklyDeals()).boughtWeek ?? 0,
+      inventory.receivedOf(weeklySource),
+    );
+    if (weekOf(_today) > bought) return 0;
     // The Monday after the week of the last pack, in days since 1970.
     final nextMonday = (bought + 1) * 7 - 3;
     return nextMonday - _today;
@@ -43,22 +61,31 @@ final class CoinShop {
   Future<bool> weeklyOpen() async => await weeklyWait() == 0;
 
   /// Buys [item] when there are coins enough (and, for the weekly pack,
-  /// it is open this week). The weekly pack is marked bought before the
-  /// coins and boosters change hands, so closing the app in between never
-  /// gives it twice.
+  /// it is open this week). The weekly pack is noted in the same save as
+  /// the coins and boosters: closing the app never gives it twice, nor
+  /// marks it bought without giving it.
   Future<CoinBuyResult> buy(CoinItem item) async {
     final price = item.priceIn(economy);
-    var inventory = await store.inventory();
-    if (inventory.coins < price) return CoinBuyResult.notEnoughCoins;
-    if (item.weekly) {
-      if (await weeklyWait() > 0) return CoinBuyResult.notThisWeek;
-      await store.saveWeeklyDeals(WeeklyDeals(boughtWeek: weekOf(_today)));
-    }
-    inventory = inventory.copyWith(coins: inventory.coins - price);
-    for (final e in item.boostersIn(economy).entries) {
-      inventory = inventory.withBooster(e.key, e.value);
-    }
-    await store.saveInventory(inventory);
-    return CoinBuyResult.bought;
+    final week = weekOf(_today);
+    var result = CoinBuyResult.notEnoughCoins;
+    await wallet.update(
+      (inventory) async {
+        if (inventory.coins < price) return null;
+        if (item.weekly && await _weeklyWait(inventory) > 0) {
+          result = CoinBuyResult.notThisWeek;
+          return null;
+        }
+        result = CoinBuyResult.bought;
+        return WalletChange(
+          coins: -price,
+          boosters: item.boostersIn(economy),
+          received: {if (item.weekly) weeklySource: week},
+        );
+      },
+      afterSave: item.weekly
+          ? () => store.saveWeeklyDeals(WeeklyDeals(boughtWeek: week))
+          : null,
+    );
+    return result;
   }
 }

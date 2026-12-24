@@ -15,8 +15,8 @@ import '../../game/ambience/ambience.dart';
 import '../../settings/scene_choice.dart';
 import '../play/play_screen.dart';
 import '../settings/settings_sheet_widget.dart';
-import '../shop/premium_coins.dart';
 import '../shop/premium_sheet_widget.dart';
+import '../shop/shop_rewards.dart';
 import '../shop/shop_screen.dart';
 import '../../widgets/pixel_button_widget.dart';
 import 'widgets/daily_reward_sheet_widget.dart';
@@ -92,7 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _offerDailyReward();
   }
 
-  /// Shows the VIP badge and adds the Premium coins once bought.
+  /// Shows the VIP badge and adds what is bought (packs, Premium coins).
   StreamSubscription<void>? _shopChanges;
   bool get _vip => _services.shop?.state.premium.adsRemoved ?? false;
 
@@ -103,21 +103,25 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   /// Reads the saved level and coins (again after playing or buying),
-  /// adding the coins given with Premium first.
+  /// adding what was bought in the Play Store first (with a ding only when
+  /// the home screen is the one on view).
   Future<void> _refresh() async {
-    if (await PremiumCoins.claim(_services) > 0) {
+    final bought = await ShopRewards.claim(_services);
+    if (bought > 0 && mounted && (ModalRoute.of(context)?.isCurrent ?? true)) {
       _sounds.play(GameSound.coin);
     }
     final progress = await _services.store.progress();
-    final inventory = await _services.store.inventory();
+    final inventory = await _services.wallet.load();
     final daily = await DailyRewards(
       store: _services.store,
+      wallet: _services.wallet,
       economy: _services.economy,
     ).round();
     final weekly =
         _services.economy.isUnlocked(BoosterKind.crane, progress.levelNumber) &&
         await CoinShop(
           store: _services.store,
+          wallet: _services.wallet,
           economy: _services.economy,
         ).weeklyOpen();
     if (!mounted) return;

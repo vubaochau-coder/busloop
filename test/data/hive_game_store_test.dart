@@ -42,6 +42,7 @@ void main() {
       coins: 70,
       boosters: {BoosterKind.recolor: 3},
       gifted: {BoosterKind.crane, BoosterKind.recolor},
+      received: {'booster_pack': 2},
     );
     await store.saveInventory(inventory);
     await store.saveSettings(const Settings(sound: false));

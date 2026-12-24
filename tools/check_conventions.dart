@@ -11,7 +11,10 @@
 //   * lib/engine/ is deterministic: no dart:math (own RNG and integer
 //     math instead), no `double`, no `/` division (it yields a double;
 //     use `~/`);
-//   * tools/ only uses lib/engine/ from the app.
+//   * tools/ only uses lib/engine/ from the app;
+//   * in lib/, only the wallet (lib/economy/wallet.dart) saves the
+//     inventory: coins and boosters change one at a time through it
+//     (roadmap 10).
 //
 // Run from the repo root: dart run tools/check_conventions.dart
 import 'dart:io';
@@ -117,7 +120,25 @@ List<Violation> checkFile(String path, String source) {
       violations.add(Violation(path, problem));
     }
   }
+  final wallet = walletProblemOf(path, source);
+  if (wallet != null) violations.add(Violation(path, wallet));
   return violations;
+}
+
+/// The files of lib/ that may save the inventory: the wallet, and the
+/// stores it saves through.
+bool savesInventory(String path) =>
+    path == 'lib/economy/wallet.dart' || path.startsWith('lib/data/');
+
+final _saveInventory = RegExp(r'\bsaveInventory\s*\(');
+
+/// A file of lib/ saving the inventory past the wallet (two changes at
+/// once could overwrite each other). Comments and strings are ignored.
+String? walletProblemOf(String path, String source) {
+  if (!path.startsWith('lib/') || savesInventory(path)) return null;
+  final code = source.replaceAll(_comment, ' ').replaceAll(_string, "''");
+  if (!_saveInventory.hasMatch(code)) return null;
+  return 'calls saveInventory: change coins and boosters through the Wallet';
 }
 
 final _comment = RegExp(r'//[^\n]*|/\*[\s\S]*?\*/');

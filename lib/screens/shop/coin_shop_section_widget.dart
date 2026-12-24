@@ -13,18 +13,12 @@ import 'coin_item_labels.dart';
 import 'widgets/coin_item_row_widget.dart';
 
 /// The coin part of the shop (roadmap 10): one row per [CoinItem], the
-/// weekly pack first. The player's coins go to [coins] (shown on the app
-/// bar), read on opening and after every purchase.
+/// weekly pack first. Coins and boosters change through the wallet, so
+/// the app bar follows it.
 class CoinShopSectionWidget extends StatefulWidget {
-  const CoinShopSectionWidget({
-    super.key,
-    required this.services,
-    required this.coins,
-    this.clock,
-  });
+  const CoinShopSectionWidget({super.key, required this.services, this.clock});
 
   final AppServices services;
-  final ValueNotifier<int?> coins;
 
   /// The phone's clock; tests set their own.
   final DateTime Function()? clock;
@@ -45,6 +39,7 @@ class CoinShopSectionWidget extends StatefulWidget {
 class _CoinShopSectionState extends State<CoinShopSectionWidget> {
   late final CoinShop _shop = CoinShop(
     store: widget.services.store,
+    wallet: widget.services.wallet,
     economy: widget.services.economy,
     clock: widget.clock,
   );
@@ -63,11 +58,8 @@ class _CoinShopSectionState extends State<CoinShopSectionWidget> {
   }
 
   Future<void> _load() async {
-    final coins = (await widget.services.store.inventory()).coins;
     final owned = !await _shop.weeklyOpen();
-    if (!mounted) return;
-    widget.coins.value = coins;
-    setState(() => _weeklyOwned = owned);
+    if (mounted) setState(() => _weeklyOwned = owned);
   }
 
   Future<void> _buy(CoinItem item) async {

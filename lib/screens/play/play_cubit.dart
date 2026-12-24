@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../ads/ad_service.dart';
@@ -6,29 +8,37 @@ import '../../data/game_store.dart';
 import '../../data/inventory.dart';
 import '../../data/progress.dart';
 import '../../economy/economy_config.dart';
+import '../../economy/wallet.dart';
+import '../../economy/wallet_change.dart';
 import '../../engine/commands/booster_kind.dart';
 import 'play_state.dart';
 
 /// The rules around a level (roadmap 4.6, 4.7, 10): coins, boosters, revive,
 /// unlocks and saved progress. What happens on the board is the engine's
 /// job; the screen applies the engine command once this cubit agrees.
+/// Coins and boosters change only through the [wallet]; the state follows
+/// it, also for changes made elsewhere (a pack bought in the Play Store).
 class PlayCubit extends Cubit<PlayState> {
   PlayCubit({
     required this.store,
+    required this.wallet,
     required this.ads,
     this.economy = const EconomyConfig(),
   }) : super(const PlayState());
 
   final GameStore store;
+  final Wallet wallet;
   final AdService ads;
   final EconomyConfig economy;
 
   Progress _progress = const Progress();
+  StreamSubscription<Inventory>? _walletSub;
 
   /// Reads the saved game and starts the current level.
   Future<void> load() async {
+    _walletSub ??= wallet.changes.listen(_show);
     _progress = await store.progress();
-    final inventory = await store.inventory();
+    final inventory = await wallet.load();
     emit(
       state.copyWith(levelNumber: _progress.levelNumber, inventory: inventory),
     );
@@ -52,9 +62,7 @@ class PlayCubit extends Cubit<PlayState> {
       levelsWon: _progress.levelsWon + 1,
     );
     await store.saveProgress(_progress);
-    await _saveInventory(
-      state.inventory.copyWith(coins: state.inventory.coins + coins),
-    );
+    _show(await wallet.apply(WalletChange(coins: coins)));
   }
 
   /// Watches an ad to multiply the last win's coins, once.
@@ -62,9 +70,7 @@ class PlayCubit extends Cubit<PlayState> {
     if (state.phase != PlayPhase.won || state.coinsDoubled) return false;
     if (!await watchRewardedAd(ads, AdPlacement.doubleCoins)) return false;
     final extra = state.winCoins * (economy.winAdMultiplier - 1);
-    await _saveInventory(
-      state.inventory.copyWith(coins: state.inventory.coins + extra),
-    );
+    _show(await wallet.apply(WalletChange(coins: extra)));
     emit(state.copyWith(coinsDoubled: true, winCoins: state.winCoins + extra));
     return true;
   }
@@ -89,9 +95,9 @@ class PlayCubit extends Cubit<PlayState> {
   /// Later revives: [EconomyConfig.revivePrice] coins.
   Future<bool> reviveWithCoins() async {
     if (state.phase != PlayPhase.jammed) return false;
-    final coins = state.inventory.coins - economy.revivePrice;
-    if (coins < 0) return false;
-    await _saveInventory(state.inventory.copyWith(coins: coins));
+    final paid = await wallet.apply(WalletChange(coins: -economy.revivePrice));
+    if (paid == null) return false;
+    _show(paid);
     await _revived();
     emit(state.copyWith(phase: PlayPhase.playing));
     return true;
@@ -112,16 +118,13 @@ class PlayCubit extends Cubit<PlayState> {
     final playable =
         state.phase == PlayPhase.playing || state.phase == PlayPhase.jammed;
     if (!playable || !isUnlocked(kind)) return false;
-    final inventory = state.inventory;
-    if (inventory.countOf(kind) > 0) {
-      await _saveInventory(inventory.withBooster(kind, -1));
-    } else if (inventory.coins >= economy.boosterPrice) {
-      await _saveInventory(
-        inventory.copyWith(coins: inventory.coins - economy.boosterPrice),
-      );
-    } else {
-      return false;
-    }
+    final paid = await wallet.update(
+      (inventory) => inventory.countOf(kind) > 0
+          ? WalletChange(boosters: {kind: -1})
+          : WalletChange(coins: -economy.boosterPrice),
+    );
+    if (paid == null) return false;
+    _show(paid);
     emit(state.copyWith(phase: PlayPhase.playing));
     return true;
   }
@@ -140,35 +143,12 @@ class PlayCubit extends Cubit<PlayState> {
     if (bayByAd) {
       if (!await watchRewardedAd(ads, AdPlacement.openBay)) return false;
     } else {
-      final inventory = state.inventory;
-      await _saveInventory(
-        inventory.copyWith(coins: inventory.coins - economy.bayPrice),
-      );
+      final paid = await wallet.apply(WalletChange(coins: -economy.bayPrice));
+      if (paid == null) return false;
+      _show(paid);
     }
     emit(state.copyWith(phase: PlayPhase.playing));
     return true;
-  }
-
-  /// Adds [count] bought booster packs: boosters of every kind and coins.
-  Future<void> grantPacks(int count) async {
-    var inventory = state.inventory.copyWith(
-      coins: state.inventory.coins + economy.packCoins * count,
-    );
-    for (final kind in BoosterKind.values) {
-      inventory = inventory.withBooster(kind, economy.packBoosters * count);
-    }
-    await _saveInventory(inventory);
-  }
-
-  /// Adds [coins] (the coins given with Premium).
-  Future<void> grantCoins(int coins) => _saveInventory(
-    state.inventory.copyWith(coins: state.inventory.coins + coins),
-  );
-
-  /// Reads the inventory again, after the shop spent coins on boosters.
-  Future<void> reloadInventory() async {
-    final inventory = await store.inventory();
-    if (!isClosed) emit(state.copyWith(inventory: inventory));
   }
 
   /// After a win: the next level.
@@ -184,17 +164,23 @@ class PlayCubit extends Cubit<PlayState> {
   /// Starts [levelNumber], giving the gift of every booster unlocked by now
   /// and not given yet (also for players who skipped an unlock level).
   Future<void> _startLevel(int levelNumber) async {
-    var inventory = state.inventory;
     BoosterKind? unlocked;
-    for (final kind in BoosterKind.values) {
-      if (!economy.isUnlocked(kind, levelNumber)) continue;
-      if (inventory.gifted.contains(kind)) continue;
-      inventory = inventory
-          .withBooster(kind, economy.unlockGift)
-          .copyWith(gifted: {...inventory.gifted, kind});
-      unlocked = kind;
-    }
-    if (inventory != state.inventory) await _saveInventory(inventory);
+    _show(
+      await wallet.update((inventory) {
+        final gifts = [
+          for (final kind in BoosterKind.values)
+            if (economy.isUnlocked(kind, levelNumber) &&
+                !inventory.gifted.contains(kind))
+              kind,
+        ];
+        if (gifts.isEmpty) return null;
+        unlocked = gifts.last;
+        return WalletChange(
+          boosters: {for (final kind in gifts) kind: economy.unlockGift},
+          gifted: gifts.toSet(),
+        );
+      }),
+    );
     emit(
       state.copyWith(
         phase: PlayPhase.playing,
@@ -210,8 +196,16 @@ class PlayCubit extends Cubit<PlayState> {
     await store.saveProgress(_progress);
   }
 
-  Future<void> _saveInventory(Inventory inventory) async {
-    await store.saveInventory(inventory);
-    emit(state.copyWith(inventory: inventory));
+  /// Shows the coins and boosters as the wallet saved them.
+  void _show(Inventory? inventory) {
+    if (inventory != null && !isClosed) {
+      emit(state.copyWith(inventory: inventory));
+    }
+  }
+
+  @override
+  Future<void> close() async {
+    await _walletSub?.cancel();
+    return super.close();
   }
 }

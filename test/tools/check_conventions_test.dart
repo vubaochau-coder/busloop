@@ -177,6 +177,28 @@ void main() {
     );
   });
 
+  group('inventory saved only by the wallet', () {
+    const call = 'await store.saveInventory(inventory);\n';
+
+    test('the wallet and the stores may save it', () {
+      expect(checkFile('lib/economy/wallet.dart', call), isEmpty);
+      expect(checkFile('lib/data/hive_game_store.dart', call), isEmpty);
+    });
+
+    test('anything else in lib/ may not', () {
+      expect(checkFile('lib/economy/coin_shop.dart', call), hasLength(1));
+      expect(checkFile('lib/screens/play/play_cubit.dart', call), hasLength(1));
+    });
+
+    test('tests, comments and strings are not counted', () {
+      expect(checkFile('test/data/store_test.dart', call), isEmpty);
+      expect(
+        checkFile('lib/economy/coin_shop.dart', '// saveInventory(x)\n'),
+        isEmpty,
+      );
+    });
+  });
+
   test('the repository itself follows the conventions', () {
     expect(checkRepo(Directory.current), isEmpty);
   });

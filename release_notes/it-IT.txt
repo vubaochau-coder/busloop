@@ -2,3 +2,4 @@
 • I numeri sui potenziamenti e nel Negozio usano lo stesso carattere chiaro del resto del gioco.
 • Il badge VIP nella schermata iniziale ha un nuovo look più pulito.
 • Negozio: la scheda Premium è più semplice e mostra Attivo se l'hai già; il regalo giornaliero ora è un pulsante in rilievo.
+• Monete e potenziamenti del Pacchetto potenziamenti arrivano subito dopo l'acquisto, senza avviare un livello.

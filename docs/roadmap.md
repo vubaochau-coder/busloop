@@ -308,8 +308,8 @@ trường `"v"`.
 |---|---|
 | `busloop_settings_v1` | Hiệu ứng âm thanh và mức (`sound`, `soundVolume`), nhạc nền và mức (`music`, `musicVolume`), ngôn ngữ (thiếu trường mới thì lấy mặc định; trường `haptics` của bản có rung bị bỏ qua; trường tốc độ 1x / 2x của lối chơi cũ bỏ ở giai đoạn 10, vẫn đọc được dữ liệu cũ) |
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
-| `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại) |
-| `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho, xu tặng kèm Premium chưa cộng (`coinsDue`) |
+| `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại), `received`: số hàng Play đã cộng theo nguồn (`booster_pack`, `premium_coins`), tuần mua ưu đãi (`weekly_pack`) và ngày nhận quà (`daily_reward`) gần nhất (save cũ không có thì là 0) |
+| `busloop_premium_v1` | Gói không quảng cáo; bộ đếm chỉ tăng những gì Play đã giao: `packsBought` (gói booster), `premiumCoinGifts` (lần được 500 xu Premium); `deliveredTokens`: mã 20 giao dịch Play gần nhất đã đếm. Save cũ (`unclaimedPacks`, `coinsDue`) đọc thành bộ đếm, nên đúng phần còn nợ vẫn được cộng |
 | `busloop_daily_v1` | Quà hằng ngày: ngày lịch của lần nhận gần nhất, số lần đã nhận |
 | `busloop_shop_v1` | Cửa hàng xu: tuần mua ưu đãi tuần gần nhất |
 | `busloop_cosmetics_v1` | Skin xe đã mở và đang dùng (chừa sẵn, làm sau) |
@@ -319,6 +319,45 @@ Mỗi box lưu **một** chuỗi JSON dưới khoá `data` (ví dụ `{"v":1,"le
 "levelsWon":11,"jams":3,"revives":1}`). Đọc lỗi thì coi như người chơi mới.
 Code đọc / ghi qua một interface `GameStore` (Hive trong app, bộ nhớ trong
 test), gọn hơn Akari (mỗi box một store) vì dữ liệu còn ít.
+
+**Xu và booster chỉ đổi qua `Wallet`** (`lib/economy/wallet.dart`, một ví
+cho cả app, giữ trong `AppServices`). Ví là chỗ duy nhất đọc / ghi
+`busloop_inventory_v1` (qua interface hẹp `InventoryStore`; trong `lib/`,
+ngoài ví và `lib/data/` mà gọi `saveInventory` thì `check_conventions` báo
+lỗi). API công khai:
+
+- `inventory` (số hiện tại), `changes` (stream mỗi lần lưu), `load()`.
+- `apply(WalletChange)`: cộng / trừ xu, booster, đánh dấu quà mở khoá; trừ
+  quá số đang có thì từ chối, không đổi gì (`null`).
+- `update(decide, afterSave)`: `decide` chọn thay đổi dựa trên
+  kho **tại lượt của mình** (ví dụ còn booster thì dùng, hết thì trả xu);
+  cái gì không được tách rời khỏi xu thì nằm trong `received` (cùng một lần
+  ghi: gói Play đã cộng, tuần đã mua ưu đãi, ngày đã nhận quà); `afterSave`
+  chỉ chép lại sang box khác, mất cũng tự bù từ `received`.
+
+Mọi yêu cầu xếp hàng, chạy **lần lượt** theo thứ tự gọi: yêu cầu sau thấy
+kho đúng như yêu cầu trước để lại, kiểm tra rồi mới lưu. Vì vậy hai yêu cầu
+cùng lúc (dùng booster đúng lúc gói Play về, chạm đúp nút nhận quà) không
+ghi đè nhau, không tiêu cùng một số xu hai lần, không nhận quà hai lần. Màn
+chơi, cửa hàng, màn hình chính chỉ gửi yêu cầu và vẽ lại theo `changes`,
+không giữ bản kho riêng để ghi.
+
+**Hàng Play giao: cộng đúng một lần** (chủ dự án hỏi 2026-12-24). Hai bộ
+đếm chỉ tăng: `ShopCubit` đếm cái Play đã giao (`busloop_premium_v1`), ví
+đếm cái đã cộng (`Inventory.received`, nằm cùng xu trong
+`busloop_inventory_v1`). Phần còn nợ = đã giao − đã cộng, tính trong lượt
+của ví (`ShopRewards.due`), và xu, booster cùng số "đã cộng" mới được lưu
+trong **một lần ghi**. Tắt app ở bất kỳ đâu: chưa ghi thì lần sau cộng
+lại, đã ghi thì lần sau thấy hết nợ; không mất, không cộng đôi. Ví không
+cần biết Play: nó chỉ lưu `received` như một phần của `WalletChange`.
+
+**Lưu trước, đóng đơn sau.** Play còn giữ một giao dịch cho tới khi app gọi
+`PurchaseGateway.finish` (consume gói booster, acknowledge Premium), và
+`ShopCubit` chỉ gọi khi giao dịch đã được đếm và lưu kèm mã (`purchaseToken`).
+Không dùng `autoConsume` của `in_app_purchase` (plugin đóng đơn trước khi app
+kịp lưu, app tắt lúc đó thì mất gói đã trả tiền). Mỗi lần mở app hoặc mở cửa
+hàng, `refresh` hỏi Play các giao dịch đang giữ: chưa đếm thì đếm, đếm rồi
+thì chỉ đóng lại.
 
 ### 3.4. Tất định (bắt buộc)
 
@@ -1129,12 +1168,13 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   **Premium** (một lần, bỏ quảng cáo xen kẽ + chỗ đỗ VIP vĩnh viễn, mục
   4.10; mở cả từ chỗ VIP trên trạm; khôi phục khi cài lại, thu hồi khi
   hoàn tiền; **tặng ngay 500 xu** khi mua, chủ dự án chọn 2026-12-24,
-  `premiumCoins`: lúc mua ghi `coinsDue` vào `busloop_premium_v1`, màn hình
-  chính hay màn chơi cộng xu vào kho rồi mới xoá cờ; khôi phục khi cài lại
-  không tặng thêm) và
-  `booster_pack` (mua nhiều lần: 3 mỗi loại booster + 300 xu). Gói booster đã
-  trả tiền được ghi vào `busloop_premium_v1` trước, rồi mới cộng vào kho, để
-  không mất khi app tắt giữa chừng. Skin xe pixel là hướng mở rộng (chừa sẵn
+  `premiumCoins`: lúc mua tăng `premiumCoinGifts` trong `busloop_premium_v1`;
+  khôi phục khi cài lại không tặng thêm) và
+  `booster_pack` (mua nhiều lần: 3 mỗi loại booster + 300 xu). Gói đã trả
+  tiền được đếm vào `packsBought` trước, để không mất khi app tắt giữa
+  chừng. Cộng ngay khi Play giao hàng, ở màn hình đang mở (`ShopRewards`:
+  màn hình chính, cửa hàng hay màn chơi), đúng một lần nhờ bộ đếm "đã cộng"
+  trong kho (mục 3.3). Skin xe pixel là hướng mở rộng (chừa sẵn
   box `busloop_cosmetics_v1`).
 - **Cửa hàng xu** (chủ dự án chốt 2026-12-24; `CoinShop`, `CoinItem`):
   dưới 2 gói tiền thật, **mỗi món một hàng** (thẻ pixel): bên trái icon và
@@ -1611,6 +1651,36 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mãi mãi", đã mua thì bỏ dòng "Đã mua" ở cuối, thay bằng thẻ "Đã kích
   hoạt" cạnh chữ Premium (chuỗi mới `shopActive`, 15 ngôn ngữ). Test thêm:
   Premium đã mua có "Đã kích hoạt", không có nút, không có dòng mô tả.
+- ✅ Sửa xu và booster của gói mua bằng tiền không hiện ngay, gom tiền về một ví
+  (`fix/shop-pack-coins-now`, chủ dự án báo 2026-12-24, mục 10): trước đây
+  chỉ màn chơi cộng gói `booster_pack` vào kho nên mua ở cửa hàng mở từ màn
+  hình chính phải bấm "Chơi" mới thấy xu. Nay `ShopRewards` (thay
+  `PremiumCoins`) cộng cả gói lẫn 500 xu Premium ngay khi Play giao hàng, ở
+  màn hình chính, cửa hàng (số xu góc trên cập nhật) hay màn chơi (đọc lại
+  kho, HUD và nút booster cập nhật); các màn gọi cùng lúc chỉ cộng một lần.
+  Mở app mà còn gói chưa cộng thì màn hình chính cộng luôn. Test: cộng gói
+  và xu Premium một lần, gọi cùng lúc không cộng đôi, gói giao giữa lúc đang
+  cộng vẫn được cộng, cửa hàng hiện số xu mới ngay sau khi mua, màn hình
+  chính cộng gói còn treo. Cùng PR (chủ dự án yêu cầu): **mọi thay đổi xu
+  và booster gom về `Wallet`** (mục 3.3): `PlayCubit`, `CoinShop`,
+  `DailyRewards`, `ShopRewards` không tự đọc - sửa - ghi kho nữa; luật
+  `check_conventions` chặn `saveInventory` ngoài ví. Test: 20 yêu cầu cùng
+  lúc đều được cộng, hai lần tiêu cùng lúc chỉ một lần qua, quyết định thấy
+  kết quả của yêu cầu trước, hook chạy trong cùng lượt, yêu cầu lỗi không
+  chặn hàng, chạm đúp nhận quà ngày / mua ưu đãi tuần chỉ được một lần, màn
+  chơi hiện ngay thay đổi từ nơi khác, luật mới của `check_conventions`.
+  Thêm (chủ dự án hỏi ví không biết gói chưa cộng thì sao đảm bảo): bỏ cặp
+  ghi hai box "cộng kho rồi xoá cờ" (tắt app giữa chừng thì cộng đôi), thay
+  bằng hai bộ đếm chỉ tăng `packsBought` / `premiumCoinGifts` và
+  `Inventory.received`, cộng và ghi nhận trong một lần ghi (mục 3.3); save
+  cũ chuyển sang bộ đếm khi đọc. Test: JSON và chuyển save cũ của
+  `Premium` / `Inventory`, chỉ cộng phần chưa nhận, mở lại app không cộng
+  lại, `WalletChange` không cho đếm lùi.
+  Thêm (chủ dự án duyệt 2026-12-24): lưu giao dịch kèm mã **trước**, đóng
+  đơn với Play **sau** (mục 3.3), mở app thì nhận lại giao dịch còn dở; quà
+  ngày và ưu đãi tuần ghi cùng một lần với xu. Test: tắt app trước khi lưu
+  và trước khi đóng đơn, báo trùng nhiều lần, `PlayBillingGateway` với Play
+  giả. Chưa thử mua thật trên máy.
 - 🟡 Thông báo cập nhật của Google Play (`feat/play-in-app-update`, mục
   10): `in_app_update`, `AppUpdateCubit` (linh hoạt, bắt buộc khi độ ưu tiên
   ≥ 4, từ chối thì 3 ngày sau mới hỏi lại bản đó), bảng "Có bản mới!" trên
@@ -1802,6 +1872,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Cửa hàng xu** (chủ dự án chốt, duyệt mockup): mỗi món một hàng, tên ghi rõ món, nút giá bên phải, thẻ `-N%` góc trên phải. x1 mỗi loại 100 xu làm "chim mồi", combo x3 mỗi loại 270 xu, ưu đãi tuần 1 Cẩu Xe + 1 Xáo Màu 100 xu (giảm 50%, một lần mỗi tuần lịch, thứ Hai đến Chủ nhật). Game offline nên chống chỉnh giờ bằng tuần của lần mua gần nhất: lùi giờ không mua thêm, chỉnh tới chỉ mượn ưu đãi tuần sau. Số xu ở thanh trên cửa hàng. Chấm đỏ ở nút Cửa hàng khi ưu đãi tuần chưa mua, từ khi Cẩu Xe mở. Giá qua Remote Config |
 | 2026-12-24 | **Huy hiệu VIP ở màn hình chính** (chủ dự án chọn phương án C trong 3 mockup): huy hiệu pixel vàng vương miện + "VIP" cạnh nút quà điểm danh, chạm mở bảng Premium. **Premium tặng ngay 500 xu** (chủ dự án hỏi 1000 có nhiều không, chọn 500 để không lệch kinh tế xu: bằng 5 booster lẻ); chỉ tặng lúc mua, khôi phục không tặng |
 | 2026-12-24 | **Số dùng Nunito ở mọi chỗ** (chủ dự án: chữ số pixel vẽ tay xấu, chỗ Nunito chỗ pixel mất đồng bộ), bỏ `PixelDigitsWidget`; tiêu đề pixel giữ nguyên. Biểu tượng pixel vẽ theo ô nguyên pixel vật lý để không vỡ ở cỡ nhỏ. **Huy hiệu VIP bỏ vương miện** (vỡ ở cỡ huy hiệu): chữ "VIP" Nunito giãn rộng trên khung vàng, 2 đốm lấp lánh pixel (chủ dự án chọn kiểu C trong 3 mockup). Nút quà ở màn hình chính thành nút pixel nổi; Cửa hàng bỏ icon ở tiêu đề, thẻ Premium bỏ mô tả, đã mua thì thẻ "Đã kích hoạt" cạnh tên thay dòng "Đã mua" |
+| 2026-12-24 | **Gói mua bằng tiền cộng vào kho ngay khi Play giao hàng**, ở bất kỳ màn nào đang mở (màn hình chính, cửa hàng, màn chơi), thay vì chỉ màn chơi cộng (chủ dự án báo xu không hiện ngay sau khi mua). Thay quyết định 2026-12-21 "xu trên màn hình chính cập nhật sau lần chơi kế tiếp" |
+| 2026-12-24 | **Xu và booster chỉ đổi qua một `Wallet`** (chủ dự án yêu cầu: một khối xử lý tiền trong game, chỉ công khai vài API, hai yêu cầu cùng lúc không được gây lỗi): mọi thay đổi xếp hàng chạy lần lượt, quyết định dựa trên kho tại lượt của mình, phần ghi đi kèm chạy trong cùng lượt; `check_conventions` chặn ghi kho ngoài ví (mục 3.3). Chống sửa save trên máy root / giả giao dịch Play cần server, chưa làm |
+| 2026-12-24 | **Hàng Play giao được cộng đúng một lần nhờ hai bộ đếm chỉ tăng** (đã giao ở `busloop_premium_v1`, đã cộng ở `Inventory.received`), cộng và ghi nhận trong một lần ghi; bỏ cờ "chưa cộng" (`unclaimedPacks`, `coinsDue`) vì phải ghi hai box, tắt app giữa chừng thì cộng đôi. Save cũ đọc thành bộ đếm |
+| 2026-12-24 | **Lưu giao dịch Play kèm mã trước, rồi mới đóng đơn** (chủ dự án duyệt): bỏ `autoConsume` của plugin vì app tắt giữa chừng thì mất gói đã trả tiền; giao dịch còn dở được nhận lại khi mở app. Quà ngày, ưu đãi tuần ghi cùng một lần với xu |
 
 ## 13. Còn cần chốt
 

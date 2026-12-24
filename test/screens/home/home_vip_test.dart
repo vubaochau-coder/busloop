@@ -5,7 +5,7 @@ import 'package:busloop/data/progress.dart';
 import 'package:busloop/main.dart';
 import 'package:busloop/premium/shop_cubit.dart';
 import 'package:busloop/screens/home/home_screen.dart';
-import 'package:busloop/screens/shop/premium_coins.dart';
+import 'package:busloop/screens/shop/shop_rewards.dart';
 import 'package:busloop/screens/shop/premium_sheet_widget.dart';
 import 'package:busloop/widgets/pixel_icon_widget.dart';
 import 'package:flutter/material.dart';
@@ -69,12 +69,21 @@ void main() {
   });
 
   testWidgets('the home screen adds the Premium coins once', (tester) async {
-    final store = _store(const Premium(adsRemoved: true, coinsDue: true));
+    final store = _store(const Premium(adsRemoved: true, premiumCoinGifts: 1));
     final services = (await tester.runAsync(() => _services(store)))!;
     await _home(tester, services);
     expect(store.savedInventory.coins, 500);
-    expect(store.savedPremium.coinsDue, isFalse);
-    expect(await tester.runAsync(() => PremiumCoins.claim(services)), 0);
+    expect(store.savedInventory.receivedOf('premium_coins'), 1);
+    expect(await tester.runAsync(() => ShopRewards.claim(services)), 0);
     expect(store.savedInventory.coins, 500);
+  });
+
+  testWidgets('the home screen adds booster packs paid for', (tester) async {
+    final store = _store(const Premium(packsBought: 1));
+    final services = (await tester.runAsync(() => _services(store)))!;
+    await _home(tester, services);
+    expect(store.savedInventory.coins, 300);
+    expect(store.savedInventory.receivedOf('booster_pack'), 1);
+    expect(find.text('300'), findsWidgets, reason: 'the wallet shows them');
   });
 }

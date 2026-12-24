@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-import '../data/inventory.dart';
 import '../engine/commands/booster_kind.dart';
 
 /// What one day of the daily reward gives (roadmap 10).
@@ -17,15 +16,6 @@ final class DailyPrize extends Equatable {
     coins: coins * factor,
     boosters: {for (final e in boosters.entries) e.key: e.value * factor},
   );
-
-  /// [inventory] with this prize added.
-  Inventory addTo(Inventory inventory) {
-    var result = inventory.copyWith(coins: inventory.coins + coins);
-    for (final e in boosters.entries) {
-      result = result.withBooster(e.key, e.value);
-    }
-    return result;
-  }
 
   @override
   List<Object?> get props => [
