@@ -419,7 +419,8 @@ Xe chỉ chạy thẳng theo hướng đầu xe, không lùi, không rẽ trong 
   **không xe nào ở trạm cùng màu với khách ở ô lề nào**. Kiểm tra ngay, không
   có thời gian chờ.
 - Còn chỗ đỗ trống thì không bao giờ kẹt: luôn có ít nhất một xe trong bãi
-  đi được (mục 8.1).
+  đi được (mục 8.1). Từ khi có khoá và barie thì không còn đúng; luật kẹt
+  mở rộng ở mục 4.12.
 - Kẹt thì hiện bảng: hồi sinh, dùng booster ở thanh dưới, hoặc chơi lại. Bảng
   nói rõ: "Trạm đầy, không xe nào đón được khách đang đứng sát lề".
 
@@ -558,21 +559,60 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   vào ví ngay.
 - Không còn nút **1x / 2x**: lối chơi theo lượt không cần.
 
-### 4.9. Cơ chế mở rộng (sau MVP, mở khóa dần theo màn)
+### 4.9. Cơ chế mở rộng (mở dần theo màn, chốt 2026-12-24)
 
-Engine chừa sẵn `passenger.kind`, `bus.length` và ô đặc biệt trong bãi:
+Làm trong 14 ngày thử kín, **xong trước bản 1.0** (sau 1.0 màn bị đóng
+băng, mục 8.5). Màn 1–29 giữ nguyên; trong chuỗi màn chính, cơ chế chỉ
+xuất hiện từ màn 30, mỗi cơ chế mở bằng một **màn vẽ tay** (`level_<N>.json`)
+kèm **thẻ "Cơ chế mới"** khi gặp lần đầu. Số màn mở cơ chế là đề xuất,
+chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 
-- **Ô bê tông / cột trụ** trong bãi: chắn đường vĩnh viễn, tạo hình bãi
-  không phải hình chữ nhật.
-- **Khách "?"**: chưa thấy màu cho tới khi xuống ô lề.
-- **Xe "?"**: chưa thấy màu cho tới khi đường trước mũi xe trống.
-- **Xe dài 4** (8 chỗ); **xe khoá** cần một xe khác rời bãi mới mở.
-- **Trạm hai phía** hoặc nhiều vùng khách (bố cục mới, mục 7).
+| Cơ chế | Trạng thái | Mở ở màn | Luật |
+|---|---|---|---|
+| Thử thách hằng ngày | ⬜ trước 1.0 | 10 | Mục 9 |
+| Xe "?" | ⬜ trước 1.0 | 30 | 4.11 |
+| Khoá + chìa do khách cầm (trên xe) | ⬜ trước 1.0 | 45 | 4.12 |
+| Barie | ⬜ trước 1.0 | 60 | 4.12 |
+| Nhà xe (ô chứa vài xe xếp hàng, xe đầu ra thì xe sau hiện ở cửa) | ⬜ sau 1.0 | — | Cần xem xét kỹ |
+| Khách đổi cột (khách cột đông sang cột vừa trống) | ⬜ sau 1.0 | — | Chưa chốt luật |
+| Đoàn khách (2–3 khách cùng màu nối dây, chỉ lên khi một xe còn đủ ghế cho cả đoàn) | ⬜ sau 1.0 | — | Đổi luật 4.3 |
+| Ô bê tông / hàng rào cố định | ⛔ | — | Xe chỉ chạy thẳng: vật chắn vĩnh viễn trước mũi xe thì xe không bao giờ ra, nên bộ sinh không được cho xe chĩa vào, tức vật chắn không chắn ai. Thay bằng barie mở được |
+| Khách "?" (lẻ hoặc theo cụm) | ⛔ | — | Che khách sau lề trái triết lý 2; cụm cùng màu thì vô nghĩa, khác màu thì đoán mò |
+| Xe ngủ (đếm lượt) | ⛔ | — | Nhiều xe ngủ mở lần lượt hay cùng lúc không rõ |
+| Xe dài 4 | ⛔ | — | Không vừa khung chỗ đỗ, phải sửa hoạt cảnh |
+| Trạm hai phía / nhiều vùng khách | ⛔ | — | Không vừa màn hình dọc |
 
-- **Khách đổi cột (ý tưởng, chưa chốt)**: về cuối màn có cột hết khách
-  sớm, nhịp chơi chậm lại. Ý định: khách đang chờ ở cột còn đông di chuyển
-  sang cột trống (có hoạt cảnh), vẫn giữ luật quét từng hàng (4.3). Gợi ý
-  ban đầu: khách cuối cột dài nhất sang cột vừa trống. Chốt luật cụ thể sau.
+### 4.11. Xe "?" (chốt 2026-12-24, chưa làm)
+
+- Xe "?" vẽ xám có dấu `?`, **lộ màu khi đường trước mũi xe ra tới mép bãi
+  trống**, tức đúng lúc xe chạm được. Không bao giờ phải chạm mù.
+- Đã lộ thì không ẩn lại: xe không bao giờ vào lại bãi nên đường chỉ thoáng
+  thêm. Engine không lưu trạng thái lộ: "đang ẩn" = xe có cờ ẩn và
+  `blockerOf` khác null. Có sự kiện lộ màu cho hoạt cảnh.
+- Bộ sinh chỉ đặt "?" lên xe đang bị chắn lúc đầu màn. Luật thắng / kẹt,
+  lời giải mẫu, chơi bừa không đổi.
+- Cẩu Xe nhấc xe "?": lộ màu lúc nhấc. Xáo Màu: xe "?" vẫn ẩn, màu thật vẫn
+  bị xáo.
+- Không chọn: lộ khi xe bên cạnh rời đi (khó đoán), lộ khi tới trạm (chạm mù).
+
+### 4.12. Khoá, chìa và barie (chốt 2026-12-24, chưa làm)
+
+- **Xe khoá**: một xe trong bãi có ổ khoá; một khách trong vùng khách cầm
+  **chìa** cùng ký hiệu. Khách đó lên xe thì khoá mở (hoạt cảnh chìa bay
+  từ khách xuống ổ khoá). Chạm xe đang khoá: không đi, ổ khoá rung, khách
+  cầm chìa nháy; không tính nước đi. Xe khoá vẫn chắn đường như xe thường.
+- **Barie**: nằm trên cạnh giữa hai ô hoặc trên mép bãi, không chiếm ô;
+  chắn mọi xe chạy qua cạnh đó tới khi khách cầm chìa của nó lên xe.
+- **Bộ sinh**: khách cầm chìa chọn trong số khách lên xe **trước** lúc lời
+  giải mẫu cần lấy xe khoá (hoặc xe đầu tiên đi qua barie). Cột khách dựng
+  theo lời giải mẫu nên mỗi màn vẫn có ít nhất một cách thắng. Kiểm tra "gỡ
+  được", chơi bừa và lời giải mẫu tính cả khoá.
+- **Mở rộng luật kẹt** (4.4): với khoá, còn chỗ đỗ trống mà mọi xe đi được
+  đều đang khoá là có thể xảy ra. Kẹt = không xe nào chạm được **và** không
+  ai lên xe được (gồm trường hợp cũ: trạm đầy, không xe nào đón được khách
+  sát lề). Thẻ kẹt nói rõ nguyên nhân.
+- **Cẩu Xe nhấc được xe khoá** (để gỡ trường hợp trên); xe cẩu đi thì khoá
+  của nó bỏ, chìa của khách thành khách thường.
 
 ### 4.10. Chỗ đỗ khoá, chỗ VIP (giai đoạn 11d: 11d-1 phần vẽ, 11d-2 chạm chỗ khoá, VIP)
 
@@ -1020,8 +1060,15 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
 - Hiện 6 hàng khách gần lề ở mọi màn.
 - Số đo bản thử (300 lượt chơi bừa): màn mẫu 1 / 2 / 3 / 4 / 5 thắng 100% /
   98% / 72% / 35% / 21%.
-- Có thể có **màn khó** định kỳ (ví dụ mỗi 10 màn, khoảng thắng khi chơi bừa
-  thấp hơn); chốt sau (mục 13).
+- **Không có màn khó định kỳ trong chuỗi màn chính** (chủ dự án chốt
+  2026-12-24): nâng thành **thử thách hằng ngày**, chưa làm. Mỗi ngày lịch
+  một màn ngoài chuỗi chính (không đổi số màn, không đụng `seeds.json` và
+  golden test), dựng từ seed theo ngày với tham số nhóm màn khó, tìm seed
+  ngay trên máy, offline, mọi máy cùng màn. Dùng cả cơ chế mới (4.9).
+  Thắng lần đầu trong ngày **+20 xu**, nút x2 xem quảng cáo có thưởng; thua
+  thì chơi lại tuỳ ý, booster và hồi sinh như màn thường. Chống chỉnh giờ
+  như quà hằng ngày. Nút ở màn hình chính (chấm đỏ khi hôm nay chưa thắng),
+  mở từ màn 10. Analytics `daily_challenge_start`, `daily_challenge_win`.
 
 ## 10. Kiếm tiền & dữ liệu
 
@@ -1161,7 +1208,8 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 10 | ✅ **Màn chơi mới** | Flame: bãi, trạm, vùng khách, xe chạy theo đường, hoạt cảnh mục 4.8, sprite xe mới; nối lại HUD, booster, thẻ, xu, quảng cáo, analytics; xoá engine và phần vẽ cũ | Chơi liên tục nhiều màn trên máy thật, chủ dự án duyệt cảm giác |
 | 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung, ngôn ngữ) (✅ 11b), font pixel, icon, splash (✅ 11c), trạm có chỗ khoá / VIP và mũi tên trên xe (11d), trang store (11e) | Sẵn sàng close testing |
 | 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
-| 13+ | ⬜ Mở rộng | Ô bê tông, khách / xe "?", xe dài 4, skin xe… | Theo số liệu phân tích |
+| 13 | ⬜ Cơ chế trước 1.0 | Làm trong 14 ngày thử kín: thử thách hằng ngày, xe "?", khoá + chìa, barie, luật kẹt mở rộng (mục 4.9, 4.11, 4.12, 9); chỉnh độ khó theo số liệu thử kín, chạy lại `build_seeds` lần cuối | Bản 1.0.0, màn đóng băng |
+| 14+ | ⬜ Mở rộng | Nhà xe, khách đổi cột, đoàn khách, trang trí mua bằng xu, sự kiện mùa, lưu đám mây… | Theo số liệu phân tích |
 
 ### Backlog
 
@@ -1316,6 +1364,16 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 **Chưa làm (⬜)**
 
+- ⬜ **Giai đoạn 13, cơ chế trước 1.0** (chủ dự án chốt 2026-12-24), mỗi
+  đợt một bản thử kín:
+  1. ⬜ Bản 0.6: việc nền (thẻ "Cơ chế mới", cột mở cơ chế trong
+     `DifficultyTable`, `generatorVersion` 2 từ màn 30), thử thách hằng
+     ngày (mục 9), xe "?" (4.11).
+  2. ⬜ Bản 0.7: khoá + chìa trên xe, luật kẹt mở rộng, Cẩu Xe nhấc xe
+     khoá (4.12).
+  3. ⬜ Bản 0.8: barie (4.12).
+  4. ⬜ Chỉnh bảng độ khó theo số liệu thử kín, chạy lại `build_seeds` lần
+     cuối, đóng băng màn, nâng `1.0.0`.
 - ⛔ ~~Chơi thử lối chơi cũ trên máy thật, chốt `SimConfig`~~: bỏ, vì đổi
   lối chơi (2026-12-20).
 - ✅ Chủ dự án chơi bản `Distribute` của giai đoạn 10 trên máy thật, duyệt
@@ -1624,6 +1682,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-24 | **Cơ chế mở rộng làm trước 1.0** (chủ dự án chốt theo đề xuất, trong 14 ngày thử kín): thử thách hằng ngày thay màn khó định kỳ (+20 xu, x2 bằng quảng cáo, không đụng chuỗi màn chính), xe "?" lộ màu khi đường trước mũi trống, khoá + chìa do khách cầm, barie, kẹt = không xe nào chạm được và không ai lên được, Cẩu Xe nhấc được xe khoá. Bỏ ô bê tông / hàng rào cố định (không chắn được ai vì xe chỉ chạy thẳng), khách "?", xe ngủ, xe dài 4, trạm hai phía, booster Lùi Lại. Để sau 1.0: nhà xe, khách đổi cột, đoàn khách. Chưa làm iOS (tài khoản Apple Developer 99 USD/năm). Chỉnh độ khó một lần trước 1.0 theo số liệu thử kín |
 | 2026-12-23 | **CI trên `main` không kiểm lại bộ file PR đã kiểm** (chủ dự án yêu cầu): sau khi merge, job `gate` so mã cây file của `main` với các cây đã qua CI của PR; trùng thì bỏ qua, tiết kiệm ~3 phút Actions mỗi lần merge. Vẫn chạy đầy đủ khi hai PR merge sát nhau làm `main` khác bản đã kiểm |
 | 2026-12-23 | **`Distribute` chỉ chạy tay** (chủ dự án chọn): tài khoản GitHub đã dùng 90% phút Actions của tháng, mỗi lần build bản thử mất 9–16 phút nên không tự chạy sau mỗi lần merge nữa |
 | 2026-12-24 | **Bớt phút Actions thêm** (chủ dự án yêu cầu, tháng 12 hết quota): `Branch name` chỉ chạy khi mở / mở lại pull request (trước chạy cả mỗi lần push và sửa mô tả, 116 lượt, mỗi lượt tính tròn 1 phút); APK của `Distribute` chỉ build arm64 (bớt 2 lần biên dịch Dart AOT); bản store vẫn đủ kiến trúc |
@@ -1725,5 +1784,4 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 |---|---|---|
 | Giá gói Premium trên Play (mã `remove_ads` giữ nguyên, nay gồm chỗ VIP) | 12 | Đã chốt gói (2026-12-21); giá đặt trên Play Console |
 | Tốc độ hoạt cảnh xe, nhịp khách lên xe | 10 | Giá trị mục 4.8 lấy từ bản thử; chốt khi chơi trên máy thật |
-| Màn khó định kỳ: có không, bao lâu một lần | 9 | |
 | Kiểm tra nhãn hiệu "Rumbus" (Google Play, USPTO, WIPO) | 12 | Tên đã chọn 2026-12-23; chủ dự án tự tra trước khi lên store |
