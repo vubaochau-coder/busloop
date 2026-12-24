@@ -1,10 +1,11 @@
 name: Branch name
 
-# Tên nhánh không được chứa tên AI (xem CLAUDE.md). Chạy cho mọi pull request,
-# nhẹ, không cần checkout code.
+# Tên nhánh không được chứa tên AI (xem CLAUDE.md). Nhẹ, không cần checkout
+# code. Chỉ chạy khi mở / mở lại pull request: tên nhánh không đổi khi push
+# thêm commit hay sửa mô tả, mà mỗi lần chạy GitHub vẫn tính tròn 1 phút.
 on:
   pull_request:
-    types: [opened, reopened, synchronize, edited]
+    types: [opened, reopened]
 
 permissions: {}
 
