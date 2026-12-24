@@ -1,5 +1,3 @@
-• Les icônes pixel, comme les pièces et les coches, restent nettes en petit sur tous les écrans.
-• Les chiffres des bonus et de la Boutique utilisent la même police lisible que le reste du jeu.
-• Le badge VIP de l'accueil a un nouveau look plus net.
-• Boutique : la carte Premium est plus simple et affiche Activé une fois achetée ; le cadeau du jour est un bouton en relief.
-• Les pièces et bonus du Pack de bonus arrivent dès l'achat, sans lancer de niveau.
+• Nouveau : le défi du jour ! Un niveau inédit chaque jour dès le niveau 10, via le bouton calendrier à côté de Jouer.
+• Chaque jour réussi rapporte une étoile et 20 pièces (x2 avec une pub). Un jour manqué ? Rattrapez-le dans le mois.
+• Collectez des étoiles pour les coupes du mois : bronze à 10, argent à 20, or pour chaque jour du mois.

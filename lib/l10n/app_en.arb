@@ -47,7 +47,9 @@
   "shopRemoveAdsDetail": "No ads between levels + 1 VIP bay",
   "shopOwned": "Owned",
   "shopActive": "Active",
-  "@shopActive": {"description": "Tag next to the name of a product the player already owns, such as Premium."},
+  "@shopActive": {
+    "description": "Tag next to the name of a product the player already owns, such as Premium."
+  },
   "shopAdPrivacy": "Ad privacy",
   "shopThanks": "Thank you for your support!",
   "shopPending": "Payment pending. You'll get it once it's done.",
@@ -278,5 +280,80 @@
   "sceneryAutoHint": "Auto follows your phone's clock; the weather changes every few hours.",
   "@sceneryAutoHint": {
     "description": "Note under the scenery choices"
+  },
+  "challengeTitle": "Daily challenge",
+  "challengeHud": "Challenge {date}",
+  "challengePlay": "Play · Day {day}",
+  "challengeDone": "Challenge complete",
+  "challengeToday": "Today",
+  "challengeLegendDone": "Done",
+  "challengeLegendMissed": "Missed, play it later",
+  "challengeLegendLocked": "Not yet",
+  "challengeHint": "Play missed days of the month to fill it with stars and win the gold cup!",
+  "challengeBack": "Calendar",
+  "cupsTitle": "Cup collection",
+  "cupGold": "Gold",
+  "cupSilver": "Silver",
+  "cupBronze": "Bronze",
+  "cupsPlaying": "In progress",
+  "cupsFull": "A star every day!",
+  "@challengeTitle": {
+    "description": "Title of the daily challenge calendar, a new level every day"
+  },
+  "@challengeHud": {
+    "description": "Top bar of a daily challenge level, instead of the level number",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "12/24"
+      }
+    }
+  },
+  "@challengePlay": {
+    "description": "Big button of the daily challenge calendar: play that day of the month",
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "@challengeDone": {
+    "description": "Grey button of the calendar once every day up to today is solved"
+  },
+  "@challengeToday": {
+    "description": "Tiny tag under today's day in the calendar"
+  },
+  "@challengeLegendDone": {
+    "description": "Calendar legend: a star means the day is solved"
+  },
+  "@challengeLegendMissed": {
+    "description": "Calendar legend: a plain number is a missed day, still playable"
+  },
+  "@challengeLegendLocked": {
+    "description": "Calendar legend: a lock is a day still to come"
+  },
+  "@challengeHint": {
+    "description": "Hint on the calendar about the monthly cups"
+  },
+  "@challengeBack": {
+    "description": "Button of the win card after a daily challenge: back to the calendar"
+  },
+  "@cupsTitle": {
+    "description": "Title of the screen listing the cups won each month"
+  },
+  "@cupGold": {
+    "description": "Gold cup (a star every day of a month)"
+  },
+  "@cupSilver": {
+    "description": "Silver cup (20 stars in a month)"
+  },
+  "@cupBronze": {
+    "description": "Bronze cup (10 stars in a month)"
+  },
+  "@cupsPlaying": {
+    "description": "Tag on this month's card in the cup collection"
+  },
+  "@cupsFull": {
+    "description": "Tag on a month's card with a star every day"
   }
 }

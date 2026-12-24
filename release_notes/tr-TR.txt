@@ -1,5 +1,3 @@
-• Altın ve onay işareti gibi piksel simgeler her ekranda küçük boyutta da net görünüyor.
-• Güçlendirici düğmelerindeki ve Mağaza'daki sayılar oyunun geri kalanıyla aynı net yazı tipinde.
-• Ana ekrandaki VIP rozeti daha sade, yeni bir görünüme kavuştu.
-• Mağaza: Premium kartı sadeleşti, satın aldıysan Etkin yazıyor; günlük ödül artık kabarık bir düğme.
-• Güçlendirici paketindeki altın ve güçlendiriciler artık satın alır almaz geliyor.
+• Yeni: Günlük görev! 10. seviyeden itibaren her gün yeni bir seviye, Oyna'nın yanındaki takvim düğmesinde.
+• Tamamlanan her gün bir yıldız ve 20 altın verir (reklamla x2). Bir günü mü kaçırdın? Aynı ay içinde sonra oyna.
+• Aylık kupalar için yıldız topla: 10'da bronz, 20'de gümüş, ayın her günü için altın kupa.

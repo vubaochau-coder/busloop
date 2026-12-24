@@ -55,4 +55,27 @@ void main() {
     final next = tester.getRect(find.byKey(const ValueKey('win-next')));
     expect(next.width, greaterThan(700));
   });
+
+  testWidgets('after a daily challenge: back to the calendar, no next', (
+    tester,
+  ) async {
+    final tapped = <String>[];
+    await tester.pumpWidget(
+      _app(
+        WinWidget(
+          coins: 20,
+          canDouble: true,
+          challenge: true,
+          onDouble: () {},
+          onNext: () => tapped.add('next'),
+          onHome: () => tapped.add('calendar'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('win-next')), findsNothing);
+    expect(find.byKey(const ValueKey('win-home')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('win-calendar')));
+    expect(tapped, ['calendar']);
+  });
 }

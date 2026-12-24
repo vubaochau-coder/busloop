@@ -90,5 +90,21 @@
   "sceneryNight": "밤",
   "sceneryClear": "맑음",
   "scenerySnow": "눈",
-  "sceneryAutoHint": "자동: 휴대폰 시간을 따르며 날씨는 몇 시간마다 바뀝니다."
+  "sceneryAutoHint": "자동: 휴대폰 시간을 따르며 날씨는 몇 시간마다 바뀝니다.",
+  "challengeTitle": "일일 챌린지",
+  "challengeHud": "챌린지 {date}",
+  "challengePlay": "플레이 · {day}일",
+  "challengeDone": "챌린지 완료",
+  "challengeToday": "오늘",
+  "challengeLegendDone": "완료",
+  "challengeLegendMissed": "놓침, 나중에 가능",
+  "challengeLegendLocked": "아직",
+  "challengeHint": "이번 달 놓친 날을 플레이해 별을 모두 모으고 금 트로피를 받으세요!",
+  "challengeBack": "달력",
+  "cupsTitle": "트로피 컬렉션",
+  "cupGold": "금",
+  "cupSilver": "은",
+  "cupBronze": "동",
+  "cupsPlaying": "진행 중",
+  "cupsFull": "매일 별 획득!"
 }

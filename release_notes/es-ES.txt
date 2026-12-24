@@ -1,5 +1,3 @@
-• Los iconos pixel, como monedas y marcas, se ven nítidos en tamaño pequeño en cualquier pantalla.
-• Los números de los potenciadores y de la Tienda usan la misma fuente clara que el resto del juego.
-• La insignia VIP de la pantalla de inicio tiene un nuevo diseño más limpio.
-• Tienda: la tarjeta Premium es más simple y muestra Activo si ya la tienes; el regalo diario ahora es un botón en relieve.
-• Las monedas y potenciadores del Pack de potenciadores llegan al instante al comprarlo.
+• Nuevo: ¡Reto diario! Un nivel nuevo cada día desde el nivel 10, en el botón de calendario junto a Jugar.
+• Cada día superado da una estrella y 20 monedas (x2 con un anuncio). ¿Perdiste un día? Juégalo luego en el mismo mes.
+• Reúne estrellas para las copas del mes: bronce con 10, plata con 20 y oro con todos los días.

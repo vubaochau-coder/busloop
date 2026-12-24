@@ -314,4 +314,57 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get sceneryAutoHint =>
       'Otomatis mengikuti jam ponsel; cuaca berganti tiap beberapa jam.';
+
+  @override
+  String get challengeTitle => 'Tantangan harian';
+
+  @override
+  String challengeHud(String date) {
+    return 'Tantangan $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return 'Main · Hari $day';
+  }
+
+  @override
+  String get challengeDone => 'Tantangan selesai';
+
+  @override
+  String get challengeToday => 'Hari ini';
+
+  @override
+  String get challengeLegendDone => 'Selesai';
+
+  @override
+  String get challengeLegendMissed => 'Terlewat, bisa dimainkan';
+
+  @override
+  String get challengeLegendLocked => 'Belum';
+
+  @override
+  String get challengeHint =>
+      'Mainkan hari yang terlewat bulan ini untuk mengumpulkan semua bintang dan memenangkan piala emas!';
+
+  @override
+  String get challengeBack => 'Kalender';
+
+  @override
+  String get cupsTitle => 'Koleksi piala';
+
+  @override
+  String get cupGold => 'Emas';
+
+  @override
+  String get cupSilver => 'Perak';
+
+  @override
+  String get cupBronze => 'Perunggu';
+
+  @override
+  String get cupsPlaying => 'Berlangsung';
+
+  @override
+  String get cupsFull => 'Bintang setiap hari!';
 }

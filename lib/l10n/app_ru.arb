@@ -90,5 +90,21 @@
   "sceneryNight": "Ночь",
   "sceneryClear": "Ясно",
   "scenerySnow": "Снег",
-  "sceneryAutoHint": "Авто — по часам телефона; погода меняется раз в несколько часов."
+  "sceneryAutoHint": "Авто — по часам телефона; погода меняется раз в несколько часов.",
+  "challengeTitle": "Ежедневное испытание",
+  "challengeHud": "Испытание {date}",
+  "challengePlay": "Играть · День {day}",
+  "challengeDone": "Испытание пройдено",
+  "challengeToday": "Сегодня",
+  "challengeLegendDone": "Готово",
+  "challengeLegendMissed": "Пропущено, можно сыграть",
+  "challengeLegendLocked": "Ещё рано",
+  "challengeHint": "Проходите пропущенные дни месяца, соберите все звёзды и получите золотой кубок!",
+  "challengeBack": "К календарю",
+  "cupsTitle": "Коллекция кубков",
+  "cupGold": "Золото",
+  "cupSilver": "Серебро",
+  "cupBronze": "Бронза",
+  "cupsPlaying": "Идёт",
+  "cupsFull": "Звезда каждый день!"
 }

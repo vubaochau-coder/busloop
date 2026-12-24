@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../data/inventory.dart';
+import '../../economy/challenge_day.dart';
 import '../../engine/commands/booster_kind.dart';
 
 /// Where the player is in a level.
@@ -16,6 +17,7 @@ final class PlayState extends Equatable {
     this.winCoins = 0,
     this.coinsDoubled = false,
     this.unlocked,
+    this.challenge,
   });
 
   final PlayPhase phase;
@@ -37,6 +39,9 @@ final class PlayState extends Equatable {
   /// A booster unlocked by reaching this level, to announce once.
   final BoosterKind? unlocked;
 
+  /// The daily challenge day played; `null` in the main run of levels.
+  final ChallengeDay? challenge;
+
   PlayState copyWith({
     PlayPhase? phase,
     int? levelNumber,
@@ -53,6 +58,7 @@ final class PlayState extends Equatable {
     winCoins: winCoins ?? this.winCoins,
     coinsDoubled: coinsDoubled ?? this.coinsDoubled,
     unlocked: unlocked != null ? unlocked() : this.unlocked,
+    challenge: challenge,
   );
 
   @override
@@ -64,5 +70,6 @@ final class PlayState extends Equatable {
     winCoins,
     coinsDoubled,
     unlocked,
+    challenge,
   ];
 }

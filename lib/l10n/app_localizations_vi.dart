@@ -311,4 +311,57 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get sceneryAutoHint =>
       'Tự động: theo giờ điện thoại, thời tiết đổi vài giờ một lần.';
+
+  @override
+  String get challengeTitle => 'Thử thách hằng ngày';
+
+  @override
+  String challengeHud(String date) {
+    return 'Thử thách $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return 'Chơi · Ngày $day';
+  }
+
+  @override
+  String get challengeDone => 'Đã hoàn thành thử thách';
+
+  @override
+  String get challengeToday => 'Hôm nay';
+
+  @override
+  String get challengeLegendDone => 'Đã xong';
+
+  @override
+  String get challengeLegendMissed => 'Bỏ lỡ, chơi bù được';
+
+  @override
+  String get challengeLegendLocked => 'Chưa tới';
+
+  @override
+  String get challengeHint =>
+      'Chơi bù ngày bỏ lỡ trong tháng để đủ sao và nhận cúp vàng!';
+
+  @override
+  String get challengeBack => 'Về lịch';
+
+  @override
+  String get cupsTitle => 'Bộ sưu tập cúp';
+
+  @override
+  String get cupGold => 'Vàng';
+
+  @override
+  String get cupSilver => 'Bạc';
+
+  @override
+  String get cupBronze => 'Đồng';
+
+  @override
+  String get cupsPlaying => 'Đang chơi';
+
+  @override
+  String get cupsFull => 'Đủ sao cả tháng!';
 }

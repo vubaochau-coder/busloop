@@ -38,6 +38,25 @@ class GameAnalytics {
   void dailyReward(int day, {required bool doubled}) =>
       sink.log('daily_reward', {'day': day, 'doubled': doubled ? 1 : 0});
 
+  /// A daily challenge started: [day] of the month, [catchUp] when it is
+  /// a missed day played later (roadmap 9).
+  void dailyChallengeStart(int day, {required bool catchUp}) => sink.log(
+    'daily_challenge_start',
+    {'day': day, 'catch_up': catchUp ? 1 : 0},
+  );
+
+  void dailyChallengeWin(
+    int day, {
+    required bool catchUp,
+    required int seconds,
+    required int taps,
+  }) => sink.log('daily_challenge_win', {
+    'day': day,
+    'catch_up': catchUp ? 1 : 0,
+    'seconds': seconds,
+    'taps': taps,
+  });
+
   /// A coin shop [item] (`crane`, `craneCombo`, `weeklyPack`...) was
   /// bought for [price] coins.
   void coinShopBuy(String item, {required int price}) =>

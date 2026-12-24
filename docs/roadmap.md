@@ -308,7 +308,7 @@ trường `"v"`.
 |---|---|
 | `busloop_settings_v1` | Hiệu ứng âm thanh và mức (`sound`, `soundVolume`), nhạc nền và mức (`music`, `musicVolume`), ngôn ngữ (thiếu trường mới thì lấy mặc định; trường `haptics` của bản có rung bị bỏ qua; trường tốc độ 1x / 2x của lối chơi cũ bỏ ở giai đoạn 10, vẫn đọc được dữ liệu cũ) |
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
-| `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại), `received`: số hàng Play đã cộng theo nguồn (`booster_pack`, `premium_coins`), tuần mua ưu đãi (`weekly_pack`) và ngày nhận quà (`daily_reward`) gần nhất (save cũ không có thì là 0) |
+| `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại), `received`: số hàng Play đã cộng theo nguồn (`booster_pack`, `premium_coins`), tuần mua ưu đãi (`weekly_pack`) và ngày nhận quà (`daily_reward`) gần nhất, ngày thử thách đã giải của từng tháng (`daily_challenge_<yyyymm>`, dãy bit) (save cũ không có thì là 0) |
 | `busloop_premium_v1` | Gói không quảng cáo; bộ đếm chỉ tăng những gì Play đã giao: `packsBought` (gói booster), `premiumCoinGifts` (lần được 500 xu Premium); `deliveredTokens`: mã 20 giao dịch Play gần nhất đã đếm. Save cũ (`unclaimedPacks`, `coinsDue`) đọc thành bộ đếm, nên đúng phần còn nợ vẫn được cộng |
 | `busloop_daily_v1` | Quà hằng ngày: ngày lịch của lần nhận gần nhất, số lần đã nhận |
 | `busloop_shop_v1` | Cửa hàng xu: tuần mua ưu đãi tuần gần nhất |
@@ -608,7 +608,7 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 
 | Cơ chế | Trạng thái | Mở ở màn | Luật |
 |---|---|---|---|
-| Thử thách hằng ngày | ⬜ trước 1.0 | 10 | Mục 9 |
+| Thử thách hằng ngày | ✅ 0.6.0 | 10 | Mục 9 |
 | Xe "?" | ⬜ trước 1.0 | 30 | 4.11 |
 | Khoá + chìa do khách cầm (trên xe) | ⬜ trước 1.0 | 45 | 4.12 |
 | Barie | ⬜ trước 1.0 | 60 | 4.12 |
@@ -1104,14 +1104,46 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
 - Số đo bản thử (300 lượt chơi bừa): màn mẫu 1 / 2 / 3 / 4 / 5 thắng 100% /
   98% / 72% / 35% / 21%.
 - **Không có màn khó định kỳ trong chuỗi màn chính** (chủ dự án chốt
-  2026-12-24): nâng thành **thử thách hằng ngày**, chưa làm. Mỗi ngày lịch
-  một màn ngoài chuỗi chính (không đổi số màn, không đụng `seeds.json` và
-  golden test), dựng từ seed theo ngày với tham số nhóm màn khó, tìm seed
-  ngay trên máy, offline, mọi máy cùng màn. Dùng cả cơ chế mới (4.9).
-  Thắng lần đầu trong ngày **+20 xu**, nút x2 xem quảng cáo có thưởng; thua
-  thì chơi lại tuỳ ý, booster và hồi sinh như màn thường. Chống chỉnh giờ
-  như quà hằng ngày. Nút ở màn hình chính (chấm đỏ khi hôm nay chưa thắng),
-  mở từ màn 10. Analytics `daily_challenge_start`, `daily_challenge_win`.
+  2026-12-24): nâng thành **thử thách hằng ngày** (chủ dự án duyệt mockup
+  2026-12-24, ảnh trong `daily-challenge/` của project):
+  - **Màn**: mỗi ngày lịch một màn ngoài chuỗi chính (không đổi số màn,
+    không đụng `seeds.json` và golden test). Engine coi ngày `d` (số ngày
+    từ 1970-01-01 theo lịch máy) là màn số `1000000 + d` (`DailyLevel`):
+    tham số nhóm màn khó (từ màn 21), seed tìm ngay trên máy bằng
+    `SeedFinder` (đo trên máy tính: 20 ms tới 1 giây), offline, mọi máy
+    cùng màn. Màn thử thách không đóng băng như chuỗi chính: đổi bộ sinh
+    thì màn của các ngày sau đổi theo. Cơ chế mới (4.9) vào thử thách khi
+    có.
+  - **Mở từ màn 10**: trước đó trang chủ không có nút. Nút là ô vuông xanh
+    icon lịch cạnh nút Chơi, **chấm đỏ khi hôm nay chưa giải**.
+  - **Màn lịch** của tháng hiện tại (tuần bắt đầu thứ Hai): ngày đã giải
+    hiện **ngôi sao** (icon `star_rounded` của Flutter, không pixel: chủ dự
+    án thấy sao pixel không đẹp), ngày bỏ lỡ hiện số như thường, ngày chưa
+    tới khoá, hôm nay có nhãn "Hôm nay". Ngày sẽ chơi có viền cam nhấp
+    nháy: **hôm nay nếu chưa giải, không thì ngày chưa giải gần nhất trước
+    đó trong tháng** (chơi bù, chỉ trong tháng). Nút **Chơi · Ngày N** ở
+    dưới, nhãn `+20 xu` gắn chéo ở góc; hết ngày trống thì nút xám "Đã
+    hoàn thành thử thách".
+  - **Thưởng**: mỗi ngày giải xong **+20 xu**, kể cả ngày chơi bù; nút x2
+    xem quảng cáo có thưởng như màn thường. Thua thì chơi lại tuỳ ý,
+    booster và hồi sinh như màn thường; không có quảng cáo xen kẽ khi rời
+    màn thắng. Màn thắng có nút **Về lịch** thay "Màn tiếp": về lịch thì ô
+    ngày vừa giải **phồng lên, bắn tia, thành sao**, rồi viền nhảy sang
+    ngày trống kế tiếp.
+  - **Cúp tháng**: thanh sao trên lịch có 3 mốc, **đồng 10 sao, bạc 20
+    sao, vàng khi đủ sao mọi ngày của tháng** (28–31 tuỳ tháng; chủ dự án
+    muốn "full tháng sao", đặt cứng 31 thì tháng ngắn không bao giờ đạt).
+    Nút cúp trên lịch mở **bộ sưu tập cúp**: tổng số cúp từng loại và một
+    thẻ cho mỗi tháng đã chơi.
+  - **Lưu**: ngày đã giải của mỗi tháng là một dãy bit trong
+    `Inventory.received` (`daily_challenge_<yyyymm>`, bit `n - 1` là ngày
+    `n`), ghi cùng một lần với 20 xu: không mất sao, không nhận xu hai
+    lần, không cần box mới. Dãy bit chỉ tăng nên hợp luật "chỉ đếm lên".
+  - **Chống chỉnh giờ**: lịch máy lùi về trước ngày đã giải muộn nhất thì
+    không có ngày nào để chơi cho tới khi qua lại ngày đó. Chỉnh giờ tới
+    chỉ mượn trước ngày sau (như quà hằng ngày).
+  - Analytics `daily_challenge_start`, `daily_challenge_win` (kèm ngày
+    trong tháng và việc có phải chơi bù không).
 
 ## 10. Kiếm tiền & dữ liệu
 
@@ -1415,8 +1447,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 - ⬜ **Giai đoạn 13, cơ chế trước 1.0** (chủ dự án chốt 2026-12-24), mỗi
   đợt một bản thử kín:
   1. ⬜ Bản 0.6: việc nền (thẻ "Cơ chế mới", cột mở cơ chế trong
-     `DifficultyTable`, `generatorVersion` 2 từ màn 30), thử thách hằng
-     ngày (mục 9), xe "?" (4.11).
+     `DifficultyTable`, `generatorVersion` 2 từ màn 30), ✅ thử thách hằng
+     ngày (mục 9, lịch tháng, chơi bù, cúp tháng), xe "?" (4.11).
   2. ⬜ Bản 0.7: khoá + chìa trên xe, luật kẹt mở rộng, Cẩu Xe nhấc xe
      khoá (4.12).
   3. ⬜ Bản 0.8: barie (4.12).
@@ -1876,6 +1908,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Xu và booster chỉ đổi qua một `Wallet`** (chủ dự án yêu cầu: một khối xử lý tiền trong game, chỉ công khai vài API, hai yêu cầu cùng lúc không được gây lỗi): mọi thay đổi xếp hàng chạy lần lượt, quyết định dựa trên kho tại lượt của mình, phần ghi đi kèm chạy trong cùng lượt; `check_conventions` chặn ghi kho ngoài ví (mục 3.3). Chống sửa save trên máy root / giả giao dịch Play cần server, chưa làm |
 | 2026-12-24 | **Hàng Play giao được cộng đúng một lần nhờ hai bộ đếm chỉ tăng** (đã giao ở `busloop_premium_v1`, đã cộng ở `Inventory.received`), cộng và ghi nhận trong một lần ghi; bỏ cờ "chưa cộng" (`unclaimedPacks`, `coinsDue`) vì phải ghi hai box, tắt app giữa chừng thì cộng đôi. Save cũ đọc thành bộ đếm |
 | 2026-12-24 | **Lưu giao dịch Play kèm mã trước, rồi mới đóng đơn** (chủ dự án duyệt): bỏ `autoConsume` của plugin vì app tắt giữa chừng thì mất gói đã trả tiền; giao dịch còn dở được nhận lại khi mở app. Quà ngày, ưu đãi tuần ghi cùng một lần với xu |
+| 2026-12-24 | **Thử thách hằng ngày thành lịch tháng** (chủ dự án duyệt mockup): nút lịch vuông cạnh nút Chơi, màn lịch có sao / bỏ lỡ / khoá / hôm nay, tự lùi về ngày bỏ lỡ gần nhất trong tháng sau khi giải hôm nay, mọi ngày +20 xu (cả chơi bù), cúp đồng 10 / bạc 20 / vàng đủ tháng và bộ sưu tập cúp. Sao dùng icon Flutter thay pixel. Ngày đã giải lưu trong `Inventory.received` cùng lần ghi với xu (mục 9) |
 
 ## 13. Còn cần chốt
 

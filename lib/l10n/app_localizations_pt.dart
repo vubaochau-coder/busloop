@@ -317,4 +317,57 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get sceneryAutoHint =>
       'Auto segue o relógio do celular; o clima muda a cada poucas horas.';
+
+  @override
+  String get challengeTitle => 'Desafio diário';
+
+  @override
+  String challengeHud(String date) {
+    return 'Desafio $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return 'Jogar · Dia $day';
+  }
+
+  @override
+  String get challengeDone => 'Desafio concluído';
+
+  @override
+  String get challengeToday => 'Hoje';
+
+  @override
+  String get challengeLegendDone => 'Feito';
+
+  @override
+  String get challengeLegendMissed => 'Perdido, jogue depois';
+
+  @override
+  String get challengeLegendLocked => 'Ainda não';
+
+  @override
+  String get challengeHint =>
+      'Jogue os dias perdidos do mês para enchê-lo de estrelas e ganhar a taça de ouro!';
+
+  @override
+  String get challengeBack => 'Calendário';
+
+  @override
+  String get cupsTitle => 'Coleção de taças';
+
+  @override
+  String get cupGold => 'Ouro';
+
+  @override
+  String get cupSilver => 'Prata';
+
+  @override
+  String get cupBronze => 'Bronze';
+
+  @override
+  String get cupsPlaying => 'Em andamento';
+
+  @override
+  String get cupsFull => 'Uma estrela por dia!';
 }

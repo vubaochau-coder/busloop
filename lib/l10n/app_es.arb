@@ -90,5 +90,21 @@
   "sceneryNight": "Noche",
   "sceneryClear": "Despejado",
   "scenerySnow": "Nieve",
-  "sceneryAutoHint": "Auto sigue la hora del móvil; el clima cambia cada pocas horas."
+  "sceneryAutoHint": "Auto sigue la hora del móvil; el clima cambia cada pocas horas.",
+  "challengeTitle": "Reto diario",
+  "challengeHud": "Reto {date}",
+  "challengePlay": "Jugar · Día {day}",
+  "challengeDone": "Reto completado",
+  "challengeToday": "Hoy",
+  "challengeLegendDone": "Hecho",
+  "challengeLegendMissed": "Perdido, juégalo luego",
+  "challengeLegendLocked": "Aún no",
+  "challengeHint": "¡Juega los días perdidos del mes para llenarlo de estrellas y ganar la copa de oro!",
+  "challengeBack": "Calendario",
+  "cupsTitle": "Colección de copas",
+  "cupGold": "Oro",
+  "cupSilver": "Plata",
+  "cupBronze": "Bronce",
+  "cupsPlaying": "En curso",
+  "cupsFull": "¡Una estrella cada día!"
 }

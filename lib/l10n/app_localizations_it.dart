@@ -315,4 +315,57 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sceneryAutoHint =>
       'Auto segue l\'ora del telefono; il meteo cambia ogni poche ore.';
+
+  @override
+  String get challengeTitle => 'Sfida del giorno';
+
+  @override
+  String challengeHud(String date) {
+    return 'Sfida $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return 'Gioca · Giorno $day';
+  }
+
+  @override
+  String get challengeDone => 'Sfida completata';
+
+  @override
+  String get challengeToday => 'Oggi';
+
+  @override
+  String get challengeLegendDone => 'Fatto';
+
+  @override
+  String get challengeLegendMissed => 'Perso, recuperabile';
+
+  @override
+  String get challengeLegendLocked => 'Non ancora';
+
+  @override
+  String get challengeHint =>
+      'Recupera i giorni persi del mese per riempirlo di stelle e vincere la coppa d\'oro!';
+
+  @override
+  String get challengeBack => 'Calendario';
+
+  @override
+  String get cupsTitle => 'Collezione di coppe';
+
+  @override
+  String get cupGold => 'Oro';
+
+  @override
+  String get cupSilver => 'Argento';
+
+  @override
+  String get cupBronze => 'Bronzo';
+
+  @override
+  String get cupsPlaying => 'In corso';
+
+  @override
+  String get cupsFull => 'Una stella ogni giorno!';
 }

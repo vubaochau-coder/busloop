@@ -90,5 +90,21 @@
   "sceneryNight": "Nuit",
   "sceneryClear": "Dégagé",
   "scenerySnow": "Neige",
-  "sceneryAutoHint": "Auto suit l'heure du téléphone ; la météo change toutes les quelques heures."
+  "sceneryAutoHint": "Auto suit l'heure du téléphone ; la météo change toutes les quelques heures.",
+  "challengeTitle": "Défi du jour",
+  "challengeHud": "Défi {date}",
+  "challengePlay": "Jouer · Jour {day}",
+  "challengeDone": "Défi terminé",
+  "challengeToday": "Aujourd'hui",
+  "challengeLegendDone": "Fait",
+  "challengeLegendMissed": "Manqué, à rattraper",
+  "challengeLegendLocked": "Pas encore",
+  "challengeHint": "Rattrapez les jours manqués du mois pour le remplir d'étoiles et gagner la coupe d'or !",
+  "challengeBack": "Calendrier",
+  "cupsTitle": "Collection de coupes",
+  "cupGold": "Or",
+  "cupSilver": "Argent",
+  "cupBronze": "Bronze",
+  "cupsPlaying": "En cours",
+  "cupsFull": "Une étoile chaque jour !"
 }

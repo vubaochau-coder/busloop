@@ -4,6 +4,7 @@ import 'analytics/game_analytics.dart';
 import 'analytics/no_analytics_sink.dart';
 import 'audio/game_sound_engine.dart';
 import 'data/game_store.dart';
+import 'economy/daily_challenges.dart';
 import 'economy/economy_config.dart';
 import 'economy/wallet.dart';
 import 'premium/shop_cubit.dart';
@@ -22,6 +23,7 @@ class AppServices {
     this.economy = const EconomyConfig(),
     this.sound,
     this.update,
+    this.clock = DateTime.now,
   }) : ads = ads ?? NoAdService(),
        settings = SettingsCubit(store),
        wallet = Wallet(store);
@@ -45,4 +47,15 @@ class AppServices {
 
   /// Google Play's in-app update; `null` when there is none (tests).
   final AppUpdateCubit? update;
+
+  /// The phone's clock (tests set their own).
+  final DateTime Function() clock;
+
+  /// The daily challenge (roadmap 9).
+  late final DailyChallenges challenges = DailyChallenges(
+    store: store,
+    wallet: wallet,
+    economy: economy,
+    clock: clock,
+  );
 }

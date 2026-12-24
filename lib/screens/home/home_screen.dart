@@ -18,12 +18,13 @@ import '../settings/settings_sheet_widget.dart';
 import '../shop/premium_sheet_widget.dart';
 import '../shop/shop_rewards.dart';
 import '../shop/shop_screen.dart';
-import '../../widgets/pixel_button_widget.dart';
+import '../challenge/challenge_screen.dart';
 import 'widgets/daily_reward_sheet_widget.dart';
 import 'widgets/home_clock_widget.dart';
 import 'widgets/home_lawn_painter.dart';
 import 'widgets/home_logo_widget.dart';
 import 'widgets/home_menu_widget.dart';
+import 'widgets/home_play_row_widget.dart';
 import 'widgets/home_scene_painter.dart';
 import 'widgets/home_top_bar_widget.dart';
 
@@ -62,6 +63,9 @@ class _HomeScreenState extends State<HomeScreen> {
   /// A weekly deal of the coin shop is still to buy (red dot on the shop),
   /// once the first booster is unlocked.
   bool _weeklyReady = false;
+
+  /// Today's daily challenge is still to solve; `null` before it opens.
+  bool? _challengeDot;
 
   /// The lawn behind the buttons, also under the system navigation bar.
   static const _lawn = Color(0xFF3D6B4F);
@@ -124,8 +128,13 @@ class _HomeScreenState extends State<HomeScreen> {
           wallet: _services.wallet,
           economy: _services.economy,
         ).weeklyOpen();
+    final challenges = _services.challenges;
+    final challenge = await challenges.isOpen()
+        ? (await challenges.thisMonth()).todayOpen
+        : null;
     if (!mounted) return;
     setState(() {
+      _challengeDot = challenge;
       _weeklyReady = weekly;
       _levelNumber = progress.levelNumber;
       _coins = inventory.coins;
@@ -272,7 +281,12 @@ class _HomeScreenState extends State<HomeScreen> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _play(context),
+        HomePlayRowWidget(
+          levelNumber: _levelNumber,
+          onPlay: () => _open(PlayScreen(services: _services)),
+          challengeDot: _challengeDot,
+          onChallenge: () => _open(ChallengeScreen(services: _services)),
+        ),
         const SizedBox(height: 12),
         HomeMenuWidget(
           shopBadge: _weeklyReady,
@@ -280,20 +294,6 @@ class _HomeScreenState extends State<HomeScreen> {
           onSettings: () => SettingsSheetWidget.show(context, _services),
         ),
       ],
-    );
-  }
-
-  Widget _play(BuildContext context) {
-    final levelNumber = _levelNumber;
-    return PixelButtonWidget(
-      key: const ValueKey('home-play'),
-      height: 68,
-      fontSize: 22,
-      icon: const Icon(Icons.play_arrow_rounded),
-      onPressed: levelNumber == null
-          ? null
-          : () => _open(PlayScreen(services: _services)),
-      label: context.l10n.homePlay(levelNumber ?? 1),
     );
   }
 }

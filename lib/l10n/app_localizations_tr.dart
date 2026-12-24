@@ -314,4 +314,57 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get sceneryAutoHint =>
       'Otomatik, telefonun saatine uyar; hava birkaç saatte bir değişir.';
+
+  @override
+  String get challengeTitle => 'Günlük görev';
+
+  @override
+  String challengeHud(String date) {
+    return 'Görev $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return 'Oyna · Gün $day';
+  }
+
+  @override
+  String get challengeDone => 'Görev tamamlandı';
+
+  @override
+  String get challengeToday => 'Bugün';
+
+  @override
+  String get challengeLegendDone => 'Bitti';
+
+  @override
+  String get challengeLegendMissed => 'Kaçırıldı, sonra oyna';
+
+  @override
+  String get challengeLegendLocked => 'Henüz değil';
+
+  @override
+  String get challengeHint =>
+      'Ayın kaçırdığın günlerini oyna, yıldızları topla ve altın kupayı kazan!';
+
+  @override
+  String get challengeBack => 'Takvime dön';
+
+  @override
+  String get cupsTitle => 'Kupa koleksiyonu';
+
+  @override
+  String get cupGold => 'Altın';
+
+  @override
+  String get cupSilver => 'Gümüş';
+
+  @override
+  String get cupBronze => 'Bronz';
+
+  @override
+  String get cupsPlaying => 'Devam ediyor';
+
+  @override
+  String get cupsFull => 'Her gün bir yıldız!';
 }

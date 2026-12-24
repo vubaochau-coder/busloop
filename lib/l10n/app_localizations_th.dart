@@ -309,4 +309,57 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get sceneryAutoHint =>
       'อัตโนมัติ: ตามเวลาในโทรศัพท์ สภาพอากาศเปลี่ยนทุกไม่กี่ชั่วโมง';
+
+  @override
+  String get challengeTitle => 'ภารกิจประจำวัน';
+
+  @override
+  String challengeHud(String date) {
+    return 'ภารกิจ $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return 'เล่น · วันที่ $day';
+  }
+
+  @override
+  String get challengeDone => 'ทำภารกิจครบแล้ว';
+
+  @override
+  String get challengeToday => 'วันนี้';
+
+  @override
+  String get challengeLegendDone => 'ผ่านแล้ว';
+
+  @override
+  String get challengeLegendMissed => 'พลาดไป เล่นย้อนหลังได้';
+
+  @override
+  String get challengeLegendLocked => 'ยังไม่ถึง';
+
+  @override
+  String get challengeHint =>
+      'เล่นวันที่พลาดในเดือนนี้ให้ครบทุกดาว แล้วรับถ้วยทอง!';
+
+  @override
+  String get challengeBack => 'ปฏิทิน';
+
+  @override
+  String get cupsTitle => 'คอลเลกชันถ้วย';
+
+  @override
+  String get cupGold => 'ทอง';
+
+  @override
+  String get cupSilver => 'เงิน';
+
+  @override
+  String get cupBronze => 'ทองแดง';
+
+  @override
+  String get cupsPlaying => 'กำลังเล่น';
+
+  @override
+  String get cupsFull => 'ได้ดาวครบทุกวัน!';
 }

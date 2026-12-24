@@ -1,5 +1,3 @@
-• Ícones pixel, como moedas e marcas de visto, ficam nítidos em tamanho pequeno em qualquer tela.
-• Os números dos reforços e da Loja usam a mesma fonte clara do resto do jogo.
-• O selo VIP da tela inicial ganhou um visual novo e mais limpo.
-• Loja: o cartão Premium ficou mais simples e mostra Ativo quando você já tem; o presente diário agora é um botão em relevo.
-• As moedas e reforços do Pacote de reforços chegam logo após a compra, sem precisar começar uma fase.
+• Novo: Desafio diário! Um nível novo todo dia a partir do nível 10, no botão de calendário ao lado de Jogar.
+• Cada dia vencido dá uma estrela e 20 moedas (x2 com anúncio). Perdeu um dia? Jogue depois no mesmo mês.
+• Junte estrelas para as taças do mês: bronze com 10, prata com 20 e ouro com todos os dias.

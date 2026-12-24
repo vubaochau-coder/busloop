@@ -57,4 +57,13 @@ enum PixelIcon {
 
   /// A sun behind a cloud: the scenery (time of day and weather).
   scenery,
+
+  /// A calendar page: the daily challenge.
+  calendar,
+
+  /// Cups of a month of daily challenges: gold, silver, bronze, none yet.
+  trophyGold,
+  trophySilver,
+  trophyBronze,
+  trophyNone,
 }

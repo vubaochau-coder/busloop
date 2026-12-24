@@ -315,4 +315,57 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get sceneryAutoHint =>
       'Авто — по часам телефона; погода меняется раз в несколько часов.';
+
+  @override
+  String get challengeTitle => 'Ежедневное испытание';
+
+  @override
+  String challengeHud(String date) {
+    return 'Испытание $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return 'Играть · День $day';
+  }
+
+  @override
+  String get challengeDone => 'Испытание пройдено';
+
+  @override
+  String get challengeToday => 'Сегодня';
+
+  @override
+  String get challengeLegendDone => 'Готово';
+
+  @override
+  String get challengeLegendMissed => 'Пропущено, можно сыграть';
+
+  @override
+  String get challengeLegendLocked => 'Ещё рано';
+
+  @override
+  String get challengeHint =>
+      'Проходите пропущенные дни месяца, соберите все звёзды и получите золотой кубок!';
+
+  @override
+  String get challengeBack => 'К календарю';
+
+  @override
+  String get cupsTitle => 'Коллекция кубков';
+
+  @override
+  String get cupGold => 'Золото';
+
+  @override
+  String get cupSilver => 'Серебро';
+
+  @override
+  String get cupBronze => 'Бронза';
+
+  @override
+  String get cupsPlaying => 'Идёт';
+
+  @override
+  String get cupsFull => 'Звезда каждый день!';
 }

@@ -90,5 +90,21 @@
   "sceneryNight": "Malam",
   "sceneryClear": "Cerah",
   "scenerySnow": "Salju",
-  "sceneryAutoHint": "Otomatis mengikuti jam ponsel; cuaca berganti tiap beberapa jam."
+  "sceneryAutoHint": "Otomatis mengikuti jam ponsel; cuaca berganti tiap beberapa jam.",
+  "challengeTitle": "Tantangan harian",
+  "challengeHud": "Tantangan {date}",
+  "challengePlay": "Main · Hari {day}",
+  "challengeDone": "Tantangan selesai",
+  "challengeToday": "Hari ini",
+  "challengeLegendDone": "Selesai",
+  "challengeLegendMissed": "Terlewat, bisa dimainkan",
+  "challengeLegendLocked": "Belum",
+  "challengeHint": "Mainkan hari yang terlewat bulan ini untuk mengumpulkan semua bintang dan memenangkan piala emas!",
+  "challengeBack": "Kalender",
+  "cupsTitle": "Koleksi piala",
+  "cupGold": "Emas",
+  "cupSilver": "Perak",
+  "cupBronze": "Perunggu",
+  "cupsPlaying": "Berlangsung",
+  "cupsFull": "Bintang setiap hari!"
 }

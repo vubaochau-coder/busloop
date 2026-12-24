@@ -313,4 +313,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sceneryAutoHint =>
       'Auto follows your phone\'s clock; the weather changes every few hours.';
+
+  @override
+  String get challengeTitle => 'Daily challenge';
+
+  @override
+  String challengeHud(String date) {
+    return 'Challenge $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return 'Play · Day $day';
+  }
+
+  @override
+  String get challengeDone => 'Challenge complete';
+
+  @override
+  String get challengeToday => 'Today';
+
+  @override
+  String get challengeLegendDone => 'Done';
+
+  @override
+  String get challengeLegendMissed => 'Missed, play it later';
+
+  @override
+  String get challengeLegendLocked => 'Not yet';
+
+  @override
+  String get challengeHint =>
+      'Play missed days of the month to fill it with stars and win the gold cup!';
+
+  @override
+  String get challengeBack => 'Calendar';
+
+  @override
+  String get cupsTitle => 'Cup collection';
+
+  @override
+  String get cupGold => 'Gold';
+
+  @override
+  String get cupSilver => 'Silver';
+
+  @override
+  String get cupBronze => 'Bronze';
+
+  @override
+  String get cupsPlaying => 'In progress';
+
+  @override
+  String get cupsFull => 'A star every day!';
 }

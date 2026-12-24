@@ -668,6 +668,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Auto follows your phone\'s clock; the weather changes every few hours.'**
   String get sceneryAutoHint;
+
+  /// Title of the daily challenge calendar, a new level every day
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge'**
+  String get challengeTitle;
+
+  /// Top bar of a daily challenge level, instead of the level number
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge {date}'**
+  String challengeHud(String date);
+
+  /// Big button of the daily challenge calendar: play that day of the month
+  ///
+  /// In en, this message translates to:
+  /// **'Play · Day {day}'**
+  String challengePlay(int day);
+
+  /// Grey button of the calendar once every day up to today is solved
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge complete'**
+  String get challengeDone;
+
+  /// Tiny tag under today's day in the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get challengeToday;
+
+  /// Calendar legend: a star means the day is solved
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get challengeLegendDone;
+
+  /// Calendar legend: a plain number is a missed day, still playable
+  ///
+  /// In en, this message translates to:
+  /// **'Missed, play it later'**
+  String get challengeLegendMissed;
+
+  /// Calendar legend: a lock is a day still to come
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get challengeLegendLocked;
+
+  /// Hint on the calendar about the monthly cups
+  ///
+  /// In en, this message translates to:
+  /// **'Play missed days of the month to fill it with stars and win the gold cup!'**
+  String get challengeHint;
+
+  /// Button of the win card after a daily challenge: back to the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get challengeBack;
+
+  /// Title of the screen listing the cups won each month
+  ///
+  /// In en, this message translates to:
+  /// **'Cup collection'**
+  String get cupsTitle;
+
+  /// Gold cup (a star every day of a month)
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get cupGold;
+
+  /// Silver cup (20 stars in a month)
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get cupSilver;
+
+  /// Bronze cup (10 stars in a month)
+  ///
+  /// In en, this message translates to:
+  /// **'Bronze'**
+  String get cupBronze;
+
+  /// Tag on this month's card in the cup collection
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get cupsPlaying;
+
+  /// Tag on a month's card with a star every day
+  ///
+  /// In en, this message translates to:
+  /// **'A star every day!'**
+  String get cupsFull;
 }
 
 class _AppLocalizationsDelegate

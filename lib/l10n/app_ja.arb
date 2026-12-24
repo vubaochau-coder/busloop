@@ -90,5 +90,21 @@
   "sceneryNight": "夜",
   "sceneryClear": "晴れ",
   "scenerySnow": "雪",
-  "sceneryAutoHint": "自動：端末の時刻に合わせ、天気は数時間ごとに変わります。"
+  "sceneryAutoHint": "自動：端末の時刻に合わせ、天気は数時間ごとに変わります。",
+  "challengeTitle": "デイリーチャレンジ",
+  "challengeHud": "チャレンジ {date}",
+  "challengePlay": "プレイ · {day}日",
+  "challengeDone": "チャレンジ達成",
+  "challengeToday": "今日",
+  "challengeLegendDone": "クリア",
+  "challengeLegendMissed": "未プレイ・あとで遊べる",
+  "challengeLegendLocked": "まだ",
+  "challengeHint": "今月の未プレイ日を遊んで星を集め、金のトロフィーを手に入れよう！",
+  "challengeBack": "カレンダー",
+  "cupsTitle": "トロフィーコレクション",
+  "cupGold": "金",
+  "cupSilver": "銀",
+  "cupBronze": "銅",
+  "cupsPlaying": "挑戦中",
+  "cupsFull": "毎日星を獲得！"
 }

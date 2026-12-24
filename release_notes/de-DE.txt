@@ -1,5 +1,3 @@
-• Pixel-Symbole wie Münzen und Häkchen bleiben auf jedem Bildschirm auch klein scharf.
-• Zahlen auf den Booster-Tasten und im Shop nutzen dieselbe klare Schrift wie der Rest des Spiels.
-• Das VIP-Abzeichen auf dem Startbildschirm hat ein neues, klareres Design.
-• Shop: Die Premium-Karte ist schlichter und zeigt Aktiv, sobald du sie hast; der Tagesbonus ist jetzt eine erhabene Taste.
-• Münzen und Booster aus dem Booster-Paket erscheinen jetzt direkt nach dem Kauf, ohne ein Level zu starten.
+• Neu: Tägliche Herausforderung! Ab Level 10 jeden Tag ein neues Level, über den Kalender-Knopf neben Spielen.
+• Jeder geschaffte Tag bringt einen Stern und 20 Münzen (x2 mit Werbung). Tag verpasst? Im selben Monat nachholen.
+• Sammle Sterne für Monatspokale: Bronze ab 10, Silber ab 20, Gold für jeden Tag des Monats.
