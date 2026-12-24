@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/title_font.dart';
 import '../../../widgets/pixel_frame_painter.dart';
+import '../../../widgets/pixel_digits_widget.dart';
 import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_widget.dart';
 
 /// The dark pixel box at the end of a booster button, like the coins on
-/// the HUD: the boosters left (`x3`) or, with [coin], the price in coins.
+/// the HUD: the boosters left (`x3`) or, with [coin], the price in coins,
+/// in pixel digits so a `2` never reads as an `8`.
 class BoosterChipWidget extends StatelessWidget {
   const BoosterChipWidget({super.key, required this.text, this.coin = false});
 
@@ -20,7 +21,7 @@ class BoosterChipWidget extends StatelessWidget {
     return CustomPaint(
       painter: const PixelFramePainter(face: _face, highlight: _face),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(7, 4, 8, 4),
+        padding: const EdgeInsets.fromLTRB(7, 5, 8, 5),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -28,14 +29,9 @@ class BoosterChipWidget extends StatelessWidget {
               const PixelIconWidget(PixelIcon.coin, size: 16),
               const SizedBox(width: 3),
             ],
-            Text(
+            PixelDigitsWidget(
               text,
-              style: TextStyle(
-                fontFamily: TitleFont.family,
-                fontSize: 15,
-                height: 1.1,
-                color: coin ? const Color(0xFFF6C531) : const Color(0xFFFFFFFF),
-              ),
+              color: coin ? const Color(0xFFF6C531) : const Color(0xFFFFFFFF),
             ),
           ],
         ),

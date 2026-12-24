@@ -1,1 +1,4 @@
+• Le bouton pour revenir à l'accueil depuis un niveau est maintenant une flèche retour, comme dans la Boutique.
+• Les bonus restants et les prix en pièces utilisent de nouveaux chiffres pixel plus lisibles : x2 ne ressemble plus à x8.
+• Le bouton Cadeau du jour de l'écran d'accueil fait maintenant un clic.
 • Cadeau du jour : nouveau cycle de 7 jours de pièces, le plus gros le jour 7.

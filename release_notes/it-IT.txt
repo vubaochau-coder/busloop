@@ -1,1 +1,4 @@
+• Il pulsante per tornare alla home da un livello ora è una freccia indietro, come nel Negozio.
+• Potenziamenti rimasti e prezzi in monete usano nuove cifre pixel più chiare: x2 non sembra più x8.
+• Il pulsante Premio giornaliero nella schermata iniziale ora fa clic.
 • Premio giornaliero: nuovo giro di 7 giorni di monete, il più ricco il giorno 7.
