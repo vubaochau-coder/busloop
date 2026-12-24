@@ -18,19 +18,17 @@ final class EconomyConfig {
     this.dailyPrizes = defaultDailyPrizes,
   });
 
-  /// The seven days of the daily reward (roadmap 10): coins growing through
-  /// the week, a booster on days 3 and 5, a big prize on day 7.
+  /// The seven days of the daily reward (roadmap 10): coins only, growing
+  /// through the week, the most on day 7. Kept small so the reward never
+  /// outgrows the coins won by playing.
   static const defaultDailyPrizes = [
+    DailyPrize(coins: 10),
+    DailyPrize(coins: 10),
+    DailyPrize(coins: 20),
     DailyPrize(coins: 20),
     DailyPrize(coins: 30),
-    DailyPrize(boosters: {BoosterKind.crane: 1}),
-    DailyPrize(coins: 40),
-    DailyPrize(boosters: {BoosterKind.recolor: 1}),
-    DailyPrize(coins: 60),
-    DailyPrize(
-      coins: 100,
-      boosters: {BoosterKind.crane: 1, BoosterKind.recolor: 1},
-    ),
+    DailyPrize(coins: 35),
+    DailyPrize(coins: 50),
   ];
 
   /// Coins for winning a level.
