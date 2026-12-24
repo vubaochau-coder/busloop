@@ -139,7 +139,10 @@ jobs:
 
       # Bản release thường (chưa có flavor): cùng package với bản store, quảng
       # cáo dùng ID của app; máy trong AdTestDevices vẫn nhận quảng cáo mẫu.
-      - run: flutter build apk --release --build-number=${{ steps.build.outputs.number }} --obfuscate --split-debug-info=build/symbols
+      # Chỉ build cho arm64 (máy Android thật từ ~2017 trở đi): bớt 2 lần
+      # biên dịch Dart AOT (arm, x64), tiết kiệm phút Actions. Bản store
+      # (`.aab`) vẫn đủ mọi kiến trúc.
+      - run: flutter build apk --release --target-platform android-arm64 --build-number=${{ steps.build.outputs.number }} --obfuscate --split-debug-info=build/symbols
 
       - name: Write release notes
         env:

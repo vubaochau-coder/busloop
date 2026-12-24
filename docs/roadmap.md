@@ -84,10 +84,10 @@ Rút ra từ lần chơi thử lối chơi cũ: người chơi không thấy tá
   `devin`... (không phân biệt hoa thường). Đặt tên theo nội dung thay đổi:
   `feat/...`, `fix/...`, `chore/...`, `ci/...`, `docs/...`, `test/...`.
   Có workflow `Branch name` chặn pull request từ nhánh vi phạm (chép từ
-  Akari).
+  Akari), chỉ chạy khi mở / mở lại pull request.
 - Chỉ có một nhánh lâu dài là `main`. Nhánh phụ tạo từ `main` và mở pull
   request vào `main`. Bản thử đẩy lên Firebase App Distribution bằng workflow
-  `Distribute` chạy tay (không tự chạy sau mỗi lần merge); bản store build từ `main` bằng workflow
+  `Distribute` chạy tay (không tự chạy sau mỗi lần merge; APK chỉ có arm64); bản store build từ `main` bằng workflow
   `Store build` chạy tay (số build tự tính, ra file `.aab` đã ký, gắn tag
   `v<version>+<build>`, lưu `.aab` thành artifact của lần chạy; chọn kênh
   thì đẩy luôn lên Google Play).
@@ -1626,6 +1626,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 |---|---|
 | 2026-12-23 | **CI trên `main` không kiểm lại bộ file PR đã kiểm** (chủ dự án yêu cầu): sau khi merge, job `gate` so mã cây file của `main` với các cây đã qua CI của PR; trùng thì bỏ qua, tiết kiệm ~3 phút Actions mỗi lần merge. Vẫn chạy đầy đủ khi hai PR merge sát nhau làm `main` khác bản đã kiểm |
 | 2026-12-23 | **`Distribute` chỉ chạy tay** (chủ dự án chọn): tài khoản GitHub đã dùng 90% phút Actions của tháng, mỗi lần build bản thử mất 9–16 phút nên không tự chạy sau mỗi lần merge nữa |
+| 2026-12-24 | **Bớt phút Actions thêm** (chủ dự án yêu cầu, tháng 12 hết quota): `Branch name` chỉ chạy khi mở / mở lại pull request (trước chạy cả mỗi lần push và sửa mô tả, 116 lượt, mỗi lượt tính tròn 1 phút); APK của `Distribute` chỉ build arm64 (bớt 2 lần biên dịch Dart AOT); bản store vẫn đủ kiến trúc |
 | 2026-12-23 | **Icon app mới vui nhộn hơn** (chủ dự án chọn ảnh): xe buýt vàng nghiêng đang nhảy, ba khách giơ tay, nền tia nắng xanh, thay xe nhìn thẳng tối giản. Dùng thẳng ảnh gốc `assets/branding/icon_source.png`, `tools/generate_icons.py` chỉ thu nhỏ / bo góc, không chép thành sprite (ảnh không có lưới pixel nên chép sẽ nhoè) |
 | 2026-12-23 | **Đổi tên game thành Rumbus** (chủ dự án chọn): "Bus Loop" có đơn nhãn hiệu Mỹ đang chờ xét và nhiều game trùng. Tên store "Rumbus: Color Bus Sort", tên dưới icon "Rumbus", logo trang chủ chỉ chữ `RUMBUS` (bỏ bảng `PIXEL`). Package đổi sang `com.chauvb.rumbus` vì app chưa lên Play (cần app mới trên Firebase; app AdMob chưa liên kết store nên giữ ID). Tên package Dart `busloop`, box `busloop_*_v1`, tên repo giữ nguyên |
 | 2026-12-22 | **Component UI kiểu pixel** (chủ dự án duyệt bản thiết kế): thanh kéo, toggle, nút icon, hàng bấm, thông báo nhanh, đang tải và nút booster tự vẽ theo lưới 3 dp như nút và bảng, không dùng component Material mặc định. Cẩu Xe chờ chọn xe thì nút chuyển vàng ghi `Huỷ`, bỏ băng chỉ dẫn trên bãi; lời nhắc hiện thành thông báo nhanh |
