@@ -1,5 +1,7 @@
 import '../model/bus.dart';
 import '../model/bus_color.dart';
+import '../model/key_spot.dart';
+import '../model/lock_kind.dart';
 import '../model/station.dart';
 
 /// Everything needed to rebuild a level (roadmap 4.1, 8.5).
@@ -11,6 +13,7 @@ final class LevelSpec {
     required this.columns,
     required this.bayCount,
     this.seed = 0,
+    this.keys = const [],
   });
 
   /// Lot size in tiles.
@@ -28,6 +31,9 @@ final class LevelSpec {
   /// Seed of the level, also used by the Recolor booster.
   final int seed;
 
+  /// Passengers holding the key of a locked bus (roadmap 4.12).
+  final List<KeySpot> keys;
+
   int get passengerCount =>
       columns.fold(0, (sum, column) => sum + column.length);
 
@@ -39,7 +45,29 @@ final class LevelSpec {
     if (columns.isEmpty) 'zone needs at least one column',
     ..._busProblems(),
     ..._countProblems(),
+    ..._lockProblems(),
   ];
+
+  /// Each lock is on one bus and its key with one passenger.
+  Iterable<String> _lockProblems() sync* {
+    for (final lock in LockKind.values) {
+      final locked = buses.where((bus) => bus.lock == lock).length;
+      final held = keys.where((spot) => spot.lock == lock).length;
+      if (locked > 1 || held != locked) {
+        yield '${lock.name}: $locked locked buses, $held keys';
+      }
+    }
+    final spots = <(int, int)>{};
+    for (final spot in keys) {
+      final inZone =
+          spot.column >= 0 &&
+          spot.column < columns.length &&
+          spot.row >= 0 &&
+          spot.row < columns[spot.column].length;
+      if (!inZone) yield '$spot is outside the zone';
+      if (!spots.add((spot.column, spot.row))) yield '$spot holds two keys';
+    }
+  }
 
   Iterable<String> _busProblems() sync* {
     final taken = <(int, int)>{};

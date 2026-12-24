@@ -13,6 +13,7 @@ import '../../engine/commands/booster_kind.dart';
 import '../../engine/commands/revive_command.dart';
 import '../../engine/level/level_source.dart';
 import '../../engine/rules/board_status.dart';
+import '../../engine/rules/jam_cause.dart';
 import '../../game/lot_game.dart';
 import '../../settings/scene_choice.dart';
 import 'level_assets.dart';
@@ -267,6 +268,7 @@ class _PlayScreenState extends State<PlayScreen> {
                 state: state,
                 cubit: _cubit,
                 canRevive: ReviveCommand.canApply(game.board),
+                lockedJam: game.board.jamCause == JamCause.locked,
                 bayCount: game.board.station.bayCount,
                 onNext: _next,
                 onHome: _home,

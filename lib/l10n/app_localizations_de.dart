@@ -385,4 +385,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get hiddenBusHint =>
       'Mach den Weg vor ihm frei, dann zeigt er seine Farbe. Tippe ihn dann wie jeden anderen Bus an.';
+
+  @override
+  String get lockedBusTitle => 'Verschlossener Bus';
+
+  @override
+  String get lockedBusHelp => 'Ein Bus in Ketten fährt nicht los.';
+
+  @override
+  String get lockedBusHint =>
+      'Ein Fahrgast hält den Schlüssel über dem Kopf. Steigt er in einen Bus, öffnet der Schlüssel das Schloss.';
+
+  @override
+  String get jamLockedBody =>
+      'Jeder Bus, der losfahren könnte, ist verschlossen, und niemand kann einsteigen, um einen Schlüssel zu bringen.\nHeb mit dem Kran einen verschlossenen Bus heraus oder spiel nochmal.';
 }

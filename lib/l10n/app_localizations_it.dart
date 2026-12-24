@@ -381,4 +381,18 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get hiddenBusHint =>
       'Libera la strada davanti a lui e mostrerà il colore. Poi toccalo come ogni altro autobus.';
+
+  @override
+  String get lockedBusTitle => 'Autobus lucchettato';
+
+  @override
+  String get lockedBusHelp => 'Un autobus in catene non si muove.';
+
+  @override
+  String get lockedBusHint =>
+      'Un passeggero tiene la chiave sopra la testa. Quando sale su un autobus, la chiave apre il lucchetto.';
+
+  @override
+  String get jamLockedBody =>
+      'Tutti gli autobus che possono uscire sono chiusi e nessuno può salire per portare una chiave.\nUsa la Gru per sollevare un autobus chiuso o gioca ancora.';
 }

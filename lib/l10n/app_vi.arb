@@ -110,5 +110,9 @@
   "mechanicNew": "Cơ chế mới",
   "hiddenBusTitle": "Xe bí ẩn",
   "hiddenBusHelp": "Xe xám có dấu ? chưa cho biết màu.",
-  "hiddenBusHint": "Dọn đường trước mũi xe là xe lộ màu, rồi chạm như xe thường."
+  "hiddenBusHint": "Dọn đường trước mũi xe là xe lộ màu, rồi chạm như xe thường.",
+  "lockedBusTitle": "Xe khoá",
+  "lockedBusHelp": "Xe bị xích khoá thì không chạy được.",
+  "lockedBusHint": "Một khách giơ chìa trên đầu. Khách đó lên xe là chìa bay tới mở khoá.",
+  "jamLockedBody": "Mọi xe đi được đều đang khoá, và không khách nào lên xe để mang chìa tới.\nDùng Cẩu Xe nhấc một xe khoá, hoặc chơi lại."
 }

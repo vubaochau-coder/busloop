@@ -4,6 +4,7 @@ import 'dart:ui';
 import '../layout/scene_layout.dart';
 import '../scene/lot_scene.dart';
 import '../sprites/sprite_sheet.dart';
+import 'lock_painter.dart';
 import 'winter_wear_painter.dart';
 
 /// Draws the passenger columns, curb first, and the passengers jumping onto
@@ -48,6 +49,7 @@ final class PassengerPainter {
             holiday: holiday,
           ).paint(canvas, c * 997 + column.length - row, box, opacity);
         }
+        _key(canvas, scene, c, row, box, opacity);
       }
     }
     canvas.restore();
@@ -75,6 +77,32 @@ final class PassengerPainter {
       if (winter) {
         WinterWearPainter(holiday: holiday).paint(canvas, hop.passenger, box);
       }
+      final key = hop.key;
+      if (key != null) {
+        LockPainter(l.tile).paintKeyOver(canvas, box, key, scene.clock);
+      }
     }
+  }
+
+  /// The key held by the passenger at [row] of [column], if any, floating
+  /// over their head; it rings while their locked bus is tapped.
+  void _key(
+    Canvas canvas,
+    LotScene scene,
+    int column,
+    int row,
+    Rect box,
+    double opacity,
+  ) {
+    final key = scene.locks.keys[column][row];
+    if (key == null) return;
+    LockPainter(layout.tile).paintKeyOver(
+      canvas,
+      box,
+      key,
+      scene.clock,
+      glow: scene.locks.nudgeOf(key, scene.clock),
+      opacity: opacity,
+    );
   }
 }

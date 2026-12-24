@@ -1,6 +1,8 @@
 import '../level/level_spec.dart';
 import '../model/bus.dart';
 import '../model/column.dart';
+import '../model/key_spot.dart';
+import '../model/lock_kind.dart';
 import '../model/lot.dart';
 import '../model/parked_bus.dart';
 import '../model/passenger.dart';
@@ -8,6 +10,7 @@ import '../model/station.dart';
 import 'board_event.dart';
 import 'board_status.dart';
 import 'boarding.dart';
+import 'jam_cause.dart';
 import 'outcome.dart';
 import 'tap_result.dart';
 
@@ -36,10 +39,7 @@ final class Board {
     }
     return Board._(
       lot: Lot(width: level.width, height: level.height, buses: level.buses),
-      columns: [
-        for (final colors in level.columns)
-          Column([for (final color in colors) Passenger(color)]),
-      ],
+      columns: _columnsOf(level),
       station: Station(
         bayCount: level.bayCount + (vip ? 1 : 0),
         limit: _limitOf(level.bayCount, vip),
@@ -48,6 +48,25 @@ final class Board {
       baseBays: level.bayCount,
       vip: vip,
     );
+  }
+
+  /// The passengers of [level], keys in hand (roadmap 4.12).
+  static List<Column> _columnsOf(LevelSpec level) => [
+    for (var column = 0; column < level.columns.length; column++)
+      Column([
+        for (var row = 0; row < level.columns[column].length; row++)
+          Passenger(
+            level.columns[column][row],
+            key: _keyAt(level.keys, column, row),
+          ),
+      ]),
+  ];
+
+  static LockKind? _keyAt(List<KeySpot> keys, int column, int row) {
+    for (final spot in keys) {
+      if (spot.column == column && spot.row == row) return spot.lock;
+    }
+    return null;
   }
 
   static int _limitOf(int baseBays, bool vip) {
@@ -78,7 +97,10 @@ final class Board {
 
   int _nextArrival = 0;
 
-  BoardStatus get status => Outcome.of(columns, station);
+  BoardStatus get status => Outcome.of(columns, station, lot);
+
+  /// Why the level is jammed, or null while it is not.
+  JamCause? get jamCause => Outcome.cause(columns, station, lot);
 
   int get passengerCount =>
       columns.fold(0, (sum, column) => sum + column.length);
@@ -89,29 +111,62 @@ final class Board {
     if (bus == null) {
       throw ArgumentError.value(busId, 'busId', 'not in the lot');
     }
+    if (bus.lock != null) return TapLocked(bus);
     final blocker = lot.blockerOf(bus);
     if (blocker != null) return TapBlocked(blocker);
     return sendToStation(bus);
   }
 
   /// Moves [bus] from the lot to the leftmost empty bay and lets passengers
-  /// board. The Crane booster calls this with [craned], ignoring blockers.
+  /// board. The Crane booster calls this with [craned], ignoring blockers
+  /// and locks: a lifted locked bus loses its lock, and its key is gone.
   TapResult sendToStation(Bus bus, {bool craned = false}) {
     final bay = station.firstEmptyBay;
     if (bay == null) return const TapStationFull();
     final hidden = lot.hiddenBuses;
+    final lock = bus.lock;
+    final open = bus.withLock(null);
     lot.remove(bus);
-    station.park(bay, ParkedBus(bus: bus, arrival: _nextArrival++));
+    station.park(bay, ParkedBus(bus: open, arrival: _nextArrival++));
     moves++;
     final revealed = [
       for (final other in hidden)
         if (!lot.isHidden(other)) other,
     ];
     return TapAccepted([
-      BusParked(bus: bus, bay: bay, craned: craned),
+      BusParked(bus: open, bay: bay, craned: craned),
       if (revealed.isNotEmpty) BusesRevealed(revealed),
-      ...Boarding.run(columns, station),
+      if (lock != null) ..._dropKey(lock),
+      ..._board(),
     ]);
+  }
+
+  /// Passengers get on (roadmap 4.3); a key carried on a bus opens its
+  /// lock right after (roadmap 4.12).
+  List<BoardEvent> _board() => [
+    for (final event in Boarding.run(columns, station)) ...[
+      event,
+      if (event is PassengerBoarded && event.key != null)
+        ..._unlock(event.key!, event.bay),
+    ],
+  ];
+
+  List<BoardEvent> _unlock(LockKind lock, int bay) {
+    final bus = lot.lockedWith(lock);
+    if (bus == null) return const [];
+    final open = bus.withLock(null);
+    lot.replace(open);
+    return [BusUnlocked(bus: open, lock: lock, bay: bay)];
+  }
+
+  List<BoardEvent> _dropKey(LockKind lock) {
+    for (var column = 0; column < columns.length; column++) {
+      final row = columns[column].dropKey(lock);
+      if (row != null) {
+        return [KeyDropped(lock: lock, column: column, row: row)];
+      }
+    }
+    return const [];
   }
 
   /// Opens the VIP bay during the level (bought mid-level): one more bay
@@ -126,7 +181,7 @@ final class Board {
   /// Adds a bay to the station (locked bay, revive, VIP).
   List<BoardEvent> addBay() {
     station.addBay();
-    return [BayAdded(station.bayCount), ...Boarding.run(columns, station)];
+    return [BayAdded(station.bayCount), ..._board()];
   }
 
   /// An independent copy, for the generator to try moves.

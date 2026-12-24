@@ -110,5 +110,9 @@
   "mechanicNew": "Nova mecânica",
   "hiddenBusTitle": "Ônibus misterioso",
   "hiddenBusHelp": "Um ônibus cinza com ? esconde a cor.",
-  "hiddenBusHint": "Libere o caminho à frente dele e ele mostra a cor. Depois toque nele como em qualquer ônibus."
+  "hiddenBusHint": "Libere o caminho à frente dele e ele mostra a cor. Depois toque nele como em qualquer ônibus.",
+  "lockedBusTitle": "Ônibus trancado",
+  "lockedBusHelp": "Um ônibus acorrentado não anda.",
+  "lockedBusHint": "Um passageiro leva a chave sobre a cabeça. Quando ele entra num ônibus, a chave abre o cadeado.",
+  "jamLockedBody": "Todos os ônibus que podem sair estão trancados e ninguém pode embarcar para trazer uma chave.\nUse o Guindaste para levantar um ônibus trancado ou jogue de novo."
 }

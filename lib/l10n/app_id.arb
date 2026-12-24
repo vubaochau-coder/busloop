@@ -110,5 +110,9 @@
   "mechanicNew": "Mekanik baru",
   "hiddenBusTitle": "Bus misteri",
   "hiddenBusHelp": "Bus abu-abu bertanda ? menyembunyikan warnanya.",
-  "hiddenBusHint": "Kosongkan jalan di depannya, warnanya akan terlihat. Lalu ketuk seperti bus lainnya."
+  "hiddenBusHint": "Kosongkan jalan di depannya, warnanya akan terlihat. Lalu ketuk seperti bus lainnya.",
+  "lockedBusTitle": "Bus terkunci",
+  "lockedBusHelp": "Bus yang dirantai tidak bisa jalan.",
+  "lockedBusHint": "Seorang penumpang memegang kuncinya di atas kepala. Saat ia naik bus, kunci itu membuka gemboknya.",
+  "jamLockedBody": "Semua bus yang bisa keluar terkunci, dan tidak ada yang bisa naik untuk membawa kunci.\nAngkat bus terkunci dengan Derek, atau main lagi."
 }

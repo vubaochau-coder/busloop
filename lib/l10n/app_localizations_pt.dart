@@ -383,4 +383,18 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get hiddenBusHint =>
       'Libere o caminho à frente dele e ele mostra a cor. Depois toque nele como em qualquer ônibus.';
+
+  @override
+  String get lockedBusTitle => 'Ônibus trancado';
+
+  @override
+  String get lockedBusHelp => 'Um ônibus acorrentado não anda.';
+
+  @override
+  String get lockedBusHint =>
+      'Um passageiro leva a chave sobre a cabeça. Quando ele entra num ônibus, a chave abre o cadeado.';
+
+  @override
+  String get jamLockedBody =>
+      'Todos os ônibus que podem sair estão trancados e ninguém pode embarcar para trazer uma chave.\nUse o Guindaste para levantar um ônibus trancado ou jogue de novo.';
 }

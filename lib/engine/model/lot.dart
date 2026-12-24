@@ -1,4 +1,5 @@
 import 'bus.dart';
+import 'lock_kind.dart';
 
 /// The parking lot: a [width] × [height] grid where each tile is empty or
 /// covered by exactly one bus (roadmap 4.1).
@@ -63,6 +64,24 @@ final class Lot {
     for (final bus in _buses.values)
       if (blockerOf(bus) == null) bus,
   ];
+
+  /// Buses a tap sends to the station now: free and not locked (roadmap
+  /// 4.12).
+  List<Bus> get tappableBuses => [
+    for (final bus in _buses.values)
+      if (bus.lock == null && blockerOf(bus) == null) bus,
+  ];
+
+  /// Whether some bus is still locked.
+  bool get hasLock => _buses.values.any((bus) => bus.lock != null);
+
+  /// The bus locked with [lock], if any.
+  Bus? lockedWith(LockKind lock) {
+    for (final bus in _buses.values) {
+      if (bus.lock == lock) return bus;
+    }
+    return null;
+  }
 
   void remove(Bus bus) {
     if (_buses.remove(bus.id) == null) {

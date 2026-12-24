@@ -375,4 +375,18 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get hiddenBusHint =>
       'เคลียร์ทางด้านหน้าแล้วรถจะเผยสี จากนั้นแตะเหมือนรถบัสคันอื่น';
+
+  @override
+  String get lockedBusTitle => 'รถบัสติดกุญแจ';
+
+  @override
+  String get lockedBusHelp => 'รถบัสที่ถูกล่ามโซ่จะไม่ขยับ';
+
+  @override
+  String get lockedBusHint =>
+      'ผู้โดยสารคนหนึ่งชูกุญแจไว้เหนือหัว เมื่อเขาขึ้นรถบัส กุญแจจะไขแม่กุญแจ';
+
+  @override
+  String get jamLockedBody =>
+      'รถบัสทุกคันที่ออกได้ติดกุญแจอยู่ และไม่มีใครขึ้นรถเพื่อนำกุญแจมาได้\nใช้เครนยกรถบัสที่ติดกุญแจ หรือเล่นอีกครั้ง';
 }

@@ -18,6 +18,9 @@ import 'scene_effects.dart';
 import 'traffic_guard.dart';
 import 'visual_bus.dart';
 import '../lot_texts.dart';
+import 'scene_locks.dart';
+
+export 'lot_scene_status.dart';
 
 /// What the screen shows of a level: the engine has already resolved every
 /// command, and the scene plays its events out in time. A tapped bus starts
@@ -30,7 +33,8 @@ final class LotScene {
         for (final column in board.columns)
           [for (final passenger in column.passengers) passenger.color],
       ],
-      bayCount = board.station.bayCount {
+      bayCount = board.station.bayCount,
+      locks = SceneLocks(board) {
     drops = List.filled(columns.length, 0);
   }
 
@@ -63,6 +67,9 @@ final class LotScene {
   /// When hidden buses show their color (roadmap 4.11).
   final HiddenBuses hidden = HiddenBuses();
 
+  /// Locks, keys and keys in flight (roadmap 4.12).
+  final SceneLocks locks;
+
   /// Scene seconds since the level started.
   double clock = 0;
   double _lastLaunch = -10;
@@ -87,20 +94,6 @@ final class LotScene {
     inLotAt: (bus, pose) => planner.layout.lotHolds(pose, bus.bus.length),
   );
 
-  /// Passengers not seated yet, as shown.
-  int get passengersLeft =>
-      columns.fold(0, (sum, column) => sum + column.length) +
-      hops.where((hop) => hop.started).length;
-
-  /// Whether every event has played out: nothing moving, nobody jumping.
-  bool get isSettled =>
-      hops.isEmpty &&
-      buses.every((bus) => bus.phase == BusPhase.parked && !bus.full);
-
-  /// Buses that left the lot in the engine but still stand there on screen.
-  Iterable<VisualBus> get waiting =>
-      buses.where((bus) => bus.phase == BusPhase.waiting);
-
   /// Schedules [events] after everything already playing.
   void play(List<BoardEvent> events) {
     _chains++;
@@ -110,7 +103,7 @@ final class LotScene {
           _park(event.bus, event.craned);
         case PassengerBoarded():
           final bus = _active(event.busId)..pendingHops += 1;
-          hops.add(Hop(column: event.column, color: event.color, bus: bus));
+          hops.add(Hop.boarding(event, bus));
         case BusLeft():
           _active(event.busId)
             ..full = true
@@ -127,12 +120,11 @@ final class LotScene {
           }
         case BusesRevealed():
           hidden.reveal(event.buses, math.max(clock, _lastLaunch), effects);
+        case BusUnlocked() || KeyDropped():
+          locks.play(event, hops);
       }
     }
   }
-
-  /// Whether one more bus may queue for a place (roadmap 4.8).
-  bool get hasRoom => BayPlaces.hasRoom(buses, bayCount);
 
   void _park(Bus bus, bool craned) {
     final launch = math.max(clock, _lastLaunch + launchGap);
@@ -182,6 +174,7 @@ final class LotScene {
     for (var c = 0; c < drops.length; c++) {
       drops[c] = math.max(0, drops[c] - dt * 8);
     }
+    locks.update(clock, effects, planner.layout.tile);
     effects.update(dt, clock, planner.layout.tile * 30);
   }
 
@@ -275,6 +268,7 @@ final class LotScene {
       _lastBoarding = clock;
       hop.start(clock, hop.column * 997 + columns[hop.column].length);
       columns[hop.column].removeAt(0);
+      locks.keys[hop.column].removeAt(0);
       drops[hop.column] += 1;
     }
   }
@@ -283,7 +277,9 @@ final class LotScene {
     hop.bus
       ..seats += 1
       ..pendingHops -= 1;
-    effects.landed(hop, poseOf(hop.bus).center, planner.layout.tile, clock);
+    final at = poseOf(hop.bus).center;
+    effects.landed(hop, at, planner.layout.tile, clock);
+    locks.landed(hop, at, planner, clock);
     onCue?.call(LotCue.board);
   }
 

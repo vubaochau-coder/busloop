@@ -110,5 +110,9 @@
   "mechanicNew": "Yeni mekanik",
   "hiddenBusTitle": "Gizemli otobüs",
   "hiddenBusHelp": "Üzerinde ? olan gri otobüs rengini gizler.",
-  "hiddenBusHint": "Önündeki yolu aç, rengini gösterir. Sonra diğer otobüsler gibi dokun."
+  "hiddenBusHint": "Önündeki yolu aç, rengini gösterir. Sonra diğer otobüsler gibi dokun.",
+  "lockedBusTitle": "Kilitli otobüs",
+  "lockedBusHelp": "Zincirli otobüs hareket etmez.",
+  "lockedBusHint": "Bir yolcu anahtarı başının üstünde tutar. O yolcu bir otobüse binince anahtar kilidi açar.",
+  "jamLockedBody": "Çıkabilecek her otobüs kilitli ve anahtar getirmek için kimse binemiyor.\nKilitli bir otobüsü Vinç ile kaldır ya da tekrar oyna."
 }

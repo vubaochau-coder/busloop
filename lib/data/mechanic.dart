@@ -4,4 +4,8 @@ enum Mechanic {
   /// A gray bus with a `?` that shows its color once its way out is clear
   /// (roadmap 4.11).
   hiddenBus,
+
+  /// A bus in chains that stays until the passenger holding its key gets
+  /// on a bus (roadmap 4.12).
+  lockedBus,
 }

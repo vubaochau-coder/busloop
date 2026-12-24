@@ -1,5 +1,6 @@
 import 'bus_color.dart';
 import 'heading.dart';
+import 'lock_kind.dart';
 
 /// A bus parked in the lot: a straight line of [length] tiles starting at
 /// ([x], [y]) and running right (horizontal) or down (vertical).
@@ -12,6 +13,7 @@ final class Bus {
     required this.heading,
     required this.color,
     this.hidden = false,
+    this.lock,
   });
 
   /// Stable id in the level.
@@ -30,6 +32,10 @@ final class Bus {
   /// in its way: it shows its color once it can drive out. The engine keeps
   /// no "shown" state: see `Lot.isHidden`.
   final bool hidden;
+
+  /// The lock of a locked bus (roadmap 4.12): it stays in the lot until
+  /// the passenger holding the key of [lock] gets on a bus.
+  final LockKind? lock;
 
   /// Seats: two per tile of length (roadmap 4.1).
   int get capacity => 2 * length;
@@ -56,6 +62,7 @@ final class Bus {
     heading: heading,
     color: newColor,
     hidden: hidden,
+    lock: lock,
   );
 
   /// The same bus, hidden until its way out is clear (generator).
@@ -67,9 +74,23 @@ final class Bus {
     heading: heading,
     color: color,
     hidden: true,
+    lock: lock,
+  );
+
+  /// The same bus with [newLock], or unlocked when it is null.
+  Bus withLock(LockKind? newLock) => Bus(
+    id: id,
+    x: x,
+    y: y,
+    length: length,
+    heading: heading,
+    color: color,
+    hidden: hidden,
+    lock: newLock,
   );
 
   @override
   String toString() =>
-      'Bus($id ${color.name}${hidden ? '?' : ''} $length@$x,$y ${heading.name})';
+      'Bus($id ${color.name}${hidden ? '?' : ''}'
+      '${lock == null ? '' : ' ${lock!.name} lock'} $length@$x,$y ${heading.name})';
 }

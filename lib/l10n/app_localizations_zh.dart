@@ -366,6 +366,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hiddenBusHint => '清空它前方的道路，它就会显示颜色，然后像其他巴士一样点击。';
+
+  @override
+  String get lockedBusTitle => '上锁巴士';
+
+  @override
+  String get lockedBusHelp => '被锁链锁住的巴士不能开走。';
+
+  @override
+  String get lockedBusHint => '有一位乘客头顶举着钥匙。他上车后，钥匙就会打开锁。';
+
+  @override
+  String get jamLockedBody => '能开出的巴士都上了锁，也没有乘客能上车送钥匙。\n用吊车吊起一辆上锁巴士，或者再玩一次。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -730,4 +742,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get hiddenBusHint => '清空它前方的道路，它就會顯示顏色，然後像其他巴士一樣點擊。';
+
+  @override
+  String get lockedBusTitle => '上鎖巴士';
+
+  @override
+  String get lockedBusHelp => '被鎖鏈鎖住的巴士不能開走。';
+
+  @override
+  String get lockedBusHint => '有一位乘客頭頂舉著鑰匙。他上車後，鑰匙就會打開鎖。';
+
+  @override
+  String get jamLockedBody => '能開出的巴士都上了鎖，也沒有乘客能上車送鑰匙。\n用吊車吊起一輛上鎖巴士，或者再玩一次。';
 }

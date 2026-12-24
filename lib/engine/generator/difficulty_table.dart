@@ -1,3 +1,5 @@
+import '../math/rng.dart';
+import '../model/lock_kind.dart';
 import 'generator_params.dart';
 
 /// The difficulty of every level number (roadmap 9). Packaged with the app,
@@ -95,6 +97,21 @@ abstract final class DifficultyTable {
 
   /// Hidden buses of level [n]: 3 on the level that brings them, then 4
   /// to 6 in cycles.
+  /// Level that brings locked buses (roadmap 4.12).
+  static const int lockFrom = 35;
+
+  /// Percent of levels from [lockFrom] on with locked buses.
+  static const int lockPercent = 60;
+
+  /// Locked buses of level [n], drawn from [rng]: 1 on the level that
+  /// brings them, then 1 or 2 on [lockPercent]% of the levels, at random.
+  static int lockCountFor(int n, Rng rng) {
+    if (n < lockFrom) return 0;
+    if (n == lockFrom) return 1;
+    if (rng.nextInt(100) >= lockPercent) return 0;
+    return 1 + rng.nextInt(LockKind.values.length);
+  }
+
   static int hiddenCountFor(int n) {
     if (n < hiddenFrom) return 0;
     if (n == hiddenFrom) return 3;

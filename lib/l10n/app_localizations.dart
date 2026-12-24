@@ -788,6 +788,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear the way in front of it and it shows its color. Then tap it like any other bus.'**
   String get hiddenBusHint;
+
+  /// Name of the bus wrapped in a chain with a padlock: it cannot move until the passenger holding its key gets on a bus
+  ///
+  /// In en, this message translates to:
+  /// **'Locked bus'**
+  String get lockedBusTitle;
+
+  /// No description provided for @lockedBusHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A bus in chains won\'t move.'**
+  String get lockedBusHelp;
+
+  /// No description provided for @lockedBusHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One passenger holds its key over their head. When they get on a bus, the key opens the lock.'**
+  String get lockedBusHint;
+
+  /// Jam card text when bays are free but every bus that could leave is locked and nobody can board
+  ///
+  /// In en, this message translates to:
+  /// **'Every bus that can drive out is locked, and nobody can get on to bring a key.\nUse the Crane to lift a locked bus, or play again.'**
+  String get jamLockedBody;
 }
 
 class _AppLocalizationsDelegate

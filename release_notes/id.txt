@@ -1,4 +1,4 @@
 • Baru: Tantangan harian! Level baru setiap hari mulai level 10, lewat tombol kalender di samping Main.
 • Setiap hari yang selesai memberi satu bintang dan 20 koin (x2 dengan iklan). Terlewat? Mainkan nanti di bulan yang sama.
 • Kumpulkan bintang untuk piala bulanan: perunggu 10, perak 20, emas untuk setiap hari dalam sebulan.
-• Baru mulai level 30: Bus misteri! Bus abu-abu bertanda ? menunjukkan warnanya saat jalan di depannya kosong.
+• Baru: Bus misteri (level 30) menunjukkan warnanya saat jalannya kosong. Bus terkunci (level 35) terbuka saat penumpang pemegang kunci naik.

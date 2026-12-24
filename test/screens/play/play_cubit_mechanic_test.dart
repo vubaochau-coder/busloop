@@ -2,6 +2,8 @@ import 'package:busloop/data/mechanic.dart';
 import 'package:busloop/data/memory_game_store.dart';
 import 'package:busloop/data/progress.dart';
 import 'package:busloop/engine/level/level_spec.dart';
+import 'package:busloop/engine/model/key_spot.dart';
+import 'package:busloop/engine/model/lock_kind.dart';
 import 'package:busloop/screens/play/play_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -35,6 +37,26 @@ void main() {
     expect(cubit.state.mechanic, isNull);
   });
 
+  test('a level with a locked bus shows its card', () async {
+    final sample = sampleLevel();
+    final locked = LevelSpec(
+      width: sample.width,
+      height: sample.height,
+      buses: [
+        for (final bus in sample.buses)
+          bus.id == 3 ? bus.withLock(LockKind.gold) : bus,
+      ],
+      columns: sample.columns,
+      bayCount: sample.bayCount,
+      keys: const [KeySpot(column: 0, row: 0, lock: LockKind.gold)],
+    );
+    final store = MemoryGameStore();
+    final cubit = await loaded(store);
+    await cubit.meet(locked);
+    expect(cubit.state.mechanic, Mechanic.lockedBus);
+    expect(store.savedProgress.mechanicsSeen, {Mechanic.lockedBus});
+  });
+
   test('a plain level shows no card', () async {
     final cubit = await loaded(MemoryGameStore());
     await cubit.meet(withHidden(hidden: false));
@@ -48,7 +70,7 @@ void main() {
     final old = Map.of(progress.toJson())..remove('mechanicsSeen');
     expect(Progress.fromJson(old)!.mechanicsSeen, isEmpty);
     final newer = Map.of(progress.toJson())
-      ..['mechanicsSeen'] = ['hiddenBus', 'lockedBus'];
+      ..['mechanicsSeen'] = ['hiddenBus', 'portal'];
     expect(Progress.fromJson(newer)!.mechanicsSeen, {Mechanic.hiddenBus});
   });
 

@@ -1,6 +1,7 @@
 import '../generator/difficulty_table.dart';
 import '../generator/generated_level.dart';
 import '../generator/level_generator.dart';
+import '../level/level_spec.dart';
 import 'every_order_check.dart';
 import 'random_play.dart';
 
@@ -28,14 +29,29 @@ final class SeedFinder {
     return null;
   }
 
-  /// Whether [generated] is rated right for [levelNumber].
+  /// Whether [generated] is rated right for [levelNumber]. Locks are left
+  /// out of the rating (roadmap 4.12): they come on top of the level, so
+  /// a level keeps the seed it had before locks existed.
   bool fits(int levelNumber, GeneratedLevel generated) {
     final params = DifficultyTable.paramsFor(levelNumber);
-    final wins = randomPlay.wins(generated.level, generated.level.seed);
+    final level = _withoutLocks(generated.level);
+    final wins = randomPlay.wins(level, level.seed);
     final percent = wins * 100;
     if (percent < params.minWinPercent * randomPlay.plays) return false;
     if (percent > params.maxWinPercent * randomPlay.plays) return false;
     if (levelNumber > 1) return true;
     return const EveryOrderCheck().run(generated.level).losses == 0;
+  }
+
+  static LevelSpec _withoutLocks(LevelSpec level) {
+    if (level.keys.isEmpty) return level;
+    return LevelSpec(
+      width: level.width,
+      height: level.height,
+      buses: [for (final bus in level.buses) bus.withLock(null)],
+      columns: level.columns,
+      bayCount: level.bayCount,
+      seed: level.seed,
+    );
   }
 }

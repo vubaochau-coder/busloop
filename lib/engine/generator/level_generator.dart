@@ -8,6 +8,7 @@ import 'column_builder.dart';
 import 'difficulty_table.dart';
 import 'generated_level.dart';
 import 'generator_params.dart';
+import 'lock_placer.dart';
 import 'lot_builder.dart';
 import 'reference_solution.dart';
 
@@ -19,7 +20,9 @@ final class LevelGenerator {
   /// Bump to change the levels from some level number on; released levels
   /// keep the code of their version (roadmap 8.5). Version 2 adds hidden
   /// buses from level 30 and leaves levels 1–29 as version 1 built them.
-  static const int version = 2;
+  /// Version 3 adds locked buses from level 35 (roadmap 4.12) and leaves
+  /// levels without locks as version 2 built them.
+  static const int version = 3;
 
   /// Lot attempts per seed before giving up on it.
   final int maxAttempts;
@@ -32,7 +35,14 @@ final class LevelGenerator {
       final rng = Rng(_mix(levelNumber, seed, attempt));
       final level = _attempt(params, seed, rng);
       if (level != null) {
-        return _hide(level, params.hiddenCount, _mix(levelNumber, seed, -1));
+        final hidden = _hide(
+          level,
+          params.hiddenCount,
+          _mix(levelNumber, seed, -1),
+        );
+        final lockRng = Rng(_mix(levelNumber, seed, -2));
+        final locks = DifficultyTable.lockCountFor(levelNumber, lockRng);
+        return const LockPlacer().place(hidden, locks, lockRng);
       }
     }
     return null;

@@ -611,7 +611,7 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 |---|---|---|---|
 | Thử thách hằng ngày | ✅ 0.6.0 | 10 | Mục 9 |
 | Xe "?" (Xe bí ẩn) | ✅ 0.6.0 | 30 | 4.11 |
-| Khoá + chìa do khách cầm (trên xe) | ⬜ trước 1.0 | 45 | 4.12 |
+| Khoá + chìa do khách cầm (trên xe) | ✅ 0.6.0 | 35 | 4.12 |
 | Barie | ⬜ trước 1.0 | 60 | 4.12 |
 | Nhà xe (ô chứa vài xe xếp hàng, xe đầu ra thì xe sau hiện ở cửa) | ⬜ sau 1.0 | — | Cần xem xét kỹ |
 | Khách đổi cột (khách cột đông sang cột vừa trống) | ⬜ sau 1.0 | — | Chưa chốt luật |
@@ -652,12 +652,27 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
   thách hằng ngày (mở từ màn 10, có thể gặp trước màn 30); lưu
   `mechanicsSeen` trong tiến độ để chỉ hiện một lần.
 
-### 4.12. Khoá, chìa và barie (chốt 2026-12-24, chưa làm)
+### 4.12. Khoá, chìa và barie (chốt 2026-12-24; xe khoá làm ở 0.6.0, barie chưa làm)
 
 - **Xe khoá**: một xe trong bãi có ổ khoá; một khách trong vùng khách cầm
-  **chìa** cùng ký hiệu. Khách đó lên xe thì khoá mở (hoạt cảnh chìa bay
+  **chìa** cùng màu khoá. Khách đó lên xe thì khoá mở (hoạt cảnh chìa bay
   từ khách xuống ổ khoá). Chạm xe đang khoá: không đi, ổ khoá rung, khách
   cầm chìa nháy; không tính nước đi. Xe khoá vẫn chắn đường như xe thường.
+- **Hình (chủ dự án duyệt mockup 2026-12-24, ảnh trong `locked-bus/` của
+  project)**: kiểu A, xe giữ màu thật (khác hẳn xe "?" xám), **xích bạc
+  quấn ngang thân + ổ khoá** ở chỗ số ghế; số ghế ẩn khi còn khoá (sức
+  chứa luôn là 2 × độ dài). Khách cầm chìa có **chìa lơ lửng trên đầu**.
+  **Phân biệt cặp khoá–chìa bằng màu khoá: vàng, bạc** (ký hiệu ♥ ● ◆ cỡ
+  3 pixel không đọc được), nên **mỗi màn tối đa 2 xe khoá**. Barie sau này
+  dùng chung hai màu khoá này. Mở khoá: chìa bay theo đường cong từ xe ở
+  trạm tới ổ khoá, ổ khoá bật mở bay lên, xích vỡ, lấp lánh.
+- **Tần suất (chủ dự án chốt 2026-12-24)**: xe khoá mở ở **màn 35**; từ
+  màn 35, **ít nhất một nửa số màn** có xe khoá, mỗi màn **1 hoặc 2 xe**
+  rải ngẫu nhiên, không cố tăng dần theo màn. Màn 35 luôn có 1 xe khoá.
+  Chọn bằng `Rng` riêng sau khi dựng màn, nên bãi, cột khách, lời giải
+  mẫu và seed của mọi màn giữ nguyên (như xe "?"); màn 1–34 và các màn
+  không có khoá giữ nguyên mã băm. Không chèn màn mới vào giữa (lệch số
+  màn của tiến độ đã lưu và golden test). Xe khoá không bao giờ là xe "?".
 - **Barie**: nằm trên cạnh giữa hai ô hoặc trên mép bãi, không chiếm ô;
   chắn mọi xe chạy qua cạnh đó tới khi khách cầm chìa của nó lên xe.
 - **Bộ sinh**: khách cầm chìa chọn trong số khách lên xe **trước** lúc lời
@@ -1089,6 +1104,9 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   4.11). Seed giữ nguyên vì xe "?" không đổi cách chơi; `dart run
   tools/build_seeds.dart --hashes-only` đóng dấu phiên bản mới vào
   `seeds.json` và ghi lại mã băm mà không tìm lại seed.
+- **Phiên bản 3** (0.6.0): như phiên bản 2, thêm xe khoá từ màn 35 (mục
+  4.12) bằng `Rng` riêng sau xe "?"; seed giữ nguyên, chỉ màn có khoá đổi
+  mã băm (`--hashes-only`).
 - **Trước khi phát hành lần đầu** được sửa bộ sinh và chạy lại
   `tools/build_seeds.dart` thoải mái (chưa ai chơi). Đổi luật đón khách thì
   **bắt buộc chạy lại tool** để kiểm lại mọi seed.
@@ -1472,8 +1490,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      "?" theo màn trong `DifficultyTable`, ✅ `generatorVersion` 2 từ màn
      30), ✅ thử thách hằng ngày (mục 9, lịch tháng, chơi bù, cúp tháng),
      ✅ xe "?" (4.11, `feat/hidden-bus`).
-  2. ⬜ Bản 0.7: khoá + chìa trên xe, luật kẹt mở rộng, Cẩu Xe nhấc xe
-     khoá (4.12).
+  2. ✅ Khoá + chìa trên xe, luật kẹt mở rộng, Cẩu Xe nhấc xe khoá (4.12,
+     `feat/locked-bus`). Định làm bản 0.7, nhưng chưa có tag store nào sau
+     0.5.1 nên vẫn là 0.6.0 (mục 2, số phiên bản).
   3. ⬜ Bản 0.8: barie (4.12).
   4. ⬜ Chỉnh bảng độ khó theo số liệu thử kín, chạy lại `build_seeds` lần
      cuối, đóng băng màn, nâng `1.0.0`.
@@ -1831,6 +1850,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-24 | **Xe khoá** (chủ dự án duyệt mockup kiểu A): xích + ổ khoá trên xe giữ màu thật, chìa lơ lửng trên đầu khách; cặp khoá–chìa phân biệt bằng màu vàng / bạc (tối đa 2 xe khoá mỗi màn); mở ở màn 35 (trước là 45), từ đó ít nhất nửa số màn có 1–2 xe khoá rải ngẫu nhiên; giữ seed và màn cũ, `generatorVersion` 3 chỉ thêm khoá |
 | 2026-12-24 | **Xe "?" (Xe bí ẩn)** (chủ dự án duyệt mockup): số ghế cũng ẩn; màn 30 có 3 xe "?", sau đó 4–6; không vẽ tay màn 30 mà dùng thẻ "Cơ chế mới" hiện lần đầu gặp (cả trong thử thách hằng ngày); `generatorVersion` 2 chỉ thêm cờ ẩn, giữ seed, golden đổi từ màn 30 |
 | 2026-12-24 | **Cơ chế mở rộng làm trước 1.0** (chủ dự án chốt theo đề xuất, trong 14 ngày thử kín): thử thách hằng ngày thay màn khó định kỳ (+20 xu, x2 bằng quảng cáo, không đụng chuỗi màn chính), xe "?" lộ màu khi đường trước mũi trống, khoá + chìa do khách cầm, barie, kẹt = không xe nào chạm được và không ai lên được, Cẩu Xe nhấc được xe khoá. Bỏ ô bê tông / hàng rào cố định (không chắn được ai vì xe chỉ chạy thẳng), khách "?", xe ngủ, xe dài 4, trạm hai phía, booster Lùi Lại. Để sau 1.0: nhà xe, khách đổi cột, đoàn khách. Chưa làm iOS (tài khoản Apple Developer 99 USD/năm). Chỉnh độ khó một lần trước 1.0 theo số liệu thử kín |
 | 2026-12-23 | **CI trên `main` không kiểm lại bộ file PR đã kiểm** (chủ dự án yêu cầu): sau khi merge, job `gate` so mã cây file của `main` với các cây đã qua CI của PR; trùng thì bỏ qua, tiết kiệm ~3 phút Actions mỗi lần merge. Vẫn chạy đầy đủ khi hai PR merge sát nhau làm `main` khác bản đã kiểm |

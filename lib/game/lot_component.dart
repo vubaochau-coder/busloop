@@ -10,11 +10,13 @@ import 'motion/pose.dart';
 import 'ambience/weather.dart';
 import 'painters/bus_sprite_painter.dart';
 import 'painters/effects_painter.dart';
+import 'painters/lock_painter.dart';
 import 'painters/unlock_painter.dart';
 import 'painters/ground_painter.dart';
 import 'painters/passenger_painter.dart';
 import 'layout/scene_layout.dart';
 import 'scene/bus_phase.dart';
+import 'scene/lot_scene_status.dart';
 import 'scene/scene_effects.dart';
 import 'scene/lamp_planner.dart';
 import 'scene/scenery_planner.dart';
@@ -105,6 +107,7 @@ class LotComponent extends PositionComponent
       }
     }
     passengers.paintHops(canvas, scene);
+    LockPainter(layout.tile).paintMoving(canvas, scene.locks, scene.clock);
     const EffectsPainter().paint(canvas, scene.effects, scene.clock);
   }
 
@@ -133,17 +136,27 @@ class LotComponent extends PositionComponent
       outline = _sparkle;
     }
     if (game.isPicking && (now * 3).floor().isEven) outline ??= _pick;
+    final lock = scene.locks.shown[bus.id];
     painter.paint(
       canvas,
       pose,
       bus.color,
       bus.length,
-      bus.capacity,
+      lock == null ? bus.capacity : 0,
       arrow: true,
       outline: outline,
       squash: effects.squashOf(bus.id, now),
       hidden: scene.hidden.isHidden(bus, game.board.lot, now),
     );
+    if (lock != null) {
+      LockPainter(game.layout!.tile).paintOnBus(
+        canvas,
+        pose,
+        bus.length,
+        lock,
+        scene.locks.nudgeOf(lock, now),
+      );
+    }
   }
 
   /// Bay lines: yellow, orange with one bay left, flashing red when full

@@ -8,8 +8,9 @@
 //
 // --hashes-only keeps the seeds, stamps them with the current generator
 // version and rewrites the hashes: for a change that only changes what the
-// player sees, such as hidden buses (roadmap 4.11), where the seeds stay
-// rated right.
+// player sees, such as hidden buses (roadmap 4.11), or that comes on top of
+// the rated level, such as locks (roadmap 4.12), where the seeds stay rated
+// right.
 //
 // Only this tool writes the two files: once levels are released they must
 // not change.

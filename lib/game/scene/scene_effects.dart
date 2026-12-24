@@ -55,6 +55,10 @@ final class SceneEffects {
     flashes.add(Pulse(busId: blockerId, startAt: now, seconds: 0.56));
   }
 
+  /// A locked bus shakes in place (roadmap 4.12).
+  void locked(int busId, double now) =>
+      shakes.add(Pulse(busId: busId, startAt: now, seconds: 0.38));
+
   /// [busId] squashes and springs back; [strength] 1 for a tap.
   void bounce(
     int busId,

@@ -17,7 +17,7 @@ final class EveryOrderCheck {
         if (board.status != BoardStatus.won) losses++;
         return;
       }
-      final free = board.lot.freeBuses;
+      final free = board.lot.tappableBuses;
       if (free.isEmpty) {
         orders++;
         losses++;

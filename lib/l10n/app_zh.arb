@@ -110,5 +110,9 @@
   "mechanicNew": "新玩法",
   "hiddenBusTitle": "神秘巴士",
   "hiddenBusHelp": "带 ? 的灰色巴士隐藏了颜色。",
-  "hiddenBusHint": "清空它前方的道路，它就会显示颜色，然后像其他巴士一样点击。"
+  "hiddenBusHint": "清空它前方的道路，它就会显示颜色，然后像其他巴士一样点击。",
+  "lockedBusTitle": "上锁巴士",
+  "lockedBusHelp": "被锁链锁住的巴士不能开走。",
+  "lockedBusHint": "有一位乘客头顶举着钥匙。他上车后，钥匙就会打开锁。",
+  "jamLockedBody": "能开出的巴士都上了锁，也没有乘客能上车送钥匙。\n用吊车吊起一辆上锁巴士，或者再玩一次。"
 }

@@ -1,8 +1,10 @@
 import 'dart:ui';
 
 import '../../engine/model/bus_color.dart';
+import '../../engine/model/lock_kind.dart';
 import '../bus_palette.dart';
 import 'bus_pixels.dart';
+import 'lock_pixels.dart';
 import 'passenger_pixels.dart';
 import 'pixel_baker.dart';
 import 'scenery_pixels.dart';
@@ -18,6 +20,11 @@ final class SpriteSheet {
     required this.buses,
     required this.lotBuses,
     required this.hiddenBuses,
+    required this.padlocks,
+    required this.openPadlocks,
+    required this.keys,
+    required this.chain,
+    required this.chainLink,
     required this.scenery,
     required this.winterWear,
   });
@@ -37,6 +44,16 @@ final class SpriteSheet {
   /// Gray buses with the arrow, by length, for hidden buses still hiding
   /// their color (roadmap 4.11).
   final Map<int, Image> hiddenBuses;
+
+  /// Locks of locked buses, shut and sprung open, and the keys that open
+  /// them, by kind (roadmap 4.12).
+  final Map<LockKind, Image> padlocks;
+  final Map<LockKind, Image> openPadlocks;
+  final Map<LockKind, Image> keys;
+
+  /// The chain across a locked bus, and one of its links.
+  final Image chain;
+  final Image chainLink;
 
   /// The frames of every plant and animal around the scene.
   final Map<SceneryKind, List<Image>> scenery;
@@ -74,6 +91,20 @@ final class SpriteSheet {
       for (final length in const [2, 3])
         length: bakePixels(busPixels(length, arrow: true), _hiddenColors),
     },
+    padlocks: {
+      for (final lock in LockKind.values)
+        lock: bakePixels(padlockPixels, lockColors(lock)),
+    },
+    openPadlocks: {
+      for (final lock in LockKind.values)
+        lock: bakePixels(openPadlockPixels, lockColors(lock)),
+    },
+    keys: {
+      for (final lock in LockKind.values)
+        lock: bakePixels(keyPixels, lockColors(lock)),
+    },
+    chain: bakePixels(chainPixels, lockColors(LockKind.gold)),
+    chainLink: bakePixels(chainLinkPixels, lockColors(LockKind.gold)),
     scenery: {
       for (final kind in SceneryKind.values)
         kind: [
@@ -120,6 +151,29 @@ final class SpriteSheet {
     ..._colors(BusColor.red),
     'c': spriteHiddenBody,
     'd': spriteHiddenDark,
+  };
+
+  /// Colors of a lock and its key: gold, or silver (roadmap 4.12). The
+  /// chain is silver; a silver lock has a darker shackle, to stand out
+  /// from its body.
+  static Map<String, Color> lockColors(LockKind lock) => {
+    'k': spriteOutline,
+    'S': const Color(0xFFD6DCE4),
+    'X': const Color(0xFF8A93A0),
+    ...switch (lock) {
+      LockKind.gold => const {
+        'L': Color(0xFFFFF1B8),
+        'G': Color(0xFFF2C94C),
+        'O': Color(0xFFB88A12),
+      },
+      LockKind.silver => const {
+        'S': Color(0xFF8A93A0),
+        'X': Color(0xFF5D6470),
+        'L': Color(0xFFFFFFFF),
+        'G': Color(0xFFD6DCE4),
+        'O': Color(0xFF8A93A0),
+      },
+    },
   };
 
   static Map<String, Color> _colors(BusColor color) => {
