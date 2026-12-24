@@ -30,7 +30,9 @@ void main() {
     const prizes = EconomyConfig.defaultDailyPrizes;
     expect(prizes, hasLength(7));
     expect(prizes.last.coins, greaterThan(prizes.first.coins));
-    expect(prizes.last.boosters.keys, BoosterKind.values);
+    // Coins only, kept below the coins of a week of play.
+    expect(prizes.every((prize) => prize.boosters.isEmpty), isTrue);
+    expect(prizes.fold(0, (sum, prize) => sum + prize.coins), 175);
   });
 
   test('nothing is offered before level 1 is won', () async {
@@ -42,13 +44,13 @@ void main() {
 
   test('day 1 gives its coins once a day', () async {
     expect(await rewards.todayIndex(), 0);
-    expect(await rewards.claim(), const DailyPrize(coins: 20));
-    expect(store.savedInventory.coins, 25);
+    expect(await rewards.claim(), const DailyPrize(coins: 10));
+    expect(store.savedInventory.coins, 15);
     expect(store.savedDailyReward.claims, 1);
     now = DateTime(2026, 12, 22, 23, 59);
     expect(await rewards.todayIndex(), isNull);
     expect(await rewards.claim(), isNull);
-    expect(store.savedInventory.coins, 25);
+    expect(store.savedInventory.coins, 15);
   });
 
   test(
@@ -58,7 +60,7 @@ void main() {
       now = DateTime(2026, 12, 23, 0, 1);
       expect(await rewards.todayIndex(), 1);
       await rewards.claim();
-      expect(store.savedInventory.coins, 5 + 20 + 30);
+      expect(store.savedInventory.coins, 5 + 10 + 10);
     },
   );
 
@@ -68,7 +70,7 @@ void main() {
       claims: 5,
     );
     expect(await rewards.round(), (claimed: 0, canClaim: true));
-    expect(await rewards.claim(), const DailyPrize(coins: 20));
+    expect(await rewards.claim(), const DailyPrize(coins: 10));
     expect(store.savedDailyReward.claims, 1);
   });
 
@@ -91,21 +93,29 @@ void main() {
     claims: claims,
   );
 
+  // The default round is coins only; a config may still give boosters.
+  DailyRewards withBoosters() => DailyRewards(
+    store: store,
+    economy: const EconomyConfig(
+      dailyPrizes: [
+        DailyPrize(boosters: {BoosterKind.crane: 1}),
+        DailyPrize(coins: 100, boosters: {BoosterKind.recolor: 1}),
+      ],
+    ),
+    clock: () => now,
+  );
+
   test('a booster day adds boosters', () async {
-    store.savedDailyReward = yesterday(2);
-    await rewards.claim();
+    await withBoosters().claim();
     expect(store.savedInventory.countOf(BoosterKind.crane), 1);
     expect(store.savedInventory.coins, 5);
   });
 
   test('watching an ad gives the prize twice over', () async {
-    store.savedDailyReward = yesterday(6);
+    store.savedDailyReward = yesterday(1);
     expect(
-      await rewards.claim(factor: 2),
-      const DailyPrize(
-        coins: 200,
-        boosters: {BoosterKind.crane: 2, BoosterKind.recolor: 2},
-      ),
+      await withBoosters().claim(factor: 2),
+      const DailyPrize(coins: 200, boosters: {BoosterKind.recolor: 2}),
     );
     expect(store.savedInventory.coins, 205);
     expect(store.savedInventory.countOf(BoosterKind.recolor), 2);

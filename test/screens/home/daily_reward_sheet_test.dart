@@ -69,12 +69,12 @@ void main() {
     );
     expect(checks, findsOneWidget);
     // No wallet on screen: the coins land at once.
-    expect(landed, [20]);
+    expect(landed, [10]);
     await tester.tap(find.byKey(const ValueKey('daily-close')));
     await tester.pumpAndSettle();
     expect(find.text('Daily reward'), findsNothing);
     expect(given, isTrue);
-    expect(store.savedInventory.coins, 20);
+    expect(store.savedInventory.coins, 10);
     expect(sink.events.single.$1, 'daily_reward');
     expect(sink.events.single.$2, {'day': 1, 'doubled': 0});
   });
@@ -87,8 +87,8 @@ void main() {
     await open(tester);
     await tester.tap(find.byKey(const ValueKey('daily-double')));
     await tester.pumpAndSettle();
-    expect(store.savedInventory.coins, 60);
-    expect(landed, [60]);
+    expect(store.savedInventory.coins, 20);
+    expect(landed, [20]);
     expect(sink.events.single.$2, {'day': 2, 'doubled': 1});
   });
 
@@ -164,7 +164,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(landed, isEmpty, reason: 'still in the air');
     await tester.pumpAndSettle();
-    expect(landed.fold(0, (a, b) => a + b), 20);
+    expect(landed.fold(0, (a, b) => a + b), 10);
     expect(landed.length, greaterThan(1));
   });
 }

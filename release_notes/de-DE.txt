@@ -1,5 +1,6 @@
 • Die Taste, die dich aus einem Level zurück zum Start bringt, ist jetzt ein Zurück-Pfeil wie im Shop.
 • Verbleibende Booster und Münzpreise nutzen neue, klarere Pixelziffern: x2 sieht nicht mehr wie x8 aus.
 • Die Tagesbonus-Taste auf dem Startbildschirm klickt jetzt beim Tippen.
+• Tagesbonus: neue 7-Tage-Runde mit Münzen, die meisten an Tag 7.
 • Shop: Münzen gegen Booster tauschen, mit Kombis und einem Wochenangebot zum halben Preis.
 • Premium gibt jetzt sofort 500 Münzen und ein VIP-Abzeichen auf dem Startbildschirm.
