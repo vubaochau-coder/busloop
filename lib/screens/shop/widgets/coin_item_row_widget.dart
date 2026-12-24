@@ -110,12 +110,12 @@ class CoinItemRowWidget extends StatelessWidget {
       icon: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const PixelIconWidget(PixelIcon.coin, size: 20),
+          const PixelIconWidget(PixelIcon.coin, size: 18),
           const SizedBox(width: 6),
           PixelDigitsWidget(
             '$price',
             color: PixelButtonVariant.primary.ink,
-            cell: 2.5,
+            cell: 2,
           ),
         ],
       ),
