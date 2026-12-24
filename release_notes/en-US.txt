@@ -1,4 +1,5 @@
 • The button that takes you home from a level is now a back arrow, like in the Shop.
 • Boosters left and coin prices on the booster buttons use new, clearer pixel digits: x2 no longer looks like x8.
 • The Daily reward button on the home screen now clicks when tapped.
+• Daily reward: a new 7-day round of coins, the most on day 7.
 • Shop: spend coins on boosters, with combos and a half-price weekly deal.

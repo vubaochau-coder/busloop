@@ -1034,16 +1034,19 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   **mở dần**: Cẩu Xe từ màn 3, Xáo Màu từ màn 7 (mục 4.7);
   mở ra **tặng 2** cái (người chơi vượt qua mốc mà chưa nhận thì nhận bù).
 - **Quà hằng ngày** (điểm danh, `DailyRewards`): mỗi ngày lịch của điện
-  thoại nhận một lần, vòng **7 ngày**: 20 xu, 30 xu, 1 Cẩu Xe, 40 xu, 1 Xáo
-  Màu, 60 xu, rồi ngày 7 là **100 xu + 1 Cẩu Xe + 1 Xáo Màu**; hết ngày 7
-  quay lại ngày 1. Một vòng khoảng 250 xu + 4 booster, cỡ 25 màn thắng.
+  thoại nhận một lần, vòng **7 ngày chỉ có xu**: 10, 10, 20, 20, 30, 35,
+  rồi ngày 7 là **50 xu**; hết ngày 7 quay lại ngày 1. Một vòng 175 xu (350
+  nếu ngày nào cũng nhân đôi), ít hơn xu thắng màn của một tuần chơi đều
+  (chủ dự án chốt 2026-12-24 để chống lạm phát xu; trước là 250 xu + 4
+  booster, khoảng 650 xu theo giá booster).
   **Điểm danh theo chuỗi: lỡ một ngày là quay lại ngày 1** (chủ dự án chốt
   2026-12-22: quà các ngày sau càng giá trị, giữ chuỗi mới được quà lớn).
   Bảng tự hiện ở màn hình chính khi còn quà hôm nay, từ khi đã thắng màn 1
   (lần mở app đầu vào thẳng màn chơi); đóng bảng thì để dành quà tới lần
   sau. Nút hộp quà góc trên trái màn hình chính (chấm đỏ khi còn quà) mở
   lại bảng bất cứ lúc nào; ngày đã nhận vẫn hiện quà, có dấu tick pixel. Nút **"Nhận x2"** xem quảng cáo có thưởng (vị trí
-  `daily_reward`) để nhân đôi cả xu lẫn booster. Booster chưa mở vẫn được
+  `daily_reward`) để nhân đôi quà (`DailyPrize` vẫn chở được booster,
+  booster cũng nhân đôi, nhưng bảng mặc định chỉ có xu). Booster chưa mở vẫn được
   cộng vào kho. Ngày lùi về trước lần nhận gần nhất (chỉnh giờ máy) thì
   không cho nhận tới khi qua ngày đó. Xu và booster được lưu trước, rồi mới
   ghi đã nhận, để tắt app giữa chừng không mất quà.
@@ -1502,6 +1505,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   tiếng xu; bảng **không tự đóng**, hiện "Quay lại vào ngày mai" và nút
   Đã hiểu. Tắt hiệu ứng thì xu vào ví ngay. Test: bảng ở lại sau khi
   nhận, xu bay rồi mới vào ví, tổng xu đúng.
+- ✅ Giảm quà hằng ngày (`feat/daily-reward-rebalance`, chủ dự án yêu cầu
+  2026-12-24, mục 10): vòng 7 ngày chỉ có xu 10 / 10 / 20 / 20 / 30 / 35 /
+  50 (175 xu, trước 250 xu + 4 booster). Test: tổng một vòng, chỉ có xu;
+  ngày booster và nhân đôi booster vẫn test bằng bảng quà riêng.
 - ✅ Cửa hàng xu (`feat/coin-shop`, chủ dự án yêu cầu 2026-12-24, mục 10):
   mỗi món một hàng: ưu đãi tuần (1 Cẩu Xe + 1 Xáo Màu, 100 xu, một lần mỗi
   tuần, chống chỉnh giờ), x1 mỗi loại 100 xu, combo x3 mỗi loại 270 xu;
@@ -1696,6 +1703,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-23 | **Bỏ thời tiết mưa, thêm cảnh mùa đông và Giáng sinh** (chủ dự án yêu cầu): mưa khó vẽ đẹp nên bỏ; tuyết là cảnh mùa đông (tuyết đọng, người tuyết, áo khoác, mũ len hồng / nâu, khăn), không bắt buộc tuyết rơi nên màn chơi không có bông tuyết. Trang trí Giáng sinh khi có tuyết và từ 1/12 tới 6/1. Đồ của khách không trắng (lẫn nền ô khách) và không trùng màu xe |
 | 2026-12-23 | Chủ dự án chốt (`feat/up-bus-wait-lane`): **xe ra T / R chạy ra ngay và nối đuôi trên T** (góp ý: chạm xe hướng lên mà xe đứng im vài giây), thay cho chờ trong bãi (xe ra T) và chờ ở đầu làn R (xe ra R); mũi xe đầu hàng cách làn L nửa tile. Chủ dự án chốt: **đuôi xe quẹt qua xe khác khi vào cua là bình thường**, không đào sâu T (bản thử T sâu 2,5 tile bị loại vì bố cục mất cân bằng). Thanh booster bỏ ô "i" (nhấn giữ nút để xem giải thích, bảng mở khoá booster nhắc cách này) và bớt đệm (trên 14 → 6, dưới 8 → 4 dp) |
 | 2026-12-24 | **Số trên thẻ booster vẽ bằng chữ số pixel tay** thay cho font Pixel Bus Sans (chủ dự án góp ý x2 trông như x8); nút về trang chủ trong màn chơi thành mũi tên quay lại như Cửa hàng |
+| 2026-12-24 | **Giảm quà hằng ngày** (chủ dự án chốt, chống lạm phát xu): vòng 7 ngày chỉ có xu: 10 / 10 / 20 / 20 / 30 / 35 / 50 (175 xu, trước 250 xu + 4 booster). "Nhận x2" vẫn nhân đôi. Bảng quà vẫn đóng gói trong app, không qua Remote Config |
 | 2026-12-24 | **Cửa hàng xu** (chủ dự án chốt, duyệt mockup): mỗi món một hàng, tên ghi rõ món, nút giá bên phải, thẻ `-N%` góc trên phải. x1 mỗi loại 100 xu làm "chim mồi", combo x3 mỗi loại 270 xu, ưu đãi tuần 1 Cẩu Xe + 1 Xáo Màu 100 xu (giảm 50%, một lần mỗi tuần lịch, thứ Hai đến Chủ nhật). Game offline nên chống chỉnh giờ bằng tuần của lần mua gần nhất: lùi giờ không mua thêm, chỉnh tới chỉ mượn ưu đãi tuần sau. Số xu ở thanh trên cửa hàng. Chấm đỏ ở nút Cửa hàng khi ưu đãi tuần chưa mua, từ khi Cẩu Xe mở. Giá qua Remote Config |
 
 ## 13. Còn cần chốt
