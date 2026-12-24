@@ -149,22 +149,6 @@ class PlayCubit extends Cubit<PlayState> {
     return true;
   }
 
-  /// Adds [count] bought booster packs: boosters of every kind and coins.
-  Future<void> grantPacks(int count) async {
-    var inventory = state.inventory.copyWith(
-      coins: state.inventory.coins + economy.packCoins * count,
-    );
-    for (final kind in BoosterKind.values) {
-      inventory = inventory.withBooster(kind, economy.packBoosters * count);
-    }
-    await _saveInventory(inventory);
-  }
-
-  /// Adds [coins] (the coins given with Premium).
-  Future<void> grantCoins(int coins) => _saveInventory(
-    state.inventory.copyWith(coins: state.inventory.coins + coins),
-  );
-
   /// Reads the inventory again, after the shop spent coins on boosters.
   Future<void> reloadInventory() async {
     final inventory = await store.inventory();

@@ -210,23 +210,4 @@ void main() {
     cubit.restart();
     expect(cubit.state.adReviveUsed, isFalse);
   });
-
-  test('a bought booster pack adds boosters of every kind and coins', () async {
-    final store = MemoryGameStore();
-    final cubit = await loaded(store);
-    await cubit.grantPacks(2);
-    for (final kind in BoosterKind.values) {
-      expect(cubit.state.inventory.countOf(kind), 6);
-    }
-    expect(cubit.state.inventory.coins, 600);
-    expect(store.savedInventory.coins, 600);
-  });
-
-  test('the coins given with Premium are added and saved', () async {
-    final store = MemoryGameStore();
-    final cubit = await loaded(store);
-    await cubit.grantCoins(500);
-    expect(cubit.state.inventory.coins, 500);
-    expect(store.savedInventory.coins, 500);
-  });
 }

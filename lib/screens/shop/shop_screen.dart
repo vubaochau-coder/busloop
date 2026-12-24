@@ -19,6 +19,7 @@ import '../play/booster_labels.dart';
 import 'shop_product_labels.dart';
 import 'coin_shop_section_widget.dart';
 import 'shop_purchase.dart';
+import 'shop_rewards.dart';
 import 'widgets/shop_offer_widget.dart';
 import 'widgets/shop_wallet_widget.dart';
 import 'widgets/shop_perk_widget.dart';
@@ -50,11 +51,16 @@ class _ShopScreenState extends State<ShopScreen> {
 
   ShopCubit? get _shop => widget.services.shop;
 
-  /// The player's coins on the app bar, kept by the coin shop.
+  /// The player's coins on the app bar, kept by the coin shop and by
+  /// [_claimBought].
   final ValueNotifier<int?> _coins = ValueNotifier(null);
+
+  /// Adds a pack (or the Premium coins) as soon as it is paid for.
+  StreamSubscription<ShopState>? _shopChanges;
 
   @override
   void dispose() {
+    unawaited(_shopChanges?.cancel());
     _coins.dispose();
     super.dispose();
   }
@@ -63,7 +69,17 @@ class _ShopScreenState extends State<ShopScreen> {
   void initState() {
     super.initState();
     final shop = _shop;
-    if (shop != null) unawaited(shop.refresh());
+    if (shop == null) return;
+    _shopChanges = shop.stream.listen((_) => _claimBought());
+    unawaited(_claimBought());
+    unawaited(shop.refresh());
+  }
+
+  /// Adds what was paid for to the inventory and shows the new coins.
+  Future<void> _claimBought() async {
+    if (await ShopRewards.claim(widget.services) == 0) return;
+    final coins = (await widget.services.store.inventory()).coins;
+    if (mounted) _coins.value = coins;
   }
 
   @override

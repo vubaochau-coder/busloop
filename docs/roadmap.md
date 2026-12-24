@@ -1130,11 +1130,13 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   4.10; mở cả từ chỗ VIP trên trạm; khôi phục khi cài lại, thu hồi khi
   hoàn tiền; **tặng ngay 500 xu** khi mua, chủ dự án chọn 2026-12-24,
   `premiumCoins`: lúc mua ghi `coinsDue` vào `busloop_premium_v1`, màn hình
-  chính hay màn chơi cộng xu vào kho rồi mới xoá cờ; khôi phục khi cài lại
-  không tặng thêm) và
+  chính, cửa hàng hay màn chơi cộng xu vào kho rồi mới xoá cờ; khôi phục
+  khi cài lại không tặng thêm) và
   `booster_pack` (mua nhiều lần: 3 mỗi loại booster + 300 xu). Gói booster đã
   trả tiền được ghi vào `busloop_premium_v1` trước, rồi mới cộng vào kho, để
-  không mất khi app tắt giữa chừng. Skin xe pixel là hướng mở rộng (chừa sẵn
+  không mất khi app tắt giữa chừng. Cộng ngay khi Play giao hàng, ở màn hình
+  đang mở (`ShopRewards`: màn hình chính, cửa hàng hay màn chơi; một lần cộng
+  một lúc, màn khác chờ xong rồi đọc lại kho). Skin xe pixel là hướng mở rộng (chừa sẵn
   box `busloop_cosmetics_v1`).
 - **Cửa hàng xu** (chủ dự án chốt 2026-12-24; `CoinShop`, `CoinItem`):
   dưới 2 gói tiền thật, **mỗi món một hàng** (thẻ pixel): bên trái icon và
@@ -1611,6 +1613,17 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mãi mãi", đã mua thì bỏ dòng "Đã mua" ở cuối, thay bằng thẻ "Đã kích
   hoạt" cạnh chữ Premium (chuỗi mới `shopActive`, 15 ngôn ngữ). Test thêm:
   Premium đã mua có "Đã kích hoạt", không có nút, không có dòng mô tả.
+- ✅ Sửa xu và booster của gói mua bằng tiền không hiện ngay
+  (`fix/shop-pack-coins-now`, chủ dự án báo 2026-12-24, mục 10): trước đây
+  chỉ màn chơi cộng gói `booster_pack` vào kho nên mua ở cửa hàng mở từ màn
+  hình chính phải bấm "Chơi" mới thấy xu. Nay `ShopRewards` (thay
+  `PremiumCoins`) cộng cả gói lẫn 500 xu Premium ngay khi Play giao hàng, ở
+  màn hình chính, cửa hàng (số xu góc trên cập nhật) hay màn chơi (đọc lại
+  kho, HUD và nút booster cập nhật); các màn gọi cùng lúc chỉ cộng một lần.
+  Mở app mà còn gói chưa cộng thì màn hình chính cộng luôn. Test: cộng gói
+  và xu Premium một lần, gọi cùng lúc không cộng đôi, gói giao giữa lúc đang
+  cộng vẫn được cộng, cửa hàng hiện số xu mới ngay sau khi mua, màn hình
+  chính cộng gói còn treo.
 - 🟡 Thông báo cập nhật của Google Play (`feat/play-in-app-update`, mục
   10): `in_app_update`, `AppUpdateCubit` (linh hoạt, bắt buộc khi độ ưu tiên
   ≥ 4, từ chối thì 3 ngày sau mới hỏi lại bản đó), bảng "Có bản mới!" trên
@@ -1802,6 +1815,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Cửa hàng xu** (chủ dự án chốt, duyệt mockup): mỗi món một hàng, tên ghi rõ món, nút giá bên phải, thẻ `-N%` góc trên phải. x1 mỗi loại 100 xu làm "chim mồi", combo x3 mỗi loại 270 xu, ưu đãi tuần 1 Cẩu Xe + 1 Xáo Màu 100 xu (giảm 50%, một lần mỗi tuần lịch, thứ Hai đến Chủ nhật). Game offline nên chống chỉnh giờ bằng tuần của lần mua gần nhất: lùi giờ không mua thêm, chỉnh tới chỉ mượn ưu đãi tuần sau. Số xu ở thanh trên cửa hàng. Chấm đỏ ở nút Cửa hàng khi ưu đãi tuần chưa mua, từ khi Cẩu Xe mở. Giá qua Remote Config |
 | 2026-12-24 | **Huy hiệu VIP ở màn hình chính** (chủ dự án chọn phương án C trong 3 mockup): huy hiệu pixel vàng vương miện + "VIP" cạnh nút quà điểm danh, chạm mở bảng Premium. **Premium tặng ngay 500 xu** (chủ dự án hỏi 1000 có nhiều không, chọn 500 để không lệch kinh tế xu: bằng 5 booster lẻ); chỉ tặng lúc mua, khôi phục không tặng |
 | 2026-12-24 | **Số dùng Nunito ở mọi chỗ** (chủ dự án: chữ số pixel vẽ tay xấu, chỗ Nunito chỗ pixel mất đồng bộ), bỏ `PixelDigitsWidget`; tiêu đề pixel giữ nguyên. Biểu tượng pixel vẽ theo ô nguyên pixel vật lý để không vỡ ở cỡ nhỏ. **Huy hiệu VIP bỏ vương miện** (vỡ ở cỡ huy hiệu): chữ "VIP" Nunito giãn rộng trên khung vàng, 2 đốm lấp lánh pixel (chủ dự án chọn kiểu C trong 3 mockup). Nút quà ở màn hình chính thành nút pixel nổi; Cửa hàng bỏ icon ở tiêu đề, thẻ Premium bỏ mô tả, đã mua thì thẻ "Đã kích hoạt" cạnh tên thay dòng "Đã mua" |
+| 2026-12-24 | **Gói mua bằng tiền cộng vào kho ngay khi Play giao hàng**, ở bất kỳ màn nào đang mở (màn hình chính, cửa hàng, màn chơi), thay vì chỉ màn chơi cộng (chủ dự án báo xu không hiện ngay sau khi mua). Thay quyết định 2026-12-21 "xu trên màn hình chính cập nhật sau lần chơi kế tiếp" |
 
 ## 13. Còn cần chốt
 
