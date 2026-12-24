@@ -75,7 +75,7 @@ void main() {
     expect(shop.adsRemoved, isTrue);
   });
 
-  test('booster packs are consumable and saved until claimed', () async {
+  test('booster packs are consumable and counted, never down', () async {
     final store = MemoryGameStore();
     final gateway = FakeGateway();
     final shop = ShopCubit(store: store, gateway: gateway);
@@ -84,9 +84,7 @@ void main() {
     await shop.buy(ShopProduct.boosterPack);
     await settle();
     expect(gateway.consumableBuys, hasLength(2));
-    expect(store.savedPremium.unclaimedPacks, 2);
-    await shop.claimPacks(2);
-    expect(store.savedPremium.unclaimedPacks, 0);
+    expect(store.savedPremium.packsBought, 2);
   });
 
   test('the no-ads pack bought now turns interstitials off', () async {
@@ -97,18 +95,16 @@ void main() {
     expect(shop.adsRemoved, isTrue);
   });
 
-  test('buying Premium makes its coins due until claimed', () async {
+  test('buying Premium earns its coins once', () async {
     final store = MemoryGameStore();
     final shop = ShopCubit(store: store, gateway: FakeGateway());
     await shop.initialize();
     await shop.buy(ShopProduct.premium);
     await settle();
-    expect(store.savedPremium.coinsDue, isTrue);
-    await shop.claimPremiumCoins();
-    expect(store.savedPremium.coinsDue, isFalse);
+    expect(store.savedPremium.premiumCoinGifts, 1);
     await shop.buy(ShopProduct.premium);
     await settle();
-    expect(store.savedPremium.coinsDue, isFalse, reason: 'given once');
+    expect(store.savedPremium.premiumCoinGifts, 1, reason: 'already owned');
   });
 
   test('a restored Premium gives no coins', () async {
@@ -119,6 +115,6 @@ void main() {
     );
     await shop.initialize();
     expect(store.savedPremium.adsRemoved, isTrue);
-    expect(store.savedPremium.coinsDue, isFalse);
+    expect(store.savedPremium.premiumCoinGifts, 0);
   });
 }

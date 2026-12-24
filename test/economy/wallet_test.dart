@@ -44,6 +44,19 @@ void main() {
       expect(after.gifted, {crane});
     });
 
+    test('notes deliveries, never counts one down', () {
+      const before = Inventory(received: {'booster_pack': 2});
+      final after = const WalletChange(
+        coins: 300,
+        received: {'booster_pack': 3},
+      ).applyTo(before)!;
+      expect(after.receivedOf('booster_pack'), 3);
+      expect(
+        const WalletChange(received: {'booster_pack': 1}).applyTo(before),
+        isNull,
+      );
+    });
+
     test('never leaves coins or a booster below 0', () {
       const before = Inventory(coins: 10, boosters: {crane: 1});
       expect(const WalletChange(coins: -11).applyTo(before), isNull);

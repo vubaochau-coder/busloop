@@ -8,6 +8,7 @@ final class Inventory extends Equatable {
     this.coins = 0,
     this.boosters = const {},
     this.gifted = const {},
+    this.received = const {},
   });
 
   /// Reads `{"v":1,...}`; `null` when unreadable. Boosters are stored by
@@ -18,6 +19,8 @@ final class Inventory extends Equatable {
     final gifted = json['gifted'];
     if (json['v'] != 1 || coins is! int || boosters is! Map) return null;
     if (gifted is! List) return null;
+    final received = json['received'] ?? const <String, Object?>{};
+    if (received is! Map) return null;
     return Inventory(
       coins: coins,
       boosters: {
@@ -27,6 +30,11 @@ final class Inventory extends Equatable {
       gifted: {
         for (final kind in BoosterKind.values)
           if (gifted.contains(kind.name)) kind,
+      },
+      received: {
+        for (final e in received.entries)
+          if (e.key is String && e.value is int)
+            e.key as String: e.value as int,
       },
     );
   }
@@ -39,16 +47,25 @@ final class Inventory extends Equatable {
   /// Boosters whose unlock gift was already given.
   final Set<BoosterKind> gifted;
 
+  /// How many of each thing delivered from outside (a Play Store product)
+  /// were already added, by source. Saved with the coins, so adding a
+  /// delivery and noting it are one save: never twice, never lost.
+  final Map<String, int> received;
+
+  int receivedOf(String source) => received[source] ?? 0;
+
   int countOf(BoosterKind kind) => boosters[kind] ?? 0;
 
   Inventory copyWith({
     int? coins,
     Map<BoosterKind, int>? boosters,
     Set<BoosterKind>? gifted,
+    Map<String, int>? received,
   }) => Inventory(
     coins: coins ?? this.coins,
     boosters: boosters ?? this.boosters,
     gifted: gifted ?? this.gifted,
+    received: received ?? this.received,
   );
 
   /// A copy with [delta] more boosters of [kind] (never below 0).
@@ -62,6 +79,7 @@ final class Inventory extends Equatable {
     'coins': coins,
     'boosters': {for (final e in boosters.entries) e.key.name: e.value},
     'gifted': [for (final kind in gifted) kind.name],
+    'received': received,
   };
 
   @override
@@ -69,5 +87,9 @@ final class Inventory extends Equatable {
     coins,
     [for (final kind in BoosterKind.values) countOf(kind)],
     [for (final kind in BoosterKind.values) gifted.contains(kind)],
+    [
+      for (final e in received.entries)
+        if (e.value != 0) '${e.key}=${e.value}',
+    ]..sort(),
   ];
 }

@@ -1,55 +1,64 @@
 import 'package:equatable/equatable.dart';
 
-/// Purchases (roadmap 3.3, `busloop_premium_v1`).
+/// Purchases (roadmap 3.3, `busloop_premium_v1`): what Google Play has
+/// delivered, counted up and never down. What the wallet already added is
+/// kept with the coins (`Inventory.received`), so that "delivered" minus
+/// "received" is what is still to add, and adding it is one save.
 final class Premium extends Equatable {
   const Premium({
     this.adsRemoved = false,
-    this.unclaimedPacks = 0,
-    this.coinsDue = false,
+    this.packsBought = 0,
+    this.premiumCoinGifts = 0,
   });
 
-  /// Reads `{"v":1,...}`; `null` when unreadable. Saves from before the
-  /// Premium coins have no `coinsDue` (none due).
+  /// Reads `{"v":1,...}`; `null` when unreadable.
+  ///
+  /// Saves from before the counters held what was still to add
+  /// (`unclaimedPacks`, `coinsDue`) and nothing was counted as received:
+  /// they become the counters, so exactly what was due stays due.
   static Premium? fromJson(Map<String, Object?> json) {
     final adsRemoved = json['adsRemoved'];
-    final packs = json['unclaimedPacks'];
-    final coinsDue = json['coinsDue'] ?? false;
-    if (json['v'] != 1 || adsRemoved is! bool || coinsDue is! bool) {
-      return null;
-    }
-    if (packs is! int || packs < 0) return null;
+    if (json['v'] != 1 || adsRemoved is! bool) return null;
+    final oldCoinsDue = json['coinsDue'] ?? false;
+    if (oldCoinsDue is! bool) return null;
+    final packs = json['packsBought'] ?? json['unclaimedPacks'];
+    final gifts = json['premiumCoinGifts'] ?? (oldCoinsDue ? 1 : 0);
+    if (packs is! int || packs < 0 || gifts is! int || gifts < 0) return null;
     return Premium(
       adsRemoved: adsRemoved,
-      unclaimedPacks: packs,
-      coinsDue: coinsDue,
+      packsBought: packs,
+      premiumCoinGifts: gifts,
     );
   }
 
-  /// The Premium pack was bought: no interstitials, the VIP bay.
+  /// The Premium pack is owned: no interstitials, the VIP bay.
   final bool adsRemoved;
 
-  /// Booster packs paid for but not added to the inventory yet (saved so a
-  /// purchase is never lost if the app closes in between).
-  final int unclaimedPacks;
+  /// Booster packs Google Play delivered, ever (saved before anything is
+  /// added, so a purchase is never lost if the app closes in between).
+  final int packsBought;
 
-  /// The coins given with Premium are not in the inventory yet (set when
-  /// Premium is bought, not when a purchase is restored).
-  final bool coinsDue;
+  /// Times the coins given with Premium were earned: one per Premium
+  /// bought (not restored).
+  final int premiumCoinGifts;
 
-  Premium copyWith({bool? adsRemoved, int? unclaimedPacks, bool? coinsDue}) =>
-      Premium(
-        adsRemoved: adsRemoved ?? this.adsRemoved,
-        unclaimedPacks: unclaimedPacks ?? this.unclaimedPacks,
-        coinsDue: coinsDue ?? this.coinsDue,
-      );
+  Premium copyWith({
+    bool? adsRemoved,
+    int? packsBought,
+    int? premiumCoinGifts,
+  }) => Premium(
+    adsRemoved: adsRemoved ?? this.adsRemoved,
+    packsBought: packsBought ?? this.packsBought,
+    premiumCoinGifts: premiumCoinGifts ?? this.premiumCoinGifts,
+  );
 
   Map<String, Object?> toJson() => {
     'v': 1,
     'adsRemoved': adsRemoved,
-    'unclaimedPacks': unclaimedPacks,
-    'coinsDue': coinsDue,
+    'packsBought': packsBought,
+    'premiumCoinGifts': premiumCoinGifts,
   };
 
   @override
-  List<Object?> get props => [adsRemoved, unclaimedPacks, coinsDue];
+  List<Object?> get props => [adsRemoved, packsBought, premiumCoinGifts];
 }

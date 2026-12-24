@@ -17,8 +17,9 @@ import 'shop_state.dart';
 ///   the store on every start (restored after a reinstall, taken back
 ///   after a refund).
 /// - [ShopProduct.boosterPack], consumable: boosters and coins. Each pack
-///   paid for is saved as unclaimed first, then handed to the play screen
-///   ([claimPacks]), so it is never lost if the app closes in between.
+///   paid for is counted in [Premium.packsBought] first; the wallet adds
+///   what it has not received yet (`ShopRewards`), so a pack is never lost
+///   if the app closes in between, nor added twice.
 class ShopCubit extends Cubit<ShopState> implements AdEntitlements {
   ShopCubit({required GameStore store, required PurchaseGateway gateway})
     : _store = store,
@@ -77,24 +78,18 @@ class ShopCubit extends Cubit<ShopState> implements AdEntitlements {
     }
   }
 
-  /// The play screen added [count] packs to the inventory.
-  Future<void> claimPacks(int count) => _save(
-    state.premium.copyWith(
-      unclaimedPacks: (state.premium.unclaimedPacks - count).clamp(0, 1 << 30),
-    ),
-  );
-
-  /// The coins given with Premium were added to the inventory.
-  Future<void> claimPremiumCoins() =>
-      _save(state.premium.copyWith(coinsDue: false));
-
   Future<void> _delivered(String id) async {
     final premium = state.premium;
     if (id == ShopProduct.premium.id && !premium.adsRemoved) {
-      await _save(premium.copyWith(adsRemoved: true, coinsDue: true));
+      await _save(
+        premium.copyWith(
+          adsRemoved: true,
+          premiumCoinGifts: premium.premiumCoinGifts + 1,
+        ),
+      );
     }
     if (id == ShopProduct.boosterPack.id) {
-      await _save(premium.copyWith(unclaimedPacks: premium.unclaimedPacks + 1));
+      await _save(premium.copyWith(packsBought: premium.packsBought + 1));
     }
   }
 

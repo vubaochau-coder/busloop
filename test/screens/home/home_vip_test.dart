@@ -69,21 +69,21 @@ void main() {
   });
 
   testWidgets('the home screen adds the Premium coins once', (tester) async {
-    final store = _store(const Premium(adsRemoved: true, coinsDue: true));
+    final store = _store(const Premium(adsRemoved: true, premiumCoinGifts: 1));
     final services = (await tester.runAsync(() => _services(store)))!;
     await _home(tester, services);
     expect(store.savedInventory.coins, 500);
-    expect(store.savedPremium.coinsDue, isFalse);
+    expect(store.savedInventory.receivedOf('premium_coins'), 1);
     expect(await tester.runAsync(() => ShopRewards.claim(services)), 0);
     expect(store.savedInventory.coins, 500);
   });
 
   testWidgets('the home screen adds booster packs paid for', (tester) async {
-    final store = _store(const Premium(unclaimedPacks: 1));
+    final store = _store(const Premium(packsBought: 1));
     final services = (await tester.runAsync(() => _services(store)))!;
     await _home(tester, services);
     expect(store.savedInventory.coins, 300);
-    expect(store.savedPremium.unclaimedPacks, 0);
+    expect(store.savedInventory.receivedOf('booster_pack'), 1);
     expect(find.text('300'), findsWidgets, reason: 'the wallet shows them');
   });
 }
