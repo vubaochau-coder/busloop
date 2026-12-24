@@ -1,4 +1,3 @@
-• Home screen: each bus drives at its own speed and overtakes slower ones; wheels turn.
-• Fixed: at night, headlights of buses driving left no longer grow longer and shorter.
-• Tapped buses set off at once: buses facing up or right queue nose to tail on the road above the lot.
-• Press and hold a booster button to read what it does (no more "i"); a slimmer booster bar.
+• The button that takes you home from a level is now a back arrow, like in the Shop.
+• Boosters left and coin prices on the booster buttons use new, clearer pixel digits: x2 no longer looks like x8.
+• The Daily reward button on the home screen now clicks when tapped.

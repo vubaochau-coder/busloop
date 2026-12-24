@@ -1,4 +1,3 @@
-• Màn hình chính: mỗi xe chạy một tốc độ riêng, vượt xe chậm hơn, bánh xe quay.
-• Sửa lỗi: ban đêm, đèn pha xe chạy sang trái không còn lúc ngắn lúc dài.
-• Chạm xe là xe chạy ngay: xe hướng lên, sang phải nối đuôi nhau chờ trên đường phía trên bãi.
-• Nhấn giữ nút booster để xem giải thích (bỏ ô "i"), thanh booster gọn hơn.
+• Nút quay về trang chủ trong màn chơi giờ là mũi tên quay lại, giống ở Cửa hàng.
+• Số booster còn lại và giá xu trên nút booster dùng chữ số pixel mới, rõ hơn: x2 không còn giống x8.
+• Nút Quà hằng ngày ở màn hình chính có tiếng bấm.

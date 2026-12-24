@@ -1,4 +1,3 @@
-• Pantalla de inicio: cada autobús va a su velocidad y adelanta a los más lentos; las ruedas giran.
-• Corregido: de noche, los faros de los autobuses que van a la izquierda ya no se alargan y acortan.
-• Los autobuses tocados salen al instante: los que miran arriba o a la derecha hacen cola en la calle sobre el aparcamiento.
-• Mantén pulsado un potenciador para ver qué hace (sin "i"); barra de potenciadores más fina.
+• El botón para volver al inicio desde un nivel ahora es una flecha atrás, como en la Tienda.
+• Los potenciadores restantes y los precios en monedas usan nuevos dígitos pixel más claros: x2 ya no parece x8.
+• El botón Premio diario de la pantalla de inicio ahora suena al tocarlo.

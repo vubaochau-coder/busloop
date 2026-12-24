@@ -1,4 +1,3 @@
-• Layar utama: tiap bus melaju dengan kecepatannya sendiri dan menyalip yang lebih lambat; rodanya berputar.
-• Diperbaiki: malam hari, lampu depan bus yang melaju ke kiri tidak lagi memanjang dan memendek.
-• Bus yang diketuk langsung jalan: bus menghadap atas atau kanan antre di jalan atas parkiran.
-• Tekan lama tombol booster untuk melihat fungsinya (tanpa "i"); bilah booster lebih ramping.
+• Tombol kembali ke layar utama dari level kini berupa panah kembali, seperti di Toko.
+• Sisa booster dan harga koin memakai angka piksel baru yang lebih jelas: x2 tak lagi mirip x8.
+• Tombol Hadiah harian di layar utama kini berbunyi saat diketuk.
