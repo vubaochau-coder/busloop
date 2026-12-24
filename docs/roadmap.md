@@ -1118,7 +1118,11 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   Console. Nút giá theo `ShopOfferStatus`: có giá thì hiện giá; đang hỏi
   store thì `…`; store không có giá (chưa khai báo trên Play Console, hoặc
   không bán ở nước đó) hay máy không có store thì nút xám **"Sắp có"**,
-  kèm một dòng giải thích trên đầu; đã mua Premium thì dấu tích "Đã mua".
+  kèm một dòng giải thích trên đầu. Đã mua Premium thì thẻ không có nút,
+  cạnh chữ "Premium" có thẻ xanh **"Đã kích hoạt"** (`shopActive`). Thẻ
+  Premium không có dòng mô tả dưới tên (bỏ "Mua một lần, dùng mãi mãi"
+  2026-12-24; bảng Premium vẫn giữ). Tiêu đề màn hình chỉ có chữ, không có
+  icon Cửa hàng.
   Mở màn hình là hỏi lại giá. Chạm chỗ VIP trong màn chơi vẫn mở bảng
   Premium.
 - **IAP** (Google Play): `remove_ads`, hiện tên
@@ -1601,7 +1605,12 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   đốm lấp lánh pixel ở góc (chủ dự án chọn kiểu C trong 3 mockup). Bản
   0.5.1, ghi chú phát hành viết lại. Test: mọi ô cùng bề rộng nguyên pixel
   vật lý ở 2,75x / 3x, căn giữa, không có tỉ lệ thì làm tròn pixel logic;
-  huy hiệu VIP có chữ, không có biểu tượng.
+  huy hiệu VIP có chữ, không có biểu tượng. Cùng PR (chủ dự án góp ý thêm):
+  nút quà ở màn hình chính thành nút pixel nổi như nút quay lại (bấm lún
+  xuống); tiêu đề Cửa hàng bỏ icon; thẻ Premium bỏ dòng "Mua một lần, dùng
+  mãi mãi", đã mua thì bỏ dòng "Đã mua" ở cuối, thay bằng thẻ "Đã kích
+  hoạt" cạnh chữ Premium (chuỗi mới `shopActive`, 15 ngôn ngữ). Test thêm:
+  Premium đã mua có "Đã kích hoạt", không có nút, không có dòng mô tả.
 - 🟡 Thông báo cập nhật của Google Play (`feat/play-in-app-update`, mục
   10): `in_app_update`, `AppUpdateCubit` (linh hoạt, bắt buộc khi độ ưu tiên
   ≥ 4, từ chối thì 3 ngày sau mới hỏi lại bản đó), bảng "Có bản mới!" trên
@@ -1792,7 +1801,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Giảm quà hằng ngày** (chủ dự án chốt, chống lạm phát xu): vòng 7 ngày chỉ có xu: 10 / 10 / 20 / 20 / 30 / 35 / 50 (175 xu, trước 250 xu + 4 booster). "Nhận x2" vẫn nhân đôi. Bảng quà vẫn đóng gói trong app, không qua Remote Config |
 | 2026-12-24 | **Cửa hàng xu** (chủ dự án chốt, duyệt mockup): mỗi món một hàng, tên ghi rõ món, nút giá bên phải, thẻ `-N%` góc trên phải. x1 mỗi loại 100 xu làm "chim mồi", combo x3 mỗi loại 270 xu, ưu đãi tuần 1 Cẩu Xe + 1 Xáo Màu 100 xu (giảm 50%, một lần mỗi tuần lịch, thứ Hai đến Chủ nhật). Game offline nên chống chỉnh giờ bằng tuần của lần mua gần nhất: lùi giờ không mua thêm, chỉnh tới chỉ mượn ưu đãi tuần sau. Số xu ở thanh trên cửa hàng. Chấm đỏ ở nút Cửa hàng khi ưu đãi tuần chưa mua, từ khi Cẩu Xe mở. Giá qua Remote Config |
 | 2026-12-24 | **Huy hiệu VIP ở màn hình chính** (chủ dự án chọn phương án C trong 3 mockup): huy hiệu pixel vàng vương miện + "VIP" cạnh nút quà điểm danh, chạm mở bảng Premium. **Premium tặng ngay 500 xu** (chủ dự án hỏi 1000 có nhiều không, chọn 500 để không lệch kinh tế xu: bằng 5 booster lẻ); chỉ tặng lúc mua, khôi phục không tặng |
-| 2026-12-24 | **Số dùng Nunito ở mọi chỗ** (chủ dự án: chữ số pixel vẽ tay xấu, chỗ Nunito chỗ pixel mất đồng bộ), bỏ `PixelDigitsWidget`; tiêu đề pixel giữ nguyên. Biểu tượng pixel vẽ theo ô nguyên pixel vật lý để không vỡ ở cỡ nhỏ. **Huy hiệu VIP bỏ vương miện** (vỡ ở cỡ huy hiệu): chữ "VIP" Nunito giãn rộng trên khung vàng, 2 đốm lấp lánh pixel (chủ dự án chọn kiểu C trong 3 mockup) |
+| 2026-12-24 | **Số dùng Nunito ở mọi chỗ** (chủ dự án: chữ số pixel vẽ tay xấu, chỗ Nunito chỗ pixel mất đồng bộ), bỏ `PixelDigitsWidget`; tiêu đề pixel giữ nguyên. Biểu tượng pixel vẽ theo ô nguyên pixel vật lý để không vỡ ở cỡ nhỏ. **Huy hiệu VIP bỏ vương miện** (vỡ ở cỡ huy hiệu): chữ "VIP" Nunito giãn rộng trên khung vàng, 2 đốm lấp lánh pixel (chủ dự án chọn kiểu C trong 3 mockup). Nút quà ở màn hình chính thành nút pixel nổi; Cửa hàng bỏ icon ở tiêu đề, thẻ Premium bỏ mô tả, đã mua thì thẻ "Đã kích hoạt" cạnh tên thay dòng "Đã mua" |
 
 ## 13. Còn cần chốt
 

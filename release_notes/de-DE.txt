@@ -1,3 +1,4 @@
 • Pixel-Symbole wie Münzen und Häkchen bleiben auf jedem Bildschirm auch klein scharf.
 • Zahlen auf den Booster-Tasten und im Shop nutzen dieselbe klare Schrift wie der Rest des Spiels.
 • Das VIP-Abzeichen auf dem Startbildschirm hat ein neues, klareres Design.
+• Shop: Die Premium-Karte ist schlichter und zeigt Aktiv, sobald du sie hast; der Tagesbonus ist jetzt eine erhabene Taste.

@@ -7,17 +7,19 @@ import '../../../widgets/pixel_frame_painter.dart';
 import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_widget.dart';
 import '../../../widgets/pixel_palette.dart';
+import 'shop_active_tag_widget.dart';
 
 /// One product of the shop screen: a pixel card with its icon, name,
 /// blurb, what is inside ([contents]) and a full-width buy button. The
-/// button says why it cannot be pressed: "…" while asking the store,
-/// "Coming soon" without a price, and an owned product shows a tick.
+/// button says why it cannot be pressed: "…" while asking the store and
+/// "Coming soon" without a price. An owned product has no button and an
+/// "Active" tag next to its name instead.
 class ShopOfferWidget extends StatelessWidget {
   const ShopOfferWidget({
     super.key,
     required this.icon,
     required this.title,
-    required this.detail,
+    this.detail,
     required this.contents,
     required this.status,
     required this.price,
@@ -27,7 +29,7 @@ class ShopOfferWidget extends StatelessWidget {
 
   final PixelIcon icon;
   final String title;
-  final String detail;
+  final String? detail;
   final Widget contents;
   final ShopOfferStatus status;
   final String? price;
@@ -54,11 +56,13 @@ class ShopOfferWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _heading(),
+              _heading(context),
               const SizedBox(height: 10),
               contents,
-              const SizedBox(height: 14),
-              _action(context),
+              if (status != ShopOfferStatus.owned) ...[
+                const SizedBox(height: 14),
+                _action(context),
+              ],
             ],
           ),
         ),
@@ -66,7 +70,7 @@ class ShopOfferWidget extends StatelessWidget {
     );
   }
 
-  Widget _heading() {
+  Widget _heading(BuildContext context) {
     return Row(
       children: [
         PixelIconWidget(icon, size: featured ? 48 : 40),
@@ -75,18 +79,28 @@ class ShopOfferWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: featured ? 22 : 18,
-                  fontWeight: FontWeight.w900,
-                  color: featured ? _goldInk : PixelPalette.paperInk,
+              Wrap(
+                spacing: 10,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: featured ? 22 : 18,
+                      fontWeight: FontWeight.w900,
+                      color: featured ? _goldInk : PixelPalette.paperInk,
+                    ),
+                  ),
+                  if (status == ShopOfferStatus.owned)
+                    ShopActiveTagWidget(text: context.l10n.shopActive),
+                ],
+              ),
+              if (detail case final detail?)
+                Text(
+                  detail,
+                  style: const TextStyle(color: PixelPalette.paperMuted),
                 ),
-              ),
-              Text(
-                detail,
-                style: const TextStyle(color: PixelPalette.paperMuted),
-              ),
             ],
           ),
         ),
@@ -96,22 +110,6 @@ class ShopOfferWidget extends StatelessWidget {
 
   Widget _action(BuildContext context) {
     final l10n = context.l10n;
-    if (status == ShopOfferStatus.owned) {
-      return SizedBox(
-        height: 52,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const PixelIconWidget(PixelIcon.check, size: 32),
-            const SizedBox(width: 6),
-            Text(
-              l10n.shopOwned,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900),
-            ),
-          ],
-        ),
-      );
-    }
     final label = switch (status) {
       ShopOfferStatus.forSale || ShopOfferStatus.buying => price ?? '…',
       ShopOfferStatus.checking => '…',

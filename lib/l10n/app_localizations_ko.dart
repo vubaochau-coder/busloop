@@ -70,6 +70,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shopOwned => '구매함';
 
   @override
+  String get shopActive => '활성화됨';
+
+  @override
   String get shopAdPrivacy => '광고 개인정보';
 
   @override

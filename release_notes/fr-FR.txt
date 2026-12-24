@@ -1,3 +1,4 @@
 • Les icônes pixel, comme les pièces et les coches, restent nettes en petit sur tous les écrans.
 • Les chiffres des bonus et de la Boutique utilisent la même police lisible que le reste du jeu.
 • Le badge VIP de l'accueil a un nouveau look plus net.
+• Boutique : la carte Premium est plus simple et affiche Activé une fois achetée ; le cadeau du jour est un bouton en relief.

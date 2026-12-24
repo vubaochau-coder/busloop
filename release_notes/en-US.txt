@@ -1,3 +1,4 @@
 • Pixel icons such as coins and ticks stay sharp at small sizes on every screen.
 • Numbers on the booster buttons and in the Shop use the same clear font as the rest of the game.
 • The VIP badge on the home screen has a cleaner new look.
+• Shop: the Premium card is simpler and shows Active once you own it; the daily reward gift is now a raised button.

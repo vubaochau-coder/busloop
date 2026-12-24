@@ -74,6 +74,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shopOwned => 'Satın alındı';
 
   @override
+  String get shopActive => 'Etkin';
+
+  @override
   String get shopAdPrivacy => 'Reklam gizliliği';
 
   @override

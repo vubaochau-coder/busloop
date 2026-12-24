@@ -103,9 +103,7 @@ class _ShopScreenState extends State<ShopScreen> {
             tooltip: l10n.shopBack,
             onPressed: () => Navigator.maybePop(context),
           ),
-          const SizedBox(width: 10),
-          const PixelIconWidget(PixelIcon.shop, size: 32),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
             child: Text(
               l10n.shopTitle,

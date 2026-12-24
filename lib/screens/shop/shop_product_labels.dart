@@ -11,9 +11,10 @@ extension ShopProductLabels on ShopProduct {
     ShopProduct.boosterPack => l10n.shopBoosterPack,
   };
 
-  String detailIn(AppLocalizations l10n, EconomyConfig economy) =>
+  /// The line under the name; Premium has none (its perks say it all).
+  String? detailIn(AppLocalizations l10n, EconomyConfig economy) =>
       switch (this) {
-        ShopProduct.premium => l10n.premiumBody,
+        ShopProduct.premium => null,
         ShopProduct.boosterPack => l10n.shopBoosterPackDetail(
           economy.packBoosters,
           economy.packCoins,

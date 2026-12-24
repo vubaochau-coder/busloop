@@ -77,6 +77,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shopOwned => 'Comprado';
 
   @override
+  String get shopActive => 'Activo';
+
+  @override
   String get shopAdPrivacy => 'Privacidad de anuncios';
 
   @override

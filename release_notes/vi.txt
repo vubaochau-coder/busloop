@@ -1,3 +1,4 @@
 • Biểu tượng pixel như xu, dấu tích giờ sắc nét ở cỡ nhỏ trên mọi màn hình.
 • Số trên nút booster và trong Cửa hàng dùng cùng một font rõ ràng như phần còn lại của game.
 • Huy hiệu VIP ở màn hình chính có giao diện mới gọn đẹp hơn.
+• Cửa hàng: thẻ Premium gọn hơn, hiện Đã kích hoạt khi bạn đã mua; nút quà hằng ngày giờ là nút nổi dễ bấm.

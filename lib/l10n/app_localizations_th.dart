@@ -72,6 +72,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get shopOwned => 'ซื้อแล้ว';
 
   @override
+  String get shopActive => 'เปิดใช้งานแล้ว';
+
+  @override
   String get shopAdPrivacy => 'ความเป็นส่วนตัวของโฆษณา';
 
   @override

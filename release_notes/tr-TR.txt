@@ -1,3 +1,4 @@
 • Altın ve onay işareti gibi piksel simgeler her ekranda küçük boyutta da net görünüyor.
 • Güçlendirici düğmelerindeki ve Mağaza'daki sayılar oyunun geri kalanıyla aynı net yazı tipinde.
 • Ana ekrandaki VIP rozeti daha sade, yeni bir görünüme kavuştu.
+• Mağaza: Premium kartı sadeleşti, satın aldıysan Etkin yazıyor; günlük ödül artık kabarık bir düğme.

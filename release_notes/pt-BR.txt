@@ -1,3 +1,4 @@
 • Ícones pixel, como moedas e marcas de visto, ficam nítidos em tamanho pequeno em qualquer tela.
 • Os números dos reforços e da Loja usam a mesma fonte clara do resto do jogo.
 • O selo VIP da tela inicial ganhou um visual novo e mais limpo.
+• Loja: o cartão Premium ficou mais simples e mostra Ativo quando você já tem; o presente diário agora é um botão em relevo.

@@ -237,6 +237,12 @@ abstract class AppLocalizations {
   /// **'Owned'**
   String get shopOwned;
 
+  /// Tag next to the name of a product the player already owns, such as Premium.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get shopActive;
+
   /// No description provided for @shopAdPrivacy.
   ///
   /// In en, this message translates to:

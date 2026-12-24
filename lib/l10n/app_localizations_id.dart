@@ -74,6 +74,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get shopOwned => 'Sudah dibeli';
 
   @override
+  String get shopActive => 'Aktif';
+
+  @override
   String get shopAdPrivacy => 'Privasi iklan';
 
   @override

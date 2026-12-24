@@ -70,6 +70,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shopOwned => '購入済み';
 
   @override
+  String get shopActive => '有効';
+
+  @override
   String get shopAdPrivacy => '広告のプライバシー';
 
   @override
