@@ -234,6 +234,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get premiumBenefitRewarded => 'Ödüllü reklamlar yalnızca istediğinde';
 
   @override
+  String premiumBenefitCoins(int coins) {
+    return 'Hemen $coins altın kazan';
+  }
+
+  @override
   String get boosterHelpTitle => 'Güçlendiriciler';
 
   @override

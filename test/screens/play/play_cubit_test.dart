@@ -221,4 +221,12 @@ void main() {
     expect(cubit.state.inventory.coins, 600);
     expect(store.savedInventory.coins, 600);
   });
+
+  test('the coins given with Premium are added and saved', () async {
+    final store = MemoryGameStore();
+    final cubit = await loaded(store);
+    await cubit.grantCoins(500);
+    expect(cubit.state.inventory.coins, 500);
+    expect(store.savedInventory.coins, 500);
+  });
 }

@@ -96,4 +96,29 @@ void main() {
     await settle();
     expect(shop.adsRemoved, isTrue);
   });
+
+  test('buying Premium makes its coins due until claimed', () async {
+    final store = MemoryGameStore();
+    final shop = ShopCubit(store: store, gateway: FakeGateway());
+    await shop.initialize();
+    await shop.buy(ShopProduct.premium);
+    await settle();
+    expect(store.savedPremium.coinsDue, isTrue);
+    await shop.claimPremiumCoins();
+    expect(store.savedPremium.coinsDue, isFalse);
+    await shop.buy(ShopProduct.premium);
+    await settle();
+    expect(store.savedPremium.coinsDue, isFalse, reason: 'given once');
+  });
+
+  test('a restored Premium gives no coins', () async {
+    final store = MemoryGameStore();
+    final shop = ShopCubit(
+      store: store,
+      gateway: FakeGateway(owned: {ShopProduct.premium.id}),
+    );
+    await shop.initialize();
+    expect(store.savedPremium.adsRemoved, isTrue);
+    expect(store.savedPremium.coinsDue, isFalse);
+  });
 }

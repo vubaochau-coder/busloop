@@ -177,6 +177,15 @@
   "premiumBenefitVip": "VIP bay: one more bay in every level",
   "premiumBenefitNoAds": "No ads between levels",
   "premiumBenefitRewarded": "Bonus ads only when you choose to watch",
+  "premiumBenefitCoins": "Get {coins} coins right away",
+  "@premiumBenefitCoins": {
+    "description": "A Premium perk: coins given once when it is bought",
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "boosterHelpTitle": "Boosters",
   "boosterHelpOk": "Got it",
   "dailyTitle": "Daily reward",

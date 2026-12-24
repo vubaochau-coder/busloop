@@ -229,6 +229,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get premiumBenefitRewarded => 'โฆษณารับรางวัลเฉพาะเมื่อคุณต้องการ';
 
   @override
+  String premiumBenefitCoins(int coins) {
+    return 'รับทันที $coins เหรียญ';
+  }
+
+  @override
   String get boosterHelpTitle => 'บูสเตอร์';
 
   @override

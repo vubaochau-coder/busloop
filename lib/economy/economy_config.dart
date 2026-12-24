@@ -14,6 +14,7 @@ final class EconomyConfig {
     this.unlockGift = 2,
     this.packBoosters = 3,
     this.packCoins = 300,
+    this.premiumCoins = 500,
     this.comboBoosters = 3,
     this.comboPrice = 270,
     this.weeklyBoosters = 1,
@@ -58,6 +59,9 @@ final class EconomyConfig {
 
   /// Coins in a bought booster pack.
   final int packCoins;
+
+  /// Coins given at once when Premium is bought.
+  final int premiumCoins;
 
   /// Boosters of one kind in a combo of the coin shop.
   final int comboBoosters;

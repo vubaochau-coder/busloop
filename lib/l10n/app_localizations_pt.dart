@@ -237,6 +237,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Anúncios com prêmio só quando você quiser';
 
   @override
+  String premiumBenefitCoins(int coins) {
+    return 'Ganhe $coins moedas na hora';
+  }
+
+  @override
   String get boosterHelpTitle => 'Reforços';
 
   @override

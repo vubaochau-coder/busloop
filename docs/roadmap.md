@@ -309,7 +309,7 @@ trường `"v"`.
 | `busloop_settings_v1` | Hiệu ứng âm thanh và mức (`sound`, `soundVolume`), nhạc nền và mức (`music`, `musicVolume`), ngôn ngữ (thiếu trường mới thì lấy mặc định; trường `haptics` của bản có rung bị bỏ qua; trường tốc độ 1x / 2x của lối chơi cũ bỏ ở giai đoạn 10, vẫn đọc được dữ liệu cũ) |
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
 | `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại) |
-| `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho |
+| `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho, xu tặng kèm Premium chưa cộng (`coinsDue`) |
 | `busloop_daily_v1` | Quà hằng ngày: ngày lịch của lần nhận gần nhất, số lần đã nhận |
 | `busloop_shop_v1` | Cửa hàng xu: tuần mua ưu đãi tuần gần nhất |
 | `busloop_cosmetics_v1` | Skin xe đã mở và đang dùng (chừa sẵn, làm sau) |
@@ -1073,7 +1073,10 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
 - **IAP** (Google Play): `remove_ads`, hiện tên
   **Premium** (một lần, bỏ quảng cáo xen kẽ + chỗ đỗ VIP vĩnh viễn, mục
   4.10; mở cả từ chỗ VIP trên trạm; khôi phục khi cài lại, thu hồi khi
-  hoàn tiền) và
+  hoàn tiền; **tặng ngay 500 xu** khi mua, chủ dự án chọn 2026-12-24,
+  `premiumCoins`: lúc mua ghi `coinsDue` vào `busloop_premium_v1`, màn hình
+  chính hay màn chơi cộng xu vào kho rồi mới xoá cờ; khôi phục khi cài lại
+  không tặng thêm) và
   `booster_pack` (mua nhiều lần: 3 mỗi loại booster + 300 xu). Gói booster đã
   trả tiền được ghi vào `busloop_premium_v1` trước, rồi mới cộng vào kho, để
   không mất khi app tắt giữa chừng. Skin xe pixel là hướng mở rộng (chừa sẵn
@@ -1111,7 +1114,7 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
 - **Remote Config chỉ cho quảng cáo, giá và kinh tế**, không cho bảng độ khó
   (mục 8.5), không cho màn mở booster và không cho bảng quà hằng ngày. Khoá: `win_coins`,
   `win_ad_multiplier`, `booster_price`, `revive_price`, `bay_price`, `unlock_gift`,
-  `pack_boosters`, `pack_coins`, `combo_boosters`, `combo_price`,
+  `pack_boosters`, `pack_coins`, `premium_coins`, `combo_boosters`, `combo_price`,
   `weekly_boosters`, `weekly_price`, `interstitial_first_level`,
   `interstitial_every_wins`, `interstitial_min_seconds`; mặc định đóng gói
   trong app lấy từ `EconomyConfig` / `InterstitialPolicyConfig`. Giá trị tải
@@ -1518,6 +1521,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   tuần, thiếu xu, một lần mỗi tuần, qua thứ Hai mở lại, lùi giờ, chỉnh giờ
   tới rồi lùi, lưu / đọc, cửa hàng (tên món, mua, thiếu xu, "Đã mua",
   không tràn chữ 15 ngôn ngữ), chấm đỏ, màn chơi đọc lại kho.
+- ✅ Huy hiệu VIP ở màn hình chính và quà 500 xu của Premium
+  (`feat/premium-badge`, chủ dự án chọn phương án C và 500 xu 2026-12-24,
+  mục 10): đã mua Premium thì cạnh nút quà điểm danh (góc trên trái) có
+  huy hiệu pixel vàng vương miện + "VIP", chạm mở bảng Premium; Premium
+  thêm lợi ích "Nhận ngay 500 xu" (khoá Remote Config `premium_coins`).
+  Test: đọc / lưu `coinsDue` (save cũ không có cờ), mua thì có xu, khôi
+  phục thì không, tặng một lần, màn chơi cộng xu, huy hiệu hiện / ẩn / mở
+  bảng Premium.
 - 🟡 Thông báo cập nhật của Google Play (`feat/play-in-app-update`, mục
   10): `in_app_update`, `AppUpdateCubit` (linh hoạt, bắt buộc khi độ ưu tiên
   ≥ 4, từ chối thì 3 ngày sau mới hỏi lại bản đó), bảng "Có bản mới!" trên
@@ -1705,6 +1716,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Số trên thẻ booster vẽ bằng chữ số pixel tay** thay cho font Pixel Bus Sans (chủ dự án góp ý x2 trông như x8); nút về trang chủ trong màn chơi thành mũi tên quay lại như Cửa hàng |
 | 2026-12-24 | **Giảm quà hằng ngày** (chủ dự án chốt, chống lạm phát xu): vòng 7 ngày chỉ có xu: 10 / 10 / 20 / 20 / 30 / 35 / 50 (175 xu, trước 250 xu + 4 booster). "Nhận x2" vẫn nhân đôi. Bảng quà vẫn đóng gói trong app, không qua Remote Config |
 | 2026-12-24 | **Cửa hàng xu** (chủ dự án chốt, duyệt mockup): mỗi món một hàng, tên ghi rõ món, nút giá bên phải, thẻ `-N%` góc trên phải. x1 mỗi loại 100 xu làm "chim mồi", combo x3 mỗi loại 270 xu, ưu đãi tuần 1 Cẩu Xe + 1 Xáo Màu 100 xu (giảm 50%, một lần mỗi tuần lịch, thứ Hai đến Chủ nhật). Game offline nên chống chỉnh giờ bằng tuần của lần mua gần nhất: lùi giờ không mua thêm, chỉnh tới chỉ mượn ưu đãi tuần sau. Số xu ở thanh trên cửa hàng. Chấm đỏ ở nút Cửa hàng khi ưu đãi tuần chưa mua, từ khi Cẩu Xe mở. Giá qua Remote Config |
+| 2026-12-24 | **Huy hiệu VIP ở màn hình chính** (chủ dự án chọn phương án C trong 3 mockup): huy hiệu pixel vàng vương miện + "VIP" cạnh nút quà điểm danh, chạm mở bảng Premium. **Premium tặng ngay 500 xu** (chủ dự án hỏi 1000 có nhiều không, chọn 500 để không lệch kinh tế xu: bằng 5 booster lẻ); chỉ tặng lúc mua, khôi phục không tặng |
 
 ## 13. Còn cần chốt
 

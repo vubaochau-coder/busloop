@@ -12,6 +12,7 @@ abstract final class RemoteKeys {
   static const unlockGift = 'unlock_gift';
   static const packBoosters = 'pack_boosters';
   static const packCoins = 'pack_coins';
+  static const premiumCoins = 'premium_coins';
   static const comboBoosters = 'combo_boosters';
   static const comboPrice = 'combo_price';
   static const weeklyBoosters = 'weekly_boosters';
@@ -34,6 +35,7 @@ abstract final class RemoteKeys {
       unlockGift: economy.unlockGift,
       packBoosters: economy.packBoosters,
       packCoins: economy.packCoins,
+      premiumCoins: economy.premiumCoins,
       comboBoosters: economy.comboBoosters,
       comboPrice: economy.comboPrice,
       weeklyBoosters: economy.weeklyBoosters,

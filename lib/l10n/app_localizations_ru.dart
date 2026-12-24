@@ -235,6 +235,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get premiumBenefitRewarded => 'Реклама за бонусы — только по желанию';
 
   @override
+  String premiumBenefitCoins(int coins) {
+    return 'Сразу $coins монет';
+  }
+
+  @override
   String get boosterHelpTitle => 'Бустеры';
 
   @override

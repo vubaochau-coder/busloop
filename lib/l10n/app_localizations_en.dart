@@ -233,6 +233,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Bonus ads only when you choose to watch';
 
   @override
+  String premiumBenefitCoins(int coins) {
+    return 'Get $coins coins right away';
+  }
+
+  @override
   String get boosterHelpTitle => 'Boosters';
 
   @override

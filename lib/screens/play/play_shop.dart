@@ -6,7 +6,6 @@ import '../../app_services.dart';
 import '../../core/l10n_ext.dart';
 import '../../game/lot_game.dart';
 import '../../premium/shop_state.dart';
-import '../../widgets/pixel_sheet_widget.dart';
 import '../shop/premium_sheet_widget.dart';
 import '../shop/shop_screen.dart';
 import 'play_cubit.dart';
@@ -46,11 +45,16 @@ final class PlayShop {
 
   void dispose() => _sub?.cancel();
 
-  /// Adds booster packs paid for to the inventory, and opens the VIP bay
-  /// once Premium is bought.
+  /// Adds booster packs paid for and the coins given with Premium to the
+  /// inventory, and opens the VIP bay once Premium is bought.
   Future<void> _claim(ShopState shop) async {
     final lot = game();
     if (shop.premium.adsRemoved && lot != null && !lot.vip) lot.openVip();
+    if (shop.premium.coinsDue) {
+      await cubit.grantCoins(services.economy.premiumCoins);
+      await services.shop?.claimPremiumCoins();
+      feedback.coins();
+    }
     final packs = shop.premium.unclaimedPacks;
     if (packs == 0) return;
     await cubit.grantPacks(packs);
@@ -70,6 +74,6 @@ final class PlayShop {
   void openPremium(BuildContext context, void Function(String text) tell) {
     final shop = services.shop;
     if (shop == null) return tell(context.l10n.shopNotAvailableHere);
-    PixelSheetWidget.show<void>(context, (_) => PremiumSheetWidget(shop: shop));
+    PremiumSheetWidget.show(context, shop, services.economy.premiumCoins);
   }
 }

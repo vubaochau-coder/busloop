@@ -15,9 +15,23 @@ import 'shop_purchase.dart';
 /// The Premium offer, opened by tapping the VIP bay (roadmap 4.10, 10):
 /// what the pack does, a link that lists its benefits, and the buy button.
 class PremiumSheetWidget extends StatefulWidget {
-  const PremiumSheetWidget({super.key, required this.shop});
+  const PremiumSheetWidget({
+    super.key,
+    required this.shop,
+    required this.coins,
+  });
 
   final ShopCubit shop;
+
+  /// Slides the sheet up over [context].
+  static void show(BuildContext context, ShopCubit shop, int coins) =>
+      PixelSheetWidget.show<void>(
+        context,
+        (_) => PremiumSheetWidget(shop: shop, coins: coins),
+      );
+
+  /// Coins given at once with Premium.
+  final int coins;
 
   @override
   State<PremiumSheetWidget> createState() => _PremiumSheetWidgetState();
@@ -67,6 +81,7 @@ class _PremiumSheetWidgetState extends State<PremiumSheetWidget> {
         l10n.premiumBenefitVip,
         l10n.premiumBenefitNoAds,
         l10n.premiumBenefitRewarded,
+        l10n.premiumBenefitCoins(widget.coins),
       ])
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 3),

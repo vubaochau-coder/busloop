@@ -1,5 +1,5 @@
 • El botón para volver al inicio desde un nivel ahora es una flecha atrás, como en la Tienda.
 • Los potenciadores restantes y los precios en monedas usan nuevos dígitos pixel más claros: x2 ya no parece x8.
-• El botón Premio diario de la pantalla de inicio ahora suena al tocarlo.
-• Premio diario: nueva ronda de 7 días con monedas, el mayor premio el día 7.
+• Premio diario: nueva ronda de 7 días con monedas, el mayor el día 7; su botón ahora suena.
 • Tienda: gasta monedas en potenciadores, con combos y una oferta semanal a mitad de precio.
+• Premium ahora da 500 monedas al instante y una insignia VIP en la pantalla de inicio.

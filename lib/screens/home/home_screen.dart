@@ -15,16 +15,17 @@ import '../../game/ambience/ambience.dart';
 import '../../settings/scene_choice.dart';
 import '../play/play_screen.dart';
 import '../settings/settings_sheet_widget.dart';
+import '../shop/premium_coins.dart';
+import '../shop/premium_sheet_widget.dart';
 import '../shop/shop_screen.dart';
 import '../../widgets/pixel_button_widget.dart';
-import 'widgets/daily_reward_button_widget.dart';
 import 'widgets/daily_reward_sheet_widget.dart';
 import 'widgets/home_clock_widget.dart';
 import 'widgets/home_lawn_painter.dart';
 import 'widgets/home_logo_widget.dart';
 import 'widgets/home_menu_widget.dart';
 import 'widgets/home_scene_painter.dart';
-import 'widgets/home_wallet_widget.dart';
+import 'widgets/home_top_bar_widget.dart';
 
 /// The home screen (roadmap 5): the pixel logo in the sky over the game's
 /// terminal, passengers waiting and buses driving by, then on the lawn a
@@ -71,6 +72,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     unawaited(_sceneChanges.cancel());
+    unawaited(_shopChanges?.cancel());
     super.dispose();
   }
 
@@ -85,12 +87,27 @@ class _HomeScreenState extends State<HomeScreen> {
     _sceneChanges = _services.settings.stream.listen(
       (_) => setState(() => _ambience = _sceneNow()),
     );
+    _shopChanges = _services.shop?.stream.listen((_) => _refresh());
     _refresh();
     _offerDailyReward();
   }
 
-  /// Reads the saved level and coins (again after playing or buying).
+  /// Shows the VIP badge and adds the Premium coins once bought.
+  StreamSubscription<void>? _shopChanges;
+  bool get _vip => _services.shop?.state.premium.adsRemoved ?? false;
+
+  void _showPremium() {
+    final shop = _services.shop;
+    if (shop == null) return;
+    PremiumSheetWidget.show(context, shop, _services.economy.premiumCoins);
+  }
+
+  /// Reads the saved level and coins (again after playing or buying),
+  /// adding the coins given with Premium first.
   Future<void> _refresh() async {
+    if (await PremiumCoins.claim(_services) > 0) {
+      _sounds.play(GameSound.coin);
+    }
     final progress = await _services.store.progress();
     final inventory = await _services.store.inventory();
     final daily = await DailyRewards(
@@ -217,31 +234,20 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _wallet(),
+                HomeTopBarWidget(
+                  dailyReady: _dailyReady,
+                  onDaily: () => _offerDailyReward(always: true),
+                  vip: _vip,
+                  onVip: _showPremium,
+                  walletKey: _walletKey,
+                  coins: _coins,
+                ),
                 Expanded(child: _logo(context)),
               ],
             ),
           ),
         ),
       ],
-    );
-  }
-
-  /// The daily reward gift on the left, the coins on the right.
-  Widget _wallet() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: Row(
-        children: [
-          if (_dailyReady case final ready?)
-            DailyRewardButtonWidget(
-              ready: ready,
-              onPressed: () => _offerDailyReward(always: true),
-            ),
-          const Spacer(),
-          HomeWalletWidget(key: _walletKey, coins: _coins),
-        ],
-      ),
     );
   }
 

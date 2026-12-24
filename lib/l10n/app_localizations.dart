@@ -519,6 +519,12 @@ abstract class AppLocalizations {
   /// **'Bonus ads only when you choose to watch'**
   String get premiumBenefitRewarded;
 
+  /// A Premium perk: coins given once when it is bought
+  ///
+  /// In en, this message translates to:
+  /// **'Get {coins} coins right away'**
+  String premiumBenefitCoins(int coins);
+
   /// No description provided for @boosterHelpTitle.
   ///
   /// In en, this message translates to:
