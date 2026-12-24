@@ -15,6 +15,7 @@ import 'package:busloop/premium/shop_cubit.dart';
 import 'package:busloop/premium/shop_offer_status.dart';
 import 'package:busloop/premium/shop_product.dart';
 import 'package:busloop/premium/shop_state.dart';
+import 'package:busloop/premium/store_purchase.dart';
 import 'package:busloop/screens/home/home_screen.dart';
 import 'package:busloop/screens/shop/shop_screen.dart';
 import 'package:busloop/widgets/pixel_button_widget.dart';
@@ -33,7 +34,7 @@ class _Gateway implements PurchaseGateway {
   final bool available;
   final Map<String, String> prices;
   final bought = <String>[];
-  final _purchased = StreamController<String>.broadcast();
+  final _purchased = StreamController<StorePurchase>.broadcast();
 
   @override
   Future<bool> isAvailable() async => available;
@@ -42,17 +43,25 @@ class _Gateway implements PurchaseGateway {
   Future<String?> priceOf(String productId) async => prices[productId];
 
   @override
-  Future<Set<String>?> ownedProducts() async => null;
+  Future<List<StorePurchase>?> ownedPurchases() async => null;
 
   @override
   Future<PurchaseOutcome> buy(String productId, {bool consumable = false}) {
     bought.add(productId);
-    _purchased.add(productId);
+    _purchased.add(
+      StorePurchase(productId: productId, token: 't${bought.length}'),
+    );
     return Future.value(PurchaseOutcome.purchased);
   }
 
   @override
-  Stream<String> get purchased => _purchased.stream;
+  Stream<StorePurchase> get purchased => _purchased.stream;
+
+  @override
+  Future<void> finish(
+    StorePurchase purchase, {
+    required bool consumable,
+  }) async {}
 
   @override
   void dispose() {}

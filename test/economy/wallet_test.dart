@@ -122,13 +122,12 @@ void main() {
     expect(store.savedInventory.countOf(crane), 0);
   });
 
-  test('beforeSave and afterSave run in the same turn, in order', () async {
+  test('afterSave runs in the same turn', () async {
     final wallet = Wallet(_SlowStore());
     final log = <String>[];
     await Future.wait([
       wallet.update(
         (_) => const WalletChange(coins: 1),
-        beforeSave: () async => log.add('a before'),
         afterSave: () async {
           await Future<void>.delayed(const Duration(milliseconds: 5));
           log.add('a after');
@@ -139,7 +138,7 @@ void main() {
         return const WalletChange(coins: 1);
       }),
     ]);
-    expect(log, ['a before', 'a after', 'b decides']);
+    expect(log, ['a after', 'b decides']);
   });
 
   test('a failing change does not block the next ones', () async {

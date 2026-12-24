@@ -50,13 +50,12 @@ final class Wallet {
   Future<Inventory?> apply(WalletChange change) => update((_) => change);
 
   /// Makes the change [decide] picks from the inventory as it is when this
-  /// turn comes. [beforeSave] and [afterSave] run in the same turn, around
-  /// saving, for what is saved elsewhere with it (a weekly pack marked
-  /// bought, a purchase marked given); they must not use the wallet. Returns
-  /// the new inventory, or `null` when nothing changed.
+  /// turn comes. What must not come apart from the coins belongs in
+  /// [WalletChange.received] (one save); [afterSave] runs in the same turn
+  /// for a copy kept elsewhere. Neither may use the wallet. Returns the new
+  /// inventory, or `null` when nothing changed.
   Future<Inventory?> update(
     WalletDecision decide, {
-    Future<void> Function()? beforeSave,
     Future<void> Function()? afterSave,
   }) => _inTurn(() async {
     await _ensureLoaded();
@@ -64,7 +63,6 @@ final class Wallet {
     if (change == null || change.isEmpty) return null;
     final next = change.applyTo(_inventory);
     if (next == null) return null;
-    if (beforeSave != null) await beforeSave();
     await _store.saveInventory(next);
     _inventory = next;
     _changes.add(next);

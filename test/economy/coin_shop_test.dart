@@ -1,3 +1,4 @@
+import 'package:busloop/data/weekly_deals.dart';
 import 'package:busloop/economy/wallet.dart';
 import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/memory_game_store.dart';
@@ -92,6 +93,19 @@ void main() {
       store.savedInventory.coins,
       1000 - CoinItem.weeklyPack.priceIn(economy),
     );
+  });
+
+  test('app closed right after the pack was saved: still bought', () async {
+    await shop.buy(CoinItem.weeklyPack);
+    store.savedWeeklyDeals = const WeeklyDeals();
+    final again = CoinShop(
+      store: store,
+      wallet: Wallet(store),
+      economy: economy,
+      clock: () => now,
+    );
+    expect(await again.weeklyOpen(), isFalse);
+    expect(await again.buy(CoinItem.weeklyPack), CoinBuyResult.notThisWeek);
   });
 
   test('the pack opens again on Monday', () async {

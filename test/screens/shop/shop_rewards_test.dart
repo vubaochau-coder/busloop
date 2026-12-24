@@ -5,6 +5,7 @@ import 'package:busloop/data/premium.dart';
 import 'package:busloop/economy/economy_config.dart';
 import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:busloop/l10n/app_localizations.dart';
+import 'package:busloop/premium/purchase_sources.dart';
 import 'package:busloop/premium/shop_cubit.dart';
 import 'package:busloop/premium/shop_product.dart';
 import 'package:busloop/screens/shop/shop_rewards.dart';
@@ -37,8 +38,8 @@ void main() {
     for (final kind in BoosterKind.values) {
       expect(store.savedInventory.countOf(kind), 6);
     }
-    expect(store.savedInventory.receivedOf(ShopRewards.premiumCoins), 1);
-    expect(store.savedInventory.receivedOf(ShopRewards.packs), 2);
+    expect(store.savedInventory.receivedOf(PurchaseSources.premiumCoins), 1);
+    expect(store.savedInventory.receivedOf(PurchaseSources.packs), 2);
     expect(await ShopRewards.claim(services), 0);
     expect(store.savedInventory.coins, 20 + 500 + 600);
   });
@@ -53,7 +54,7 @@ void main() {
     ]);
     expect(got..sort(), [0, 0, 300], reason: 'one of them adds it');
     expect(store.savedInventory.coins, 300);
-    expect(store.savedInventory.receivedOf(ShopRewards.packs), 1);
+    expect(store.savedInventory.receivedOf(PurchaseSources.packs), 1);
   });
 
   test('a pack bought is added as soon as it is delivered', () async {
@@ -70,7 +71,7 @@ void main() {
     await sub.cancel();
     await sub2.cancel();
     expect(store.savedInventory.coins, 300);
-    expect(store.savedInventory.receivedOf(ShopRewards.packs), 1);
+    expect(store.savedInventory.receivedOf(PurchaseSources.packs), 1);
   });
 
   testWidgets('the shop shows the pack coins right after buying it', (
@@ -103,7 +104,7 @@ void main() {
       await tester.runAsync(settle);
       await tester.pump();
     }
-    expect(store.savedInventory.receivedOf(ShopRewards.packs), 1);
+    expect(store.savedInventory.receivedOf(PurchaseSources.packs), 1);
     expect(store.savedInventory.coins, 350);
     expect(
       find.descendant(of: wallet, matching: find.text('350')),

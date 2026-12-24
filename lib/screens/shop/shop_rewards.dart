@@ -4,6 +4,7 @@ import '../../data/premium.dart';
 import '../../economy/economy_config.dart';
 import '../../economy/wallet_change.dart';
 import '../../engine/commands/booster_kind.dart';
+import '../../premium/purchase_sources.dart';
 
 /// What was paid for in the Play Store and not in the inventory yet
 /// (roadmap 10): booster packs (boosters of every kind and coins) and the
@@ -16,12 +17,6 @@ import '../../engine/commands/booster_kind.dart';
 /// the difference, worked out in the wallet's turn and saved with the coins
 /// in one write.
 abstract final class ShopRewards {
-  /// The [Inventory.received] source of booster packs.
-  static const packs = 'booster_pack';
-
-  /// The [Inventory.received] source of the coins given with Premium.
-  static const premiumCoins = 'premium_coins';
-
   /// Adds what is due; returns the coins added (0 when nothing was due,
   /// also when another screen added it first).
   static Future<int> claim(AppServices services) async {
@@ -43,9 +38,11 @@ abstract final class ShopRewards {
     Inventory inventory,
     EconomyConfig economy,
   ) {
-    final packsDue = premium.packsBought - inventory.receivedOf(packs);
+    final packsDue =
+        premium.packsBought - inventory.receivedOf(PurchaseSources.packs);
     final giftsDue =
-        premium.premiumCoinGifts - inventory.receivedOf(premiumCoins);
+        premium.premiumCoinGifts -
+        inventory.receivedOf(PurchaseSources.premiumCoins);
     if (packsDue <= 0 && giftsDue <= 0) return const WalletChange();
     final p = packsDue > 0 ? packsDue : 0;
     final g = giftsDue > 0 ? giftsDue : 0;
@@ -55,8 +52,8 @@ abstract final class ShopRewards {
         for (final kind in BoosterKind.values) kind: economy.packBoosters * p,
       },
       received: {
-        if (p > 0) packs: premium.packsBought,
-        if (g > 0) premiumCoins: premium.premiumCoinGifts,
+        if (p > 0) PurchaseSources.packs: premium.packsBought,
+        if (g > 0) PurchaseSources.premiumCoins: premium.premiumCoinGifts,
       },
     );
   }

@@ -7,6 +7,7 @@ void main() {
       adsRemoved: true,
       packsBought: 4,
       premiumCoinGifts: 1,
+      deliveredTokens: ['a', 'b'],
     );
     expect(Premium.fromJson(premium.toJson()), premium);
   });
@@ -26,6 +27,15 @@ void main() {
       const Premium(adsRemoved: true),
       reason: 'before the Premium coins: none due',
     );
+  });
+
+  test('only the last delivered tokens are kept', () {
+    var premium = const Premium();
+    for (var i = 0; i < 30; i++) {
+      premium = premium.withDelivered('$i');
+    }
+    expect(premium.deliveredTokens, hasLength(20));
+    expect(premium.deliveredTokens.last, '29');
   });
 
   test('unreadable purchases are refused', () {
