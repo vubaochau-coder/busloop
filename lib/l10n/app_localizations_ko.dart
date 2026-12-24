@@ -226,6 +226,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get premiumBenefitRewarded => '보상 광고는 원할 때만';
 
   @override
+  String premiumBenefitCoins(int coins) {
+    return '즉시 $coins 코인 지급';
+  }
+
+  @override
   String get boosterHelpTitle => '부스터';
 
   @override

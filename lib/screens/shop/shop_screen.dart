@@ -194,6 +194,7 @@ class _ShopScreenState extends State<ShopScreen> {
             l10n.premiumBenefitVip,
             l10n.premiumBenefitNoAds,
             l10n.premiumBenefitRewarded,
+            l10n.premiumBenefitCoins(economy.premiumCoins),
           ])
             ShopPerkWidget(text: perk),
         ],

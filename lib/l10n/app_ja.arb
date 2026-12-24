@@ -66,6 +66,7 @@
   "premiumBenefitVip": "VIP乗り場：すべてのレベルで乗り場が1つ増える",
   "premiumBenefitNoAds": "レベル間の広告なし",
   "premiumBenefitRewarded": "ボーナス広告は見たいときだけ",
+  "premiumBenefitCoins": "今すぐ{coins}コインもらえる",
   "boosterHelpTitle": "ブースター",
   "boosterHelpOk": "OK",
   "dailyTitle": "デイリーボーナス",

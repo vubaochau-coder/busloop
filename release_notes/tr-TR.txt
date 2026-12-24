@@ -2,3 +2,4 @@
 • Kalan güçlendiriciler ve altın fiyatları yeni, daha net piksel rakamlarla: x2 artık x8'e benzemiyor.
 • Ana ekrandaki Günlük ödül düğmesi artık dokununca ses çıkarıyor.
 • Mağaza: altınla güçlendirici al, kombolar ve yarı fiyatına haftalık fırsat var.
+• Premium artık hemen 500 altın veriyor, ana ekranda VIP rozeti de var.

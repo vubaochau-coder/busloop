@@ -2,3 +2,4 @@
 • Sisa booster dan harga koin memakai angka piksel baru yang lebih jelas: x2 tak lagi mirip x8.
 • Tombol Hadiah harian di layar utama kini berbunyi saat diketuk.
 • Toko: tukar koin dengan booster, ada kombo dan promo mingguan setengah harga.
+• Premium kini langsung memberi 500 koin dan lencana VIP di layar utama.

@@ -231,6 +231,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Quảng cáo có thưởng chỉ khi bạn muốn xem';
 
   @override
+  String premiumBenefitCoins(int coins) {
+    return 'Nhận ngay $coins xu';
+  }
+
+  @override
   String get boosterHelpTitle => 'Booster';
 
   @override

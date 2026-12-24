@@ -225,6 +225,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get premiumBenefitRewarded => '奖励广告只在你想看时播放';
 
   @override
+  String premiumBenefitCoins(int coins) {
+    return '立即获得 $coins 金币';
+  }
+
+  @override
   String get boosterHelpTitle => '道具';
 
   @override
@@ -515,6 +520,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get premiumBenefitRewarded => '獎勵廣告只在你想看時播放';
+
+  @override
+  String premiumBenefitCoins(int coins) {
+    return '立即獲得 $coins 金幣';
+  }
 
   @override
   String get boosterHelpTitle => '道具';

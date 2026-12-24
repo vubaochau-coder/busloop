@@ -66,6 +66,7 @@
   "premiumBenefitVip": "VIP-место: на одно место больше в каждом уровне",
   "premiumBenefitNoAds": "Без рекламы между уровнями",
   "premiumBenefitRewarded": "Реклама за бонусы — только по желанию",
+  "premiumBenefitCoins": "Сразу {coins} монет",
   "boosterHelpTitle": "Бустеры",
   "boosterHelpOk": "Понятно",
   "dailyTitle": "Ежедневный подарок",

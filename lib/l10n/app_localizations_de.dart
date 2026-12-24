@@ -239,6 +239,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get premiumBenefitRewarded => 'Bonus-Werbung nur, wenn du willst';
 
   @override
+  String premiumBenefitCoins(int coins) {
+    return 'Sofort $coins Münzen dazu';
+  }
+
+  @override
   String get boosterHelpTitle => 'Booster';
 
   @override

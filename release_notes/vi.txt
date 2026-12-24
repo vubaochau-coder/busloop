@@ -2,3 +2,4 @@
 • Số booster còn lại và giá xu trên nút booster dùng chữ số pixel mới, rõ hơn: x2 không còn giống x8.
 • Nút Quà hằng ngày ở màn hình chính có tiếng bấm.
 • Cửa hàng: đổi xu lấy booster, có combo và ưu đãi tuần giảm nửa giá.
+• Premium tặng ngay 500 xu, người đã mua có huy hiệu VIP ở màn hình chính.

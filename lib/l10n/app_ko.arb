@@ -66,6 +66,7 @@
   "premiumBenefitVip": "VIP 정류칸: 모든 레벨에서 정류칸 1개 추가",
   "premiumBenefitNoAds": "레벨 사이 광고 없음",
   "premiumBenefitRewarded": "보상 광고는 원할 때만",
+  "premiumBenefitCoins": "즉시 {coins} 코인 지급",
   "boosterHelpTitle": "부스터",
   "boosterHelpOk": "확인",
   "dailyTitle": "일일 보상",

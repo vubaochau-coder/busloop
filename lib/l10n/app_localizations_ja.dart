@@ -225,6 +225,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get premiumBenefitRewarded => 'ボーナス広告は見たいときだけ';
 
   @override
+  String premiumBenefitCoins(int coins) {
+    return '今すぐ$coinsコインもらえる';
+  }
+
+  @override
   String get boosterHelpTitle => 'ブースター';
 
   @override

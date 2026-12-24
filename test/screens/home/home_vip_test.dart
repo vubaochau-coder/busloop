@@ -1,0 +1,70 @@
+import 'package:busloop/app_services.dart';
+import 'package:busloop/data/memory_game_store.dart';
+import 'package:busloop/data/premium.dart';
+import 'package:busloop/data/progress.dart';
+import 'package:busloop/main.dart';
+import 'package:busloop/premium/shop_cubit.dart';
+import 'package:busloop/screens/home/home_screen.dart';
+import 'package:busloop/screens/shop/premium_coins.dart';
+import 'package:busloop/screens/shop/premium_sheet_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../premium/shop_cubit_test.dart' show FakeGateway;
+import '../../widget_test.dart' show pumpHome, pumpUntil;
+
+Future<AppServices> _services(MemoryGameStore store) async {
+  final shop = ShopCubit(store: store, gateway: FakeGateway()..owned = null);
+  await shop.initialize();
+  return AppServices(store: store, shop: shop);
+}
+
+MemoryGameStore _store(Premium premium) => MemoryGameStore(
+  savedProgress: const Progress(levelNumber: 1),
+  savedPremium: premium,
+);
+
+Future<void> _home(WidgetTester tester, AppServices services) async {
+  await tester.pumpWidget(
+    BusLoopApp(services: services, locale: const Locale('en')),
+  );
+  await pumpUntil(tester, find.byType(HomeScreen));
+  await pumpHome(tester);
+}
+
+void main() {
+  final badge = find.byKey(const ValueKey('home-vip'));
+
+  testWidgets('the VIP badge shows once Premium is bought and opens it', (
+    tester,
+  ) async {
+    final store = _store(const Premium(adsRemoved: true));
+    final services = (await tester.runAsync(() => _services(store)))!;
+    await _home(tester, services);
+    expect(badge, findsOneWidget);
+    await tester.tap(badge);
+    await pumpHome(tester);
+    final sheet = tester.widget<PremiumSheetWidget>(
+      find.byType(PremiumSheetWidget),
+    );
+    expect(sheet.coins, 500);
+  });
+
+  testWidgets('no VIP badge without Premium', (tester) async {
+    final services = (await tester.runAsync(
+      () => _services(_store(const Premium())),
+    ))!;
+    await _home(tester, services);
+    expect(badge, findsNothing);
+  });
+
+  testWidgets('the home screen adds the Premium coins once', (tester) async {
+    final store = _store(const Premium(adsRemoved: true, coinsDue: true));
+    final services = (await tester.runAsync(() => _services(store)))!;
+    await _home(tester, services);
+    expect(store.savedInventory.coins, 500);
+    expect(store.savedPremium.coinsDue, isFalse);
+    expect(await tester.runAsync(() => PremiumCoins.claim(services)), 0);
+    expect(store.savedInventory.coins, 500);
+  });
+}

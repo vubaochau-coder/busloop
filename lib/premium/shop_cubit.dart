@@ -84,10 +84,14 @@ class ShopCubit extends Cubit<ShopState> implements AdEntitlements {
     ),
   );
 
+  /// The coins given with Premium were added to the inventory.
+  Future<void> claimPremiumCoins() =>
+      _save(state.premium.copyWith(coinsDue: false));
+
   Future<void> _delivered(String id) async {
     final premium = state.premium;
-    if (id == ShopProduct.premium.id) {
-      await _save(premium.copyWith(adsRemoved: true));
+    if (id == ShopProduct.premium.id && !premium.adsRemoved) {
+      await _save(premium.copyWith(adsRemoved: true, coinsDue: true));
     }
     if (id == ShopProduct.boosterPack.id) {
       await _save(premium.copyWith(unclaimedPacks: premium.unclaimedPacks + 1));
