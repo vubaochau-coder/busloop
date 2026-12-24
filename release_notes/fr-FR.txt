@@ -1,3 +1,4 @@
 • Nouveau : le défi du jour ! Un niveau inédit chaque jour dès le niveau 10, via le bouton calendrier à côté de Jouer.
 • Chaque jour réussi rapporte une étoile et 20 pièces (x2 avec une pub). Un jour manqué ? Rattrapez-le dans le mois.
 • Collectez des étoiles pour les coupes du mois : bronze à 10, argent à 20, or pour chaque jour du mois.
+• Nouveau dès le niveau 30 : le bus mystère ! Un bus gris avec un ? montre sa couleur dès que la voie devant lui est libre.

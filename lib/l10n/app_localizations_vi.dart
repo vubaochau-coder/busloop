@@ -364,4 +364,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cupsFull => 'Đủ sao cả tháng!';
+
+  @override
+  String get mechanicNew => 'Cơ chế mới';
+
+  @override
+  String get hiddenBusTitle => 'Xe bí ẩn';
+
+  @override
+  String get hiddenBusHelp => 'Xe xám có dấu ? chưa cho biết màu.';
+
+  @override
+  String get hiddenBusHint =>
+      'Dọn đường trước mũi xe là xe lộ màu, rồi chạm như xe thường.';
 }

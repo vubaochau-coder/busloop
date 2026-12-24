@@ -13,6 +13,7 @@ final class GeneratorParams {
     required this.columnCount,
     required this.minWinPercent,
     required this.maxWinPercent,
+    this.hiddenCount = 0,
   });
 
   /// Lot size in tiles.
@@ -40,4 +41,8 @@ final class GeneratorParams {
   /// Range of the random-play win rate, in percent (roadmap 8.4).
   final int minWinPercent;
   final int maxWinPercent;
+
+  /// Hidden buses (roadmap 4.11), picked among the buses blocked at the
+  /// start; fewer when not enough buses are blocked.
+  final int hiddenCount;
 }

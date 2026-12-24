@@ -106,5 +106,9 @@
   "cupSilver": "Argento",
   "cupBronze": "Bronzo",
   "cupsPlaying": "In corso",
-  "cupsFull": "Una stella ogni giorno!"
+  "cupsFull": "Una stella ogni giorno!",
+  "mechanicNew": "Nuova meccanica",
+  "hiddenBusTitle": "Autobus misterioso",
+  "hiddenBusHelp": "Un autobus grigio con ? nasconde il suo colore.",
+  "hiddenBusHint": "Libera la strada davanti a lui e mostrerà il colore. Poi toccalo come ogni altro autobus."
 }

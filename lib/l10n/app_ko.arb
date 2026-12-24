@@ -106,5 +106,9 @@
   "cupSilver": "은",
   "cupBronze": "동",
   "cupsPlaying": "진행 중",
-  "cupsFull": "매일 별 획득!"
+  "cupsFull": "매일 별 획득!",
+  "mechanicNew": "새로운 규칙",
+  "hiddenBusTitle": "미스터리 버스",
+  "hiddenBusHelp": "?가 붙은 회색 버스는 색을 숨기고 있어요.",
+  "hiddenBusHint": "앞길을 비우면 색이 드러나요. 그다음 다른 버스처럼 탭하세요."
 }

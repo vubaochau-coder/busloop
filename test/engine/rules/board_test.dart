@@ -173,6 +173,7 @@ void main() {
       BusLeft() => 'left',
       BayAdded() => 'bay',
       BusesRecolored() => 'recolored',
+      BusesRevealed() => 'revealed',
     };
     expect(name(const BayAdded(6)), 'bay');
   });

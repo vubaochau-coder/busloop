@@ -4,6 +4,7 @@ import '../play_celebration.dart';
 import '../play_cubit.dart';
 import '../play_state.dart';
 import 'jam_widget.dart';
+import 'mechanic_widget.dart';
 import 'unlock_widget.dart';
 import 'win_celebration_widget.dart';
 import 'win_widget.dart';
@@ -53,6 +54,10 @@ class PlayOverlayWidget extends StatelessWidget {
         gift: cubit.economy.unlockGift,
         onDone: cubit.unlockSeen,
       );
+    }
+    final mechanic = state.mechanic;
+    if (mechanic != null) {
+      return MechanicWidget(mechanic: mechanic, onDone: cubit.mechanicSeen);
     }
     return switch (state.phase) {
       PlayPhase.won => WinCelebrationWidget(

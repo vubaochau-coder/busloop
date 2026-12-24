@@ -362,4 +362,17 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get cupsFull => 'ได้ดาวครบทุกวัน!';
+
+  @override
+  String get mechanicNew => 'กลไกใหม่';
+
+  @override
+  String get hiddenBusTitle => 'รถบัสปริศนา';
+
+  @override
+  String get hiddenBusHelp => 'รถบัสสีเทาที่มี ? ซ่อนสีของมันไว้';
+
+  @override
+  String get hiddenBusHint =>
+      'เคลียร์ทางด้านหน้าแล้วรถจะเผยสี จากนั้นแตะเหมือนรถบัสคันอื่น';
 }

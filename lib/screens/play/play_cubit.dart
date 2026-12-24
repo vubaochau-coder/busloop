@@ -6,6 +6,7 @@ import '../../ads/ad_service.dart';
 import '../../ads/rewarded_gate.dart';
 import '../../data/game_store.dart';
 import '../../data/inventory.dart';
+import '../../data/mechanic.dart';
 import '../../data/progress.dart';
 import '../../economy/challenge_day.dart';
 import '../../economy/daily_challenges.dart';
@@ -13,6 +14,7 @@ import '../../economy/economy_config.dart';
 import '../../economy/wallet.dart';
 import '../../economy/wallet_change.dart';
 import '../../engine/commands/booster_kind.dart';
+import '../../engine/level/level_spec.dart';
 import 'play_state.dart';
 
 /// The rules around a level (roadmap 4.6, 4.7, 10): coins, boosters, revive,
@@ -180,6 +182,24 @@ class PlayCubit extends Cubit<PlayState> {
 
   /// The unlock announcement was seen.
   void unlockSeen() => emit(state.copyWith(unlocked: () => null));
+
+  /// [level] is on screen: the first mechanic in it the player has not
+  /// met yet gets its card, saved as seen at once (roadmap 4.9). Daily
+  /// challenges count too: they bring mechanics before level 30.
+  Future<void> meet(LevelSpec level) async {
+    final mechanic = [
+      if (level.buses.any((bus) => bus.hidden)) Mechanic.hiddenBus,
+    ].where((mechanic) => !_progress.mechanicsSeen.contains(mechanic));
+    if (mechanic.isEmpty) return;
+    emit(state.copyWith(mechanic: () => mechanic.first));
+    _progress = _progress.copyWith(
+      mechanicsSeen: {..._progress.mechanicsSeen, mechanic.first},
+    );
+    await store.saveProgress(_progress);
+  }
+
+  /// The mechanic card was read.
+  void mechanicSeen() => emit(state.copyWith(mechanic: () => null));
 
   /// Starts [levelNumber], giving the gift of every booster unlocked by now
   /// and not given yet (also for players who skipped an unlock level).

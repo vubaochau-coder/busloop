@@ -99,11 +99,17 @@ final class Board {
   TapResult sendToStation(Bus bus, {bool craned = false}) {
     final bay = station.firstEmptyBay;
     if (bay == null) return const TapStationFull();
+    final hidden = lot.hiddenBuses;
     lot.remove(bus);
     station.park(bay, ParkedBus(bus: bus, arrival: _nextArrival++));
     moves++;
+    final revealed = [
+      for (final other in hidden)
+        if (!lot.isHidden(other)) other,
+    ];
     return TapAccepted([
       BusParked(bus: bus, bay: bay, craned: craned),
+      if (revealed.isNotEmpty) BusesRevealed(revealed),
       ...Boarding.run(columns, station),
     ]);
   }

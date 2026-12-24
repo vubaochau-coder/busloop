@@ -12,3 +12,8 @@ const spriteGlassShine = Color(0xFF5C687C);
 const spriteWhite = Color(0xFFFFFFFF);
 const spriteHeadlight = Color(0xFFFFF3B0);
 const spriteTailLight = Color(0xFFFF6A5C);
+
+/// Body of a hidden bus (roadmap 4.11): a gray no bus color comes close to,
+/// and its shaded parts.
+const spriteHiddenBody = Color(0xFF9AA1AB);
+const spriteHiddenDark = Color(0xFF5D6470);

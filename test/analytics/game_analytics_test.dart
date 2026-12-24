@@ -1,3 +1,4 @@
+import 'package:busloop/engine/generator/level_generator.dart';
 import 'package:busloop/ads/ad_events.dart';
 import 'package:busloop/ads/ad_placement.dart';
 import 'package:busloop/analytics/analytics_ad_event_sink.dart';
@@ -54,7 +55,7 @@ void main() {
     expect(sink.events[5].$2['paid_with'], 'coins');
     expect(sink.events[1].$2, {
       'level_number': 7,
-      'generator_version': 1,
+      'generator_version': LevelGenerator.version,
       'seconds': 95,
       'taps': 14,
     });

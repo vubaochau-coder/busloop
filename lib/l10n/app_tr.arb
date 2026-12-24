@@ -106,5 +106,9 @@
   "cupSilver": "Gümüş",
   "cupBronze": "Bronz",
   "cupsPlaying": "Devam ediyor",
-  "cupsFull": "Her gün bir yıldız!"
+  "cupsFull": "Her gün bir yıldız!",
+  "mechanicNew": "Yeni mekanik",
+  "hiddenBusTitle": "Gizemli otobüs",
+  "hiddenBusHelp": "Üzerinde ? olan gri otobüs rengini gizler.",
+  "hiddenBusHint": "Önündeki yolu aç, rengini gösterir. Sonra diğer otobüsler gibi dokun."
 }

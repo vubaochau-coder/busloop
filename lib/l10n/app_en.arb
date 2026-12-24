@@ -355,5 +355,15 @@
   },
   "@cupsFull": {
     "description": "Tag on a month's card with a star every day"
+  },
+  "mechanicNew": "New mechanic",
+  "hiddenBusTitle": "Mystery bus",
+  "hiddenBusHelp": "A gray bus with a ? hides its color.",
+  "hiddenBusHint": "Clear the way in front of it and it shows its color. Then tap it like any other bus.",
+  "@mechanicNew": {
+    "description": "Tag over the card that introduces a new kind of bus or obstacle the first time it shows up"
+  },
+  "@hiddenBusTitle": {
+    "description": "Name of the gray bus that hides its color behind a ? until its way out is clear"
   }
 }

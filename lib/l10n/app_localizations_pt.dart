@@ -370,4 +370,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get cupsFull => 'Uma estrela por dia!';
+
+  @override
+  String get mechanicNew => 'Nova mecânica';
+
+  @override
+  String get hiddenBusTitle => 'Ônibus misterioso';
+
+  @override
+  String get hiddenBusHelp => 'Um ônibus cinza com ? esconde a cor.';
+
+  @override
+  String get hiddenBusHint =>
+      'Libere o caminho à frente dele e ele mostra a cor. Depois toque nele como em qualquer ônibus.';
 }

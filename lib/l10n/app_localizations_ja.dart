@@ -354,4 +354,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cupsFull => '毎日星を獲得！';
+
+  @override
+  String get mechanicNew => '新しいしくみ';
+
+  @override
+  String get hiddenBusTitle => 'ミステリーバス';
+
+  @override
+  String get hiddenBusHelp => '? のついた灰色のバスは色が分かりません。';
+
+  @override
+  String get hiddenBusHint => '前の道をあけると色が分かります。あとは他のバスと同じようにタップします。';
 }

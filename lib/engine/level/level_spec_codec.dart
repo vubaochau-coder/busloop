@@ -43,6 +43,7 @@ final class LevelSpecCodec {
             'length': bus.length,
             'heading': bus.heading.name,
             'color': bus.color.name,
+            if (bus.hidden) 'hidden': true,
           },
       ],
       'columns': [
@@ -60,6 +61,7 @@ final class LevelSpecCodec {
     length: json['length'] as int,
     heading: Heading.values.byName(json['heading'] as String),
     color: BusColor.values.byName(json['color'] as String),
+    hidden: (json['hidden'] as bool?) ?? false,
   );
 
   BusColor _color(String letter) {

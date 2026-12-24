@@ -87,5 +87,17 @@ abstract final class DifficultyTable {
     columnCount: 12,
     minWinPercent: 15,
     maxWinPercent: 45,
+    hiddenCount: hiddenCountFor(n),
   );
+
+  /// Level that brings hidden buses (roadmap 4.9, 4.11).
+  static const int hiddenFrom = 30;
+
+  /// Hidden buses of level [n]: 3 on the level that brings them, then 4
+  /// to 6 in cycles.
+  static int hiddenCountFor(int n) {
+    if (n < hiddenFrom) return 0;
+    if (n == hiddenFrom) return 3;
+    return 4 + (n - hiddenFrom - 1) % 3;
+  }
 }

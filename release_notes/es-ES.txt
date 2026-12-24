@@ -1,3 +1,4 @@
 • Nuevo: ¡Reto diario! Un nivel nuevo cada día desde el nivel 10, en el botón de calendario junto a Jugar.
 • Cada día superado da una estrella y 20 monedas (x2 con un anuncio). ¿Perdiste un día? Juégalo luego en el mismo mes.
 • Reúne estrellas para las copas del mes: bronce con 10, plata con 20 y oro con todos los días.
+• Nuevo desde el nivel 30: ¡Autobús misterioso! Un autobús gris con ? muestra su color cuando su camino queda libre.

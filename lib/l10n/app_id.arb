@@ -106,5 +106,9 @@
   "cupSilver": "Perak",
   "cupBronze": "Perunggu",
   "cupsPlaying": "Berlangsung",
-  "cupsFull": "Bintang setiap hari!"
+  "cupsFull": "Bintang setiap hari!",
+  "mechanicNew": "Mekanik baru",
+  "hiddenBusTitle": "Bus misteri",
+  "hiddenBusHelp": "Bus abu-abu bertanda ? menyembunyikan warnanya.",
+  "hiddenBusHint": "Kosongkan jalan di depannya, warnanya akan terlihat. Lalu ketuk seperti bus lainnya."
 }

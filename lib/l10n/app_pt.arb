@@ -106,5 +106,9 @@
   "cupSilver": "Prata",
   "cupBronze": "Bronze",
   "cupsPlaying": "Em andamento",
-  "cupsFull": "Uma estrela por dia!"
+  "cupsFull": "Uma estrela por dia!",
+  "mechanicNew": "Nova mecânica",
+  "hiddenBusTitle": "Ônibus misterioso",
+  "hiddenBusHelp": "Um ônibus cinza com ? esconde a cor.",
+  "hiddenBusHint": "Libere o caminho à frente dele e ele mostra a cor. Depois toque nele como em qualquer ônibus."
 }

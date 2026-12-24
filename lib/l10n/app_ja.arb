@@ -106,5 +106,9 @@
   "cupSilver": "銀",
   "cupBronze": "銅",
   "cupsPlaying": "挑戦中",
-  "cupsFull": "毎日星を獲得！"
+  "cupsFull": "毎日星を獲得！",
+  "mechanicNew": "新しいしくみ",
+  "hiddenBusTitle": "ミステリーバス",
+  "hiddenBusHelp": "? のついた灰色のバスは色が分かりません。",
+  "hiddenBusHint": "前の道をあけると色が分かります。あとは他のバスと同じようにタップします。"
 }

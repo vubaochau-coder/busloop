@@ -106,5 +106,9 @@
   "cupSilver": "Bạc",
   "cupBronze": "Đồng",
   "cupsPlaying": "Đang chơi",
-  "cupsFull": "Đủ sao cả tháng!"
+  "cupsFull": "Đủ sao cả tháng!",
+  "mechanicNew": "Cơ chế mới",
+  "hiddenBusTitle": "Xe bí ẩn",
+  "hiddenBusHelp": "Xe xám có dấu ? chưa cho biết màu.",
+  "hiddenBusHint": "Dọn đường trước mũi xe là xe lộ màu, rồi chạm như xe thường."
 }

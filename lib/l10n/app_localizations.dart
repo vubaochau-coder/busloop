@@ -764,6 +764,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A star every day!'**
   String get cupsFull;
+
+  /// Tag over the card that introduces a new kind of bus or obstacle the first time it shows up
+  ///
+  /// In en, this message translates to:
+  /// **'New mechanic'**
+  String get mechanicNew;
+
+  /// Name of the gray bus that hides its color behind a ? until its way out is clear
+  ///
+  /// In en, this message translates to:
+  /// **'Mystery bus'**
+  String get hiddenBusTitle;
+
+  /// No description provided for @hiddenBusHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A gray bus with a ? hides its color.'**
+  String get hiddenBusHelp;
+
+  /// No description provided for @hiddenBusHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the way in front of it and it shows its color. Then tap it like any other bus.'**
+  String get hiddenBusHint;
 }
 
 class _AppLocalizationsDelegate

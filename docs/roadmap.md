@@ -603,13 +603,14 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
 Làm trong 14 ngày thử kín, **xong trước bản 1.0** (sau 1.0 màn bị đóng
 băng, mục 8.5). Màn 1–29 giữ nguyên; trong chuỗi màn chính, cơ chế chỉ
 xuất hiện từ màn 30, mỗi cơ chế mở bằng một **màn vẽ tay** (`level_<N>.json`)
-kèm **thẻ "Cơ chế mới"** khi gặp lần đầu. Số màn mở cơ chế là đề xuất,
+khi cần (xe "?" không cần: màn sinh có ít xe "?" hơn) kèm **thẻ "Cơ chế
+mới"** khi gặp lần đầu (`MechanicWidget`). Số màn mở cơ chế là đề xuất,
 chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 
 | Cơ chế | Trạng thái | Mở ở màn | Luật |
 |---|---|---|---|
 | Thử thách hằng ngày | ✅ 0.6.0 | 10 | Mục 9 |
-| Xe "?" | ⬜ trước 1.0 | 30 | 4.11 |
+| Xe "?" (Xe bí ẩn) | ✅ 0.6.0 | 30 | 4.11 |
 | Khoá + chìa do khách cầm (trên xe) | ⬜ trước 1.0 | 45 | 4.12 |
 | Barie | ⬜ trước 1.0 | 60 | 4.12 |
 | Nhà xe (ô chứa vài xe xếp hàng, xe đầu ra thì xe sau hiện ở cửa) | ⬜ sau 1.0 | — | Cần xem xét kỹ |
@@ -621,7 +622,7 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 | Xe dài 4 | ⛔ | — | Không vừa khung chỗ đỗ, phải sửa hoạt cảnh |
 | Trạm hai phía / nhiều vùng khách | ⛔ | — | Không vừa màn hình dọc |
 
-### 4.11. Xe "?" (chốt 2026-12-24, chưa làm)
+### 4.11. Xe "?" (chốt 2026-12-24, làm ở 0.6.0)
 
 - Xe "?" vẽ xám có dấu `?`, **lộ màu khi đường trước mũi xe ra tới mép bãi
   trống**, tức đúng lúc xe chạm được. Không bao giờ phải chạm mù.
@@ -633,6 +634,22 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 - Cẩu Xe nhấc xe "?": lộ màu lúc nhấc. Xáo Màu: xe "?" vẫn ẩn, màu thật vẫn
   bị xáo.
 - Không chọn: lộ khi xe bên cạnh rời đi (khó đoán), lộ khi tới trạm (chạm mù).
+- **Đã làm (0.6.0, chủ dự án duyệt mockup 2026-12-24, ảnh trong
+  `mystery-bus/` của project)**: tên trong game "Xe bí ẩn". Thân xám
+  `#9AA1AB` / `#5D6470`, vẫn có mũi tên hướng chạy; **số ghế cũng ẩn**
+  (dấu `?` thay số). Engine: `Bus.hidden`, `Lot.isHidden` (= `hidden` và
+  `blockerOf` khác null), sự kiện `BusesRevealed` ngay sau `BusParked`
+  của xe vừa mở đường (chạm hoặc Cẩu Xe). Màn hình: xe lộ màu 0,18 giây
+  sau khi xe chắn bắt đầu chạy, lấp lánh và nảy (`HiddenBuses`).
+- **Số xe "?"**: màn 30 có 3, từ màn 31 quay vòng 4, 5, 6
+  (`DifficultyTable.hiddenCountFor`); thử thách hằng ngày cũng có. Bộ sinh
+  dựng màn như cũ rồi chọn xe bị chắn bằng `Rng` riêng, nên bãi, cột khách,
+  lời giải mẫu và seed đã kiểm không đổi (`generatorVersion` 2, chỉ màn
+  30+ đổi mã băm).
+- **Không vẽ tay màn 30**: thẻ "Cơ chế mới" (hình xe "?" bị chắn → lộ màu,
+  hai dòng giải thích) hiện lần đầu gặp màn có xe "?", kể cả trong thử
+  thách hằng ngày (mở từ màn 10, có thể gặp trước màn 30); lưu
+  `mechanicsSeen` trong tiến độ để chỉ hiện một lần.
 
 ### 4.12. Khoá, chìa và barie (chốt 2026-12-24, chưa làm)
 
@@ -1067,6 +1084,10 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   `{x, y, length, heading, color}` (id là thứ tự trong danh sách), cột khách
   là chuỗi chữ cái theo màu `r b y g p o` tính từ lề ra. Mã băm: FNV-1a 32
   bit trên toàn bộ nội dung màn, lưu ở `test/golden/level_hashes.txt`.
+- **Phiên bản 2** (0.6.0): như phiên bản 1, thêm xe "?" từ màn 30 (mục
+  4.11). Seed giữ nguyên vì xe "?" không đổi cách chơi; `dart run
+  tools/build_seeds.dart --hashes-only` đóng dấu phiên bản mới vào
+  `seeds.json` và ghi lại mã băm mà không tìm lại seed.
 - **Trước khi phát hành lần đầu** được sửa bộ sinh và chạy lại
   `tools/build_seeds.dart` thoải mái (chưa ai chơi). Đổi luật đón khách thì
   **bắt buộc chạy lại tool** để kiểm lại mọi seed.
@@ -1446,9 +1467,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 - ⬜ **Giai đoạn 13, cơ chế trước 1.0** (chủ dự án chốt 2026-12-24), mỗi
   đợt một bản thử kín:
-  1. ⬜ Bản 0.6: việc nền (thẻ "Cơ chế mới", cột mở cơ chế trong
-     `DifficultyTable`, `generatorVersion` 2 từ màn 30), ✅ thử thách hằng
-     ngày (mục 9, lịch tháng, chơi bù, cúp tháng), xe "?" (4.11).
+  1. ✅ Bản 0.6: việc nền (✅ thẻ "Cơ chế mới" `MechanicWidget`, ✅ số xe
+     "?" theo màn trong `DifficultyTable`, ✅ `generatorVersion` 2 từ màn
+     30), ✅ thử thách hằng ngày (mục 9, lịch tháng, chơi bù, cúp tháng),
+     ✅ xe "?" (4.11, `feat/hidden-bus`).
   2. ⬜ Bản 0.7: khoá + chìa trên xe, luật kẹt mở rộng, Cẩu Xe nhấc xe
      khoá (4.12).
   3. ⬜ Bản 0.8: barie (4.12).
@@ -1808,6 +1830,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-24 | **Xe "?" (Xe bí ẩn)** (chủ dự án duyệt mockup): số ghế cũng ẩn; màn 30 có 3 xe "?", sau đó 4–6; không vẽ tay màn 30 mà dùng thẻ "Cơ chế mới" hiện lần đầu gặp (cả trong thử thách hằng ngày); `generatorVersion` 2 chỉ thêm cờ ẩn, giữ seed, golden đổi từ màn 30 |
 | 2026-12-24 | **Cơ chế mở rộng làm trước 1.0** (chủ dự án chốt theo đề xuất, trong 14 ngày thử kín): thử thách hằng ngày thay màn khó định kỳ (+20 xu, x2 bằng quảng cáo, không đụng chuỗi màn chính), xe "?" lộ màu khi đường trước mũi trống, khoá + chìa do khách cầm, barie, kẹt = không xe nào chạm được và không ai lên được, Cẩu Xe nhấc được xe khoá. Bỏ ô bê tông / hàng rào cố định (không chắn được ai vì xe chỉ chạy thẳng), khách "?", xe ngủ, xe dài 4, trạm hai phía, booster Lùi Lại. Để sau 1.0: nhà xe, khách đổi cột, đoàn khách. Chưa làm iOS (tài khoản Apple Developer 99 USD/năm). Chỉnh độ khó một lần trước 1.0 theo số liệu thử kín |
 | 2026-12-23 | **CI trên `main` không kiểm lại bộ file PR đã kiểm** (chủ dự án yêu cầu): sau khi merge, job `gate` so mã cây file của `main` với các cây đã qua CI của PR; trùng thì bỏ qua, tiết kiệm ~3 phút Actions mỗi lần merge. Vẫn chạy đầy đủ khi hai PR merge sát nhau làm `main` khác bản đã kiểm |
 | 2026-12-23 | **`Distribute` chỉ chạy tay** (chủ dự án chọn): tài khoản GitHub đã dùng 90% phút Actions của tháng, mỗi lần build bản thử mất 9–16 phút nên không tự chạy sau mỗi lần merge nữa |
