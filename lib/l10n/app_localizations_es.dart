@@ -395,4 +395,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get jamLockedBody =>
       'Todos los autobuses que pueden salir tienen candado y nadie puede subir para traer una llave.\nUsa la Grúa para levantar un autobús con candado o juega de nuevo.';
+
+  @override
+  String get barrierTitle => 'Barrera';
+
+  @override
+  String get barrierHelp =>
+      'Una barrera roja y blanca detiene a todos los autobuses detrás de ella.';
+
+  @override
+  String get barrierHint =>
+      'Un pasajero lleva una tarjeta sobre la cabeza. Cuando sube a un autobús, la tarjeta abre la barrera de su color.';
+
+  @override
+  String get jamBarredBody =>
+      'Todos los autobuses que pueden salir están detrás de una barrera y nadie puede subir para traer una tarjeta.\nUsa la Grúa para pasar un autobús por encima o juega de nuevo.';
 }

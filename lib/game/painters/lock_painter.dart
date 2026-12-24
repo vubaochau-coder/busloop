@@ -11,7 +11,8 @@ import '../sprites/sprite_sheet.dart';
 /// Draws locks and keys (roadmap 4.12, mockup `locked-bus/`): a chain
 /// across a locked bus with its padlock over the seats, keys floating over
 /// the passengers who hold them, keys flying to their lock and locks
-/// springing open. One sprite pixel is `tile / 16`.
+/// springing open. One sprite pixel is `tile / 16` ([tile] is the size
+/// of 16 sprite pixels, `SceneLayout.busTile` in the lot).
 final class LockPainter {
   const LockPainter(this.tile);
 
@@ -48,6 +49,7 @@ final class LockPainter {
     final sheet = SpriteSheet.instance;
     final center = lockCenter(pose, length, tile);
     final pixel = _pixel * pose.scale;
+    _shade(canvas, pose, length, pixel);
     canvas
       ..save()
       ..translate(center.dx, center.dy)
@@ -64,6 +66,32 @@ final class LockPainter {
     final swing = math.sin(nudge * math.pi * 8) * nudge * 0.35;
     _upright(canvas, sheet.padlocks[lock]!, center, pixel, angle: swing);
   }
+
+  /// A locked bus is shaded dark and ringed in pink, a color no bus has,
+  /// so it stands out among buses of every color (roadmap 4.12): square
+  /// corners, two sprite pixels thick, just outside the body.
+  void _shade(Canvas canvas, Pose pose, int length, double pixel) {
+    final w = busPixelWidth / 2;
+    final h = busPixelLength(length) / 2;
+    canvas
+      ..save()
+      ..translate(pose.center.dx, pose.center.dy)
+      ..rotate(pose.angle)
+      ..scale(pixel)
+      ..drawRect(Rect.fromLTRB(-w + 1, -h + 1, w - 1, h - 1), _dark);
+    for (final side in [
+      Rect.fromLTRB(-w - 2, -h - 2, w + 2, -h),
+      Rect.fromLTRB(-w - 2, h, w + 2, h + 2),
+      Rect.fromLTRB(-w - 2, -h, -w, h),
+      Rect.fromLTRB(w, -h, w + 2, h),
+    ]) {
+      canvas.drawRect(side, _ring);
+    }
+    canvas.restore();
+  }
+
+  static final Paint _dark = Paint()..color = const Color(0x9E10131A);
+  static final Paint _ring = Paint()..color = const Color(0xFFFF3FD0);
 
   /// The key of [lock] floating over the passenger drawn in [box], bobbing
   /// with [now]; [glow] (0 to 1) rings it while its locked bus is tapped.

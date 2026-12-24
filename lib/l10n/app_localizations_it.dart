@@ -395,4 +395,19 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get jamLockedBody =>
       'Tutti gli autobus che possono uscire sono chiusi e nessuno può salire per portare una chiave.\nUsa la Gru per sollevare un autobus chiuso o gioca ancora.';
+
+  @override
+  String get barrierTitle => 'Sbarra';
+
+  @override
+  String get barrierHelp =>
+      'Una sbarra bianca e rossa ferma ogni autobus dietro di sé.';
+
+  @override
+  String get barrierHint =>
+      'Un passeggero tiene una tessera sopra la testa. Quando sale su un autobus, la tessera apre la sbarra del suo colore.';
+
+  @override
+  String get jamBarredBody =>
+      'Tutti gli autobus che possono uscire sono fermi dietro una sbarra e nessuno può salire per portare una tessera.\nUsa la Gru per sollevare un autobus oltre la sbarra o gioca ancora.';
 }

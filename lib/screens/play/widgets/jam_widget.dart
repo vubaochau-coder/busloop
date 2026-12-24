@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n_ext.dart';
+import '../../../engine/rules/jam_cause.dart';
 import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_button_widget.dart';
 import '../../../widgets/pixel_icon.dart';
@@ -17,7 +18,7 @@ class JamWidget extends StatelessWidget {
   const JamWidget({
     super.key,
     required this.canRevive,
-    this.locked = false,
+    this.cause,
     required this.bayCount,
     required this.adAvailable,
     required this.revivePrice,
@@ -30,8 +31,8 @@ class JamWidget extends StatelessWidget {
   /// False when the station already has the most bays.
   final bool canRevive;
 
-  /// Every bus that could drive out is locked.
-  final bool locked;
+  /// Why the level is jammed; a full station when null.
+  final JamCause? cause;
 
   /// Bays of the station now.
   final int bayCount;
@@ -49,11 +50,15 @@ class JamWidget extends StatelessWidget {
       title: l10n.jamTitle,
       titleColor: const Color(0xFFC62828),
       children: [
-        Text(locked ? l10n.jamLockedBody : l10n.jamBody),
+        Text(switch (cause) {
+          JamCause.locked => l10n.jamLockedBody,
+          JamCause.barred => l10n.jamBarredBody,
+          JamCause.stationFull || null => l10n.jamBody,
+        }),
         const SizedBox(height: 16),
         if (canRevive)
           _revive(context)
-        else if (!locked)
+        else if ((cause ?? JamCause.stationFull) == JamCause.stationFull)
           Text(l10n.jamStationMax(bayCount)),
         const SizedBox(height: 6),
         Text(

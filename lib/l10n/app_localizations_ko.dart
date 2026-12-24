@@ -381,4 +381,18 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get jamLockedBody =>
       '나갈 수 있는 버스가 모두 잠겨 있고, 열쇠를 가져올 승객도 탈 수 없습니다.\n크레인으로 잠긴 버스를 들어 올리거나 다시 하세요.';
+
+  @override
+  String get barrierTitle => '차단기';
+
+  @override
+  String get barrierHelp => '빨간색과 흰색 차단기는 그 뒤의 버스를 모두 막아요.';
+
+  @override
+  String get barrierHint =>
+      '승객 한 명이 머리 위에 카드를 들고 있어요. 그 승객이 버스에 타면 카드가 같은 색 차단기를 열어요.';
+
+  @override
+  String get jamBarredBody =>
+      '나갈 수 있는 버스가 모두 차단기에 막혀 있고, 카드를 가져올 승객도 탈 수 없습니다.\n크레인으로 버스를 들어 올리거나 다시 하세요.';
 }

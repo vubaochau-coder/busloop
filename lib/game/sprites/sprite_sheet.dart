@@ -3,6 +3,7 @@ import 'dart:ui';
 import '../../engine/model/bus_color.dart';
 import '../../engine/model/lock_kind.dart';
 import '../bus_palette.dart';
+import 'barrier_pixels.dart';
 import 'bus_pixels.dart';
 import 'lock_pixels.dart';
 import 'passenger_pixels.dart';
@@ -25,6 +26,9 @@ final class SpriteSheet {
     required this.keys,
     required this.chain,
     required this.chainLink,
+    required this.barrierPosts,
+    required this.openBarrierPosts,
+    required this.cards,
     required this.scenery,
     required this.winterWear,
   });
@@ -54,6 +58,12 @@ final class SpriteSheet {
   /// The chain across a locked bus, and one of its links.
   final Image chain;
   final Image chainLink;
+
+  /// Barrier posts, shut (red light) and open (green light), and the
+  /// cards that open them, by kind (roadmap 4.12).
+  final Map<LockKind, Image> barrierPosts;
+  final Map<LockKind, Image> openBarrierPosts;
+  final Map<LockKind, Image> cards;
 
   /// The frames of every plant and animal around the scene.
   final Map<SceneryKind, List<Image>> scenery;
@@ -105,6 +115,18 @@ final class SpriteSheet {
     },
     chain: bakePixels(chainPixels, lockColors(LockKind.gold)),
     chainLink: bakePixels(chainLinkPixels, lockColors(LockKind.gold)),
+    barrierPosts: {
+      for (final lock in LockKind.values)
+        lock: bakePixels(barrierPostPixels, barrierColors(lock, open: false)),
+    },
+    openBarrierPosts: {
+      for (final lock in LockKind.values)
+        lock: bakePixels(barrierPostPixels, barrierColors(lock, open: true)),
+    },
+    cards: {
+      for (final lock in LockKind.values)
+        lock: bakePixels(cardPixels, barrierColors(lock, open: false)),
+    },
     scenery: {
       for (final kind in SceneryKind.values)
         kind: [
@@ -175,6 +197,23 @@ final class SpriteSheet {
       },
     },
   };
+
+  /// Colors of a barrier post and its card (roadmap 4.12): the reader and
+  /// the card take the gold or silver of [lock]; the light is green once
+  /// [open].
+  static Map<String, Color> barrierColors(LockKind lock, {required bool open}) {
+    final colors = lockColors(lock);
+    return {
+      'k': spriteOutline,
+      'D': const Color(0xFF5D6470),
+      'C': colors['G']!,
+      'X': const Color(0xFF3A3F47),
+      'Q': open ? const Color(0xFF3CCB5A) : const Color(0xFFFF3B30),
+      'L': colors['L']!,
+      'G': colors['G']!,
+      'O': colors['O']!,
+    };
+  }
 
   static Map<String, Color> _colors(BusColor color) => {
     'k': spriteOutline,

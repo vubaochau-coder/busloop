@@ -20,8 +20,12 @@ abstract final class Outcome {
   static JamCause? cause(List<Column> columns, Station station, Lot lot) {
     if (Boarding.canBoard(columns, station)) return null;
     if (station.isFull) return JamCause.stationFull;
-    // Without locks a bus can always be sent while a bay is empty.
-    if (lot.hasLock && lot.tappableBuses.isEmpty) return JamCause.locked;
-    return null;
+    // Without locks and barriers a bus can always be sent while a bay is
+    // empty.
+    if (lot.tappableBuses.isNotEmpty) return null;
+    if (lot.buses.any((bus) => bus.lock != null && lot.canLeave(bus))) {
+      return JamCause.locked;
+    }
+    return lot.hasBarrier ? JamCause.barred : null;
   }
 }

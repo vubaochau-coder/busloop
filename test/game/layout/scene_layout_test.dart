@@ -7,8 +7,12 @@ import 'package:busloop/game/motion/path_track.dart';
 import 'package:busloop/game/sprites/bus_pixels.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-SceneLayout _layout({double ratio = 3, double height = 640}) => SceneLayout.fit(
-  size: Size(360, height),
+SceneLayout _layout({
+  double ratio = 3,
+  double height = 640,
+  double width = 360,
+}) => SceneLayout.fit(
+  size: Size(width, height),
   pixelRatio: ratio,
   lotWidth: 11,
   lotHeight: 11,
@@ -21,7 +25,7 @@ void main() {
     for (final ratio in [2.0, 2.75, 3.0, 3.5]) {
       for (final height in [520.0, 640.0, 760.0]) {
         final layout = _layout(ratio: ratio, height: height);
-        for (final size in [layout.tile, layout.zoneTile]) {
+        for (final size in [layout.busTile, layout.zoneTile]) {
           final steps = size * ratio / 16;
           final whole = (steps - steps.roundToDouble()).abs() < 1e-9;
           final costly = steps.floor() < steps * (1 - SceneLayout.maxSnapLoss);
@@ -29,6 +33,24 @@ void main() {
         }
       }
     }
+  });
+
+  test('lot tiles are 16 to 18 sprite pixels around buses of 16', () {
+    for (final ratio in [2.0, 2.75, 3.0, 3.5]) {
+      for (final height in [520.0, 640.0, 760.0, 900.0]) {
+        final layout = _layout(ratio: ratio, height: height);
+        final cell = layout.tile / layout.pixel;
+        expect((cell - cell.roundToDouble()).abs(), lessThan(1e-9));
+        expect(cell, inInclusiveRange(16, SceneLayout.maxCellPixels));
+      }
+    }
+  });
+
+  test('a tall screen gives the lot wider tiles, buses keep their size', () {
+    final short = _layout(ratio: 2, height: 650, width: 390);
+    final tall = _layout(ratio: 2, height: 712, width: 390);
+    expect(tall.busTile, short.busTile);
+    expect(tall.tile, greaterThan(short.tile));
   });
 
   test('the passenger floor wraps every column, railings on screen', () {

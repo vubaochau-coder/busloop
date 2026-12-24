@@ -82,7 +82,7 @@ final class SceneLocks {
     final to = LockPainter.lockCenter(
       planner.lotPose(bus),
       bus.length,
-      planner.layout.tile,
+      planner.layout.busTile,
     );
     flights.add(
       KeyFlight(lock: key, busId: bus.id, from: at, to: to, startAt: now),

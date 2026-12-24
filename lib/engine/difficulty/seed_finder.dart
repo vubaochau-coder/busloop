@@ -29,9 +29,9 @@ final class SeedFinder {
     return null;
   }
 
-  /// Whether [generated] is rated right for [levelNumber]. Locks are left
-  /// out of the rating (roadmap 4.12): they come on top of the level, so
-  /// a level keeps the seed it had before locks existed.
+  /// Whether [generated] is rated right for [levelNumber]. Locks and
+  /// barriers are left out of the rating (roadmap 4.12): they come on top
+  /// of the level, so a level keeps the seed it had before they existed.
   bool fits(int levelNumber, GeneratedLevel generated) {
     final params = DifficultyTable.paramsFor(levelNumber);
     final level = _withoutLocks(generated.level);
@@ -44,7 +44,7 @@ final class SeedFinder {
   }
 
   static LevelSpec _withoutLocks(LevelSpec level) {
-    if (level.keys.isEmpty) return level;
+    if (level.keys.isEmpty && level.barriers.isEmpty) return level;
     return LevelSpec(
       width: level.width,
       height: level.height,

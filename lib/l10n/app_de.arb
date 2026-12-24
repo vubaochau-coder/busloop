@@ -114,5 +114,9 @@
   "lockedBusTitle": "Verschlossener Bus",
   "lockedBusHelp": "Ein Bus in Ketten fährt nicht los.",
   "lockedBusHint": "Ein Fahrgast hält den Schlüssel über dem Kopf. Steigt er in einen Bus, öffnet der Schlüssel das Schloss.",
-  "jamLockedBody": "Jeder Bus, der losfahren könnte, ist verschlossen, und niemand kann einsteigen, um einen Schlüssel zu bringen.\nHeb mit dem Kran einen verschlossenen Bus heraus oder spiel nochmal."
+  "jamLockedBody": "Jeder Bus, der losfahren könnte, ist verschlossen, und niemand kann einsteigen, um einen Schlüssel zu bringen.\nHeb mit dem Kran einen verschlossenen Bus heraus oder spiel nochmal.",
+  "barrierTitle": "Schranke",
+  "barrierHelp": "Eine rot-weiße Schranke hält jeden Bus dahinter auf.",
+  "barrierHint": "Ein Fahrgast hält eine Karte über dem Kopf. Steigt er in einen Bus, öffnet die Karte die Schranke in ihrer Farbe.",
+  "jamBarredBody": "Jeder Bus, der losfahren könnte, steht hinter einer Schranke, und niemand kann einsteigen, um eine Karte zu bringen.\nHeb mit dem Kran einen Bus darüber oder spiel nochmal."
 }

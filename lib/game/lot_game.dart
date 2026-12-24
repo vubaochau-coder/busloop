@@ -166,7 +166,7 @@ class LotGame extends FlameGame {
 
   void _send(int busId) {
     final bus = board.lot.busById(busId)!;
-    final goes = bus.lock == null && board.lot.blockerOf(bus) == null;
+    final goes = bus.lock == null && board.lot.canLeave(bus);
     final result = goes && !canSendNow
         ? const TapStationFull()
         : board.tapBus(busId);
@@ -177,6 +177,10 @@ class LotGame extends FlameGame {
       case TapLocked(:final bus):
         scene.effects.locked(busId, scene.clock);
         scene.locks.nudge(bus.lock!, scene.clock);
+        onCue?.call(LotCue.refused);
+      case TapBarred(:final barrier):
+        scene.effects.locked(busId, scene.clock);
+        scene.barriers.nudge(barrier.lock, scene.clock);
         onCue?.call(LotCue.refused);
       case TapStationFull():
         refuseStationFull(busId: busId);

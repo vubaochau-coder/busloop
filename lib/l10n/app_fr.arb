@@ -114,5 +114,9 @@
   "lockedBusTitle": "Bus cadenassé",
   "lockedBusHelp": "Un bus enchaîné ne bouge pas.",
   "lockedBusHint": "Un passager tient sa clé au-dessus de sa tête. Quand il monte dans un bus, la clé ouvre le cadenas.",
-  "jamLockedBody": "Tous les bus qui peuvent sortir sont cadenassés et personne ne peut monter pour apporter une clé.\nUtilisez la Grue pour soulever un bus cadenassé, ou rejouez."
+  "jamLockedBody": "Tous les bus qui peuvent sortir sont cadenassés et personne ne peut monter pour apporter une clé.\nUtilisez la Grue pour soulever un bus cadenassé, ou rejouez.",
+  "barrierTitle": "Barrière",
+  "barrierHelp": "Une barrière rouge et blanche arrête tous les bus derrière elle.",
+  "barrierHint": "Un passager tient une carte au-dessus de sa tête. Quand il monte dans un bus, la carte ouvre la barrière de sa couleur.",
+  "jamBarredBody": "Tous les bus qui peuvent sortir sont bloqués par une barrière et personne ne peut monter pour apporter une carte.\nUtilisez la Grue pour faire passer un bus, ou rejouez."
 }

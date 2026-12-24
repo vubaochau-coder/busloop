@@ -114,5 +114,9 @@
   "lockedBusTitle": "Xe khoá",
   "lockedBusHelp": "Xe bị xích khoá thì không chạy được.",
   "lockedBusHint": "Một khách giơ chìa trên đầu. Khách đó lên xe là chìa bay tới mở khoá.",
-  "jamLockedBody": "Mọi xe đi được đều đang khoá, và không khách nào lên xe để mang chìa tới.\nDùng Cẩu Xe nhấc một xe khoá, hoặc chơi lại."
+  "jamLockedBody": "Mọi xe đi được đều đang khoá, và không khách nào lên xe để mang chìa tới.\nDùng Cẩu Xe nhấc một xe khoá, hoặc chơi lại.",
+  "barrierTitle": "Barie",
+  "barrierHelp": "Barie sọc đỏ trắng chặn mọi xe phía sau nó.",
+  "barrierHint": "Một khách giơ thẻ từ trên đầu. Khách đó lên xe là thẻ bay tới mở barie cùng màu.",
+  "jamBarredBody": "Mọi xe đi được đều bị barie chặn, và không khách nào lên xe để mang thẻ tới.\nDùng Cẩu Xe nhấc một xe qua barie, hoặc chơi lại."
 }

@@ -379,4 +379,18 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get jamLockedBody =>
       '出られるバスはすべてロック中で、カギを届けるために乗れる乗客もいません。\nクレーンでロックバスを持ち上げるか、もう一度プレイしましょう。';
+
+  @override
+  String get barrierTitle => 'ゲート';
+
+  @override
+  String get barrierHelp => '赤白のゲートは、その先へ行くバスをすべて止めます。';
+
+  @override
+  String get barrierHint =>
+      '乗客の一人が頭の上にカードを持っています。その乗客がバスに乗ると、カードが同じ色のゲートを開けます。';
+
+  @override
+  String get jamBarredBody =>
+      '出られるバスはすべてゲートに止められていて、カードを届けるために乗れる乗客もいません。\nクレーンでバスを持ち上げるか、もう一度プレイしましょう。';
 }

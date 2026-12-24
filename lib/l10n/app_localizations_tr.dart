@@ -394,4 +394,19 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get jamLockedBody =>
       'Çıkabilecek her otobüs kilitli ve anahtar getirmek için kimse binemiyor.\nKilitli bir otobüsü Vinç ile kaldır ya da tekrar oyna.';
+
+  @override
+  String get barrierTitle => 'Bariyer';
+
+  @override
+  String get barrierHelp =>
+      'Kırmızı beyaz bariyer arkasındaki her otobüsü durdurur.';
+
+  @override
+  String get barrierHint =>
+      'Bir yolcu başının üstünde bir kart tutar. O yolcu bir otobüse binince kart aynı renkteki bariyeri açar.';
+
+  @override
+  String get jamBarredBody =>
+      'Çıkabilecek her otobüs bir bariyerin arkasında ve kart getirmek için kimse binemiyor.\nBir otobüsü Vinç ile kaldır ya da tekrar oyna.';
 }

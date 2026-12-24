@@ -16,6 +16,7 @@ extension LotSceneStatus on LotScene {
   bool get isSettled =>
       hops.isEmpty &&
       locks.flights.isEmpty &&
+      barriers.flights.isEmpty &&
       buses.every((bus) => bus.phase == BusPhase.parked && !bus.full);
 
   /// Whether one more bus may queue for a place (roadmap 4.8).

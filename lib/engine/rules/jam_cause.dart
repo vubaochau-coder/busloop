@@ -6,4 +6,8 @@ enum JamCause {
   /// Bays are free, but every bus that could drive out is locked and
   /// nobody can get on to bring a key.
   locked,
+
+  /// Bays are free, but every bus without a lock is stuck behind a barrier
+  /// and nobody can get on to bring a card.
+  barred,
 }

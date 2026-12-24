@@ -394,4 +394,19 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get jamLockedBody =>
       'Semua bus yang bisa keluar terkunci, dan tidak ada yang bisa naik untuk membawa kunci.\nAngkat bus terkunci dengan Derek, atau main lagi.';
+
+  @override
+  String get barrierTitle => 'Palang';
+
+  @override
+  String get barrierHelp =>
+      'Palang merah putih menahan semua bus di belakangnya.';
+
+  @override
+  String get barrierHint =>
+      'Seorang penumpang memegang kartu di atas kepala. Saat ia naik bus, kartu itu membuka palang dengan warna yang sama.';
+
+  @override
+  String get jamBarredBody =>
+      'Semua bus yang bisa keluar tertahan palang, dan tidak ada yang bisa naik untuk membawa kartu.\nAngkat bus melewatinya dengan Derek, atau main lagi.';
 }
