@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../widgets/pixel_frame_painter.dart';
-import '../../../widgets/pixel_digits_widget.dart';
 import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_widget.dart';
 
 /// The dark pixel box at the end of a booster button, like the coins on
 /// the HUD: the boosters left (`x3`) or, with [coin], the price in coins,
-/// in pixel digits so a `2` never reads as an `8`.
+/// in Nunito like every other number in the app.
 class BoosterChipWidget extends StatelessWidget {
   const BoosterChipWidget({super.key, required this.text, this.coin = false});
 
@@ -29,9 +28,14 @@ class BoosterChipWidget extends StatelessWidget {
               const PixelIconWidget(PixelIcon.coin, size: 16),
               const SizedBox(width: 3),
             ],
-            PixelDigitsWidget(
+            Text(
               text,
-              color: coin ? const Color(0xFFF6C531) : const Color(0xFFFFFFFF),
+              style: TextStyle(
+                color: coin ? const Color(0xFFF6C531) : const Color(0xFFFFFFFF),
+                fontSize: 15,
+                fontWeight: FontWeight.w800,
+                height: 1.1,
+              ),
             ),
           ],
         ),

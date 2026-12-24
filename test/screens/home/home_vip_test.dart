@@ -7,6 +7,7 @@ import 'package:busloop/premium/shop_cubit.dart';
 import 'package:busloop/screens/home/home_screen.dart';
 import 'package:busloop/screens/shop/premium_coins.dart';
 import 'package:busloop/screens/shop/premium_sheet_widget.dart';
+import 'package:busloop/widgets/pixel_icon_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -42,6 +43,15 @@ void main() {
     final services = (await tester.runAsync(() => _services(store)))!;
     await _home(tester, services);
     expect(badge, findsOneWidget);
+    expect(
+      find.descendant(of: badge, matching: find.text('VIP')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: badge, matching: find.byType(PixelIconWidget)),
+      findsNothing,
+      reason: 'no crown: the icon broke up at badge size',
+    );
     await tester.tap(badge);
     await pumpHome(tester);
     final sheet = tester.widget<PremiumSheetWidget>(

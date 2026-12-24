@@ -1,7 +1,6 @@
 import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:busloop/l10n/app_localizations.dart';
 import 'package:busloop/screens/play/widgets/booster_bar_widget.dart';
-import 'package:busloop/widgets/pixel_digits_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -29,8 +28,7 @@ Widget _bar({
   ),
 );
 
-Finder _digits(String text) =>
-    find.byWidgetPredicate((w) => w is PixelDigitsWidget && w.text == text);
+Finder _digits(String text) => find.text(text);
 
 void main() {
   testWidgets('count, price when none left, level when locked', (tester) async {
