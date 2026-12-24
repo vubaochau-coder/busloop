@@ -90,5 +90,21 @@
   "sceneryNight": "Nacht",
   "sceneryClear": "Klar",
   "scenerySnow": "Schnee",
-  "sceneryAutoHint": "Auto folgt der Uhr deines Handys; das Wetter wechselt alle paar Stunden."
+  "sceneryAutoHint": "Auto folgt der Uhr deines Handys; das Wetter wechselt alle paar Stunden.",
+  "challengeTitle": "Tägliche Herausforderung",
+  "challengeHud": "Herausforderung {date}",
+  "challengePlay": "Spielen · Tag {day}",
+  "challengeDone": "Herausforderung geschafft",
+  "challengeToday": "Heute",
+  "challengeLegendDone": "Geschafft",
+  "challengeLegendMissed": "Verpasst, nachholbar",
+  "challengeLegendLocked": "Noch nicht",
+  "challengeHint": "Hol verpasste Tage des Monats nach, sammle alle Sterne und gewinne den goldenen Pokal!",
+  "challengeBack": "Kalender",
+  "cupsTitle": "Pokalsammlung",
+  "cupGold": "Gold",
+  "cupSilver": "Silber",
+  "cupBronze": "Bronze",
+  "cupsPlaying": "Läuft",
+  "cupsFull": "Jeden Tag ein Stern!"
 }

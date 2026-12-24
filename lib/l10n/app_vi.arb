@@ -90,5 +90,21 @@
   "sceneryNight": "Đêm",
   "sceneryClear": "Nắng",
   "scenerySnow": "Tuyết",
-  "sceneryAutoHint": "Tự động: theo giờ điện thoại, thời tiết đổi vài giờ một lần."
+  "sceneryAutoHint": "Tự động: theo giờ điện thoại, thời tiết đổi vài giờ một lần.",
+  "challengeTitle": "Thử thách hằng ngày",
+  "challengeHud": "Thử thách {date}",
+  "challengePlay": "Chơi · Ngày {day}",
+  "challengeDone": "Đã hoàn thành thử thách",
+  "challengeToday": "Hôm nay",
+  "challengeLegendDone": "Đã xong",
+  "challengeLegendMissed": "Bỏ lỡ, chơi bù được",
+  "challengeLegendLocked": "Chưa tới",
+  "challengeHint": "Chơi bù ngày bỏ lỡ trong tháng để đủ sao và nhận cúp vàng!",
+  "challengeBack": "Về lịch",
+  "cupsTitle": "Bộ sưu tập cúp",
+  "cupGold": "Vàng",
+  "cupSilver": "Bạc",
+  "cupBronze": "Đồng",
+  "cupsPlaying": "Đang chơi",
+  "cupsFull": "Đủ sao cả tháng!"
 }

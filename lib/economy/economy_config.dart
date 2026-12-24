@@ -21,6 +21,8 @@ final class EconomyConfig {
     this.weeklyPrice = 100,
     this.unlockLevels = const {BoosterKind.crane: 3, BoosterKind.recolor: 7},
     this.dailyPrizes = defaultDailyPrizes,
+    this.challengeCoins = 20,
+    this.challengeLevel = 10,
   });
 
   /// The seven days of the daily reward (roadmap 10): coins only, growing
@@ -81,6 +83,13 @@ final class EconomyConfig {
   /// The prizes of the daily reward, one per day, going round (packaged in
   /// the app; Remote Config does not change them).
   final List<DailyPrize> dailyPrizes;
+
+  /// Coins for each day of the daily challenge solved, a missed day played
+  /// later too (roadmap 9); an ad doubles them like a win's.
+  final int challengeCoins;
+
+  /// The level from which the daily challenge is open (roadmap 9).
+  final int challengeLevel;
 
   bool isUnlocked(BoosterKind kind, int levelNumber) =>
       levelNumber >= (unlockLevels[kind] ?? 1);

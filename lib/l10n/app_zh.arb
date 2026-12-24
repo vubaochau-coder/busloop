@@ -90,5 +90,21 @@
   "sceneryNight": "夜晚",
   "sceneryClear": "晴",
   "scenerySnow": "雪",
-  "sceneryAutoHint": "自动：跟随手机时间，天气每隔几小时变化。"
+  "sceneryAutoHint": "自动：跟随手机时间，天气每隔几小时变化。",
+  "challengeTitle": "每日挑战",
+  "challengeHud": "挑战 {date}",
+  "challengePlay": "开始 · {day}日",
+  "challengeDone": "挑战已完成",
+  "challengeToday": "今天",
+  "challengeLegendDone": "已完成",
+  "challengeLegendMissed": "错过，可补玩",
+  "challengeLegendLocked": "未到",
+  "challengeHint": "补玩本月错过的日子，集满星星赢取金杯！",
+  "challengeBack": "日历",
+  "cupsTitle": "奖杯收藏",
+  "cupGold": "金",
+  "cupSilver": "银",
+  "cupBronze": "铜",
+  "cupsPlaying": "进行中",
+  "cupsFull": "每天都有星！"
 }

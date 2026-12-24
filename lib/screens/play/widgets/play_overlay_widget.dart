@@ -61,7 +61,8 @@ class PlayOverlayWidget extends StatelessWidget {
         child: WinWidget(
           coins: state.winCoins,
           coinKey: celebration.coinKey,
-          canDouble: !state.coinsDoubled,
+          canDouble: !state.coinsDoubled && state.winCoins > 0,
+          challenge: state.challenge != null,
           onDouble: onDouble,
           onNext: onNext,
           onHome: onHome,

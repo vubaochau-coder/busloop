@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_button_widget.dart';
@@ -11,6 +12,7 @@ class HudWidget extends StatelessWidget {
   const HudWidget({
     super.key,
     required this.levelNumber,
+    this.challenge,
     required this.coins,
     required this.onSettings,
     required this.onShop,
@@ -19,6 +21,9 @@ class HudWidget extends StatelessWidget {
   });
 
   final int levelNumber;
+
+  /// The daily challenge day played, shown instead of the level number.
+  final DateTime? challenge;
   final int coins;
 
   /// Opens the settings sheet (music, sound effects, language...).
@@ -49,6 +54,13 @@ class HudWidget extends StatelessWidget {
 
   static const _ink = Color(0xFFF4EFE2);
 
+  String _title(BuildContext context) {
+    final challenge = this.challenge;
+    if (challenge == null) return context.l10n.hudLevel(levelNumber);
+    final locale = Localizations.localeOf(context).toString();
+    return context.l10n.challengeHud(DateFormat.Md(locale).format(challenge));
+  }
+
   Widget _row(BuildContext context) {
     return Row(
       children: [
@@ -61,7 +73,7 @@ class HudWidget extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         Text(
-          context.l10n.hudLevel(levelNumber),
+          _title(context),
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
         ),
         const Spacer(),

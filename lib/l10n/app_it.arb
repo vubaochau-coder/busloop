@@ -90,5 +90,21 @@
   "sceneryNight": "Notte",
   "sceneryClear": "Sereno",
   "scenerySnow": "Neve",
-  "sceneryAutoHint": "Auto segue l'ora del telefono; il meteo cambia ogni poche ore."
+  "sceneryAutoHint": "Auto segue l'ora del telefono; il meteo cambia ogni poche ore.",
+  "challengeTitle": "Sfida del giorno",
+  "challengeHud": "Sfida {date}",
+  "challengePlay": "Gioca · Giorno {day}",
+  "challengeDone": "Sfida completata",
+  "challengeToday": "Oggi",
+  "challengeLegendDone": "Fatto",
+  "challengeLegendMissed": "Perso, recuperabile",
+  "challengeLegendLocked": "Non ancora",
+  "challengeHint": "Recupera i giorni persi del mese per riempirlo di stelle e vincere la coppa d'oro!",
+  "challengeBack": "Calendario",
+  "cupsTitle": "Collezione di coppe",
+  "cupGold": "Oro",
+  "cupSilver": "Argento",
+  "cupBronze": "Bronzo",
+  "cupsPlaying": "In corso",
+  "cupsFull": "Una stella ogni giorno!"
 }

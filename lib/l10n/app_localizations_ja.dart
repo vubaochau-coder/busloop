@@ -302,4 +302,56 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sceneryAutoHint => '自動：端末の時刻に合わせ、天気は数時間ごとに変わります。';
+
+  @override
+  String get challengeTitle => 'デイリーチャレンジ';
+
+  @override
+  String challengeHud(String date) {
+    return 'チャレンジ $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return 'プレイ · $day日';
+  }
+
+  @override
+  String get challengeDone => 'チャレンジ達成';
+
+  @override
+  String get challengeToday => '今日';
+
+  @override
+  String get challengeLegendDone => 'クリア';
+
+  @override
+  String get challengeLegendMissed => '未プレイ・あとで遊べる';
+
+  @override
+  String get challengeLegendLocked => 'まだ';
+
+  @override
+  String get challengeHint => '今月の未プレイ日を遊んで星を集め、金のトロフィーを手に入れよう！';
+
+  @override
+  String get challengeBack => 'カレンダー';
+
+  @override
+  String get cupsTitle => 'トロフィーコレクション';
+
+  @override
+  String get cupGold => '金';
+
+  @override
+  String get cupSilver => '銀';
+
+  @override
+  String get cupBronze => '銅';
+
+  @override
+  String get cupsPlaying => '挑戦中';
+
+  @override
+  String get cupsFull => '毎日星を獲得！';
 }

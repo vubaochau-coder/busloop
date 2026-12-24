@@ -90,5 +90,21 @@
   "sceneryNight": "Gece",
   "sceneryClear": "Açık",
   "scenerySnow": "Kar",
-  "sceneryAutoHint": "Otomatik, telefonun saatine uyar; hava birkaç saatte bir değişir."
+  "sceneryAutoHint": "Otomatik, telefonun saatine uyar; hava birkaç saatte bir değişir.",
+  "challengeTitle": "Günlük görev",
+  "challengeHud": "Görev {date}",
+  "challengePlay": "Oyna · Gün {day}",
+  "challengeDone": "Görev tamamlandı",
+  "challengeToday": "Bugün",
+  "challengeLegendDone": "Bitti",
+  "challengeLegendMissed": "Kaçırıldı, sonra oyna",
+  "challengeLegendLocked": "Henüz değil",
+  "challengeHint": "Ayın kaçırdığın günlerini oyna, yıldızları topla ve altın kupayı kazan!",
+  "challengeBack": "Takvime dön",
+  "cupsTitle": "Kupa koleksiyonu",
+  "cupGold": "Altın",
+  "cupSilver": "Gümüş",
+  "cupBronze": "Bronz",
+  "cupsPlaying": "Devam ediyor",
+  "cupsFull": "Her gün bir yıldız!"
 }

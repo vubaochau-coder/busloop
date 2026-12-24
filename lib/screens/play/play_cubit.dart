@@ -7,6 +7,8 @@ import '../../ads/rewarded_gate.dart';
 import '../../data/game_store.dart';
 import '../../data/inventory.dart';
 import '../../data/progress.dart';
+import '../../economy/challenge_day.dart';
+import '../../economy/daily_challenges.dart';
 import '../../economy/economy_config.dart';
 import '../../economy/wallet.dart';
 import '../../economy/wallet_change.dart';
@@ -24,31 +26,39 @@ class PlayCubit extends Cubit<PlayState> {
     required this.wallet,
     required this.ads,
     this.economy = const EconomyConfig(),
-  }) : super(const PlayState());
+    this.challenges,
+    ChallengeDay? challenge,
+  }) : super(PlayState(challenge: challenge));
 
   final GameStore store;
   final Wallet wallet;
   final AdService ads;
   final EconomyConfig economy;
 
+  /// Gives the coins of a daily challenge day solved; needed to play one.
+  final DailyChallenges? challenges;
+
   Progress _progress = const Progress();
   StreamSubscription<Inventory>? _walletSub;
 
-  /// Reads the saved game and starts the current level.
+  /// Reads the saved game and starts the current level, or the level of
+  /// the daily challenge day played.
   Future<void> load() async {
     _walletSub ??= wallet.changes.listen(_show);
     _progress = await store.progress();
     final inventory = await wallet.load();
-    emit(
-      state.copyWith(levelNumber: _progress.levelNumber, inventory: inventory),
-    );
-    await _startLevel(_progress.levelNumber);
+    final levelNumber = state.challenge?.levelNumber ?? _progress.levelNumber;
+    emit(state.copyWith(levelNumber: levelNumber, inventory: inventory));
+    await _startLevel(levelNumber);
   }
 
-  /// The level is won: coins, and the saved level moves on. The phase
-  /// changes first, so a second call while saving does nothing.
+  /// The level is won: coins, and the saved level moves on (a daily
+  /// challenge day is marked solved instead). The phase changes first, so
+  /// a second call while saving does nothing.
   Future<void> won() async {
     if (state.phase != PlayPhase.playing) return;
+    final challenge = state.challenge;
+    if (challenge != null) return _wonChallenge(challenge);
     final coins = economy.winCoins;
     emit(
       state.copyWith(
@@ -65,9 +75,19 @@ class PlayCubit extends Cubit<PlayState> {
     _show(await wallet.apply(WalletChange(coins: coins)));
   }
 
+  /// A daily challenge day is won: its coins, once (none on a day already
+  /// solved); the main run of levels does not move.
+  Future<void> _wonChallenge(ChallengeDay challenge) async {
+    emit(state.copyWith(phase: PlayPhase.won, winCoins: 0));
+    final coins = await challenges!.solve(challenge.day);
+    _show(wallet.inventory);
+    emit(state.copyWith(winCoins: coins, coinsDoubled: false));
+  }
+
   /// Watches an ad to multiply the last win's coins, once.
   Future<bool> doubleCoins() async {
     if (state.phase != PlayPhase.won || state.coinsDoubled) return false;
+    if (state.winCoins == 0) return false;
     if (!await watchRewardedAd(ads, AdPlacement.doubleCoins)) return false;
     final extra = state.winCoins * (economy.winAdMultiplier - 1);
     _show(await wallet.apply(WalletChange(coins: extra)));

@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'pixel_icon.dart';
+import 'pixel_icon_challenge_pixels.dart';
 import 'pixel_icon_settings_pixels.dart';
 import 'pixel_palette.dart';
 
@@ -29,13 +30,19 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.back => _back,
     PixelIcon.next => nextPixels,
     PixelIcon.scenery => sceneryPixels,
+    PixelIcon.calendar => calendarPixels,
+    PixelIcon.trophyGold => trophyGoldPixels,
+    PixelIcon.trophySilver => trophySilverPixels,
+    PixelIcon.trophyBronze => trophyBronzePixels,
+    PixelIcon.trophyNone => trophyNonePixels,
   };
 }
 
 /// Colors of the icon letters: `k` outline, `w` white, `y`/`Y`/`l` gold
 /// and its shade and shine, `r`/`R` red, `b`/`B` blue, `g` green, `s`/`a`/`A`
-/// light, mid and dark grey, `c` wall, `n`/`N` wood, `v` window glass. The
-/// game colors match `bus_palette.dart`.
+/// light, mid and dark grey, `c` wall, `n`/`N` wood, `v` window glass,
+/// `o`/`O`/`p` bronze and its shade and shine. The game colors match
+/// `bus_palette.dart`.
 const pixelIconColors = <String, Color>{
   'k': PixelPalette.outline,
   'w': Color(0xFFFFFFFF),
@@ -54,6 +61,9 @@ const pixelIconColors = <String, Color>{
   'n': Color(0xFF8A5A32),
   'N': Color(0xFF5A3A22),
   'v': Color(0xFFCFE8F5),
+  'o': Color(0xFFD08A45),
+  'O': Color(0xFF8C5523),
+  'p': Color(0xFFF2C08A),
 };
 
 const _coin = [

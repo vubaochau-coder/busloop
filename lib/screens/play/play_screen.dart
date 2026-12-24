@@ -8,6 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../ads/ad_service.dart';
 import '../../app_services.dart';
+import '../../economy/challenge_day.dart';
 import '../../engine/commands/booster_kind.dart';
 import '../../engine/commands/revive_command.dart';
 import '../../engine/level/level_source.dart';
@@ -22,6 +23,7 @@ import 'play_celebration.dart';
 import 'play_shop.dart';
 import 'play_cubit.dart';
 import 'play_feedback.dart';
+import 'play_report.dart';
 import 'play_state.dart';
 import '../../widgets/pixel_sheet_widget.dart';
 import '../settings/settings_sheet_widget.dart';
@@ -34,12 +36,14 @@ import 'widgets/play_overlay_widget.dart';
 import '../../core/l10n_ext.dart';
 
 /// The play screen (roadmap 5): HUD, the Flame scene, the booster bar and
-/// the cards for unlocks, wins and jams. Levels follow the saved progress.
+/// the cards for unlocks, wins and jams. Levels follow the saved progress,
+/// or it plays one [challenge] day (roadmap 9) and goes back after a win.
 /// Tapping the coins opens the shop.
 class PlayScreen extends StatefulWidget {
-  const PlayScreen({super.key, required this.services});
+  const PlayScreen({super.key, required this.services, this.challenge});
 
   final AppServices services;
+  final ChallengeDay? challenge;
 
   @override
   State<PlayScreen> createState() => _PlayScreenState();
@@ -52,7 +56,10 @@ class _PlayScreenState extends State<PlayScreen> {
     wallet: _services.wallet,
     ads: _services.ads,
     economy: _services.economy,
+    challenges: _services.challenges,
+    challenge: widget.challenge,
   );
+  late final PlayReport _report = PlayReport(_services.analytics);
   late final PlayFeedback _feedback = PlayFeedback(
     settings: () => _services.settings.state,
     engine: _services.sound,
@@ -83,7 +90,6 @@ class _PlayScreenState extends State<PlayScreen> {
   late final PlayCelebration _celebration = PlayCelebration(
     onLand: _feedback.coinLanded,
   );
-  final Stopwatch _clock = Stopwatch();
   LevelSource? _source;
   LotGame? _game;
   bool _picking = false;
@@ -130,35 +136,24 @@ class _PlayScreenState extends State<PlayScreen> {
         game.start(level);
       }
     });
-    _started(levelNumber);
+    _started();
   }
 
-  void _started(int levelNumber) {
-    _clock
-      ..reset()
-      ..start();
-    _services.analytics.levelStart(levelNumber, vip: _shop.vip);
-  }
+  void _started() => _report.started(_cubit.state, vip: _shop.vip);
 
   /// Every animation has played: the card shows if the level is over.
   void _onSettled() {
     final game = _game!;
     if (_cubit.state.phase != PlayPhase.playing) return;
-    final levelNumber = _cubit.state.levelNumber;
-    final seconds = _clock.elapsed.inSeconds;
     switch (game.board.status) {
       case BoardStatus.won:
         _feedback.won();
         _celebration.expect(_cubit.state.inventory.coins);
-        _services.analytics.levelWin(
-          levelNumber,
-          seconds: seconds,
-          taps: game.taps,
-        );
+        _report.won(_cubit.state, taps: game.taps);
         _cubit.won();
       case BoardStatus.jammed:
         _feedback.jammed();
-        _services.analytics.jam(levelNumber, seconds: seconds, taps: game.taps);
+        _report.jammed(_cubit.state, taps: game.taps);
         _cubit.jammed();
       case BoardStatus.playing:
         break;
@@ -184,7 +179,7 @@ class _PlayScreenState extends State<PlayScreen> {
     _cubit.restart();
     setState(() => _picking = false);
     _game?.restart();
-    _started(_cubit.state.levelNumber);
+    _started();
   }
 
   /// After a win: maybe an interstitial, then the next level.
@@ -194,10 +189,12 @@ class _PlayScreenState extends State<PlayScreen> {
     await _openLevel(_cubit.state.levelNumber);
   }
 
-  /// After a win: maybe an interstitial, then home (the progress is
-  /// already saved).
+  /// After a win: maybe an interstitial (never after a daily challenge),
+  /// then back (the progress is already saved).
   Future<void> _home() async {
-    await _services.ads.onLevelCompleteExit(_cubit.state.levelNumber);
+    if (widget.challenge == null) {
+      await _services.ads.onLevelCompleteExit(_cubit.state.levelNumber);
+    }
     if (mounted) await Navigator.maybePop(context);
   }
 
@@ -253,6 +250,7 @@ class _PlayScreenState extends State<PlayScreen> {
           listenable: _celebration,
           builder: (context, _) => HudWidget(
             levelNumber: state.levelNumber,
+            challenge: state.challenge?.date,
             coins: _celebration.shownCoins(state),
             walletKey: _celebration.walletKey,
             onSettings: () => SettingsSheetWidget.show(context, _services),

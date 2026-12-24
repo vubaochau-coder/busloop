@@ -303,4 +303,56 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sceneryAutoHint => '자동: 휴대폰 시간을 따르며 날씨는 몇 시간마다 바뀝니다.';
+
+  @override
+  String get challengeTitle => '일일 챌린지';
+
+  @override
+  String challengeHud(String date) {
+    return '챌린지 $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return '플레이 · $day일';
+  }
+
+  @override
+  String get challengeDone => '챌린지 완료';
+
+  @override
+  String get challengeToday => '오늘';
+
+  @override
+  String get challengeLegendDone => '완료';
+
+  @override
+  String get challengeLegendMissed => '놓침, 나중에 가능';
+
+  @override
+  String get challengeLegendLocked => '아직';
+
+  @override
+  String get challengeHint => '이번 달 놓친 날을 플레이해 별을 모두 모으고 금 트로피를 받으세요!';
+
+  @override
+  String get challengeBack => '달력';
+
+  @override
+  String get cupsTitle => '트로피 컬렉션';
+
+  @override
+  String get cupGold => '금';
+
+  @override
+  String get cupSilver => '은';
+
+  @override
+  String get cupBronze => '동';
+
+  @override
+  String get cupsPlaying => '진행 중';
+
+  @override
+  String get cupsFull => '매일 별 획득!';
 }

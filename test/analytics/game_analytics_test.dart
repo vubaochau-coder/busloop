@@ -15,6 +15,24 @@ class RecordingSink implements AnalyticsSink {
 }
 
 void main() {
+  test('daily challenge events carry the day and whether it is caught up', () {
+    final sink = RecordingSink();
+    GameAnalytics(sink)
+      ..dailyChallengeStart(23, catchUp: true)
+      ..dailyChallengeWin(24, catchUp: false, seconds: 80, taps: 30);
+    expect(sink.events.map((e) => e.$1), [
+      'daily_challenge_start',
+      'daily_challenge_win',
+    ]);
+    expect(sink.events[0].$2, {'day': 23, 'catch_up': 1});
+    expect(sink.events[1].$2, {
+      'day': 24,
+      'catch_up': 0,
+      'seconds': 80,
+      'taps': 30,
+    });
+  });
+
   test('level events carry the level, generator version, time and taps', () {
     final sink = RecordingSink();
     GameAnalytics(sink)

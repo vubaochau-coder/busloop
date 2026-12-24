@@ -1,5 +1,3 @@
-• Ikon piksel seperti koin dan centang kini tajam di ukuran kecil di semua layar.
-• Angka di tombol booster dan di Toko memakai font jelas yang sama dengan bagian lain game.
-• Lencana VIP di layar utama tampil baru dan lebih rapi.
-• Toko: kartu Premium lebih ringkas dan menampilkan Aktif jika sudah dibeli; hadiah harian kini tombol timbul.
-• Koin dan booster dari Paket booster langsung masuk setelah dibeli, tanpa harus mulai level.
+• Baru: Tantangan harian! Level baru setiap hari mulai level 10, lewat tombol kalender di samping Main.
+• Setiap hari yang selesai memberi satu bintang dan 20 koin (x2 dengan iklan). Terlewat? Mainkan nanti di bulan yang sama.
+• Kumpulkan bintang untuk piala bulanan: perunggu 10, perak 20, emas untuk setiap hari dalam sebulan.

@@ -90,5 +90,21 @@
   "sceneryNight": "กลางคืน",
   "sceneryClear": "แจ่มใส",
   "scenerySnow": "หิมะ",
-  "sceneryAutoHint": "อัตโนมัติ: ตามเวลาในโทรศัพท์ สภาพอากาศเปลี่ยนทุกไม่กี่ชั่วโมง"
+  "sceneryAutoHint": "อัตโนมัติ: ตามเวลาในโทรศัพท์ สภาพอากาศเปลี่ยนทุกไม่กี่ชั่วโมง",
+  "challengeTitle": "ภารกิจประจำวัน",
+  "challengeHud": "ภารกิจ {date}",
+  "challengePlay": "เล่น · วันที่ {day}",
+  "challengeDone": "ทำภารกิจครบแล้ว",
+  "challengeToday": "วันนี้",
+  "challengeLegendDone": "ผ่านแล้ว",
+  "challengeLegendMissed": "พลาดไป เล่นย้อนหลังได้",
+  "challengeLegendLocked": "ยังไม่ถึง",
+  "challengeHint": "เล่นวันที่พลาดในเดือนนี้ให้ครบทุกดาว แล้วรับถ้วยทอง!",
+  "challengeBack": "ปฏิทิน",
+  "cupsTitle": "คอลเลกชันถ้วย",
+  "cupGold": "ทอง",
+  "cupSilver": "เงิน",
+  "cupBronze": "ทองแดง",
+  "cupsPlaying": "กำลังเล่น",
+  "cupsFull": "ได้ดาวครบทุกวัน!"
 }

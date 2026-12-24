@@ -302,6 +302,58 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sceneryAutoHint => '自动：跟随手机时间，天气每隔几小时变化。';
+
+  @override
+  String get challengeTitle => '每日挑战';
+
+  @override
+  String challengeHud(String date) {
+    return '挑战 $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return '开始 · $day日';
+  }
+
+  @override
+  String get challengeDone => '挑战已完成';
+
+  @override
+  String get challengeToday => '今天';
+
+  @override
+  String get challengeLegendDone => '已完成';
+
+  @override
+  String get challengeLegendMissed => '错过，可补玩';
+
+  @override
+  String get challengeLegendLocked => '未到';
+
+  @override
+  String get challengeHint => '补玩本月错过的日子，集满星星赢取金杯！';
+
+  @override
+  String get challengeBack => '日历';
+
+  @override
+  String get cupsTitle => '奖杯收藏';
+
+  @override
+  String get cupGold => '金';
+
+  @override
+  String get cupSilver => '银';
+
+  @override
+  String get cupBronze => '铜';
+
+  @override
+  String get cupsPlaying => '进行中';
+
+  @override
+  String get cupsFull => '每天都有星！';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -602,4 +654,56 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get sceneryAutoHint => '自動：跟隨手機時間，天氣每隔幾小時變化。';
+
+  @override
+  String get challengeTitle => '每日挑戰';
+
+  @override
+  String challengeHud(String date) {
+    return '挑戰 $date';
+  }
+
+  @override
+  String challengePlay(int day) {
+    return '開始 · $day日';
+  }
+
+  @override
+  String get challengeDone => '挑戰已完成';
+
+  @override
+  String get challengeToday => '今天';
+
+  @override
+  String get challengeLegendDone => '已完成';
+
+  @override
+  String get challengeLegendMissed => '錯過，可補玩';
+
+  @override
+  String get challengeLegendLocked => '未到';
+
+  @override
+  String get challengeHint => '補玩本月錯過的日子，集滿星星贏取金盃！';
+
+  @override
+  String get challengeBack => '日曆';
+
+  @override
+  String get cupsTitle => '獎盃收藏';
+
+  @override
+  String get cupGold => '金';
+
+  @override
+  String get cupSilver => '銀';
+
+  @override
+  String get cupBronze => '銅';
+
+  @override
+  String get cupsPlaying => '進行中';
+
+  @override
+  String get cupsFull => '每天都有星！';
 }
