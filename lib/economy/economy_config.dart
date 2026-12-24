@@ -14,6 +14,10 @@ final class EconomyConfig {
     this.unlockGift = 2,
     this.packBoosters = 3,
     this.packCoins = 300,
+    this.comboBoosters = 3,
+    this.comboPrice = 270,
+    this.weeklyBoosters = 1,
+    this.weeklyPrice = 50,
     this.unlockLevels = const {BoosterKind.crane: 3, BoosterKind.recolor: 7},
     this.dailyPrizes = defaultDailyPrizes,
   });
@@ -56,6 +60,18 @@ final class EconomyConfig {
 
   /// Coins in a bought booster pack.
   final int packCoins;
+
+  /// Boosters of one kind in a combo of the coin shop.
+  final int comboBoosters;
+
+  /// Coins for a combo of the coin shop.
+  final int comboPrice;
+
+  /// Boosters of one kind in the weekly deal of the coin shop.
+  final int weeklyBoosters;
+
+  /// Coins for the weekly deal of the coin shop (once a week per kind).
+  final int weeklyPrice;
 
   /// The level from which each booster can be used.
   final Map<BoosterKind, int> unlockLevels;

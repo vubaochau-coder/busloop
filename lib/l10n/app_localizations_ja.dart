@@ -94,6 +94,41 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shopBack => '戻る';
 
   @override
+  String get shopCoinSection => 'コインで買う';
+
+  @override
+  String get shopSingleTitle => 'ブースター（単品）';
+
+  @override
+  String get shopSingleDetail => '1個ずつ';
+
+  @override
+  String get shopComboTitle => 'まとめ買い';
+
+  @override
+  String shopComboDetail(int count, int percent) {
+    return '同じ種類$count個、$percent%お得';
+  }
+
+  @override
+  String get shopWeeklyTitle => '今週のお得';
+
+  @override
+  String shopWeeklyDetail(int percent) {
+    return '$percent%オフ、各種類週に1回';
+  }
+
+  @override
+  String shopWeeklyWait(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'あと$days日',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get winTitle => 'クリア！';
 
   @override

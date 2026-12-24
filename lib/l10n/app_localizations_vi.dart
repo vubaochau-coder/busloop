@@ -98,6 +98,41 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shopBack => 'Quay lại';
 
   @override
+  String get shopCoinSection => 'Đổi xu';
+
+  @override
+  String get shopSingleTitle => 'Booster lẻ';
+
+  @override
+  String get shopSingleDetail => 'Mua từng cái';
+
+  @override
+  String get shopComboTitle => 'Combo';
+
+  @override
+  String shopComboDetail(int count, int percent) {
+    return '$count cái cùng loại, tiết kiệm $percent%';
+  }
+
+  @override
+  String get shopWeeklyTitle => 'Ưu đãi tuần';
+
+  @override
+  String shopWeeklyDetail(int percent) {
+    return 'Giảm $percent%, mỗi loại mua 1 lần mỗi tuần';
+  }
+
+  @override
+  String shopWeeklyWait(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Còn $days ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get winTitle => 'Thắng!';
 
   @override

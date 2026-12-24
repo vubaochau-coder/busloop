@@ -100,6 +100,41 @@ class AppLocalizationsId extends AppLocalizations {
   String get shopBack => 'Kembali';
 
   @override
+  String get shopCoinSection => 'Pakai koin';
+
+  @override
+  String get shopSingleTitle => 'Booster satuan';
+
+  @override
+  String get shopSingleDetail => 'Satu per satu';
+
+  @override
+  String get shopComboTitle => 'Kombo';
+
+  @override
+  String shopComboDetail(int count, int percent) {
+    return '$count sejenis, hemat $percent%';
+  }
+
+  @override
+  String get shopWeeklyTitle => 'Promo mingguan';
+
+  @override
+  String shopWeeklyDetail(int percent) {
+    return 'Diskon $percent%, masing-masing sekali seminggu';
+  }
+
+  @override
+  String shopWeeklyWait(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days hari lagi',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get winTitle => 'Menang!';
 
   @override

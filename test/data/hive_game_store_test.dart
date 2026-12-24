@@ -7,6 +7,7 @@ import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/premium.dart';
 import 'package:busloop/data/progress.dart';
 import 'package:busloop/data/settings.dart';
+import 'package:busloop/data/weekly_deals.dart';
 import 'package:busloop/engine/commands/booster_kind.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -31,6 +32,7 @@ void main() {
     expect(await store.settings(), const Settings());
     expect(await store.premium(), const Premium());
     expect(await store.dailyReward(), const DailyReward());
+    expect(await store.weeklyDeals(), const WeeklyDeals());
   });
 
   test('saved values come back after reopening the boxes', () async {
@@ -45,6 +47,9 @@ void main() {
     await store.saveSettings(const Settings(sound: false));
     await store.savePremium(const Premium(adsRemoved: true));
     await store.saveDailyReward(const DailyReward(lastDay: 20809, claims: 3));
+    await store.saveWeeklyDeals(
+      const WeeklyDeals(boughtWeek: {BoosterKind.crane: 2973}),
+    );
     await Hive.close();
     final again = await HiveGameStore.open();
     expect((await again.progress()).levelNumber, 12);
@@ -54,6 +59,10 @@ void main() {
     expect(
       await again.dailyReward(),
       const DailyReward(lastDay: 20809, claims: 3),
+    );
+    expect(
+      await again.weeklyDeals(),
+      const WeeklyDeals(boughtWeek: {BoosterKind.crane: 2973}),
     );
   });
 

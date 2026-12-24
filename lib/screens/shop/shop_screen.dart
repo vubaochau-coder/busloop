@@ -17,17 +17,22 @@ import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_palette.dart';
 import '../play/booster_labels.dart';
 import 'shop_product_labels.dart';
+import 'coin_shop_section_widget.dart';
 import 'shop_purchase.dart';
 import 'widgets/shop_offer_widget.dart';
 import 'widgets/shop_perk_widget.dart';
 
 /// The shop (roadmap 10), a screen of its own so that it can grow: one
-/// card per [ShopProduct], Premium first. Opened from the home screen and
+/// card per [ShopProduct], Premium first, then boosters for coins
+/// ([CoinShopSectionWidget]). Opened from the home screen and
 /// from the coins on the HUD; asks the store for prices again on opening.
 class ShopScreen extends StatefulWidget {
-  const ShopScreen({super.key, required this.services});
+  const ShopScreen({super.key, required this.services, this.clock});
 
   final AppServices services;
+
+  /// The phone's clock for the weekly deals; tests set their own.
+  final DateTime Function()? clock;
 
   static Future<void> open(BuildContext context, AppServices services) =>
       Navigator.push(
@@ -117,6 +122,8 @@ class _ShopScreenState extends State<ShopScreen> {
           _offer(context, state, product),
           const SizedBox(height: 16),
         ],
+        const SizedBox(height: 8),
+        CoinShopSectionWidget(services: widget.services, clock: widget.clock),
       ],
     );
   }

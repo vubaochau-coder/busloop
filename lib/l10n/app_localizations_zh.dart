@@ -94,6 +94,41 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopBack => '返回';
 
   @override
+  String get shopCoinSection => '用金币购买';
+
+  @override
+  String get shopSingleTitle => '单个道具';
+
+  @override
+  String get shopSingleDetail => '一次一个';
+
+  @override
+  String get shopComboTitle => '组合';
+
+  @override
+  String shopComboDetail(int count, int percent) {
+    return '同种 $count 个，省 $percent%';
+  }
+
+  @override
+  String get shopWeeklyTitle => '每周特惠';
+
+  @override
+  String shopWeeklyDetail(int percent) {
+    return '$percent% 折扣，每种每周限购一次';
+  }
+
+  @override
+  String shopWeeklyWait(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '还剩 $days 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get winTitle => '过关！';
 
   @override
@@ -371,6 +406,41 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shopBack => '返回';
+
+  @override
+  String get shopCoinSection => '用金幣購買';
+
+  @override
+  String get shopSingleTitle => '單個道具';
+
+  @override
+  String get shopSingleDetail => '一次一個';
+
+  @override
+  String get shopComboTitle => '組合';
+
+  @override
+  String shopComboDetail(int count, int percent) {
+    return '同種 $count 個，省 $percent%';
+  }
+
+  @override
+  String get shopWeeklyTitle => '每週特惠';
+
+  @override
+  String shopWeeklyDetail(int percent) {
+    return '$percent% 折扣，每種每週限購一次';
+  }
+
+  @override
+  String shopWeeklyWait(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '還剩 $days 天',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get winTitle => '過關！';

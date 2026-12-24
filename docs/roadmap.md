@@ -311,6 +311,7 @@ trường `"v"`.
 | `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại) |
 | `busloop_premium_v1` | Gói không quảng cáo, số gói booster đã trả tiền mà chưa cộng vào kho |
 | `busloop_daily_v1` | Quà hằng ngày: ngày lịch của lần nhận gần nhất, số lần đã nhận |
+| `busloop_shop_v1` | Cửa hàng xu: tuần mua ưu đãi tuần gần nhất của từng loại booster |
 | `busloop_cosmetics_v1` | Skin xe đã mở và đang dùng (chừa sẵn, làm sau) |
 | `busloop_update_v1` | Lần cuối người chơi từ chối bản cập nhật: số build và hạn không hỏi lại (`lib/update/`, ngoài `GameStore`) |
 
@@ -1074,9 +1075,28 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   trả tiền được ghi vào `busloop_premium_v1` trước, rồi mới cộng vào kho, để
   không mất khi app tắt giữa chừng. Skin xe pixel là hướng mở rộng (chừa sẵn
   box `busloop_cosmetics_v1`).
+- **Cửa hàng xu** (chủ dự án chốt 2026-12-24; `CoinShop`, `CoinOffer`):
+  dưới 2 gói tiền thật là mục "Đổi xu" (số xu đang có ở đầu mục), ba thẻ,
+  mỗi thẻ một ô cho từng booster (Cẩu Xe, Xáo Màu):
+  - **Booster lẻ**: 1 cái, **100 xu** (`booster_price`, giá "chim mồi").
+  - **Combo**: 3 cái cùng loại, **270 xu** (rẻ hơn 10%, nhãn đỏ `-10%`).
+  - **Ưu đãi tuần** (thẻ vàng, nhãn `-50%`): 1 cái, **50 xu**, mỗi loại mua
+    **một lần mỗi tuần lịch** của điện thoại (thứ Hai đến Chủ nhật). Đã mua
+    thì nút xám ghi số ngày tới thứ Hai sau.
+  Chạm nút giá là mua ngay (không hỏi lại), tiếng xu và thông báo
+  `+3 Cẩu Xe`; thiếu xu thì báo "Không đủ xu". Booster chưa mở vẫn mua
+  được. **Chống chỉnh giờ** (game offline): lưu tuần của lần mua ưu đãi tuần
+  gần nhất; tuần hiện tại phải lớn hơn tuần đó mới mua được. Lùi giờ không
+  mua thêm được; chỉnh giờ tới tuần sau để mua sớm thì ưu đãi bị khoá tới
+  hết tuần đó theo giờ thật, tức chỉ "mượn" ưu đãi của tuần sau, không có
+  thêm. Ưu đãi tuần được ghi đã mua trước khi trừ xu, để tắt app giữa
+  chừng không mua được hai lần. Nút Cửa hàng ở màn hình chính có **chấm
+  đỏ** khi còn ưu đãi tuần chưa mua (từ khi Cẩu Xe mở, màn 3). Mở cửa
+  hàng từ HUD thì quay lại màn chơi đọc lại kho.
 - **Firebase Analytics ngay từ đầu**: `level_start`, `level_win`, `jam`,
   `revive` (`paid_with` ad / coins), `bay_open` (mở chỗ khoá, `paid_with`),
-  `booster_use`, `daily_reward` (`day` 1–7, `doubled` 0 / 1), `ad_shown`
+  `booster_use`, `daily_reward` (`day` 1–7, `doubled` 0 / 1),
+  `coin_shop_buy` (`offer` single / combo / weekly, `booster`, `price`), `ad_shown`
   (theo vị trí),
   `ad_impression` (doanh thu từng lượt hiển thị); sự kiện màn kèm
   `level_number`, `generator_version`, `seconds` (thời gian thật trên màn,
@@ -1085,7 +1105,8 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
 - **Remote Config chỉ cho quảng cáo, giá và kinh tế**, không cho bảng độ khó
   (mục 8.5), không cho màn mở booster và không cho bảng quà hằng ngày. Khoá: `win_coins`,
   `win_ad_multiplier`, `booster_price`, `revive_price`, `bay_price`, `unlock_gift`,
-  `pack_boosters`, `pack_coins`, `interstitial_first_level`,
+  `pack_boosters`, `pack_coins`, `combo_boosters`, `combo_price`,
+  `weekly_boosters`, `weekly_price`, `interstitial_first_level`,
   `interstitial_every_wins`, `interstitial_min_seconds`; mặc định đóng gói
   trong app lấy từ `EconomyConfig` / `InterstitialPolicyConfig`. Giá trị tải
   về áp dụng từ lần mở app sau (giá không đổi giữa chừng).
@@ -1478,6 +1499,15 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   tiếng xu; bảng **không tự đóng**, hiện "Quay lại vào ngày mai" và nút
   Đã hiểu. Tắt hiệu ứng thì xu vào ví ngay. Test: bảng ở lại sau khi
   nhận, xu bay rồi mới vào ví, tổng xu đúng.
+- ✅ Cửa hàng xu (`feat/coin-shop`, chủ dự án yêu cầu 2026-12-24, mục 10):
+  mục "Đổi xu" trong cửa hàng với booster lẻ 100 xu, combo 3 cái 270 xu,
+  ưu đãi tuần 1 cái 50 xu (mỗi loại một lần mỗi tuần, chống chỉnh giờ),
+  chấm đỏ ở nút Cửa hàng khi còn ưu đãi tuần; box `busloop_shop_v1`, sự
+  kiện `coin_shop_buy`, khoá Remote Config `combo_*`, `weekly_*`. Test:
+  giá, tuần từ thứ Hai, mua lẻ / combo, thiếu xu, ưu đãi một lần mỗi tuần,
+  qua thứ Hai mở lại, lùi giờ, chỉnh giờ tới rồi lùi, lưu / đọc, bảng cửa
+  hàng (mua, thiếu xu, số ngày chờ, không tràn chữ 15 ngôn ngữ), chấm đỏ,
+  màn chơi đọc lại kho.
 - 🟡 Thông báo cập nhật của Google Play (`feat/play-in-app-update`, mục
   10): `in_app_update`, `AppUpdateCubit` (linh hoạt, bắt buộc khi độ ưu tiên
   ≥ 4, từ chối thì 3 ngày sau mới hỏi lại bản đó), bảng "Có bản mới!" trên
@@ -1663,6 +1693,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-23 | **Bỏ thời tiết mưa, thêm cảnh mùa đông và Giáng sinh** (chủ dự án yêu cầu): mưa khó vẽ đẹp nên bỏ; tuyết là cảnh mùa đông (tuyết đọng, người tuyết, áo khoác, mũ len hồng / nâu, khăn), không bắt buộc tuyết rơi nên màn chơi không có bông tuyết. Trang trí Giáng sinh khi có tuyết và từ 1/12 tới 6/1. Đồ của khách không trắng (lẫn nền ô khách) và không trùng màu xe |
 | 2026-12-23 | Chủ dự án chốt (`feat/up-bus-wait-lane`): **xe ra T / R chạy ra ngay và nối đuôi trên T** (góp ý: chạm xe hướng lên mà xe đứng im vài giây), thay cho chờ trong bãi (xe ra T) và chờ ở đầu làn R (xe ra R); mũi xe đầu hàng cách làn L nửa tile. Chủ dự án chốt: **đuôi xe quẹt qua xe khác khi vào cua là bình thường**, không đào sâu T (bản thử T sâu 2,5 tile bị loại vì bố cục mất cân bằng). Thanh booster bỏ ô "i" (nhấn giữ nút để xem giải thích, bảng mở khoá booster nhắc cách này) và bớt đệm (trên 14 → 6, dưới 8 → 4 dp) |
 | 2026-12-24 | **Số trên thẻ booster vẽ bằng chữ số pixel tay** thay cho font Pixel Bus Sans (chủ dự án góp ý x2 trông như x8); nút về trang chủ trong màn chơi thành mũi tên quay lại như Cửa hàng |
+| 2026-12-24 | **Cửa hàng xu** (chủ dự án chốt): booster lẻ 100 xu làm "chim mồi", combo 3 cái cùng loại 270 xu, ưu đãi tuần 1 cái 50 xu (giảm 50%, mỗi loại một lần mỗi tuần lịch, thứ Hai đến Chủ nhật). Game offline nên chống chỉnh giờ bằng tuần của lần mua gần nhất: lùi giờ không mua thêm, chỉnh tới chỉ mượn ưu đãi tuần sau. Chấm đỏ ở nút Cửa hàng khi còn ưu đãi tuần chưa mua, từ khi Cẩu Xe mở. Giá qua Remote Config |
 
 ## 13. Còn cần chốt
 

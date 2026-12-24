@@ -1,3 +1,4 @@
 • O botão de voltar ao início numa fase agora é uma seta de voltar, como na Loja.
 • Reforços restantes e preços em moedas usam novos dígitos pixel mais nítidos: x2 não parece mais x8.
 • O botão Prêmio diário na tela inicial agora faz som ao tocar.
+• Loja: gaste moedas em reforços, com combos e uma oferta semanal pela metade do preço.

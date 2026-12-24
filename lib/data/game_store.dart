@@ -3,8 +3,10 @@ import 'inventory.dart';
 import 'premium.dart';
 import 'progress.dart';
 import 'settings.dart';
+import 'weekly_deals.dart';
 
-/// Saved progress, inventory, settings, purchases and daily rewards. Hive in the app, memory in tests.
+/// Saved progress, inventory, settings, purchases, daily rewards and
+/// weekly deals. Hive in the app, memory in tests.
 abstract interface class GameStore {
   /// Saved progress, or a new player's.
   Future<Progress> progress();
@@ -30,4 +32,9 @@ abstract interface class GameStore {
   Future<DailyReward> dailyReward();
 
   Future<void> saveDailyReward(DailyReward dailyReward);
+
+  /// Saved weekly deals of the coin shop, or none bought.
+  Future<WeeklyDeals> weeklyDeals();
+
+  Future<void> saveWeeklyDeals(WeeklyDeals weeklyDeals);
 }

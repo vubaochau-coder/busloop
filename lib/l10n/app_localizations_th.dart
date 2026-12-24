@@ -97,6 +97,41 @@ class AppLocalizationsTh extends AppLocalizations {
   String get shopBack => 'กลับ';
 
   @override
+  String get shopCoinSection => 'ใช้เหรียญ';
+
+  @override
+  String get shopSingleTitle => 'บูสเตอร์ทีละชิ้น';
+
+  @override
+  String get shopSingleDetail => 'ซื้อทีละชิ้น';
+
+  @override
+  String get shopComboTitle => 'คอมโบ';
+
+  @override
+  String shopComboDetail(int count, int percent) {
+    return 'ชนิดเดียวกัน $count ชิ้น ประหยัด $percent%';
+  }
+
+  @override
+  String get shopWeeklyTitle => 'ดีลประจำสัปดาห์';
+
+  @override
+  String shopWeeklyDetail(int percent) {
+    return 'ลด $percent% ซื้อได้ชนิดละครั้งต่อสัปดาห์';
+  }
+
+  @override
+  String shopWeeklyWait(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'อีก $days วัน',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get winTitle => 'ชนะ!';
 
   @override

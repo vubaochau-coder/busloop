@@ -54,6 +54,42 @@
   "shopComingSoon": "Coming soon",
   "shopComingSoonNote": "Some items aren't on sale yet. Check back later!",
   "shopBack": "Back",
+  "shopCoinSection": "Spend coins",
+  "@shopCoinSection": {
+    "description": "Heading of the part of the shop where boosters are bought with in-game coins"
+  },
+  "shopSingleTitle": "Single boosters",
+  "shopSingleDetail": "One at a time",
+  "shopComboTitle": "Combos",
+  "shopComboDetail": "{count} of a kind, save {percent}%",
+  "@shopComboDetail": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "shopWeeklyTitle": "Weekly deal",
+  "shopWeeklyDetail": "{percent}% off, one of each per week",
+  "@shopWeeklyDetail": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "shopWeeklyWait": "{days, plural, =1{1 day left} other{{days} days left}}",
+  "@shopWeeklyWait": {
+    "description": "On the button of a weekly deal already bought: days until it can be bought again",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "winTitle": "You win!",
   "winSubtitle": "Every passenger is on their way.",
   "winDoubleCoins": "Double coins",
@@ -80,7 +116,9 @@
     }
   },
   "unlockHoldHint": "Press and hold a booster button to read this again.",
-  "@unlockHoldHint": {"description": "Under a booster unlocked card: how to see the booster help again."},
+  "@unlockHoldHint": {
+    "description": "Under a booster unlocked card: how to see the booster help again."
+  },
   "unlockGift": "A gift of {count} free uses.",
   "@unlockGift": {
     "description": "Free uses given with a newly unlocked booster (2 or more)",
