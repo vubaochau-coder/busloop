@@ -137,6 +137,7 @@ class _PlayScreenState extends State<PlayScreen> {
       }
     });
     _started();
+    await _cubit.meet(level);
   }
 
   void _started() => _report.started(_cubit.state, vip: _shop.vip);
@@ -242,7 +243,7 @@ class _PlayScreenState extends State<PlayScreen> {
       ..devicePixelRatio = MediaQuery.devicePixelRatioOf(context)
       ..bayPrice = _cubit.economy.bayPrice
       ..bayByAd = _cubit.bayByAd
-      ..paused = state.unlocked != null;
+      ..paused = state.introducing;
     final economy = _cubit.economy;
     return Column(
       children: [

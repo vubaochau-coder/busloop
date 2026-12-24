@@ -47,6 +47,17 @@ final class Lot {
     }
   }
 
+  /// Whether [bus] still hides its color: it is a hidden bus and a bus
+  /// stands in its way (roadmap 4.11). Once shown it never hides again,
+  /// since buses only leave the lot.
+  bool isHidden(Bus bus) => bus.hidden && blockerOf(bus) != null;
+
+  /// Buses hiding their color now.
+  List<Bus> get hiddenBuses => [
+    for (final bus in _buses.values)
+      if (isHidden(bus)) bus,
+  ];
+
   /// Buses that can drive out now.
   List<Bus> get freeBuses => [
     for (final bus in _buses.values)

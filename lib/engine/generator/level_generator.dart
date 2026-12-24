@@ -17,8 +17,9 @@ final class LevelGenerator {
   const LevelGenerator({this.maxAttempts = 400});
 
   /// Bump to change the levels from some level number on; released levels
-  /// keep the code of their version (roadmap 8.5).
-  static const int version = 1;
+  /// keep the code of their version (roadmap 8.5). Version 2 adds hidden
+  /// buses from level 30 and leaves levels 1–29 as version 1 built them.
+  static const int version = 2;
 
   /// Lot attempts per seed before giving up on it.
   final int maxAttempts;
@@ -30,7 +31,9 @@ final class LevelGenerator {
     for (var attempt = 0; attempt < maxAttempts; attempt++) {
       final rng = Rng(_mix(levelNumber, seed, attempt));
       final level = _attempt(params, seed, rng);
-      if (level != null) return level;
+      if (level != null) {
+        return _hide(level, params.hiddenCount, _mix(levelNumber, seed, -1));
+      }
     }
     return null;
   }
@@ -55,6 +58,40 @@ final class LevelGenerator {
     );
     if (!const SolutionCheck().wins(level, solution.taps)) return null;
     return GeneratedLevel(level: level, solution: solution.taps);
+  }
+
+  /// Hides [count] buses blocked at the start (roadmap 4.11). Its own
+  /// random numbers, drawn after the level is built, keep the rest of the
+  /// level as it was without hidden buses. Play does not change: only
+  /// what the player sees.
+  GeneratedLevel _hide(GeneratedLevel generated, int count, int seed) {
+    if (count == 0) return generated;
+    final level = generated.level;
+    final lot = Lot(
+      width: level.width,
+      height: level.height,
+      buses: level.buses,
+    );
+    final blocked = [
+      for (final bus in level.buses)
+        if (lot.blockerOf(bus) != null) bus.id,
+    ];
+    Rng(seed).shuffle(blocked);
+    final hidden = blocked.take(count).toSet();
+    return GeneratedLevel(
+      level: LevelSpec(
+        width: level.width,
+        height: level.height,
+        buses: [
+          for (final bus in level.buses)
+            hidden.contains(bus.id) ? bus.asHidden() : bus,
+        ],
+        columns: level.columns,
+        bayCount: level.bayCount,
+        seed: level.seed,
+      ),
+      solution: generated.solution,
+    );
   }
 
   /// Bus `i` gets color `i mod k`, then the colors are shuffled (roadmap 8.2).

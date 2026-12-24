@@ -1,3 +1,4 @@
 • New: Daily challenge! A new level every day from level 10, opened from the calendar button next to Play.
 • Every day solved earns a star and 20 coins (x2 with an ad). Missed a day? Play it later in the same month.
 • Collect stars for monthly cups: bronze at 10, silver at 20, gold for every day of the month.
+• New from level 30: Mystery bus! A gray bus with a ? shows its color once the way in front of it is clear.

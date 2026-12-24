@@ -11,6 +11,7 @@ final class Bus {
     required this.length,
     required this.heading,
     required this.color,
+    this.hidden = false,
   });
 
   /// Stable id in the level.
@@ -24,6 +25,11 @@ final class Bus {
   final int length;
   final Heading heading;
   final BusColor color;
+
+  /// A hidden bus (roadmap 4.11) shows gray with a `?` while a bus stands
+  /// in its way: it shows its color once it can drive out. The engine keeps
+  /// no "shown" state: see `Lot.isHidden`.
+  final bool hidden;
 
   /// Seats: two per tile of length (roadmap 4.1).
   int get capacity => 2 * length;
@@ -49,8 +55,21 @@ final class Bus {
     length: length,
     heading: heading,
     color: newColor,
+    hidden: hidden,
+  );
+
+  /// The same bus, hidden until its way out is clear (generator).
+  Bus asHidden() => Bus(
+    id: id,
+    x: x,
+    y: y,
+    length: length,
+    heading: heading,
+    color: color,
+    hidden: true,
   );
 
   @override
-  String toString() => 'Bus($id ${color.name} $length@$x,$y ${heading.name})';
+  String toString() =>
+      'Bus($id ${color.name}${hidden ? '?' : ''} $length@$x,$y ${heading.name})';
 }

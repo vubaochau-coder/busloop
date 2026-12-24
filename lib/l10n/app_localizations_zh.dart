@@ -354,6 +354,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cupsFull => '每天都有星！';
+
+  @override
+  String get mechanicNew => '新玩法';
+
+  @override
+  String get hiddenBusTitle => '神秘巴士';
+
+  @override
+  String get hiddenBusHelp => '带 ? 的灰色巴士隐藏了颜色。';
+
+  @override
+  String get hiddenBusHint => '清空它前方的道路，它就会显示颜色，然后像其他巴士一样点击。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -706,4 +718,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get cupsFull => '每天都有星！';
+
+  @override
+  String get mechanicNew => '新玩法';
+
+  @override
+  String get hiddenBusTitle => '神秘巴士';
+
+  @override
+  String get hiddenBusHelp => '帶 ? 的灰色巴士隱藏了顏色。';
+
+  @override
+  String get hiddenBusHint => '清空它前方的道路，它就會顯示顏色，然後像其他巴士一樣點擊。';
 }

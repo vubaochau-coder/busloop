@@ -141,6 +141,8 @@ class LotComponent extends PositionComponent
       bus.capacity,
       arrow: true,
       outline: outline,
+      squash: effects.squashOf(bus.id, now),
+      hidden: scene.hidden.isHidden(bus, game.board.lot, now),
     );
   }
 

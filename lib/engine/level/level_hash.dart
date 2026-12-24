@@ -32,6 +32,9 @@ final class LevelHash {
       }
       add(bus.heading.index);
       add(bus.color.index);
+      // Only hidden buses add to the hash, so levels without them keep
+      // the hash they had before hidden buses existed.
+      if (bus.hidden) add(0x3F);
     }
     add(level.columns.length);
     for (final column in level.columns) {

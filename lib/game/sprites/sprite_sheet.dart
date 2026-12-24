@@ -17,6 +17,7 @@ final class SpriteSheet {
     required this.passengers,
     required this.buses,
     required this.lotBuses,
+    required this.hiddenBuses,
     required this.scenery,
     required this.winterWear,
   });
@@ -32,6 +33,10 @@ final class SpriteSheet {
 
   /// The same with the arrow on the roof, for buses still in the lot.
   final Map<BusColor, Map<int, Image>> lotBuses;
+
+  /// Gray buses with the arrow, by length, for hidden buses still hiding
+  /// their color (roadmap 4.11).
+  final Map<int, Image> hiddenBuses;
 
   /// The frames of every plant and animal around the scene.
   final Map<SceneryKind, List<Image>> scenery;
@@ -64,6 +69,10 @@ final class SpriteSheet {
           for (final length in const [2, 3])
             length: bakePixels(busPixels(length, arrow: true), _colors(color)),
         },
+    },
+    hiddenBuses: {
+      for (final length in const [2, 3])
+        length: bakePixels(busPixels(length, arrow: true), _hiddenColors),
     },
     scenery: {
       for (final kind in SceneryKind.values)
@@ -106,6 +115,12 @@ final class SpriteSheet {
   static const _leaf = Color(0xFF4E8F5E);
   static const _leafLight = Color(0xFF7DBF6E);
   static const _leafDark = Color(0xFF2B4F38);
+
+  static final Map<String, Color> _hiddenColors = {
+    ..._colors(BusColor.red),
+    'c': spriteHiddenBody,
+    'd': spriteHiddenDark,
+  };
 
   static Map<String, Color> _colors(BusColor color) => {
     'k': spriteOutline,

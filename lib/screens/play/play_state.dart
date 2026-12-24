@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../data/inventory.dart';
+import '../../data/mechanic.dart';
 import '../../economy/challenge_day.dart';
 import '../../engine/commands/booster_kind.dart';
 
@@ -17,6 +18,7 @@ final class PlayState extends Equatable {
     this.winCoins = 0,
     this.coinsDoubled = false,
     this.unlocked,
+    this.mechanic,
     this.challenge,
   });
 
@@ -39,6 +41,13 @@ final class PlayState extends Equatable {
   /// A booster unlocked by reaching this level, to announce once.
   final BoosterKind? unlocked;
 
+  /// A mechanic met for the first time in this level, to explain once
+  /// (roadmap 4.9), after the [unlocked] booster.
+  final Mechanic? mechanic;
+
+  /// Whether a card over the level waits to be read: the game waits too.
+  bool get introducing => unlocked != null || mechanic != null;
+
   /// The daily challenge day played; `null` in the main run of levels.
   final ChallengeDay? challenge;
 
@@ -50,6 +59,7 @@ final class PlayState extends Equatable {
     int? winCoins,
     bool? coinsDoubled,
     BoosterKind? Function()? unlocked,
+    Mechanic? Function()? mechanic,
   }) => PlayState(
     phase: phase ?? this.phase,
     levelNumber: levelNumber ?? this.levelNumber,
@@ -58,6 +68,7 @@ final class PlayState extends Equatable {
     winCoins: winCoins ?? this.winCoins,
     coinsDoubled: coinsDoubled ?? this.coinsDoubled,
     unlocked: unlocked != null ? unlocked() : this.unlocked,
+    mechanic: mechanic != null ? mechanic() : this.mechanic,
     challenge: challenge,
   );
 
@@ -70,6 +81,7 @@ final class PlayState extends Equatable {
     winCoins,
     coinsDoubled,
     unlocked,
+    mechanic,
     challenge,
   ];
 }

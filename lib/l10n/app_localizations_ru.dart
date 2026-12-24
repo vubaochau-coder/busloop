@@ -368,4 +368,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cupsFull => 'Звезда каждый день!';
+
+  @override
+  String get mechanicNew => 'Новая механика';
+
+  @override
+  String get hiddenBusTitle => 'Таинственный автобус';
+
+  @override
+  String get hiddenBusHelp => 'Серый автобус с ? скрывает свой цвет.';
+
+  @override
+  String get hiddenBusHint =>
+      'Освободите путь перед ним, и он покажет цвет. Потом нажмите на него, как на обычный автобус.';
 }

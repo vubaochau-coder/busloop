@@ -106,5 +106,9 @@
   "cupSilver": "Argent",
   "cupBronze": "Bronze",
   "cupsPlaying": "En cours",
-  "cupsFull": "Une étoile chaque jour !"
+  "cupsFull": "Une étoile chaque jour !",
+  "mechanicNew": "Nouvelle mécanique",
+  "hiddenBusTitle": "Bus mystère",
+  "hiddenBusHelp": "Un bus gris avec un ? cache sa couleur.",
+  "hiddenBusHint": "Libérez la voie devant lui et il montre sa couleur. Touchez-le ensuite comme un autre bus."
 }

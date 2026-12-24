@@ -12,6 +12,7 @@ import 'bus_phase.dart';
 import 'bay_places.dart';
 import 'bus_poser.dart';
 import 'road_driver.dart';
+import 'hidden_buses.dart';
 import 'hop.dart';
 import 'scene_effects.dart';
 import 'traffic_guard.dart';
@@ -58,6 +59,9 @@ final class LotScene {
   final List<VisualBus> buses = [];
   final List<Hop> hops = [];
   final SceneEffects effects = SceneEffects();
+
+  /// When hidden buses show their color (roadmap 4.11).
+  final HiddenBuses hidden = HiddenBuses();
 
   /// Scene seconds since the level started.
   double clock = 0;
@@ -121,6 +125,8 @@ final class LotScene {
           for (final bus in event.buses) {
             effects.sparkle(bus.id, clock);
           }
+        case BusesRevealed():
+          hidden.reveal(event.buses, math.max(clock, _lastLaunch), effects);
       }
     }
   }

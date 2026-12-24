@@ -355,4 +355,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cupsFull => '매일 별 획득!';
+
+  @override
+  String get mechanicNew => '새로운 규칙';
+
+  @override
+  String get hiddenBusTitle => '미스터리 버스';
+
+  @override
+  String get hiddenBusHelp => '?가 붙은 회색 버스는 색을 숨기고 있어요.';
+
+  @override
+  String get hiddenBusHint => '앞길을 비우면 색이 드러나요. 그다음 다른 버스처럼 탭하세요.';
 }

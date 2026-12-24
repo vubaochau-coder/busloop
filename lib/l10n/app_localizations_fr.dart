@@ -369,4 +369,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cupsFull => 'Une étoile chaque jour !';
+
+  @override
+  String get mechanicNew => 'Nouvelle mécanique';
+
+  @override
+  String get hiddenBusTitle => 'Bus mystère';
+
+  @override
+  String get hiddenBusHelp => 'Un bus gris avec un ? cache sa couleur.';
+
+  @override
+  String get hiddenBusHint =>
+      'Libérez la voie devant lui et il montre sa couleur. Touchez-le ensuite comme un autre bus.';
 }

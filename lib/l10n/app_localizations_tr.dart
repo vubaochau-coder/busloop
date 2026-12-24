@@ -367,4 +367,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cupsFull => 'Her gün bir yıldız!';
+
+  @override
+  String get mechanicNew => 'Yeni mekanik';
+
+  @override
+  String get hiddenBusTitle => 'Gizemli otobüs';
+
+  @override
+  String get hiddenBusHelp => 'Üzerinde ? olan gri otobüs rengini gizler.';
+
+  @override
+  String get hiddenBusHint =>
+      'Önündeki yolu aç, rengini gösterir. Sonra diğer otobüsler gibi dokun.';
 }

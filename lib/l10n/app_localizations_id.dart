@@ -367,4 +367,17 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cupsFull => 'Bintang setiap hari!';
+
+  @override
+  String get mechanicNew => 'Mekanik baru';
+
+  @override
+  String get hiddenBusTitle => 'Bus misteri';
+
+  @override
+  String get hiddenBusHelp => 'Bus abu-abu bertanda ? menyembunyikan warnanya.';
+
+  @override
+  String get hiddenBusHint =>
+      'Kosongkan jalan di depannya, warnanya akan terlihat. Lalu ketuk seperti bus lainnya.';
 }

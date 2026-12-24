@@ -106,5 +106,9 @@
   "cupSilver": "Silber",
   "cupBronze": "Bronze",
   "cupsPlaying": "Läuft",
-  "cupsFull": "Jeden Tag ein Stern!"
+  "cupsFull": "Jeden Tag ein Stern!",
+  "mechanicNew": "Neue Spielmechanik",
+  "hiddenBusTitle": "Rätselbus",
+  "hiddenBusHelp": "Ein grauer Bus mit ? verbirgt seine Farbe.",
+  "hiddenBusHint": "Mach den Weg vor ihm frei, dann zeigt er seine Farbe. Tippe ihn dann wie jeden anderen Bus an."
 }
