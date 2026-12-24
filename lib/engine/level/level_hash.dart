@@ -35,12 +35,20 @@ final class LevelHash {
       // Only hidden buses add to the hash, so levels without them keep
       // the hash they had before hidden buses existed.
       if (bus.hidden) add(0x3F);
+      // Likewise for locks (roadmap 4.12).
+      final lock = bus.lock;
+      if (lock != null) add(0x4C00 + lock.index);
     }
     add(level.columns.length);
     for (final column in level.columns) {
       add(column.length);
       for (final color in column) {
         add(color.index);
+      }
+    }
+    for (final spot in level.keys) {
+      for (final value in [0x4B, spot.column, spot.row, spot.lock.index]) {
+        add(value);
       }
     }
     return hash;

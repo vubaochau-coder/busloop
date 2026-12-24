@@ -381,4 +381,18 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get hiddenBusHint =>
       'Освободите путь перед ним, и он покажет цвет. Потом нажмите на него, как на обычный автобус.';
+
+  @override
+  String get lockedBusTitle => 'Автобус на замке';
+
+  @override
+  String get lockedBusHelp => 'Автобус в цепях не двигается.';
+
+  @override
+  String get lockedBusHint =>
+      'У одного пассажира над головой ключ. Когда он садится в автобус, ключ открывает замок.';
+
+  @override
+  String get jamLockedBody =>
+      'Все автобусы, которые могут выехать, на замке, и никто не может сесть, чтобы принести ключ.\nПоднимите автобус на замке Краном или играйте снова.';
 }

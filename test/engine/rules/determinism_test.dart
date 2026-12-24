@@ -12,6 +12,7 @@ List<String> play(List<int> taps) {
         TapAccepted(:final events) => events.join(','),
         TapBlocked(:final blocker) => 'blocked by ${blocker.id}',
         TapStationFull() => 'full',
+        TapLocked(:final bus) => 'locked ${bus.id}',
       },
   ];
 }

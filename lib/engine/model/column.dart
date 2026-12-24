@@ -1,3 +1,4 @@
+import 'lock_kind.dart';
 import 'passenger.dart';
 
 /// A column of passengers in the zone, listed from the curb outwards:
@@ -18,6 +19,15 @@ final class Column {
   Passenger? get curbPassenger => isEmpty ? null : _passengers.first;
 
   Passenger takeCurbPassenger() => _passengers.removeAt(0);
+
+  /// Takes the key of [lock] from whoever holds it in this column; the
+  /// row it was taken at (from the curb), or null.
+  int? dropKey(LockKind lock) {
+    final row = _passengers.indexWhere((passenger) => passenger.key == lock);
+    if (row < 0) return null;
+    _passengers[row] = _passengers[row].withoutKey();
+    return row;
+  }
 
   Column copy() => Column(_passengers);
 }

@@ -380,4 +380,18 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get hiddenBusHint =>
       'Önündeki yolu aç, rengini gösterir. Sonra diğer otobüsler gibi dokun.';
+
+  @override
+  String get lockedBusTitle => 'Kilitli otobüs';
+
+  @override
+  String get lockedBusHelp => 'Zincirli otobüs hareket etmez.';
+
+  @override
+  String get lockedBusHint =>
+      'Bir yolcu anahtarı başının üstünde tutar. O yolcu bir otobüse binince anahtar kilidi açar.';
+
+  @override
+  String get jamLockedBody =>
+      'Çıkabilecek her otobüs kilitli ve anahtar getirmek için kimse binemiyor.\nKilitli bir otobüsü Vinç ile kaldır ya da tekrar oyna.';
 }

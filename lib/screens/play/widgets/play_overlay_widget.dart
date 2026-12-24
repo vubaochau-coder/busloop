@@ -22,6 +22,7 @@ class PlayOverlayWidget extends StatelessWidget {
     required this.onRevive,
     required this.onRestart,
     required this.canRevive,
+    this.lockedJam = false,
     required this.bayCount,
     required this.celebration,
   });
@@ -38,6 +39,9 @@ class PlayOverlayWidget extends StatelessWidget {
 
   /// Whether one more bay can still be added.
   final bool canRevive;
+
+  /// The jam comes from locked buses (roadmap 4.12).
+  final bool lockedJam;
 
   /// Bays of the station now.
   final int bayCount;
@@ -75,6 +79,7 @@ class PlayOverlayWidget extends StatelessWidget {
       ),
       PlayPhase.jammed => JamWidget(
         canRevive: canRevive,
+        locked: lockedJam,
         bayCount: bayCount,
         adAvailable: !state.adReviveUsed,
         revivePrice: cubit.economy.revivePrice,

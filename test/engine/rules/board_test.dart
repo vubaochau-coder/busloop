@@ -174,6 +174,8 @@ void main() {
       BayAdded() => 'bay',
       BusesRecolored() => 'recolored',
       BusesRevealed() => 'revealed',
+      BusUnlocked() => 'unlocked',
+      KeyDropped() => 'dropped',
     };
     expect(name(const BayAdded(6)), 'bay');
   });

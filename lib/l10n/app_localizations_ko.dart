@@ -367,4 +367,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hiddenBusHint => '앞길을 비우면 색이 드러나요. 그다음 다른 버스처럼 탭하세요.';
+
+  @override
+  String get lockedBusTitle => '잠긴 버스';
+
+  @override
+  String get lockedBusHelp => '사슬에 묶인 버스는 움직이지 않아요.';
+
+  @override
+  String get lockedBusHint =>
+      '승객 한 명이 머리 위에 열쇠를 들고 있어요. 그 승객이 버스에 타면 열쇠가 자물쇠를 열어요.';
+
+  @override
+  String get jamLockedBody =>
+      '나갈 수 있는 버스가 모두 잠겨 있고, 열쇠를 가져올 승객도 탈 수 없습니다.\n크레인으로 잠긴 버스를 들어 올리거나 다시 하세요.';
 }

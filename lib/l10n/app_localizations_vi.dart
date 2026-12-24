@@ -377,4 +377,18 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get hiddenBusHint =>
       'Dọn đường trước mũi xe là xe lộ màu, rồi chạm như xe thường.';
+
+  @override
+  String get lockedBusTitle => 'Xe khoá';
+
+  @override
+  String get lockedBusHelp => 'Xe bị xích khoá thì không chạy được.';
+
+  @override
+  String get lockedBusHint =>
+      'Một khách giơ chìa trên đầu. Khách đó lên xe là chìa bay tới mở khoá.';
+
+  @override
+  String get jamLockedBody =>
+      'Mọi xe đi được đều đang khoá, và không khách nào lên xe để mang chìa tới.\nDùng Cẩu Xe nhấc một xe khoá, hoặc chơi lại.';
 }

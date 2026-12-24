@@ -4,7 +4,7 @@ import '../rules/board.dart';
 import '../rules/board_status.dart';
 
 /// Rates a level by playing it at random (roadmap 8.4): each tap picks one
-/// of the buses that can drive out, uniformly, until the level is won or
+/// of the buses that can drive out and are not locked, uniformly, until the level is won or
 /// jammed.
 final class RandomPlay {
   const RandomPlay({this.plays = 300});
@@ -23,7 +23,7 @@ final class RandomPlay {
 
   bool _playOnce(Board board, Rng rng) {
     while (board.status == BoardStatus.playing) {
-      final free = board.lot.freeBuses;
+      final free = board.lot.tappableBuses;
       if (free.isEmpty) return false;
       board.tapBus(free[rng.nextInt(free.length)].id);
     }

@@ -1,9 +1,15 @@
 import '../../engine/model/bus_color.dart';
+import '../../engine/model/lock_kind.dart';
+import '../../engine/rules/board_event.dart';
 import 'visual_bus.dart';
 
 /// A passenger jumping from the curb of [column] onto [bus] (roadmap 4.8).
 final class Hop {
-  Hop({required this.column, required this.color, required this.bus});
+  Hop({required this.column, required this.color, required this.bus, this.key});
+
+  /// The passenger of [event] jumping onto [bus].
+  factory Hop.boarding(PassengerBoarded event, VisualBus bus) =>
+      Hop(column: event.column, color: event.color, bus: bus, key: event.key);
 
   /// Seconds in the air.
   static const double seconds = 0.3;
@@ -11,6 +17,9 @@ final class Hop {
   final int column;
   final BusColor color;
   final VisualBus bus;
+
+  /// The key the passenger carries (roadmap 4.12).
+  final LockKind? key;
 
   /// Scene seconds when the passenger left the column, or null while
   /// still standing at the curb.

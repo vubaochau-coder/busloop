@@ -68,6 +68,7 @@ abstract final class Boarding {
         bay: bay,
         column: column,
         color: passenger.color,
+        key: passenger.key,
       ),
     );
     if (!parked.isFull) return combo;

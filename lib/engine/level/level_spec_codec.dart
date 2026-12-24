@@ -3,6 +3,8 @@ import 'dart:convert';
 import '../model/bus.dart';
 import '../model/bus_color.dart';
 import '../model/heading.dart';
+import '../model/key_spot.dart';
+import '../model/lock_kind.dart';
 import 'level_spec.dart';
 
 /// Reads and writes levels drawn by hand (`assets/levels/level_<N>.json`,
@@ -26,6 +28,10 @@ final class LevelSpecCodec {
         for (final column in (json['columns'] as List).cast<String>())
           [for (final letter in column.split('')) _color(letter)],
       ],
+      keys: [
+        for (final json in ((json['keys'] as List?) ?? const []))
+          _keySpot(json as Map<String, dynamic>),
+      ],
     );
   }
 
@@ -44,12 +50,18 @@ final class LevelSpecCodec {
             'heading': bus.heading.name,
             'color': bus.color.name,
             if (bus.hidden) 'hidden': true,
+            if (bus.lock != null) 'lock': bus.lock!.name,
           },
       ],
       'columns': [
         for (final column in level.columns)
           column.map((color) => letters[color.index]).join(),
       ],
+      if (level.keys.isNotEmpty)
+        'keys': [
+          for (final spot in level.keys)
+            {'column': spot.column, 'row': spot.row, 'lock': spot.lock.name},
+        ],
     };
     return const JsonEncoder.withIndent('  ').convert(json);
   }
@@ -62,6 +74,16 @@ final class LevelSpecCodec {
     heading: Heading.values.byName(json['heading'] as String),
     color: BusColor.values.byName(json['color'] as String),
     hidden: (json['hidden'] as bool?) ?? false,
+    lock: switch (json['lock']) {
+      final String name => LockKind.values.byName(name),
+      _ => null,
+    },
+  );
+
+  KeySpot _keySpot(Map<String, dynamic> json) => KeySpot(
+    column: json['column'] as int,
+    row: json['row'] as int,
+    lock: LockKind.values.byName(json['lock'] as String),
   );
 
   BusColor _color(String letter) {

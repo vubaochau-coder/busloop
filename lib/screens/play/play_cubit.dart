@@ -185,10 +185,11 @@ class PlayCubit extends Cubit<PlayState> {
 
   /// [level] is on screen: the first mechanic in it the player has not
   /// met yet gets its card, saved as seen at once (roadmap 4.9). Daily
-  /// challenges count too: they bring mechanics before level 30.
+  /// challenges count too: they bring mechanics before their level.
   Future<void> meet(LevelSpec level) async {
     final mechanic = [
       if (level.buses.any((bus) => bus.hidden)) Mechanic.hiddenBus,
+      if (level.keys.isNotEmpty) Mechanic.lockedBus,
     ].where((mechanic) => !_progress.mechanicsSeen.contains(mechanic));
     if (mechanic.isEmpty) return;
     emit(state.copyWith(mechanic: () => mechanic.first));

@@ -380,4 +380,18 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get hiddenBusHint =>
       'Kosongkan jalan di depannya, warnanya akan terlihat. Lalu ketuk seperti bus lainnya.';
+
+  @override
+  String get lockedBusTitle => 'Bus terkunci';
+
+  @override
+  String get lockedBusHelp => 'Bus yang dirantai tidak bisa jalan.';
+
+  @override
+  String get lockedBusHint =>
+      'Seorang penumpang memegang kuncinya di atas kepala. Saat ia naik bus, kunci itu membuka gemboknya.';
+
+  @override
+  String get jamLockedBody =>
+      'Semua bus yang bisa keluar terkunci, dan tidak ada yang bisa naik untuk membawa kunci.\nAngkat bus terkunci dengan Derek, atau main lagi.';
 }

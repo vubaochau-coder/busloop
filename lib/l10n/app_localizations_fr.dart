@@ -382,4 +382,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get hiddenBusHint =>
       'Libérez la voie devant lui et il montre sa couleur. Touchez-le ensuite comme un autre bus.';
+
+  @override
+  String get lockedBusTitle => 'Bus cadenassé';
+
+  @override
+  String get lockedBusHelp => 'Un bus enchaîné ne bouge pas.';
+
+  @override
+  String get lockedBusHint =>
+      'Un passager tient sa clé au-dessus de sa tête. Quand il monte dans un bus, la clé ouvre le cadenas.';
+
+  @override
+  String get jamLockedBody =>
+      'Tous les bus qui peuvent sortir sont cadenassés et personne ne peut monter pour apporter une clé.\nUtilisez la Grue pour soulever un bus cadenassé, ou rejouez.';
 }

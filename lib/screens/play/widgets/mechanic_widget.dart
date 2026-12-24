@@ -4,6 +4,7 @@ import '../../../core/l10n_ext.dart';
 import '../../../data/mechanic.dart';
 import '../../../widgets/pixel_button_widget.dart';
 import 'hidden_bus_demo_painter.dart';
+import 'locked_bus_demo_painter.dart';
 import 'sheet_overlay_widget.dart';
 
 /// Explains a mechanic the first time a level brings it (roadmap 4.9):
@@ -30,6 +31,12 @@ class MechanicWidget extends StatelessWidget {
         l10n.hiddenBusHelp,
         l10n.hiddenBusHint,
         const HiddenBusDemoPainter(),
+      ),
+      Mechanic.lockedBus => (
+        l10n.lockedBusTitle,
+        l10n.lockedBusHelp,
+        l10n.lockedBusHint,
+        const LockedBusDemoPainter(),
       ),
     };
     return SheetOverlayWidget(

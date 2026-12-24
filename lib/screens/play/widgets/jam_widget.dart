@@ -11,11 +11,13 @@ import 'sheet_overlay_widget.dart';
 
 /// Shown when the station is jammed (roadmap 4.4, 4.6): revive with one
 /// more bay (first by ad, then coins), use a booster below, or play again.
-/// With every locked bay open only playing again is left.
+/// With every locked bay open only playing again is left. A jam of locked
+/// buses (roadmap 4.12) cannot be revived: a bay would not clear it.
 class JamWidget extends StatelessWidget {
   const JamWidget({
     super.key,
     required this.canRevive,
+    this.locked = false,
     required this.bayCount,
     required this.adAvailable,
     required this.revivePrice,
@@ -27,6 +29,9 @@ class JamWidget extends StatelessWidget {
 
   /// False when the station already has the most bays.
   final bool canRevive;
+
+  /// Every bus that could drive out is locked.
+  final bool locked;
 
   /// Bays of the station now.
   final int bayCount;
@@ -44,12 +49,12 @@ class JamWidget extends StatelessWidget {
       title: l10n.jamTitle,
       titleColor: const Color(0xFFC62828),
       children: [
-        Text(l10n.jamBody),
+        Text(locked ? l10n.jamLockedBody : l10n.jamBody),
         const SizedBox(height: 16),
-        if (!canRevive)
-          Text(l10n.jamStationMax(bayCount))
-        else
-          _revive(context),
+        if (canRevive)
+          _revive(context)
+        else if (!locked)
+          Text(l10n.jamStationMax(bayCount)),
         const SizedBox(height: 6),
         Text(
           l10n.jamOrUseBooster,

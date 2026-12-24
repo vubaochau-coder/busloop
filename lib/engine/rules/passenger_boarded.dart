@@ -7,12 +7,16 @@ final class PassengerBoarded extends BoardEvent {
     required this.bay,
     required this.column,
     required this.color,
+    this.key,
   });
 
   final int busId;
   final int bay;
   final int column;
   final BusColor color;
+
+  /// The key the passenger held, if any (roadmap 4.12).
+  final LockKind? key;
 
   @override
   String toString() => 'PassengerBoarded(column $column -> bus $busId)';

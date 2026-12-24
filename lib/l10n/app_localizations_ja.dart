@@ -366,4 +366,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hiddenBusHint => '前の道をあけると色が分かります。あとは他のバスと同じようにタップします。';
+
+  @override
+  String get lockedBusTitle => 'ロックバス';
+
+  @override
+  String get lockedBusHelp => '鎖でロックされたバスは動けません。';
+
+  @override
+  String get lockedBusHint => '乗客の一人が頭の上にカギを持っています。その乗客がバスに乗ると、カギがロックを開けます。';
+
+  @override
+  String get jamLockedBody =>
+      '出られるバスはすべてロック中で、カギを届けるために乗れる乗客もいません。\nクレーンでロックバスを持ち上げるか、もう一度プレイしましょう。';
 }

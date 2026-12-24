@@ -381,4 +381,18 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get hiddenBusHint =>
       'Despeja el camino delante de él y mostrará su color. Luego tócalo como cualquier otro autobús.';
+
+  @override
+  String get lockedBusTitle => 'Autobús con candado';
+
+  @override
+  String get lockedBusHelp => 'Un autobús encadenado no se mueve.';
+
+  @override
+  String get lockedBusHint =>
+      'Un pasajero lleva su llave sobre la cabeza. Cuando sube a un autobús, la llave abre el candado.';
+
+  @override
+  String get jamLockedBody =>
+      'Todos los autobuses que pueden salir tienen candado y nadie puede subir para traer una llave.\nUsa la Grúa para levantar un autobús con candado o juega de nuevo.';
 }

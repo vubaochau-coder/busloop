@@ -365,5 +365,15 @@
   },
   "@hiddenBusTitle": {
     "description": "Name of the gray bus that hides its color behind a ? until its way out is clear"
+  },
+  "lockedBusTitle": "Locked bus",
+  "lockedBusHelp": "A bus in chains won't move.",
+  "lockedBusHint": "One passenger holds its key over their head. When they get on a bus, the key opens the lock.",
+  "jamLockedBody": "Every bus that can drive out is locked, and nobody can get on to bring a key.\nUse the Crane to lift a locked bus, or play again.",
+  "@lockedBusTitle": {
+    "description": "Name of the bus wrapped in a chain with a padlock: it cannot move until the passenger holding its key gets on a bus"
+  },
+  "@jamLockedBody": {
+    "description": "Jam card text when bays are free but every bus that could leave is locked and nobody can board"
   }
 }

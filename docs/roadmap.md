@@ -611,7 +611,7 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 |---|---|---|---|
 | Thử thách hằng ngày | ✅ 0.6.0 | 10 | Mục 9 |
 | Xe "?" (Xe bí ẩn) | ✅ 0.6.0 | 30 | 4.11 |
-| Khoá + chìa do khách cầm (trên xe) | 🟡 0.7.0 | 35 | 4.12 |
+| Khoá + chìa do khách cầm (trên xe) | ✅ 0.6.0 | 35 | 4.12 |
 | Barie | ⬜ trước 1.0 | 60 | 4.12 |
 | Nhà xe (ô chứa vài xe xếp hàng, xe đầu ra thì xe sau hiện ở cửa) | ⬜ sau 1.0 | — | Cần xem xét kỹ |
 | Khách đổi cột (khách cột đông sang cột vừa trống) | ⬜ sau 1.0 | — | Chưa chốt luật |
@@ -651,7 +651,7 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
   thách hằng ngày (mở từ màn 10, có thể gặp trước màn 30); lưu
   `mechanicsSeen` trong tiến độ để chỉ hiện một lần.
 
-### 4.12. Khoá, chìa và barie (chốt 2026-12-24; xe khoá làm ở 0.7.0, barie chưa làm)
+### 4.12. Khoá, chìa và barie (chốt 2026-12-24; xe khoá làm ở 0.6.0, barie chưa làm)
 
 - **Xe khoá**: một xe trong bãi có ổ khoá; một khách trong vùng khách cầm
   **chìa** cùng màu khoá. Khách đó lên xe thì khoá mở (hoạt cảnh chìa bay
@@ -1103,7 +1103,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   4.11). Seed giữ nguyên vì xe "?" không đổi cách chơi; `dart run
   tools/build_seeds.dart --hashes-only` đóng dấu phiên bản mới vào
   `seeds.json` và ghi lại mã băm mà không tìm lại seed.
-- **Phiên bản 3** (0.7.0): như phiên bản 2, thêm xe khoá từ màn 35 (mục
+- **Phiên bản 3** (0.6.0): như phiên bản 2, thêm xe khoá từ màn 35 (mục
   4.12) bằng `Rng` riêng sau xe "?"; seed giữ nguyên, chỉ màn có khoá đổi
   mã băm (`--hashes-only`).
 - **Trước khi phát hành lần đầu** được sửa bộ sinh và chạy lại
@@ -1489,8 +1489,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
      "?" theo màn trong `DifficultyTable`, ✅ `generatorVersion` 2 từ màn
      30), ✅ thử thách hằng ngày (mục 9, lịch tháng, chơi bù, cúp tháng),
      ✅ xe "?" (4.11, `feat/hidden-bus`).
-  2. ⬜ Bản 0.7: khoá + chìa trên xe, luật kẹt mở rộng, Cẩu Xe nhấc xe
-     khoá (4.12).
+  2. ✅ Khoá + chìa trên xe, luật kẹt mở rộng, Cẩu Xe nhấc xe khoá (4.12,
+     `feat/locked-bus`). Định làm bản 0.7, nhưng chưa có tag store nào sau
+     0.5.1 nên vẫn là 0.6.0 (mục 2, số phiên bản).
   3. ⬜ Bản 0.8: barie (4.12).
   4. ⬜ Chỉnh bảng độ khó theo số liệu thử kín, chạy lại `build_seeds` lần
      cuối, đóng băng màn, nâng `1.0.0`.
