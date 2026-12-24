@@ -1,6 +1,5 @@
 • Nút quay về trang chủ trong màn chơi giờ là mũi tên quay lại, giống ở Cửa hàng.
 • Số booster còn lại và giá xu trên nút booster dùng chữ số pixel mới, rõ hơn: x2 không còn giống x8.
-• Nút Quà hằng ngày ở màn hình chính có tiếng bấm.
-• Quà hằng ngày: vòng 7 ngày mới toàn xu, nhiều nhất vào ngày 7.
+• Quà hằng ngày: vòng 7 ngày mới toàn xu, nhiều nhất vào ngày 7; nút có tiếng bấm.
 • Cửa hàng: đổi xu lấy booster, có combo và ưu đãi tuần giảm nửa giá.
 • Premium tặng ngay 500 xu, người đã mua có huy hiệu VIP ở màn hình chính.

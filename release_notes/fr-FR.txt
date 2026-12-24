@@ -1,6 +1,5 @@
-• Le bouton pour revenir à l'accueil depuis un niveau est maintenant une flèche retour, comme dans la Boutique.
+• Dans un niveau, le bouton accueil est maintenant une flèche retour, comme dans la Boutique.
 • Les bonus restants et les prix en pièces utilisent de nouveaux chiffres pixel plus lisibles : x2 ne ressemble plus à x8.
-• Le bouton Cadeau du jour de l'écran d'accueil fait maintenant un clic.
-• Cadeau du jour : nouveau cycle de 7 jours de pièces, le plus gros le jour 7.
+• Cadeau du jour : nouveau cycle de 7 jours de pièces, le plus gros le jour 7 ; le bouton fait un clic.
 • Boutique : dépensez vos pièces en bonus, avec des lots et une offre de la semaine à moitié prix.
 • Premium offre 500 pièces tout de suite et un badge VIP sur l'accueil.
