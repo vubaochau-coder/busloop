@@ -616,6 +616,7 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 | Nhà xe (ô chứa vài xe xếp hàng, xe đầu ra thì xe sau hiện ở cửa) | ⬜ sau 1.0 | — | Cần xem xét kỹ |
 | Khách đổi cột (khách cột đông sang cột vừa trống) | ⬜ sau 1.0 | — | Chưa chốt luật |
 | Đoàn khách (2–3 khách cùng màu nối dây, chỉ lên khi một xe còn đủ ghế cho cả đoàn) | ⬜ sau 1.0 | — | Đổi luật 4.3 |
+| Cổng không gian (ý tưởng của chủ dự án 2026-12-24): một cặp cổng trong bãi, xe chạy vào cổng này thì ra ở cổng kia và chạy tiếp theo hướng cũ, nên phải xem đường ở cả hai đầu cổng | ⬜ sau 1.0 | — | Chưa chốt luật. Mỗi cặp chiếm 2 ô, nên mỗi màn chỉ một cặp. Phải sửa luật đường đi (`blockerOf`), bộ sinh màn và hoạt cảnh xe dài chui qua cổng; nặng hơn xe khoá. Ứng viên điểm nhấn cho một bản cập nhật lớn sau 1.0 |
 | Ô bê tông / hàng rào cố định | ⛔ | — | Xe chỉ chạy thẳng: vật chắn vĩnh viễn trước mũi xe thì xe không bao giờ ra, nên bộ sinh không được cho xe chĩa vào, tức vật chắn không chắn ai. Thay bằng barie mở được |
 | Khách "?" (lẻ hoặc theo cụm) | ⛔ | — | Che khách sau lề trái triết lý 2; cụm cùng màu thì vô nghĩa, khác màu thì đoán mò |
 | Xe ngủ (đếm lượt) | ⛔ | — | Nhiều xe ngủ mở lần lượt hay cùng lúc không rõ |
@@ -1310,7 +1311,7 @@ phần nào còn dùng được ghi rõ trong Backlog.
 | 11 | 🟡 Hoàn thiện | 15 ngôn ngữ (✅ 11a), màn hình chính, cài đặt (rung, ngôn ngữ) (✅ 11b), font pixel, icon, splash (✅ 11c), trạm có chỗ khoá / VIP và mũi tên trên xe (11d), trang store (11e) | Sẵn sàng close testing |
 | 12 | ⬜ Phát hành | Kiểm tra nhãn hiệu tên, `Store build` | Bản store |
 | 13 | ⬜ Cơ chế trước 1.0 | Làm trong 14 ngày thử kín: thử thách hằng ngày, xe "?", khoá + chìa, barie, luật kẹt mở rộng (mục 4.9, 4.11, 4.12, 9); chỉnh độ khó theo số liệu thử kín, chạy lại `build_seeds` lần cuối | Bản 1.0.0, màn đóng băng |
-| 14+ | ⬜ Mở rộng | Nhà xe, khách đổi cột, đoàn khách, trang trí mua bằng xu, sự kiện mùa, lưu đám mây… | Theo số liệu phân tích |
+| 14+ | ⬜ Mở rộng | Nhà xe, cổng không gian, khách đổi cột, đoàn khách, trang trí mua bằng xu, sự kiện mùa, lưu đám mây… | Theo số liệu phân tích |
 
 ### Backlog
 
