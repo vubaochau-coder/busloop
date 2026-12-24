@@ -1,5 +1,4 @@
-• El botón para volver al inicio desde un nivel ahora es una flecha atrás, como en la Tienda.
-• Los potenciadores restantes y los precios en monedas usan nuevos dígitos pixel más claros: x2 ya no parece x8.
-• Premio diario: nueva ronda de 7 días con monedas, el mayor el día 7; su botón ahora suena.
-• Tienda: gasta monedas en potenciadores, con combos y una oferta semanal a mitad de precio.
-• Premium ahora da 500 monedas al instante y una insignia VIP en la pantalla de inicio.
+• Los iconos pixel, como monedas y marcas, se ven nítidos en tamaño pequeño en cualquier pantalla.
+• Los números de los potenciadores y de la Tienda usan la misma fuente clara que el resto del juego.
+• La insignia VIP de la pantalla de inicio tiene un nuevo diseño más limpio.
+• Tienda: la tarjeta Premium es más simple y muestra Activo si ya la tienes; el regalo diario ahora es un botón en relieve.

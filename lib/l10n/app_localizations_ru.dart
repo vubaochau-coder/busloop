@@ -75,6 +75,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopOwned => 'Куплено';
 
   @override
+  String get shopActive => 'Активно';
+
+  @override
   String get shopAdPrivacy => 'Конфиденциальность рекламы';
 
   @override

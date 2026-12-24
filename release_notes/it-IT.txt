@@ -1,5 +1,4 @@
-• Il pulsante per tornare alla home da un livello ora è una freccia indietro, come nel Negozio.
-• Potenziamenti rimasti e prezzi in monete usano nuove cifre pixel più chiare: x2 non sembra più x8.
-• Premio giornaliero: nuovo giro di 7 giorni di monete, il più ricco il giorno 7; il pulsante fa clic.
-• Negozio: spendi monete in potenziamenti, con combo e un'offerta settimanale a metà prezzo.
-• Premium ora regala subito 500 monete e un badge VIP nella schermata iniziale.
+• Le icone pixel, come monete e spunte, restano nitide anche piccole su ogni schermo.
+• I numeri sui potenziamenti e nel Negozio usano lo stesso carattere chiaro del resto del gioco.
+• Il badge VIP nella schermata iniziale ha un nuovo look più pulito.
+• Negozio: la scheda Premium è più semplice e mostra Attivo se l'hai già; il regalo giornaliero ora è un pulsante in rilievo.

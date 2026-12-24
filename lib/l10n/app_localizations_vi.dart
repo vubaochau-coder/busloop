@@ -73,6 +73,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shopOwned => 'Đã mua';
 
   @override
+  String get shopActive => 'Đã kích hoạt';
+
+  @override
   String get shopAdPrivacy => 'Quyền riêng tư quảng cáo';
 
   @override

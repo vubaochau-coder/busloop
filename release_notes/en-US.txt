@@ -1,5 +1,4 @@
-• The button that takes you home from a level is now a back arrow, like in the Shop.
-• Boosters left and coin prices on the booster buttons use new, clearer pixel digits: x2 no longer looks like x8.
-• Daily reward: a new 7-day round of coins, the most on day 7; its button now clicks.
-• Shop: spend coins on boosters, with combos and a half-price weekly deal.
-• Premium now also gives 500 coins right away, and owners get a VIP badge on the home screen.
+• Pixel icons such as coins and ticks stay sharp at small sizes on every screen.
+• Numbers on the booster buttons and in the Shop use the same clear font as the rest of the game.
+• The VIP badge on the home screen has a cleaner new look.
+• Shop: the Premium card is simpler and shows Active once you own it; the daily reward gift is now a raised button.

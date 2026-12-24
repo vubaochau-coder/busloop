@@ -1,5 +1,4 @@
-• Nút quay về trang chủ trong màn chơi giờ là mũi tên quay lại, giống ở Cửa hàng.
-• Số booster còn lại và giá xu trên nút booster dùng chữ số pixel mới, rõ hơn: x2 không còn giống x8.
-• Quà hằng ngày: vòng 7 ngày mới toàn xu, nhiều nhất vào ngày 7; nút có tiếng bấm.
-• Cửa hàng: đổi xu lấy booster, có combo và ưu đãi tuần giảm nửa giá.
-• Premium tặng ngay 500 xu, người đã mua có huy hiệu VIP ở màn hình chính.
+• Biểu tượng pixel như xu, dấu tích giờ sắc nét ở cỡ nhỏ trên mọi màn hình.
+• Số trên nút booster và trong Cửa hàng dùng cùng một font rõ ràng như phần còn lại của game.
+• Huy hiệu VIP ở màn hình chính có giao diện mới gọn đẹp hơn.
+• Cửa hàng: thẻ Premium gọn hơn, hiện Đã kích hoạt khi bạn đã mua; nút quà hằng ngày giờ là nút nổi dễ bấm.

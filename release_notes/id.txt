@@ -1,5 +1,4 @@
-• Tombol kembali ke layar utama dari level kini berupa panah kembali, seperti di Toko.
-• Sisa booster dan harga koin memakai angka piksel baru yang lebih jelas: x2 tak lagi mirip x8.
-• Hadiah harian: putaran 7 hari baru berisi koin, paling banyak di hari 7; tombolnya berbunyi.
-• Toko: tukar koin dengan booster, ada kombo dan promo mingguan setengah harga.
-• Premium kini langsung memberi 500 koin dan lencana VIP di layar utama.
+• Ikon piksel seperti koin dan centang kini tajam di ukuran kecil di semua layar.
+• Angka di tombol booster dan di Toko memakai font jelas yang sama dengan bagian lain game.
+• Lencana VIP di layar utama tampil baru dan lebih rapi.
+• Toko: kartu Premium lebih ringkas dan menampilkan Aktif jika sudah dibeli; hadiah harian kini tombol timbul.

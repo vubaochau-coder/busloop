@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n_ext.dart';
-import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_button_widget.dart';
-import '../../../widgets/pixel_digits_widget.dart';
 import '../../../widgets/pixel_frame_painter.dart';
 import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_widget.dart';
@@ -112,11 +110,7 @@ class CoinItemRowWidget extends StatelessWidget {
         children: [
           const PixelIconWidget(PixelIcon.coin, size: 18),
           const SizedBox(width: 6),
-          PixelDigitsWidget(
-            '$price',
-            color: PixelButtonVariant.primary.ink,
-            cell: 2,
-          ),
+          Text('$price'),
         ],
       ),
       onPressed: onBuy,

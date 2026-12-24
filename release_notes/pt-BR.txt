@@ -1,5 +1,4 @@
-• O botão de voltar ao início numa fase agora é uma seta de voltar, como na Loja.
-• Reforços restantes e preços em moedas usam novos dígitos pixel mais nítidos: x2 não parece mais x8.
-• Prêmio diário: nova rodada de 7 dias com moedas, o maior no dia 7; o botão faz som.
-• Loja: gaste moedas em reforços, com combos e uma oferta semanal pela metade do preço.
-• O Premium agora dá 500 moedas na hora e um selo VIP na tela inicial.
+• Ícones pixel, como moedas e marcas de visto, ficam nítidos em tamanho pequeno em qualquer tela.
+• Os números dos reforços e da Loja usam a mesma fonte clara do resto do jogo.
+• O selo VIP da tela inicial ganhou um visual novo e mais limpo.
+• Loja: o cartão Premium ficou mais simples e mostra Ativo quando você já tem; o presente diário agora é um botão em relevo.

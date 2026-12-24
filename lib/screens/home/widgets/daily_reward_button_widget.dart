@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n_ext.dart';
-import '../../../widgets/pixel_click.dart';
 import '../../../widgets/pixel_icon.dart';
-import '../../../widgets/pixel_icon_widget.dart';
+import '../../../widgets/pixel_icon_button_widget.dart';
 import '../../../widgets/pixel_badge_dot_widget.dart';
 
-/// The gift on the home screen that opens the daily reward at any time,
-/// with a red dot while today's prize is still to claim.
+/// The gift on the home screen, a raised pixel button like the shop's back
+/// button, that opens the daily reward at any time, with a red dot while
+/// today's prize is still to claim.
 class DailyRewardButtonWidget extends StatelessWidget {
   const DailyRewardButtonWidget({
     super.key,
@@ -21,31 +21,18 @@ class DailyRewardButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Tooltip(
-      message: context.l10n.dailyTitle,
-      child: GestureDetector(
-        key: const ValueKey('home-daily'),
-        behavior: HitTestBehavior.opaque,
-        onTap: () {
-          PixelClick.play();
-          onPressed();
-        },
-        child: SizedBox.square(
-          dimension: 48,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              const PixelIconWidget(PixelIcon.gift, size: 32),
-              if (ready)
-                const Positioned(
-                  top: 4,
-                  right: 4,
-                  child: PixelBadgeDotWidget(),
-                ),
-            ],
-          ),
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        PixelIconButtonWidget(
+          key: const ValueKey('home-daily'),
+          icon: PixelIcon.gift,
+          tooltip: context.l10n.dailyTitle,
+          onPressed: onPressed,
         ),
-      ),
+        if (ready)
+          const Positioned(top: -4, right: -4, child: PixelBadgeDotWidget()),
+      ],
     );
   }
 }

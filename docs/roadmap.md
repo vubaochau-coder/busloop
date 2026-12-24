@@ -872,10 +872,11 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   - Cả hai font dựng bằng `assets/fonts/source/build_title_fonts.py`.
     Thêm / sửa chuỗi tiếng Nhật, Hàn, Trung thì chạy lại script, không thì
     chữ mới rơi về font hệ thống.
-  - **Số trên thẻ booster** (số lượt `x2`, giá xu) không dùng font: chữ số
-    pixel vẽ tay 7 hàng × 3–4 cột (`PixelDigitsWidget`, `pixel_digit_pixels.dart`),
-    mỗi ô 2 dp, nét đậm 2 ô ngang (riêng `x` nét mảnh). Ở cỡ thẻ, số 2 của
-    Pixel Bus Sans trông như số 8.
+  - **Mọi con số** (số lượt `x2` trên nút booster, giá xu, số xu đang có)
+    dùng Nunito ExtraBold như phần chữ thường, không dùng font pixel hay chữ
+    số pixel vẽ tay (bỏ 2026-12-24: chủ dự án thấy xấu và lệch tông với số
+    Nunito ở chỗ khác). Số 2 của Pixel Bus Sans trông như số 8 nên số cũng
+    không quay lại font tiêu đề.
 - **Hàng rào** giữa Đ và vòng quanh bãi (11d-5): thanh ngang be `#D9C9A0`
   cao 2 px, cọc gỗ `#6B5A3E` 2 × 4 px cách nhau khoảng 8 px, bóng tối 1 px
   dưới chân; hở đúng làn L (`FencePainter`).
@@ -911,7 +912,10 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   `pixel-ui-components/` trong thư mục dự án.
 - **Biểu tượng trong app (11d-6)**: pixel art 16 × 16, bản đồ chữ cái trong
   code như sprite (`PixelIcon`, `lib/widgets/pixel_icon_pixels.dart`), vẽ
-  bằng `PixelIconWidget` không làm mịn; mọi biểu tượng có viền tối `#1E2128`
+  bằng `PixelIconWidget` không làm mịn. Mỗi pixel của bản đồ là **cùng một
+  số nguyên pixel vật lý** (theo `devicePixelRatio`), biểu tượng co lại dưới
+  một ô cho vừa và căn giữa; trước đây làm tròn theo pixel logic nên ở cỡ
+  18 / 20 / 24 dp ô rộng ô hẹp xen kẽ, trông vỡ. Mọi biểu tượng có viền tối `#1E2128`
   để đọc được cả trên bảng giấy lẫn nền tối, màu lấy từ bảng màu xe. Bộ hiện
   có: xu (đồng vàng), Trang chủ (nhà mái đỏ), Cài đặt (bánh răng), âm thanh
   bật / tắt (loa trắng, sóng / dấu X đỏ), Cẩu Xe (cần cẩu vàng nhấc xe đỏ),
@@ -1114,7 +1118,11 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   Console. Nút giá theo `ShopOfferStatus`: có giá thì hiện giá; đang hỏi
   store thì `…`; store không có giá (chưa khai báo trên Play Console, hoặc
   không bán ở nước đó) hay máy không có store thì nút xám **"Sắp có"**,
-  kèm một dòng giải thích trên đầu; đã mua Premium thì dấu tích "Đã mua".
+  kèm một dòng giải thích trên đầu. Đã mua Premium thì thẻ không có nút,
+  cạnh chữ "Premium" có thẻ xanh **"Đã kích hoạt"** (`shopActive`). Thẻ
+  Premium không có dòng mô tả dưới tên (bỏ "Mua một lần, dùng mãi mãi"
+  2026-12-24; bảng Premium vẫn giữ). Tiêu đề màn hình chỉ có chữ, không có
+  icon Cửa hàng.
   Mở màn hình là hỏi lại giá. Chạm chỗ VIP trong màn chơi vẫn mở bảng
   Premium.
 - **IAP** (Google Play): `remove_ads`, hiện tên
@@ -1131,7 +1139,7 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
 - **Cửa hàng xu** (chủ dự án chốt 2026-12-24; `CoinShop`, `CoinItem`):
   dưới 2 gói tiền thật, **mỗi món một hàng** (thẻ pixel): bên trái icon và
   tên ghi rõ món (`x1 Cẩu Xe`, `Combo x3 Xáo Màu`), bên phải nút giá xu
-  (chữ số pixel). Món có giảm giá thì thẻ đỏ `-N%` ở góc trên phải. Số xu
+  (số Nunito). Món có giảm giá thì thẻ đỏ `-N%` ở góc trên phải. Số xu
   đang có ở góc phải thanh trên cùng của cửa hàng. Thứ tự:
   - **Ưu đãi tuần** (thẻ vàng, `-50%`): 1 Cẩu Xe + 1 Xáo Màu, **100 xu**,
     mua **một lần mỗi tuần lịch** của điện thoại (thứ Hai đến Chủ nhật);
@@ -1582,11 +1590,27 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 - ✅ Huy hiệu VIP ở màn hình chính và quà 500 xu của Premium
   (`feat/premium-badge`, chủ dự án chọn phương án C và 500 xu 2026-12-24,
   mục 10): đã mua Premium thì cạnh nút quà điểm danh (góc trên trái) có
-  huy hiệu pixel vàng vương miện + "VIP", chạm mở bảng Premium; Premium
+  huy hiệu pixel vàng vương miện + "VIP" (2026-12-24 bỏ vương miện, xem
+  mục sửa biểu tượng bên dưới), chạm mở bảng Premium; Premium
   thêm lợi ích "Nhận ngay 500 xu" (khoá Remote Config `premium_coins`).
   Test: đọc / lưu `coinsDue` (save cũ không có cờ), mua thì có xu, khôi
   phục thì không, tặng một lần, màn chơi cộng xu, huy hiệu hiện / ẩn / mở
   bảng Premium.
+- 🟡 Sửa biểu tượng pixel bị vỡ ở cỡ nhỏ, số về Nunito
+  (`fix/pixel-icons-nunito-digits`, chủ dự án 2026-12-24): `PixelIconPainter`
+  vẽ mỗi ô bằng cùng một số nguyên pixel vật lý (dấu tích, xu, vương miện
+  ở cỡ 18–24 dp hết lệch ô); số lượt / giá trên nút booster, giá xu và số xu
+  ở Cửa hàng dùng Nunito ExtraBold, bỏ bộ chữ số pixel vẽ tay. Huy hiệu VIP
+  ở màn hình chính bỏ vương miện: khung vàng, chữ "VIP" Nunito giãn rộng, 2
+  đốm lấp lánh pixel ở góc (chủ dự án chọn kiểu C trong 3 mockup). Bản
+  0.5.1, ghi chú phát hành viết lại. Test: mọi ô cùng bề rộng nguyên pixel
+  vật lý ở 2,75x / 3x, căn giữa, không có tỉ lệ thì làm tròn pixel logic;
+  huy hiệu VIP có chữ, không có biểu tượng. Cùng PR (chủ dự án góp ý thêm):
+  nút quà ở màn hình chính thành nút pixel nổi như nút quay lại (bấm lún
+  xuống); tiêu đề Cửa hàng bỏ icon; thẻ Premium bỏ dòng "Mua một lần, dùng
+  mãi mãi", đã mua thì bỏ dòng "Đã mua" ở cuối, thay bằng thẻ "Đã kích
+  hoạt" cạnh chữ Premium (chuỗi mới `shopActive`, 15 ngôn ngữ). Test thêm:
+  Premium đã mua có "Đã kích hoạt", không có nút, không có dòng mô tả.
 - 🟡 Thông báo cập nhật của Google Play (`feat/play-in-app-update`, mục
   10): `in_app_update`, `AppUpdateCubit` (linh hoạt, bắt buộc khi độ ưu tiên
   ≥ 4, từ chối thì 3 ngày sau mới hỏi lại bản đó), bảng "Có bản mới!" trên
@@ -1777,6 +1801,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Giảm quà hằng ngày** (chủ dự án chốt, chống lạm phát xu): vòng 7 ngày chỉ có xu: 10 / 10 / 20 / 20 / 30 / 35 / 50 (175 xu, trước 250 xu + 4 booster). "Nhận x2" vẫn nhân đôi. Bảng quà vẫn đóng gói trong app, không qua Remote Config |
 | 2026-12-24 | **Cửa hàng xu** (chủ dự án chốt, duyệt mockup): mỗi món một hàng, tên ghi rõ món, nút giá bên phải, thẻ `-N%` góc trên phải. x1 mỗi loại 100 xu làm "chim mồi", combo x3 mỗi loại 270 xu, ưu đãi tuần 1 Cẩu Xe + 1 Xáo Màu 100 xu (giảm 50%, một lần mỗi tuần lịch, thứ Hai đến Chủ nhật). Game offline nên chống chỉnh giờ bằng tuần của lần mua gần nhất: lùi giờ không mua thêm, chỉnh tới chỉ mượn ưu đãi tuần sau. Số xu ở thanh trên cửa hàng. Chấm đỏ ở nút Cửa hàng khi ưu đãi tuần chưa mua, từ khi Cẩu Xe mở. Giá qua Remote Config |
 | 2026-12-24 | **Huy hiệu VIP ở màn hình chính** (chủ dự án chọn phương án C trong 3 mockup): huy hiệu pixel vàng vương miện + "VIP" cạnh nút quà điểm danh, chạm mở bảng Premium. **Premium tặng ngay 500 xu** (chủ dự án hỏi 1000 có nhiều không, chọn 500 để không lệch kinh tế xu: bằng 5 booster lẻ); chỉ tặng lúc mua, khôi phục không tặng |
+| 2026-12-24 | **Số dùng Nunito ở mọi chỗ** (chủ dự án: chữ số pixel vẽ tay xấu, chỗ Nunito chỗ pixel mất đồng bộ), bỏ `PixelDigitsWidget`; tiêu đề pixel giữ nguyên. Biểu tượng pixel vẽ theo ô nguyên pixel vật lý để không vỡ ở cỡ nhỏ. **Huy hiệu VIP bỏ vương miện** (vỡ ở cỡ huy hiệu): chữ "VIP" Nunito giãn rộng trên khung vàng, 2 đốm lấp lánh pixel (chủ dự án chọn kiểu C trong 3 mockup). Nút quà ở màn hình chính thành nút pixel nổi; Cửa hàng bỏ icon ở tiêu đề, thẻ Premium bỏ mô tả, đã mua thì thẻ "Đã kích hoạt" cạnh tên thay dòng "Đã mua" |
 
 ## 13. Còn cần chốt
 

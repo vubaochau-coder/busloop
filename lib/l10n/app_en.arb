@@ -46,6 +46,8 @@
   "shopRemoveAds": "Premium",
   "shopRemoveAdsDetail": "No ads between levels + 1 VIP bay",
   "shopOwned": "Owned",
+  "shopActive": "Active",
+  "@shopActive": {"description": "Tag next to the name of a product the player already owns, such as Premium."},
   "shopAdPrivacy": "Ad privacy",
   "shopThanks": "Thank you for your support!",
   "shopPending": "Payment pending. You'll get it once it's done.",

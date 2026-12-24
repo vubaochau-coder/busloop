@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../core/l10n_ext.dart';
 import '../../../widgets/pixel_click.dart';
 import '../../../widgets/pixel_frame_painter.dart';
-import '../../../widgets/pixel_icon.dart';
-import '../../../widgets/pixel_icon_widget.dart';
+import 'home_vip_sparkle_painter.dart';
 
-/// The gold "VIP" badge with a crown at the top left of the home screen,
+/// The gold "VIP" badge with two pixel sparkles at the top left of the
+/// home screen (no crown: a 16-pixel icon breaks up at badge size),
 /// next to the daily reward, once Premium is bought; tapping it shows the
 /// Premium perks again.
 class HomeVipBadgeWidget extends StatelessWidget {
@@ -30,23 +30,22 @@ class HomeVipBadgeWidget extends StatelessWidget {
           onPressed();
         },
         child: CustomPaint(
-          painter: const PixelFramePainter(face: _gold, highlight: _shine),
+          painter: const PixelFramePainter(
+            face: _gold,
+            highlight: _shine,
+            depth: 1,
+          ),
+          foregroundPainter: const HomeVipSparklePainter(),
           child: const Padding(
-            padding: EdgeInsets.fromLTRB(8, 5, 10, 7),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                PixelIconWidget(PixelIcon.crown, size: 24),
-                SizedBox(width: 4),
-                Text(
-                  'VIP',
-                  style: TextStyle(
-                    color: _ink,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ],
+            padding: EdgeInsets.fromLTRB(16, 6, 16, 9),
+            child: Text(
+              'VIP',
+              style: TextStyle(
+                color: _ink,
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 3,
+              ),
             ),
           ),
         ),

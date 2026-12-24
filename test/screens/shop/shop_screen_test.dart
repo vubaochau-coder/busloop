@@ -175,8 +175,10 @@ void main() {
       ),
     );
     await _pumpShop(tester, shop);
-    expect(find.text('Owned'), findsOneWidget);
+    expect(find.text('Active'), findsOneWidget);
+    expect(find.text('Owned'), findsNothing, reason: 'no button at the end');
     expect(find.text('49.000 ₫'), findsNothing);
+    expect(find.text('Buy once, keep it forever.'), findsNothing);
   });
 
   testWidgets('the home screen opens the shop and its back arrow returns', (

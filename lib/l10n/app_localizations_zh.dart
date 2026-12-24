@@ -70,6 +70,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopOwned => '已购买';
 
   @override
+  String get shopActive => '已激活';
+
+  @override
   String get shopAdPrivacy => '广告隐私';
 
   @override
@@ -365,6 +368,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shopOwned => '已購買';
+
+  @override
+  String get shopActive => '已啟用';
 
   @override
   String get shopAdPrivacy => '廣告隱私';
