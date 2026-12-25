@@ -1312,6 +1312,20 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   hồng như cũ. Bóng xe theo đúng dáng skin. Xe chạy ở trang chủ chưa đổi
   theo skin.
 
+  **Hiệu ứng khi chạy** (chủ dự án đề xuất 2026-12-25; `SkinTrails`,
+  `SkinLightPainter`, `SkinTrailPainter`), chỉ là hình, không đổi luật:
+  - **Thành phố**: chạm xe là bật đèn pha, tắt khi vào ô đỗ; ban đêm sáng
+    hơn ban ngày.
+  - **Tên lửa**: phun lửa ở đuôi khi chạy tới; đứng chờ hoặc lùi khỏi ô đỗ
+    thì chỉ còn lửa nhỏ.
+  - **Xe đua F1**: bụi xám sau đuôi khi chạy tới; khúc cua để lại 2 vệt
+    bánh, sau 3 giây thì mất (mờ dần trong giây cuối). Vệt đi theo tâm xe,
+    vì đuôi xe dài văng rộng sẽ để lại vệt chéo nhau.
+
+  Tất cả vẽ trên mặt đường, **dưới** mọi xe và khách, để ánh sáng không
+  làm lệch màu xe khác. Xe do Cẩu Xe nhấc không có hiệu ứng. Số vệt bánh
+  tối đa `SkinTrails.maxMarks`.
+
   **Lưu**: mua = một lần `Wallet.update` trừ xu và ghi `received`
   `bus_skin_<tên>` = 1, nên không bao giờ trừ xu mà không có skin, cũng
   không mua hai lần. Skin đang dùng là `busSkin` trong cài đặt (không có
@@ -1789,6 +1803,11 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   xu / không mua hai lần, skin chưa mua về Thành phố, cài đặt đọc / ghi
   `busSkin`, mục Skin xe trong cửa hàng. Chưa làm: xe chạy ở trang chủ
   theo skin.
+- 🟡 Hiệu ứng khi chạy theo skin xe (`feat/skin-motion-effects`, chủ dự án
+  đề xuất 2026-12-25, mục 10): đèn pha Thành phố, lửa Tên lửa, bụi và vệt
+  bánh F1. Bản 0.7.0. Test: chỉ F1 có bụi / vệt bánh, vệt chỉ ở khúc cua,
+  mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa. Chưa làm: đo trên
+  máy thật, chốt giá skin.
 - ✅ Skin khách trong cửa hàng (#80, `feat/passenger-skins`, chủ dự án chốt
   2026-12-25, mục 10): Phi hành gia 800 xu, Tay đua 800 xu, mua bằng xu,
   chọn "Dùng"; bản đồ pixel trong `lib/game/sprites/passenger_pixels.dart`.
@@ -1950,6 +1969,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-25 | **Skin xe có hiệu ứng khi chạy** (chủ dự án đề xuất): Thành phố bật đèn pha, Tên lửa phun lửa, F1 có bụi và vệt bánh 3 giây ở khúc cua. Vẽ dưới mọi xe để không lệch màu xe |
 | 2026-12-25 | **Gỡ font pixel, mọi chữ dùng Nunito** (chủ dự án quyết định sau thời gian dùng thử): font pixel không có nhiều tác dụng mà làm nội dung khó đọc. Thay các quyết định về font tiêu đề ngày 2026-12-20, 12-21 và 12-22. Tiêu đề chỉ còn hai cỡ: màn hình 22, bảng 28 |
 | 2026-12-25 | **Skin khách bán bằng xu** (chủ dự án chọn sau mockup 4 chủ đề): ra mắt trước Phi hành gia và Tay đua (800 xu mỗi skin), đi cặp với skin xe Tên lửa và F1; để sau Áo mèo, Robot. Phi hành gia hạ mũ kính để bộ đồ màu phủ gần nửa người. Giáng sinh vẫn là trang trí mùa cho mọi người, không thành gói skin |
 | 2026-12-25 | **Skin xe bán bằng xu** (chủ dự án chốt sau nhiều vòng mockup): chỉ 2 skin Tên lửa (1200 xu) và Xe đua F1 (1500 xu, chủ dự án tự vẽ bản đồ pixel); bỏ các chủ đề trường học, mui trần, xe điện, cổ điển, vịt, Giáng sinh, Tết vì không đủ khác biệt hoặc làm rối luật màu. Chi tiết skin không được dùng 6 màu xe; skin được đổi dáng xe nhưng vừa khung cũ; bỏ mũi tên khi dáng đã cho thấy đầu xe. Skin đã mua lưu trong `received` của kho (cùng lần lưu với xu), bỏ box `busloop_cosmetics_v1` |

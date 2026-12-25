@@ -237,6 +237,7 @@ class LotGame extends FlameGame {
   void update(double dt) {
     super.update(dt);
     scene.update(dt);
+    scene.trails.update(scene, skinOf(), dt);
     final shown = scene.passengersLeft;
     if (shown != _shownPassengers) {
       _shownPassengers = shown;

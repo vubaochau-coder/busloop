@@ -1,2 +1,4 @@
+• Yeni: Otobüsler yolda canlandı! Bir otobüse dokun, farları yansın.
+• Roket kaplaması: arkasından alev çıkar.
+• Yarış arabası kaplaması: arkasında toz, virajlarda lastik izi bırakır.
 • Daha kolay okunur: başlıklar ve ses yüzdesi artık net, yuvarlak hatlı bir yazı tipi kullanıyor.
-• Ekran başlıkları artık her yerde aynı boyutta.

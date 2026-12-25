@@ -1,2 +1,4 @@
+• Neu: Mehr Leben auf der Straße! Tippe einen Bus an und seine Scheinwerfer gehen an.
+• Skin Rakete: Flammen schießen aus dem Heck.
+• Skin Rennwagen: Staub hinter dem Wagen und Reifenspuren in den Kurven.
 • Besser lesbar: Titel und Lautstärke-Prozentzahl nutzen jetzt eine klare, runde Schrift.
-• Die Titel der Bildschirme sind jetzt überall gleich groß.
