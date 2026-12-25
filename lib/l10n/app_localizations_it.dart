@@ -286,6 +286,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get updateLater => 'Più tardi';
 
   @override
+  String get settingsBusEffects => 'Effetti degli autobus';
+
+  @override
   String get settingsScenery => 'Scenario';
 
   @override

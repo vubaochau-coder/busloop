@@ -609,6 +609,12 @@ abstract class AppLocalizations {
   /// **'Later'**
   String get updateLater;
 
+  /// Settings row with a switch: headlights, flames, dust and tire marks of driving buses
+  ///
+  /// In en, this message translates to:
+  /// **'Bus effects'**
+  String get settingsBusEffects;
+
   /// Settings row: pick the time of day and weather the game is drawn in
   ///
   /// In en, this message translates to:

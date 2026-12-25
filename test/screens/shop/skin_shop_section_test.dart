@@ -59,8 +59,8 @@ void main() {
     expect(find.text('Bus skins'), findsOneWidget);
     expect(button(tester, 'city').label, 'In use');
     expect(button(tester, 'city').onPressed, isNull);
-    expect(find.text('1200'), findsOneWidget);
-    expect(find.text('1500'), findsOneWidget);
+    expect(button(tester, 'rocket').label, '1500');
+    expect(button(tester, 'raceCar').label, '2000');
   });
 
   testWidgets('a skin bought is paid in coins and worn at once', (
@@ -68,7 +68,7 @@ void main() {
   ) async {
     await open(tester);
     await tapSkin(tester, 'rocket');
-    expect(store.savedInventory.coins, 800);
+    expect(store.savedInventory.coins, 500);
     expect(store.savedInventory.receivedOf('bus_skin_rocket'), 1);
     expect(store.savedSettings.busSkin, 'rocket');
     expect(button(tester, 'rocket').label, 'In use');
@@ -76,7 +76,7 @@ void main() {
     await tapSkin(tester, 'city');
     expect(store.savedSettings.busSkin, isNull);
     expect(button(tester, 'rocket').label, 'Use');
-    expect(store.savedInventory.coins, 800);
+    expect(store.savedInventory.coins, 500);
   });
 
   testWidgets('short of coins the shop says so', (tester) async {

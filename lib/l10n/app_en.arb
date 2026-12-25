@@ -241,6 +241,10 @@
   "@updateLater": {
     "description": "Link: keep playing, install on the next start"
   },
+  "settingsBusEffects": "Bus effects",
+  "@settingsBusEffects": {
+    "description": "Settings row with a switch: headlights, flames, dust and tire marks of driving buses"
+  },
   "settingsScenery": "Scenery",
   "@settingsScenery": {
     "description": "Settings row: pick the time of day and weather the game is drawn in"

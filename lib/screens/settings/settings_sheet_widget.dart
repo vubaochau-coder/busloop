@@ -15,15 +15,16 @@ import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_palette.dart';
 import '../../widgets/pixel_pressable_widget.dart';
 import '../../widgets/pixel_sheet_widget.dart';
+import '../../widgets/pixel_toggle_widget.dart';
 import 'widgets/language_dialog_widget.dart';
 import 'widgets/scenery_sheet_widget.dart';
 import 'widgets/volume_row_widget.dart';
 
 /// Settings (roadmap 5), the same sheet from the home screen and from the
 /// play screen: music and sound effects volumes (the icon turns each off or
-/// back on), language, the scenery (time of day and weather) and, where
-/// consent rules apply, the ad
-/// privacy choices.
+/// back on), language, the scenery (time of day and weather), the driving
+/// effects of the buses and, where consent rules apply, the ad privacy
+/// choices.
 class SettingsSheetWidget extends StatelessWidget {
   const SettingsSheetWidget({super.key, required this.services});
 
@@ -48,6 +49,7 @@ class SettingsSheetWidget extends StatelessWidget {
           _sound(context, settings),
           _language(context, settings),
           _scenery(context, settings),
+          _busEffects(context, settings),
           _privacy(context),
           const SizedBox(height: 12),
           PixelButtonWidget(
@@ -139,6 +141,19 @@ class SettingsSheetWidget extends StatelessWidget {
       label: l10n.settingsScenery,
       onTap: () => ScenerySheetWidget.show(context, _cubit),
       trailing: _chosen(shown),
+    );
+  }
+
+  Widget _busEffects(BuildContext context, Settings settings) {
+    return _row(
+      key: const ValueKey('settings-bus-effects'),
+      icon: PixelIcon.busEffects,
+      label: context.l10n.settingsBusEffects,
+      onTap: () => _cubit.setBusEffects(!settings.busEffects),
+      trailing: PixelToggleWidget(
+        value: settings.busEffects,
+        onChanged: _cubit.setBusEffects,
+      ),
     );
   }
 

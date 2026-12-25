@@ -33,6 +33,7 @@ class LotGame extends FlameGame {
     this.ambienceOf = _clearDay,
     this.skinOf = _cityBus,
     this.passengerSkinOf = _classicPassenger,
+    this.effectsOf = _effectsOn,
   }) : board = Board.fromLevel(level, vip: vip),
        _level = level {
     scene = _newScene();
@@ -67,6 +68,12 @@ class LotGame extends FlameGame {
   PassengerSkin Function() passengerSkinOf;
 
   static PassengerSkin _classicPassenger() => PassengerSkin.classic;
+
+  /// Whether buses show the driving effects of their skin (roadmap 10),
+  /// asked every frame like [skinOf].
+  bool Function() effectsOf;
+
+  static bool _effectsOn() => true;
 
   /// Whether the player owns the VIP bay: levels start with it open.
   bool vip;
@@ -237,7 +244,11 @@ class LotGame extends FlameGame {
   void update(double dt) {
     super.update(dt);
     scene.update(dt);
-    scene.trails.update(scene, skinOf(), dt);
+    if (effectsOf()) {
+      scene.trails.update(scene, skinOf(), dt);
+    } else {
+      scene.trails.clear();
+    }
     final shown = scene.passengersLeft;
     if (shown != _shownPassengers) {
       _shownPassengers = shown;

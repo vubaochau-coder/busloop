@@ -1,3 +1,4 @@
 • Novità: gli autobus prendono vita! Tocca un autobus e si accendono i fari.
 • Skin Razzo: fiamme dalla coda.
 • Skin Auto da corsa: polvere dietro l'auto e segni di pneumatici in curva.
+• Impostazioni: puoi disattivare "Effetti degli autobus".

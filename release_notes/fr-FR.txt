@@ -1,3 +1,4 @@
 • Nouveau : les bus s'animent ! Touche un bus et ses phares s'allument.
 • Skin Fusée : des flammes jaillissent à l'arrière.
 • Skin Voiture de course : de la poussière et des traces de pneus dans les virages.
+• Paramètres : « Effets des bus » peut être désactivé.

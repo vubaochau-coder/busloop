@@ -45,6 +45,13 @@ void main() {
     );
   });
 
+  test('the bus effects survive JSON and are on when missing', () {
+    const settings = Settings(busEffects: false);
+    expect(Settings.fromJson(settings.toJson()), settings);
+    expect(Settings.fromJson({'v': 1})?.busEffects, isTrue);
+    expect(Settings.fromJson({'v': 1, 'busEffects': 3})?.busEffects, isTrue);
+  });
+
   test('unreadable settings are refused', () {
     expect(Settings.fromJson({'v': 1, 'music': 'on'}), isNull);
     expect(Settings.fromJson({'v': 1, 'musicVolume': 101}), isNull);

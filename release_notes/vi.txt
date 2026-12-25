@@ -1,3 +1,4 @@
 • Mới: xe chạy sinh động hơn! Chạm xe là đèn pha bật sáng.
 • Skin Tên lửa: phun lửa ở đuôi khi chạy.
 • Skin Xe đua F1: tung bụi sau đuôi và để lại vệt bánh ở khúc cua.
+• Cài đặt: tắt được "Hiệu ứng xe" nếu thấy rối mắt.

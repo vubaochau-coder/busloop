@@ -81,6 +81,7 @@
   "updateReadyNote": "ゲームを再起動するとインストールされます。進行状況はそのまま残ります。",
   "updateRestart": "再起動",
   "updateLater": "あとで",
+  "settingsBusEffects": "バスのエフェクト",
   "settingsScenery": "景色",
   "sceneryAuto": "自動",
   "sceneryTime": "時間帯",
