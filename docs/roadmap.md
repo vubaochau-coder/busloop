@@ -615,7 +615,7 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
 | Nhà xe (ô chứa vài xe xếp hàng, xe đầu ra thì xe sau hiện ở cửa) | ⬜ sau 1.0 | — | Cần xem xét kỹ |
 | Khách đổi cột (khách cột đông sang cột vừa trống) | ⬜ sau 1.0 | — | Chưa chốt luật |
 | Đoàn khách (2–3 khách cùng màu nối dây, chỉ lên khi một xe còn đủ ghế cho cả đoàn) | ⬜ sau 1.0 | — | Đổi luật 4.3 |
-| Cổng không gian (ý tưởng của chủ dự án 2026-12-24): một cặp cổng trong bãi, xe chạy vào cổng này thì ra ở cổng kia và chạy tiếp theo hướng cũ, nên phải xem đường ở cả hai đầu cổng | ⬜ sau 1.0 | — | Chưa chốt luật. Mỗi cặp chiếm 2 ô, nên mỗi màn chỉ một cặp. Phải sửa luật đường đi (`blockerOf`), bộ sinh màn và hoạt cảnh xe dài chui qua cổng; nặng hơn xe khoá. Ứng viên điểm nhấn cho một bản cập nhật lớn sau 1.0 |
+| Cổng không gian: một cặp cổng trong bãi, xe chạy vào cổng này thì ra ở cổng kia và chạy tiếp theo hướng cũ, nên phải xem đường ở cả hai đầu cổng | ⬜ sau 1.0, mockup đã duyệt | — | 4.13. Ứng viên điểm nhấn cho một bản cập nhật lớn sau 1.0 |
 | Ô bê tông / hàng rào cố định | ⛔ | — | Xe chỉ chạy thẳng: vật chắn vĩnh viễn trước mũi xe thì xe không bao giờ ra, nên bộ sinh không được cho xe chĩa vào, tức vật chắn không chắn ai. Thay bằng barie mở được |
 | Khách "?" (lẻ hoặc theo cụm) | ⛔ | — | Che khách sau lề trái triết lý 2; cụm cùng màu thì vô nghĩa, khác màu thì đoán mò |
 | Xe ngủ (đếm lượt) | ⛔ | — | Nhiều xe ngủ mở lần lượt hay cùng lúc không rõ |
@@ -707,6 +707,28 @@ chỉnh khi chơi thử. Engine chừa sẵn `passenger.kind`.
   sát lề). Thẻ kẹt nói rõ nguyên nhân.
 - **Cẩu Xe nhấc được xe khoá** (để gỡ trường hợp trên); xe cẩu đi thì khoá
   của nó bỏ, chìa của khách thành khách thường.
+
+### 4.13. Cổng không gian (duyệt mockup 2026-12-25; chưa làm, sau 1.0)
+
+- **Luật**: mỗi màn tối đa **một cặp cổng**, mỗi cổng chiếm một ô, không
+  xe nào đỗ trên đó, nằm cố định suốt màn. Xe chạy vào cổng này thì ra ở
+  cổng kia và **chạy tiếp theo hướng cũ**; dùng được cả hai chiều và mọi
+  hướng. Đường đi của xe gồm cả đoạn sau cổng ra: xe hay barie ở đoạn đó
+  cũng chắn.
+- **Hai cổng không cùng hàng, không cùng cột**: nếu cùng, xe có thể ra ở
+  cổng kia rồi lại chạy vào cổng cũ mãi. Khác hàng và khác cột thì mỗi xe
+  qua cổng nhiều nhất một lần.
+- **Hình (ảnh và mã vẽ trong `space-portal/` của project)**: kiểu A, **hố
+  xoáy** tròn 18 px sprite, viền ngọc `#2FF3E0`, vệt sáng `#D9FFFA`, xoáy
+  `#149AA0` / `#0B4C5C`, lòng `#07131F`, xoáy liên tục. Màu ngọc không
+  trùng 6 màu xe, viền hồng của xe khoá, vàng / bạc của chìa và thẻ.
+- **Hoạt cảnh**: mũi xe ló ra ở cổng kia trong khi đuôi còn ở cổng này,
+  mỗi cổng có một vạch sáng ở chỗ cắt, cả hai cổng sáng lên. Lửa của Tên
+  lửa và bụi của F1 theo đuôi xe. Chạm xe bị chắn ở đầu kia: xe rung, hai
+  cổng nháy, vệt chấm chỉ đường tới xe chắn, xe chắn nháy đỏ.
+- **Khi làm**: sửa `blockerOf`, `barrierOf`, bộ sinh màn và hoạt cảnh. Bộ
+  sinh phải cố ý xếp xe hướng vào cổng: bãi minh hoạ 25 xe rải ngẫu nhiên
+  chỉ có 3 xe qua cổng. Còn cần chốt: mở ở màn nào, tần suất.
 
 ### 4.10. Chỗ đỗ khoá, chỗ VIP (giai đoạn 11d: 11d-1 phần vẽ, 11d-2 chạm chỗ khoá, VIP)
 
@@ -2114,6 +2136,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Barie mở bằng thẻ từ, chìa chỉ mở xe khoá** (chủ dự án chốt sau mockup màn 48): thay "barie dùng chung chìa" để một màn có đủ 2 xe khoá và 2 barie; thẻ vàng / bạc hình chữ nhật. Barie cỡ cũ trong bãi (không đặt ngoài bãi vì vướng xe chạy vòng), mở từ màn 40 (đề xuất), 1–2 mỗi màn. **Ô bãi rộng tới 18 px sprite, xe giữ 16** (bỏ dải trời, đất hai bên) để barie không sát xe; không bớt hàng khách; màn hình thấp giữ ô 16. **Xe khoá phủ tối + viền hồng vuông góc**, ổ khoá cỡ cũ (ổ to gấp đôi trông như xe vàng / xe "?") |
 | 2026-12-24 | **Barie từ màn 40, mỗi màn 1–2 cái** (chủ dự án chốt): màn 40 có 1 barie, từ màn 41 mọi màn có 1 hoặc 2 barie ngẫu nhiên (không có màn nào từ 40 thiếu barie); `generatorVersion` 4 chỉ thêm barie và thẻ, bãi và lời giải mẫu giữ nguyên |
 | 2026-12-25 | **Nút thử thách hiện sẵn, khoá tới màn 10** (chủ dự án báo cập nhật app xong không thấy tính năng, chơi tới màn 10 mới thấy): trước màn 10 nút lịch xám có ổ khoá, chạm thì báo màn mở; mốc mở giữ màn 10 |
+| 2026-12-25 | **Duyệt mockup cổng không gian** (mục 4.13): kiểu A hố xoáy màu ngọc, một cặp cố định mỗi màn, hai chiều, hai cổng không cùng hàng / cột để xe không chạy vòng mãi. Vẫn để sau 1.0, chưa sửa code |
 
 ## 13. Còn cần chốt
 
