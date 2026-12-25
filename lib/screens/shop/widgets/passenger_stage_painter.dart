@@ -22,13 +22,12 @@ class PassengerStagePainter extends CustomPainter {
   static const _pavement = Color(0xFFD9D4C6);
   static const _joint = Color(0xFFC4BEAE);
   static const _shadow = Color(0x33000000);
-  static const double _margin = 21;
-  static const double _pixel = 4;
+  static const double _margin = 12;
 
   /// Seconds between two hops, the length of one and its height.
   static const double _gap = 0.35;
   static const double _hop = 0.45;
-  static const double _height = 14;
+  static const double _height = 12;
 
   /// How high passenger [index] is at [now].
   static double heightOf(int index, double now) {
@@ -43,17 +42,21 @@ class PassengerStagePainter extends CustomPainter {
     _ground(canvas, size);
     final shadow = Paint()..color = _shadow;
     const colors = BusColor.values;
-    final across = (colors.length / 2).ceil();
+    // Whole pixels, as big as six passengers side by side can be.
+    final pixel = (size.width / (colors.length * 17)).floorToDouble().clamp(
+      1.0,
+      4.0,
+    );
     for (var i = 0; i < colors.length; i++) {
       final center = Offset(
-        size.width / 2 + (i % across - (across - 1) / 2) * 84,
-        size.height / 2 + (i < across ? -32 : 40),
+        size.width / 2 + (i - (colors.length - 1) / 2) * pixel * 17,
+        size.height / 2 + 6,
       );
       canvas.drawRect(
         Rect.fromCenter(
-          center: center + const Offset(0, 7.5 * _pixel),
-          width: 9 * _pixel,
-          height: 2 * _pixel,
+          center: center + Offset(0, 7.5 * pixel),
+          width: 9 * pixel,
+          height: 2 * pixel,
         ),
         shadow,
       );
@@ -62,7 +65,7 @@ class PassengerStagePainter extends CustomPainter {
         skin,
         colors[i],
         center - Offset(0, heightOf(i, seconds.value)),
-        _pixel,
+        pixel,
         dpr: dpr,
       );
     }

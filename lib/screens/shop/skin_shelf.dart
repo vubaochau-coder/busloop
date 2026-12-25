@@ -47,7 +47,7 @@ final class SkinShelf {
     keyPrefix: 'skin',
     skins: SkinShop.skins,
     nameOf: (skin, l10n) => (skin as BusSkin).titleIn(l10n),
-    previewOf: (skin) => SkinPreviewPainter(skin as BusSkin),
+    previewOf: (skin) => SkinPreviewPainter(skin as BusSkin, sideways: true),
     wornIn: (services, inventory) =>
         SkinShop.worn(inventory, services.settings.state.busSkin),
     wear: (services, skin) =>

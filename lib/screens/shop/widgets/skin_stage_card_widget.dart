@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n_ext.dart';
 import '../../../economy/shop_skin.dart';
+import '../../../game/scene/stage_drive.dart';
 import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_button_widget.dart';
 import '../../../widgets/pixel_frame_painter.dart';
@@ -36,8 +37,6 @@ class SkinStageCardWidget extends StatelessWidget {
   /// Whether buses show their driving effects (a setting).
   final bool effects;
 
-  static const double stageHeight = 196;
-
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
@@ -50,11 +49,11 @@ class SkinStageCardWidget extends StatelessWidget {
         child: Column(
           children: [
             SizedBox(
-              height: stageHeight,
+              height: StageDrive.height,
               child: SkinStageWidget(skin: skin, effects: effects),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(14, 10, 12, 11),
+              padding: const EdgeInsets.fromLTRB(12, 6, 8, 5),
               child: Row(
                 children: [
                   Expanded(
@@ -64,7 +63,7 @@ class SkinStageCardWidget extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         color: PixelPalette.paperInk,
-                        fontSize: 20,
+                        fontSize: 18,
                         height: 1.1,
                         fontWeight: FontWeight.w800,
                       ),
@@ -86,7 +85,7 @@ class SkinStageCardWidget extends StatelessWidget {
     if (owned) {
       return PixelButtonWidget(
         label: worn ? l10n.shopSkinWorn : l10n.shopSkinWear,
-        height: 48,
+        height: 42,
         fontSize: 16,
         variant: PixelButtonVariant.secondary,
         onPressed: worn ? null : onWear,
@@ -94,7 +93,7 @@ class SkinStageCardWidget extends StatelessWidget {
     }
     return PixelButtonWidget(
       label: '$price',
-      height: 48,
+      height: 42,
       icon: const PixelIconWidget(PixelIcon.coin, size: 20),
       onPressed: onBuy,
     );

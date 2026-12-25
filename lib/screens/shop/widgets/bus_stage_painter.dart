@@ -24,6 +24,10 @@ class BusStagePainter extends CustomPainter {
   static const _lot = Color(0xFF3A3F47);
   static const _grid = Color(0x14FFFFFF);
 
+  /// Ground around the tiles of the lot, so that its edge runs on into
+  /// the edge of the wider road.
+  static const double _verge = (StageDrive.roadWidth - StageDrive.tile) / 2;
+
   @override
   void paint(Canvas canvas, Size size) {
     drive.resize(size);
@@ -98,7 +102,7 @@ class BusStagePainter extends CustomPainter {
           ..color = _curb
           ..strokeWidth = StageDrive.roadWidth + 6,
       )
-      ..drawRect(StageDrive.lot.inflate(3), fill..color = _curb)
+      ..drawRect(StageDrive.lot.inflate(_verge + 3), fill..color = _curb)
       ..drawPath(
         road,
         stroke
@@ -125,7 +129,7 @@ class BusStagePainter extends CustomPainter {
     const lot = StageDrive.lot;
     const tile = StageDrive.tile;
     final paint = Paint()..color = _lot;
-    canvas.drawRect(lot, paint);
+    canvas.drawRect(lot.inflate(_verge), paint);
     paint.color = _grid;
     for (var x = lot.left + tile; x < lot.right; x += tile) {
       canvas.drawRect(Rect.fromLTWH(x, lot.top, 1, lot.height), paint);

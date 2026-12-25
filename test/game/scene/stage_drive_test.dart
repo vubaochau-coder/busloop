@@ -5,7 +5,7 @@ import 'package:busloop/game/scene/stage_drive.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const size = Size(320, 196);
+  const size = Size(320, StageDrive.height);
 
   StageDrive driven(BusSkin skin, double seconds) {
     final drive = StageDrive(skin)..resize(size);
@@ -33,7 +33,8 @@ void main() {
   for (final width in [200.0, 314.0, 344.0, 600.0]) {
     test('it takes two bends, leaves on the right and starts over '
         '($width wide)', () {
-      final drive = StageDrive(BusSkin.city)..resize(Size(width, 196));
+      final drive = StageDrive(BusSkin.city)
+        ..resize(Size(width, StageDrive.height));
       final angles = <int>{};
       var left = false;
       var again = false;

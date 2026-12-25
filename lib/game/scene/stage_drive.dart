@@ -28,8 +28,12 @@ final class StageDrive {
   static const double pixel = 2;
   static const double tile = 16 * pixel;
 
-  /// The lot, in logical pixels: 4 tiles wide, 5 tiles high.
-  static const lot = Rect.fromLTWH(12, 18, 4 * tile, 5 * tile);
+  /// The lot, in logical pixels: 4 tiles wide and only 3 high, so that
+  /// the stage leaves room for the skins under it.
+  static const lot = Rect.fromLTWH(12, 8, 4 * tile, 3 * tile);
+
+  /// Height of the stage: the lot, and the road leaving its last row.
+  static const double height = 112;
   static const double roadWidth = 42;
 
   /// The buses that stay in the lot.
@@ -39,7 +43,7 @@ final class StageDrive {
       BusColor.yellow,
       length: 3,
       column: 1,
-      row: 1,
+      row: 0,
       heading: math.pi / 2,
     ),
   ];
@@ -49,7 +53,7 @@ final class StageDrive {
     BusColor.red,
     length: 2,
     column: 2,
-    row: 3,
+    row: 2,
     heading: math.pi / 2,
   );
 
@@ -81,10 +85,10 @@ final class StageDrive {
   /// out past the right edge.
   static Path roadOn(Size size) {
     final start = mover.poseIn(lot, tile).center;
-    const top = 40.0;
+    final top = lot.top + tile / 2;
     final room = size.width - lot.right;
     final bend = lot.right + room * 0.45;
-    final radius = math.min(40.0, room * 0.3);
+    final radius = math.min((start.dy - top) / 2, room * 0.3);
     final corner = Radius.circular(radius);
     return Path()
       ..moveTo(start.dx, start.dy)

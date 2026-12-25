@@ -32,7 +32,7 @@ class SkinCardWidget extends StatelessWidget {
   final bool picked;
   final VoidCallback onPick;
 
-  static const double height = 156;
+  static const double height = 110;
   static const _gold = Color(0xFFFFE9A8);
   static const _ring = Color(0xFFF2A900);
 
@@ -53,7 +53,7 @@ class SkinCardWidget extends StatelessWidget {
             highlight: picked ? _ring : const Color(0xFFFFFFFF),
           ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 10, 8, 9),
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
             child: Column(
               children: [
                 Expanded(
@@ -62,9 +62,8 @@ class SkinCardWidget extends StatelessWidget {
                     child: CustomPaint(painter: preview),
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 2),
                 _line(title, 14, PixelPalette.paperInk),
-                const SizedBox(height: 3),
                 SizedBox(height: 20, child: _state(context)),
               ],
             ),
