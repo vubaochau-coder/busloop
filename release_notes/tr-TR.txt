@@ -1,5 +1,3 @@
-• Yeni: Günlük görev! Her gün yeni bir seviye, Oyna'nın yanındaki takvim düğmesinde (10. seviyede açılır).
-• Tamamlanan her gün bir yıldız ve 20 altın verir (reklamla x2). Bir günü mü kaçırdın? Aynı ay içinde oyna.
-• Aylık kupalar için yıldız topla: 10'da bronz, 20'de gümüş, ayın her günü için altın kupa.
-• 30. seviyeden itibaren yeni: Gizemli otobüs, anahtarla açılan kilitli otobüs, kartla açılan bariyer.
-• Mağaza: Roket ve Yarış arabası otobüsleri, Astronot ve Yarışçı yolcuları, altınla.
+• Yeni: Otobüsler yolda canlandı! Bir otobüse dokun, farları yansın.
+• Roket kaplaması: arkasından alev çıkar.
+• Yarış arabası kaplaması: arkasında toz, virajlarda lastik izi bırakır.

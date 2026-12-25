@@ -1,5 +1,3 @@
-• Nouveau : le défi du jour ! Un niveau inédit chaque jour, via le bouton calendrier à côté de Jouer (dès le niveau 10).
-• Chaque jour réussi rapporte une étoile et 20 pièces (x2 avec une pub). Un jour manqué ? Rattrapez-le dans le mois.
-• Coupes du mois : bronze à 10 étoiles, argent à 20, or pour chaque jour du mois.
-• Nouveautés dès le niveau 30 : bus mystère, bus cadenassé et sa clé, barrière et sa carte.
-• Boutique : bus Fusée et Voiture de course, passagers Astronaute et Pilote, en pièces.
+• Nouveau : les bus s'animent ! Touche un bus et ses phares s'allument.
+• Skin Fusée : des flammes jaillissent à l'arrière.
+• Skin Voiture de course : de la poussière et des traces de pneus dans les virages.

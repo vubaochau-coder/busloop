@@ -1,5 +1,3 @@
-• Novo: Desafio diário! Um nível novo todo dia, no botão de calendário ao lado de Jogar (abre no nível 10).
-• Cada dia vencido dá uma estrela e 20 moedas (x2 com anúncio). Perdeu um dia? Jogue depois no mesmo mês.
-• Junte estrelas para as taças do mês: bronze com 10, prata com 20 e ouro com todos os dias.
-• Novidades a partir do nível 30: ônibus misterioso, ônibus trancado e chave, cancela e cartão.
-• Loja: ônibus Foguete e Carro de corrida, passageiros Astronauta e Piloto, com moedas.
+• Novidade: os ônibus ganharam vida! Toque em um ônibus e os faróis se acendem.
+• Skin Foguete: solta chamas pela traseira.
+• Skin Carro de corrida: levanta poeira e deixa marcas de pneu nas curvas.

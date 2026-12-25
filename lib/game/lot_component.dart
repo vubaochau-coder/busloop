@@ -15,6 +15,8 @@ import 'painters/lock_painter.dart';
 import 'painters/unlock_painter.dart';
 import 'painters/ground_painter.dart';
 import 'painters/passenger_painter.dart';
+import 'painters/skin_light_painter.dart';
+import 'painters/skin_trail_painter.dart';
 import 'layout/scene_layout.dart';
 import 'scene/bus_phase.dart';
 import 'scene/lot_scene_status.dart';
@@ -22,6 +24,7 @@ import 'scene/scene_effects.dart';
 import 'scene/lamp_planner.dart';
 import 'scene/scenery_planner.dart';
 import 'scene/scenery_spot.dart';
+import 'scene/skin_trails.dart';
 
 /// Draws the level in logical pixels and turns taps into lot tiles.
 class LotComponent extends PositionComponent
@@ -64,10 +67,18 @@ class LotComponent extends PositionComponent
       lamps: _lamps,
       ambience: game.ambience,
     );
+    final trails = SkinTrailPainter(
+      layout.busTile / 16,
+      phase: game.ambience.phase,
+    )..paintMarks(canvas, scene.trails, scene.clock);
     UnlockPainter(layout.busTile).paint(canvas, scene.effects, scene.clock);
     BarrierPainter.of(
       layout,
     ).paint(canvas, layout, scene.barriers, scene.clock);
+    // On the ground, under the buses in the lot, so that no light tints
+    // another bus's color.
+    trails.paintDust(canvas, scene.trails);
+    _lights(canvas, layout.busTile / 16);
     for (final bus in game.board.lot.buses) {
       _lotBus(canvas, buses, bus);
     }
@@ -115,6 +126,27 @@ class LotComponent extends PositionComponent
     LockPainter(layout.busTile).paintMoving(canvas, scene.locks, scene.clock);
     BarrierPainter.of(layout).paintFlights(canvas, scene.barriers, scene.clock);
     const EffectsPainter().paint(canvas, scene.effects, scene.clock);
+  }
+
+  /// Headlights and flames of the buses tapped and on the road (roadmap 10).
+  void _lights(Canvas canvas, double pixel) {
+    final scene = game.scene;
+    final skin = game.skinOf();
+    if (!SkinLightPainter.lights(skin)) return;
+    final painter = SkinLightPainter(pixel, phase: game.ambience.phase);
+    for (final bus in scene.buses) {
+      final waiting = bus.phase == BusPhase.waiting && !bus.craned;
+      if (!waiting && !SkinTrails.onRoad(bus.phase)) continue;
+      painter.paint(
+        canvas,
+        waiting ? bus.from : scene.poseOf(bus),
+        bus.bus.length,
+        skin,
+        scene.clock,
+        idle: !SkinTrails.thrusting(bus, scene.clock),
+        seed: bus.bus.id,
+      );
+    }
   }
 
   void _lotBus(Canvas canvas, BusSpritePainter painter, Bus bus) {
