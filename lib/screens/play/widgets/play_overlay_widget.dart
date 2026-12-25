@@ -62,7 +62,11 @@ class PlayOverlayWidget extends StatelessWidget {
     }
     final mechanic = state.mechanic;
     if (mechanic != null) {
-      return MechanicWidget(mechanic: mechanic, onDone: cubit.mechanicSeen);
+      return MechanicWidget(
+        key: ValueKey(mechanic),
+        mechanic: mechanic,
+        onDone: cubit.mechanicSeen,
+      );
     }
     return switch (state.phase) {
       PlayPhase.won => WinCelebrationWidget(

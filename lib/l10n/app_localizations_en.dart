@@ -430,4 +430,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'Use';
+
+  @override
+  String challengeLocked(int level) {
+    return 'Daily challenge opens at level $level';
+  }
 }

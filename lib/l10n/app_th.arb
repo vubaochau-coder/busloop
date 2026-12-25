@@ -125,5 +125,6 @@
   "skinRocket": "จรวด",
   "skinRaceCar": "รถแข่ง",
   "shopSkinWorn": "ใช้อยู่",
-  "shopSkinWear": "ใช้"
+  "shopSkinWear": "ใช้",
+  "challengeLocked": "ภารกิจประจำวันเปิดที่ด่าน {level}"
 }

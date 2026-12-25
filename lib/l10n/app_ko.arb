@@ -125,5 +125,6 @@
   "skinRocket": "로켓",
   "skinRaceCar": "레이싱카",
   "shopSkinWorn": "사용 중",
-  "shopSkinWear": "사용"
+  "shopSkinWear": "사용",
+  "challengeLocked": "일일 챌린지는 레벨 {level}에서 열려요"
 }

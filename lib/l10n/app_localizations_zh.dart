@@ -411,6 +411,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shopSkinWear => '使用';
+
+  @override
+  String challengeLocked(int level) {
+    return '每日挑战在第 $level 关开启';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -820,4 +825,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shopSkinWear => '使用';
+
+  @override
+  String challengeLocked(int level) {
+    return '每日挑戰在第 $level 關開啟';
+  }
 }

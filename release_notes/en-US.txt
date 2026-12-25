@@ -1,4 +1,4 @@
-• New: Daily challenge! A new level every day from level 10, opened from the calendar button next to Play.
+• New: Daily challenge! A new level every day, opened from the calendar button next to Play (unlocks at level 10).
 • Every day solved earns a star and 20 coins (x2 with an ad). Missed a day? Play it later in the same month.
 • Collect stars for monthly cups: bronze at 10, silver at 20, gold for every day of the month.
 • New mechanics: Mystery bus (level 30), locked bus opened by a key (level 35), barrier opened by a card (level 40).

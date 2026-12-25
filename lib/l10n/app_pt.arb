@@ -125,5 +125,6 @@
   "skinRocket": "Foguete",
   "skinRaceCar": "Carro de corrida",
   "shopSkinWorn": "Em uso",
-  "shopSkinWear": "Usar"
+  "shopSkinWear": "Usar",
+  "challengeLocked": "O desafio diário abre no nível {level}"
 }

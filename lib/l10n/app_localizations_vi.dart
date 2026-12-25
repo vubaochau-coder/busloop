@@ -427,4 +427,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'Dùng';
+
+  @override
+  String challengeLocked(int level) {
+    return 'Thử thách hằng ngày mở ở màn $level';
+  }
 }

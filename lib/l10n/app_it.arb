@@ -125,5 +125,6 @@
   "skinRocket": "Razzo",
   "skinRaceCar": "Auto da corsa",
   "shopSkinWorn": "In uso",
-  "shopSkinWear": "Usa"
+  "shopSkinWear": "Usa",
+  "challengeLocked": "La sfida del giorno si apre al livello {level}"
 }

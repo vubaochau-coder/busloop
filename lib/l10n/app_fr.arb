@@ -125,5 +125,6 @@
   "skinRocket": "Fusée",
   "skinRaceCar": "Voiture de course",
   "shopSkinWorn": "Utilisé",
-  "shopSkinWear": "Utiliser"
+  "shopSkinWear": "Utiliser",
+  "challengeLocked": "Le défi du jour s'ouvre au niveau {level}"
 }

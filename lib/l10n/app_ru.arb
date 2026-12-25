@@ -125,5 +125,6 @@
   "skinRocket": "Ракета",
   "skinRaceCar": "Болид",
   "shopSkinWorn": "Выбран",
-  "shopSkinWear": "Выбрать"
+  "shopSkinWear": "Выбрать",
+  "challengeLocked": "Ежедневное испытание откроется на уровне {level}"
 }

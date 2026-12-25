@@ -125,5 +125,6 @@
   "skinRocket": "火箭",
   "skinRaceCar": "赛车",
   "shopSkinWorn": "使用中",
-  "shopSkinWear": "使用"
+  "shopSkinWear": "使用",
+  "challengeLocked": "每日挑战在第 {level} 关开启"
 }

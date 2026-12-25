@@ -125,5 +125,6 @@
   "skinRocket": "Rakete",
   "skinRaceCar": "Rennwagen",
   "shopSkinWorn": "Aktiv",
-  "shopSkinWear": "Nutzen"
+  "shopSkinWear": "Nutzen",
+  "challengeLocked": "Die tägliche Herausforderung öffnet ab Level {level}"
 }

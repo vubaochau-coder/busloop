@@ -432,4 +432,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'Выбрать';
+
+  @override
+  String challengeLocked(int level) {
+    return 'Ежедневное испытание откроется на уровне $level';
+  }
 }

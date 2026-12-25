@@ -31,7 +31,7 @@ void main() {
     expect(cubit.state.mechanic, Mechanic.hiddenBus);
     expect(cubit.state.introducing, isTrue);
     expect(store.savedProgress.mechanicsSeen, {Mechanic.hiddenBus});
-    cubit.mechanicSeen();
+    await cubit.mechanicSeen();
     expect(cubit.state.mechanic, isNull);
     await cubit.meet(withHidden(hidden: true));
     expect(cubit.state.mechanic, isNull);
@@ -55,6 +55,38 @@ void main() {
     await cubit.meet(locked);
     expect(cubit.state.mechanic, Mechanic.lockedBus);
     expect(store.savedProgress.mechanicsSeen, {Mechanic.lockedBus});
+  });
+
+  test('a level with several new mechanics shows a card for each', () async {
+    final sample = sampleLevel();
+    final both = LevelSpec(
+      width: sample.width,
+      height: sample.height,
+      buses: [
+        for (final bus in sample.buses)
+          bus.id == 3
+              ? bus.withLock(LockKind.gold)
+              : bus.id == 2
+              ? bus.asHidden()
+              : bus,
+      ],
+      columns: sample.columns,
+      bayCount: sample.bayCount,
+      keys: const [KeySpot(column: 0, row: 0, lock: LockKind.gold)],
+    );
+    final store = MemoryGameStore();
+    final cubit = await loaded(store);
+    await cubit.meet(both);
+    expect(cubit.state.mechanic, Mechanic.hiddenBus);
+    await cubit.mechanicSeen();
+    expect(cubit.state.mechanic, Mechanic.lockedBus);
+    expect(store.savedProgress.mechanicsSeen, {
+      Mechanic.hiddenBus,
+      Mechanic.lockedBus,
+    });
+    await cubit.mechanicSeen();
+    expect(cubit.state.mechanic, isNull);
+    expect(cubit.state.introducing, isFalse);
   });
 
   test('a plain level shows no card', () async {

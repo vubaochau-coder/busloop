@@ -401,5 +401,14 @@
   },
   "@shopSkinWear": {
     "description": "Button that switches the buses to a skin already bought."
+  },
+  "challengeLocked": "Daily challenge opens at level {level}",
+  "@challengeLocked": {
+    "description": "Notice when the locked calendar button on the home screen is tapped",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   }
 }

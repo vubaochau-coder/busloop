@@ -878,6 +878,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use'**
   String get shopSkinWear;
+
+  /// Notice when the locked calendar button on the home screen is tapped
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge opens at level {level}'**
+  String challengeLocked(int level);
 }
 
 class _AppLocalizationsDelegate

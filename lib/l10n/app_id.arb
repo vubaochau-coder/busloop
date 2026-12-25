@@ -125,5 +125,6 @@
   "skinRocket": "Roket",
   "skinRaceCar": "Mobil balap",
   "shopSkinWorn": "Dipakai",
-  "shopSkinWear": "Pakai"
+  "shopSkinWear": "Pakai",
+  "challengeLocked": "Tantangan harian terbuka di level {level}"
 }

@@ -414,4 +414,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shopSkinWear => '使う';
+
+  @override
+  String challengeLocked(int level) {
+    return 'デイリーチャレンジはレベル$levelで解放';
+  }
 }

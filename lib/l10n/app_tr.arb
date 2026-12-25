@@ -125,5 +125,6 @@
   "skinRocket": "Roket",
   "skinRaceCar": "Yarış arabası",
   "shopSkinWorn": "Kullanılıyor",
-  "shopSkinWear": "Kullan"
+  "shopSkinWear": "Kullan",
+  "challengeLocked": "Günlük görev {level}. seviyede açılır"
 }

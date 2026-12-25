@@ -431,4 +431,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'Kullan';
+
+  @override
+  String challengeLocked(int level) {
+    return 'Günlük görev $level. seviyede açılır';
+  }
 }

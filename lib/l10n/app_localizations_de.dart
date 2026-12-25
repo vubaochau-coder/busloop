@@ -436,4 +436,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'Nutzen';
+
+  @override
+  String challengeLocked(int level) {
+    return 'Die tägliche Herausforderung öffnet ab Level $level';
+  }
 }

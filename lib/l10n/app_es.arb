@@ -125,5 +125,6 @@
   "skinRocket": "Cohete",
   "skinRaceCar": "Coche de carreras",
   "shopSkinWorn": "En uso",
-  "shopSkinWear": "Usar"
+  "shopSkinWear": "Usar",
+  "challengeLocked": "El reto diario se abre en el nivel {level}"
 }
