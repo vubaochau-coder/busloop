@@ -1,1 +1,4 @@
+• Skin Carro de corrida: agora dá para ver o piloto na rua.
+• Skin Foguete: jatos de gás nas curvas e na ré.
+• Os ônibus não giram mais de repente ao sair.
 • A saída do pátio está duas vezes mais larga: os ônibus têm mais espaço para sair.

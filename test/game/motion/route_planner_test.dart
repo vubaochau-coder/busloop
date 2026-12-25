@@ -9,6 +9,7 @@ import 'package:busloop/game/layout/scene_layout.dart';
 import 'package:busloop/game/motion/path_track.dart';
 import 'package:busloop/game/motion/pose.dart';
 import 'package:busloop/game/motion/route_planner.dart';
+import 'package:busloop/game/sprites/bus_pixels.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 SceneLayout _layout(int lotWidth) => SceneLayout.fit(
@@ -70,6 +71,49 @@ void main() {
               lessThan(0.4),
               reason: '$lotWidth $heading bay $bay',
             );
+          }
+        }
+      }
+    }
+  });
+
+  test('a bus facing up in a column near the L lane never spins round, nor '
+      'between its way out and its way in', () {
+    for (final lotWidth in [6, 9, 11]) {
+      final l = _layout(lotWidth);
+      final planner = RoutePlanner(l);
+      for (final length in [2, 3]) {
+        for (var x = 0; x < 4; x++) {
+          for (var y = 0; y < 3; y++) {
+            final bus = Bus(
+              id: 1,
+              x: x,
+              y: y,
+              length: length,
+              heading: Heading.up,
+              color: BusColor.red,
+            );
+            final reason = '$lotWidth: $length long at $x, $y';
+            final drive = planner.drive(bus);
+            final end = drive.poseAt(drive.length);
+            final enter = planner.enter(end, 2, length);
+            final joint = enter.poseAt(0).angle - end.angle;
+            expect(math.cos(joint), greaterThan(0.99), reason: reason);
+            for (final track in [drive, enter]) {
+              expect(
+                _sharpestTurn(track, l.tile),
+                lessThan(0.6),
+                reason: reason,
+              );
+            }
+            final nose = end.center.dx - busPixelLength(length) / 32 * l.tile;
+            if (end.angle != 0) {
+              expect(
+                nose,
+                greaterThanOrEqualTo(l.ringLeftX + l.ring / 2 - 1e-6),
+                reason: '$reason waits clear of the L lane',
+              );
+            }
           }
         }
       }

@@ -5,9 +5,11 @@ import '../../economy/bus_skin.dart';
 import '../ambience/day_phase.dart';
 import '../motion/pose.dart';
 import '../sprites/bus_pixels.dart';
+import 'rocket_fire_painter.dart';
 
 /// The lights a bus shows once tapped, by its skin (roadmap 10): the city
-/// bus turns its headlights on, the rocket fires its nozzle. Drawn just
+/// bus turns its headlights on, the rocket fires its nozzle and its jets
+/// ([RocketFirePainter]). Drawn just
 /// before the bus, so the bus covers where they start. [pixel] is one
 /// sprite pixel; [phase] makes the headlights stronger at night.
 final class SkinLightPainter {
@@ -17,10 +19,6 @@ final class SkinLightPainter {
   final DayPhase phase;
 
   static const _beamColor = Color(0xFFFFE9A8);
-  static const _glow = Color(0xFFFFB54D);
-  static const _flame = Color(0xFFFFD27A);
-  static const _hot = Color(0xFFFFF3B0);
-  static const _core = Color(0xFFFFFFFF);
 
   /// Headlights across from the middle and how far they reach, in sprite
   /// pixels.
@@ -32,7 +30,8 @@ final class SkinLightPainter {
 
   /// The lights of a bus of [length] with [skin] at [pose]; [idle] when
   /// it waits on the road (a smaller flame), [seed] keeps buses from
-  /// flickering together.
+  /// flickering together. [turn] is how fast it turns (radians a second,
+  /// clockwise above 0) and [backing] whether it backs out of its bay.
   void paint(
     Canvas canvas,
     Pose pose,
@@ -41,6 +40,8 @@ final class SkinLightPainter {
     double now, {
     bool idle = false,
     int seed = 0,
+    double turn = 0,
+    bool backing = false,
   }) {
     if (!lights(skin)) return;
     final long = busPixelLength(length).toDouble();
@@ -52,7 +53,14 @@ final class SkinLightPainter {
     if (skin == BusSkin.city) {
       _beams(canvas, -long / 2 + 1);
     } else {
-      _flameAt(canvas, long / 2, _flicker(now, seed), idle);
+      const RocketFirePainter().paint(
+        canvas,
+        length,
+        flicker: _flicker(now, seed),
+        idle: idle,
+        turn: turn,
+        backing: backing,
+      );
     }
     canvas.restore();
   }
@@ -118,46 +126,5 @@ final class SkinLightPainter {
     final a = math.sin(now * 37 + seed * 1.7);
     final b = math.sin(now * 23 + seed * 0.9);
     return ((a + b) / 4 + 0.5).clamp(0.0, 1.0);
-  }
-
-  /// The flame out of the nozzle at the back row [back]: a warm glow, then
-  /// pixel rows narrowing behind, white at the core.
-  void _flameAt(Canvas canvas, double back, double flicker, bool idle) {
-    final length = idle ? 2.5 + flicker * 1.5 : 8 + flicker * 5;
-    final glowAt = Offset(0, back + length * 0.4);
-    canvas.drawCircle(
-      glowAt,
-      length,
-      Paint()
-        ..shader = Gradient.radial(glowAt, length, [
-          _glow.withValues(alpha: 0.45),
-          _glow.withValues(alpha: 0),
-        ]),
-    );
-    final fill = Paint()..isAntiAlias = false;
-    for (final (color, width, share) in [
-      (_flame, idle ? 5 : 7, 1.0),
-      (_hot, idle ? 3 : 5, 0.7),
-      (_core, idle ? 1 : 3, 0.4),
-    ]) {
-      fill.color = color;
-      _taper(canvas, fill, back, (length * share).roundToDouble(), width);
-    }
-  }
-
-  /// Rows from [back], [width] pixels wide at first, narrowing by two
-  /// pixels a third of the way along each time, [length] rows in all.
-  void _taper(
-    Canvas canvas,
-    Paint fill,
-    double back,
-    double length,
-    int width,
-  ) {
-    for (var row = 0; row < length; row++) {
-      final narrow = (row * 3 / math.max(length, 1)).floor() * 2;
-      final w = math.max(1, width - narrow).toDouble();
-      canvas.drawRect(Rect.fromLTWH(-w / 2, back + row, w, 1), fill);
-    }
   }
 }

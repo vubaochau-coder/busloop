@@ -127,7 +127,17 @@ final class StageDrive {
   }
 
   /// Where the mover is now.
-  Pose get pose {
+  Pose get pose => _poseAt(travelled);
+
+  /// How fast the mover turns, in radians a second, clockwise above 0.
+  double get turn {
+    const step = 2.0;
+    final from = _poseAt(math.max(0, travelled - step));
+    final to = _poseAt(travelled + step);
+    return from.turnTo(to) / (2 * step) * speed;
+  }
+
+  Pose _poseAt(double travelled) {
     final way = _way;
     if (way == null || !driving) return mover.poseIn(lot, tile);
     final at = way.getTangentForOffset(math.min(travelled, way.length))!;

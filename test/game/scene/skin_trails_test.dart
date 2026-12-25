@@ -145,6 +145,33 @@ void main() {
     const turned = RoutePlanner.leaveSeconds * RoutePlanner.backingShare;
     expect(SkinTrails.thrusting(bus, turned - 0.01), isFalse);
     expect(SkinTrails.thrusting(bus, turned + 0.01), isTrue);
+    expect(SkinTrails.backing(bus, turned - 0.01), isTrue);
+    expect(SkinTrails.backing(bus, turned + 0.01), isFalse);
+  });
+
+  test('a bus turns at the rate its picture does', () {
+    final scene = _tapped();
+    final bus = scene.buses.single;
+    var turned = 0.0;
+    var seen = 0.0;
+    var most = 0.0;
+    expect(scene.turnOf(bus), 0);
+    for (var i = 0; i < 900 && bus.phase != BusPhase.parked; i++) {
+      final (phase, last) = (bus.phase, scene.poseOf(bus));
+      scene.update(dt);
+      if (bus.phase != phase) continue;
+      turned += scene.turnOf(bus) * dt;
+      seen += last.turnTo(scene.poseOf(bus));
+      expect(turned, closeTo(seen, 0.3));
+      most = math.max(most, seen.abs());
+    }
+    expect(bus.phase, BusPhase.parked);
+    expect(scene.turnOf(bus), 0, reason: 'standing');
+    expect(most, greaterThan(1), reason: 'it took a bend');
+    bus
+      ..phase = BusPhase.leaving
+      ..phaseAt = scene.clock - 0.3;
+    expect(scene.turnOf(bus), greaterThan(0), reason: 'nose to the right');
   });
 
   test('points on a bus turn with it', () {

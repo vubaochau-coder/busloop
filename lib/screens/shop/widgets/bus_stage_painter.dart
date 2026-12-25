@@ -48,6 +48,7 @@ class BusStagePainter extends CustomPainter {
         drive.skin,
         drive.clock,
         idle: !drive.driving,
+        turn: drive.turn,
       );
     }
     final buses = BusSpritePainter(StageDrive.tile, skin: drive.skin);

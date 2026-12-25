@@ -60,6 +60,10 @@ final class SkinTrails {
     _ => false,
   };
 
+  /// Whether [bus] backs out of its bay at scene time [now].
+  static bool backing(VisualBus bus, double now) =>
+      bus.phase == BusPhase.leaving && !thrusting(bus, now);
+
   /// The point [x], [y] sprite pixels from the middle of a bus at [pose]
   /// ([y] towards the back), on screen; [pixel] is one sprite pixel.
   static Offset at(Pose pose, double x, double y, double pixel) {
@@ -119,11 +123,7 @@ final class SkinTrails {
     if (last == null || dt <= 0) return;
     final moved = (pose.center - last.center).distance;
     if (moved < pixel * 0.05) return;
-    final turn = math.atan2(
-      math.sin(pose.angle - last.angle),
-      math.cos(pose.angle - last.angle),
-    );
-    if (turn.abs() / dt > skidTurnRate) {
+    if (last.turnTo(pose).abs() / dt > skidTurnRate) {
       for (final side in [-wheelSide, wheelSide]) {
         marks.add(
           SkidMark(at(last, side, 0, pixel), at(pose, side, 0, pixel), now),
