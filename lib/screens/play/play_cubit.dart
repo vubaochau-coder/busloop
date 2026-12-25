@@ -8,13 +8,16 @@ import '../../data/game_store.dart';
 import '../../data/inventory.dart';
 import '../../data/mechanic.dart';
 import '../../data/progress.dart';
+import '../../data/unfinished_level.dart';
 import '../../economy/challenge_day.dart';
 import '../../economy/daily_challenges.dart';
 import '../../economy/economy_config.dart';
 import '../../economy/wallet.dart';
 import '../../economy/wallet_change.dart';
 import '../../engine/commands/booster_kind.dart';
+import '../../engine/level/daily_level.dart';
 import '../../engine/level/level_spec.dart';
+import '../../engine/rules/board.dart';
 import 'play_state.dart';
 
 /// The rules around a level (roadmap 4.6, 4.7, 10): coins, boosters, revive,
@@ -43,15 +46,74 @@ class PlayCubit extends Cubit<PlayState> {
   Progress _progress = const Progress();
   StreamSubscription<Inventory>? _walletSub;
 
+  /// The level [load] found left before its end, until the screen opens it.
+  UnfinishedLevel? _unfinished;
+
+  /// Whether the board opened was left with its jam card showing.
+  bool _jamCounted = false;
+
   /// Reads the saved game and starts the current level, or the level of
-  /// the daily challenge day played.
+  /// the daily challenge day played, as it was left if it was.
   Future<void> load() async {
     _walletSub ??= wallet.changes.listen(_show);
     _progress = await store.progress();
     final inventory = await wallet.load();
     final levelNumber = state.challenge?.levelNumber ?? _progress.levelNumber;
     emit(state.copyWith(levelNumber: levelNumber, inventory: inventory));
+    await _dropStale(levelNumber);
+    final unfinished = await store.unfinishedLevel(levelNumber);
     await _startLevel(levelNumber);
+    if (unfinished == null) return;
+    _unfinished = unfinished;
+    _jamCounted = unfinished.jammed;
+    emit(state.copyWith(adReviveUsed: unfinished.adReviveUsed));
+  }
+
+  /// Forgets the levels that can no longer be gone on with: of the main
+  /// run every level but the current one, of the daily challenge the days
+  /// of past months.
+  Future<void> _dropStale(int levelNumber) {
+    final day = state.challenge;
+    if (day == null) {
+      return store.dropUnfinishedLevels(
+        (n) => n < DailyLevel.firstLevelNumber && n != levelNumber,
+      );
+    }
+    final first = DailyChallenges.levelNumberOf(day.year, day.month, 1);
+    return store.dropUnfinishedLevels(
+      (n) => n >= DailyLevel.firstLevelNumber && n < first,
+    );
+  }
+
+  /// The level to go on with, once; `null` when it starts afresh.
+  UnfinishedLevel? takeUnfinished() {
+    final unfinished = _unfinished;
+    _unfinished = null;
+    return unfinished;
+  }
+
+  /// Saves [board] as [level] stands now, after [taps] and [seconds] of
+  /// play: after every change, so that nothing is lost however the app ends.
+  Future<void> keep(LevelSpec level, Board board, int taps, int seconds) async {
+    final jammed = state.phase == PlayPhase.jammed;
+    if (state.phase != PlayPhase.playing && !jammed) return;
+    if (!jammed) _jamCounted = false;
+    await store.saveUnfinishedLevel(
+      UnfinishedLevel(
+        levelNumber: state.levelNumber,
+        level: level,
+        board: board,
+        adReviveUsed: state.adReviveUsed,
+        jammed: jammed,
+        taps: taps,
+        seconds: seconds,
+      ),
+    );
+  }
+
+  Future<void> _dropLevel() {
+    final levelNumber = state.levelNumber;
+    return store.dropUnfinishedLevels((n) => n == levelNumber);
   }
 
   /// The level is won: coins, and the saved level moves on (a daily
@@ -74,6 +136,7 @@ class PlayCubit extends Cubit<PlayState> {
       levelsWon: _progress.levelsWon + 1,
     );
     await store.saveProgress(_progress);
+    await _dropLevel();
     _show(await wallet.apply(WalletChange(coins: coins)));
   }
 
@@ -82,6 +145,7 @@ class PlayCubit extends Cubit<PlayState> {
   Future<void> _wonChallenge(ChallengeDay challenge) async {
     emit(state.copyWith(phase: PlayPhase.won, winCoins: 0));
     final coins = await challenges!.solve(challenge.day);
+    await _dropLevel();
     _show(wallet.inventory);
     emit(state.copyWith(winCoins: coins, coinsDoubled: false));
   }
@@ -97,12 +161,15 @@ class PlayCubit extends Cubit<PlayState> {
     return true;
   }
 
-  /// The level is jammed: the jam card shows.
-  Future<void> jammed() async {
-    if (state.phase != PlayPhase.playing) return;
+  /// The level is jammed: the jam card shows. False when it is a jam from
+  /// before the level was left, already counted.
+  bool jammed() {
+    if (state.phase != PlayPhase.playing) return false;
     emit(state.copyWith(phase: PlayPhase.jammed));
+    if (_jamCounted) return false;
     _progress = _progress.copyWith(jams: _progress.jams + 1);
-    await store.saveProgress(_progress);
+    unawaited(store.saveProgress(_progress));
+    return true;
   }
 
   /// First revive of the level: an ad. True when the board may be revived.
@@ -177,8 +244,11 @@ class PlayCubit extends Cubit<PlayState> {
   Future<void> nextLevel() => _startLevel(_progress.levelNumber);
 
   /// The same level from the start (a fresh ad revive too).
-  void restart() =>
-      emit(state.copyWith(phase: PlayPhase.playing, adReviveUsed: false));
+  void restart() {
+    _jamCounted = false;
+    unawaited(_dropLevel());
+    emit(state.copyWith(phase: PlayPhase.playing, adReviveUsed: false));
+  }
 
   /// The unlock announcement was seen.
   void unlockSeen() => emit(state.copyWith(unlocked: () => null));

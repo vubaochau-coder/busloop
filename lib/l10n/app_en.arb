@@ -104,6 +104,8 @@
   "jamRevive": "Revive",
   "jamOrUseBooster": "or use a booster below",
   "jamRestart": "Play again",
+  "restartTitle": "Play this level again?",
+  "restartBody": "The level starts over. Boosters and coins spent are not returned.",
   "unlockTitle": "New booster: {name}",
   "@unlockTitle": {
     "placeholders": {

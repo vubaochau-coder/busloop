@@ -9,9 +9,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../ads/ad_service.dart';
 import '../../app_services.dart';
 import '../../economy/challenge_day.dart';
-import '../../engine/commands/booster_kind.dart';
 import '../../engine/commands/revive_command.dart';
 import '../../engine/level/level_source.dart';
+import '../../engine/level/level_spec.dart';
 import '../../engine/rules/board_status.dart';
 import '../../game/lot_game.dart';
 import '../../settings/scene_choice.dart';
@@ -25,14 +25,12 @@ import 'play_cubit.dart';
 import 'play_feedback.dart';
 import 'play_report.dart';
 import 'play_state.dart';
-import '../../widgets/pixel_sheet_widget.dart';
 import '../settings/settings_sheet_widget.dart';
-import 'widgets/booster_bar_widget.dart';
-import 'widgets/booster_help_widget.dart';
-import 'widgets/hud_widget.dart';
 import '../../widgets/pixel_loading_widget.dart';
 import '../../widgets/pixel_toast_widget.dart';
+import 'widgets/play_booster_bar_widget.dart';
 import 'widgets/play_overlay_widget.dart';
+import 'widgets/play_hud_widget.dart';
 import '../../core/l10n_ext.dart';
 
 /// The play screen (roadmap 5): HUD, the Flame scene, the booster bar and
@@ -115,10 +113,12 @@ class _PlayScreenState extends State<PlayScreen> {
     await _openLevel(_cubit.state.levelNumber);
   }
 
-  /// Builds [levelNumber] off the UI thread (past the seed list the seed
-  /// search runs) and starts it.
+  /// Goes on with [levelNumber] as it was left, or builds it off the UI
+  /// thread (past the seed list the seed search runs) and starts it.
   Future<void> _openLevel(int levelNumber) async {
-    final level = await compute(_source!.specFor, levelNumber);
+    final left = _cubit.takeUnfinished();
+    final LevelSpec level =
+        left?.level ?? await compute(_source!.specFor, levelNumber);
     if (!mounted) return;
     setState(() {
       _picking = false;
@@ -126,7 +126,10 @@ class _PlayScreenState extends State<PlayScreen> {
       if (game == null) {
         _game = LotGame(
           level: level,
+          board: left?.board,
           vip: _shop.vip,
+          taps: left?.taps ?? 0,
+          onChanged: _keep,
           onCue: _feedback.cue,
           onSettled: _onSettled,
           onBayTap: _bays.tap,
@@ -139,8 +142,14 @@ class _PlayScreenState extends State<PlayScreen> {
         game.start(level);
       }
     });
-    _started();
+    left == null ? _started() : _report.resumed(left.seconds);
     await _cubit.meet(level);
+  }
+
+  /// Saves the level as it stands, to go on with it later.
+  void _keep() {
+    final game = _game!;
+    unawaited(_cubit.keep(game.level, game.board, game.taps, _report.seconds));
   }
 
   void _started() => _report.started(_cubit.state, vip: _shop.vip);
@@ -157,8 +166,8 @@ class _PlayScreenState extends State<PlayScreen> {
         _cubit.won();
       case BoardStatus.jammed:
         _feedback.jammed();
-        _report.jammed(_cubit.state, taps: game.taps);
-        _cubit.jammed();
+        if (_cubit.jammed()) _report.jammed(_cubit.state, taps: game.taps);
+        _keep();
       case BoardStatus.playing:
         break;
     }
@@ -235,10 +244,6 @@ class _PlayScreenState extends State<PlayScreen> {
     );
   }
 
-  /// The level that unlocks [kind], or null once it is unlocked.
-  int? _lockedUntil(BoosterKind kind) =>
-      _cubit.isUnlocked(kind) ? null : _cubit.economy.unlockLevels[kind];
-
   Widget _playing(BuildContext context, LotGame game, PlayState state) {
     final l10n = context.l10n;
     game
@@ -247,20 +252,15 @@ class _PlayScreenState extends State<PlayScreen> {
       ..bayPrice = _cubit.economy.bayPrice
       ..bayByAd = _cubit.bayByAd
       ..paused = state.introducing;
-    final economy = _cubit.economy;
     return Column(
       children: [
-        ListenableBuilder(
-          listenable: _celebration,
-          builder: (context, _) => HudWidget(
-            levelNumber: state.levelNumber,
-            challenge: state.challenge?.date,
-            coins: _celebration.shownCoins(state),
-            walletKey: _celebration.walletKey,
-            onSettings: () => SettingsSheetWidget.show(context, _services),
-            onHome: () => Navigator.maybePop(context),
-            onShop: () => _shop.openShop(context),
-          ),
+        PlayHudWidget(
+          cubit: _cubit,
+          game: game,
+          celebration: _celebration,
+          onRestart: _restart,
+          onSettings: () => SettingsSheetWidget.show(context, _services),
+          onShop: () => _shop.openShop(context),
         ),
         Expanded(
           child: Stack(
@@ -282,16 +282,10 @@ class _PlayScreenState extends State<PlayScreen> {
             ],
           ),
         ),
-        BoosterBarWidget(
-          countOf: state.inventory.countOf,
-          picking: _picking ? BoosterKind.crane : null,
-          unlockLevelOf: _lockedUntil,
-          price: economy.boosterPrice,
+        PlayBoosterBarWidget(
+          cubit: _cubit,
+          picking: _picking,
           onUse: _boosters.use,
-          onHelp: () => PixelSheetWidget.show<void>(
-            context,
-            (_) => BoosterHelpWidget(unlockLevelOf: _lockedUntil),
-          ),
         ),
       ],
     );

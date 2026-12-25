@@ -9,11 +9,13 @@ import 'inventory.dart';
 import 'premium.dart';
 import 'progress.dart';
 import 'settings.dart';
+import 'unfinished_level.dart';
 import 'weekly_deals.dart';
 
-/// [GameStore] in six Hive boxes (roadmap 3.3), one JSON string with a
-/// `"v"` field per box under the key `data`. An unreadable value counts as
-/// a new player.
+/// [GameStore] in seven Hive boxes (roadmap 3.3), one JSON string with a
+/// `"v"` field per box under the key `data` (unfinished levels: one per
+/// level number). An unreadable value counts as a new player, or a level
+/// not started.
 final class HiveGameStore implements GameStore {
   HiveGameStore(
     this._settings,
@@ -22,6 +24,7 @@ final class HiveGameStore implements GameStore {
     this._premium,
     this._daily,
     this._shop,
+    this._unfinished,
   );
 
   static const key = 'data';
@@ -34,6 +37,7 @@ final class HiveGameStore implements GameStore {
     await Hive.openBox<String>(HiveBoxes.premium),
     await Hive.openBox<String>(HiveBoxes.daily),
     await Hive.openBox<String>(HiveBoxes.shop),
+    await Hive.openBox<String>(HiveBoxes.unfinished),
   );
 
   final Box<String> _settings;
@@ -42,6 +46,7 @@ final class HiveGameStore implements GameStore {
   final Box<String> _premium;
   final Box<String> _daily;
   final Box<String> _shop;
+  final Box<String> _unfinished;
 
   @override
   Future<Progress> progress() async =>
@@ -91,7 +96,26 @@ final class HiveGameStore implements GameStore {
   Future<void> saveWeeklyDeals(WeeklyDeals weeklyDeals) =>
       _shop.put(key, jsonEncode(weeklyDeals.toJson()));
 
-  static T? _read<T>(Box<String> box, T? Function(Map<String, Object?>) read) {
+  @override
+  Future<UnfinishedLevel?> unfinishedLevel(int levelNumber) async =>
+      _read(_unfinished, UnfinishedLevel.fromJson, '$levelNumber');
+
+  @override
+  Future<void> saveUnfinishedLevel(UnfinishedLevel unfinished) => _unfinished
+      .put('${unfinished.levelNumber}', jsonEncode(unfinished.toJson()));
+
+  @override
+  Future<void> dropUnfinishedLevels(bool Function(int levelNumber) which) =>
+      _unfinished.deleteAll([
+        for (final key in _unfinished.keys.cast<String>())
+          if (which(int.parse(key))) key,
+      ]);
+
+  static T? _read<T>(
+    Box<String> box,
+    T? Function(Map<String, Object?>) read, [
+    String key = key,
+  ]) {
     final raw = box.get(key);
     if (raw == null) return null;
     try {

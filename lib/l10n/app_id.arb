@@ -45,6 +45,8 @@
   "jamRevive": "Hidupkan lagi",
   "jamOrUseBooster": "atau pakai booster di bawah",
   "jamRestart": "Main lagi",
+  "restartTitle": "Main lagi level ini?",
+  "restartBody": "Level dimulai dari awal. Booster dan koin yang terpakai tidak dikembalikan.",
   "unlockTitle": "Booster baru: {name}",
   "unlockHoldHint": "Tekan lama tombol booster untuk membaca ini lagi.",
   "unlockGift": "Hadiah {count} kali pakai gratis.",

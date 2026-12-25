@@ -45,6 +45,8 @@
   "jamRevive": "Wiederbeleben",
   "jamOrUseBooster": "oder nutze unten einen Booster",
   "jamRestart": "Nochmal spielen",
+  "restartTitle": "Level nochmal spielen?",
+  "restartBody": "Das Level beginnt von vorn. Benutzte Booster und Münzen gibt es nicht zurück.",
   "unlockTitle": "Neuer Booster: {name}",
   "unlockHoldHint": "Halte eine Booster-Taste gedrückt, um das erneut zu lesen.",
   "unlockGift": "Geschenk: {count} Gratis-Einsätze.",

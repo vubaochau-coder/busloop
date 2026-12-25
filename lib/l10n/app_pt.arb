@@ -45,6 +45,8 @@
   "jamRevive": "Reviver",
   "jamOrUseBooster": "ou use um reforço abaixo",
   "jamRestart": "Jogar de novo",
+  "restartTitle": "Jogar este nível de novo?",
+  "restartBody": "O nível recomeça do início. Reforços e moedas gastos não são devolvidos.",
   "unlockTitle": "Novo reforço: {name}",
   "unlockHoldHint": "Toque e segure um reforço para ler isto de novo.",
   "unlockGift": "Ganhe {count} usos grátis.",

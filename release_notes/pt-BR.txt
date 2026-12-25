@@ -1,2 +1,6 @@
+• Continue de onde parou! Saia no meio de um nível e o pátio, a parada e os passageiros ficam como estavam.
+• Os reforços usados e as vagas abertas também são mantidos.
+• No Desafio diário também: cada dia guarda a sua partida.
+• Novo botão para jogar de novo ao lado das configurações.
 • Skin Carro de corrida: uma seta branca mostra para onde ele vai.
 • As marcas de pneu e a poeira agora aparecem à noite.

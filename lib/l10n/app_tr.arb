@@ -45,6 +45,8 @@
   "jamRevive": "Canlan",
   "jamOrUseBooster": "ya da aşağıdan bir güçlendirici kullan",
   "jamRestart": "Tekrar oyna",
+  "restartTitle": "Bu seviye tekrar oynansın mı?",
+  "restartBody": "Seviye baştan başlar. Harcanan güçlendiriciler ve altınlar geri verilmez.",
   "unlockTitle": "Yeni güçlendirici: {name}",
   "unlockHoldHint": "Bunu yeniden okumak için bir güçlendiriciye basılı tut.",
   "unlockGift": "Hediye: {count} ücretsiz kullanım.",

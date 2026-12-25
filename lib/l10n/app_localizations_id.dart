@@ -161,6 +161,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get jamRestart => 'Main lagi';
 
   @override
+  String get restartTitle => 'Main lagi level ini?';
+
+  @override
+  String get restartBody =>
+      'Level dimulai dari awal. Booster dan koin yang terpakai tidak dikembalikan.';
+
+  @override
   String unlockTitle(String name) {
     return 'Booster baru: $name';
   }

@@ -45,6 +45,8 @@
   "jamRevive": "Revivre",
   "jamOrUseBooster": "ou utilisez un bonus ci-dessous",
   "jamRestart": "Rejouer",
+  "restartTitle": "Rejouer ce niveau ?",
+  "restartBody": "Le niveau reprend au début. Les bonus et pièces dépensés ne sont pas rendus.",
   "unlockTitle": "Nouveau bonus : {name}",
   "unlockHoldHint": "Appuyez longuement sur un bonus pour relire ceci.",
   "unlockGift": "{count} utilisations offertes.",

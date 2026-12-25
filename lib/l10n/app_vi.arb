@@ -45,6 +45,8 @@
   "jamRevive": "Hồi sinh",
   "jamOrUseBooster": "hoặc dùng booster bên dưới",
   "jamRestart": "Chơi lại",
+  "restartTitle": "Chơi lại màn này?",
+  "restartBody": "Màn sẽ bắt đầu lại từ đầu. Booster và xu đã dùng không được hoàn lại.",
   "unlockTitle": "Booster mới: {name}",
   "unlockHoldHint": "Nhấn giữ nút booster để xem lại giải thích.",
   "unlockGift": "Tặng bạn {count} lượt dùng.",

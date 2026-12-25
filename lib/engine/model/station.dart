@@ -14,6 +14,15 @@ final class Station {
     }
   }
 
+  /// A station in the middle of a level, with [bays] as they were left.
+  Station.restored(List<ParkedBus?> bays, {required int limit})
+    : _bays = List.of(bays),
+      _limit = limit {
+    if (bays.isEmpty || limit < bays.length || limit > maxBays) {
+      throw RangeError.range(limit, bays.length, maxBays, 'limit');
+    }
+  }
+
   /// Bays never go past this, whatever boosters and revives add.
   static const int maxBays = 7;
 

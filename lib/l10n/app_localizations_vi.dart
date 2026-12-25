@@ -159,6 +159,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get jamRestart => 'Chơi lại';
 
   @override
+  String get restartTitle => 'Chơi lại màn này?';
+
+  @override
+  String get restartBody =>
+      'Màn sẽ bắt đầu lại từ đầu. Booster và xu đã dùng không được hoàn lại.';
+
+  @override
   String unlockTitle(String name) {
     return 'Booster mới: $name';
   }

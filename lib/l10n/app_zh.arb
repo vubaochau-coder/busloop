@@ -45,6 +45,8 @@
   "jamRevive": "复活",
   "jamOrUseBooster": "或使用下方的道具",
   "jamRestart": "再玩一次",
+  "restartTitle": "再玩一次本关？",
+  "restartBody": "本关将从头开始。用掉的道具和金币不会退还。",
   "unlockTitle": "新道具：{name}",
   "unlockHoldHint": "长按道具按钮可再次查看说明。",
   "unlockGift": "赠送 {count} 次免费使用。",

@@ -164,6 +164,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get jamRestart => 'Jogar de novo';
 
   @override
+  String get restartTitle => 'Jogar este nível de novo?';
+
+  @override
+  String get restartBody =>
+      'O nível recomeça do início. Reforços e moedas gastos não são devolvidos.';
+
+  @override
   String unlockTitle(String name) {
     return 'Novo reforço: $name';
   }

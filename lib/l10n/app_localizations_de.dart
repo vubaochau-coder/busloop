@@ -166,6 +166,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get jamRestart => 'Nochmal spielen';
 
   @override
+  String get restartTitle => 'Level nochmal spielen?';
+
+  @override
+  String get restartBody =>
+      'Das Level beginnt von vorn. Benutzte Booster und Münzen gibt es nicht zurück.';
+
+  @override
   String unlockTitle(String name) {
     return 'Neuer Booster: $name';
   }

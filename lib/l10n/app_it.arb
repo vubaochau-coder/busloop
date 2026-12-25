@@ -45,6 +45,8 @@
   "jamRevive": "Rianima",
   "jamOrUseBooster": "oppure usa un potenziamento qui sotto",
   "jamRestart": "Gioca ancora",
+  "restartTitle": "Giocare ancora questo livello?",
+  "restartBody": "Il livello ricomincia da capo. Potenziamenti e monete spesi non vengono restituiti.",
   "unlockTitle": "Nuovo potenziamento: {name}",
   "unlockHoldHint": "Tieni premuto un potenziamento per rileggere questo.",
   "unlockGift": "In regalo {count} utilizzi.",

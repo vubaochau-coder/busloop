@@ -162,6 +162,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get jamRestart => 'Играть снова';
 
   @override
+  String get restartTitle => 'Сыграть уровень снова?';
+
+  @override
+  String get restartBody =>
+      'Уровень начнётся с начала. Потраченные бустеры и монеты не вернутся.';
+
+  @override
   String unlockTitle(String name) {
     return 'Новый бустер: $name';
   }

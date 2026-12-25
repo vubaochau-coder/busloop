@@ -11,6 +11,9 @@ abstract final class HiveBoxes {
   /// Current level, levels won, jams and revives.
   static const progress = 'busloop_progress_v1';
 
+  /// Levels left before their end, one entry per level number.
+  static const unfinished = 'busloop_unfinished_v1';
+
   /// Coins and boosters.
   static const inventory = 'busloop_inventory_v1';
 

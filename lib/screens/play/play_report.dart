@@ -9,13 +9,22 @@ final class PlayReport {
   final GameAnalytics analytics;
   final Stopwatch _clock = Stopwatch();
 
-  /// Real seconds since the level started.
-  int get seconds => _clock.elapsed.inSeconds;
+  /// Seconds played before the level was left and opened again.
+  int _before = 0;
 
-  void started(PlayState state, {required bool vip}) {
+  /// Real seconds the level has been played.
+  int get seconds => _before + _clock.elapsed.inSeconds;
+
+  /// A level left after [seconds] goes on: not a new start.
+  void resumed(int seconds) {
+    _before = seconds;
     _clock
       ..reset()
       ..start();
+  }
+
+  void started(PlayState state, {required bool vip}) {
+    resumed(0);
     final challenge = state.challenge;
     if (challenge == null) {
       analytics.levelStart(state.levelNumber, vip: vip);

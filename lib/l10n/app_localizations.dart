@@ -393,6 +393,18 @@ abstract class AppLocalizations {
   /// **'Play again'**
   String get jamRestart;
 
+  /// No description provided for @restartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Play this level again?'**
+  String get restartTitle;
+
+  /// No description provided for @restartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The level starts over. Boosters and coins spent are not returned.'**
+  String get restartBody;
+
   /// No description provided for @unlockTitle.
   ///
   /// In en, this message translates to:

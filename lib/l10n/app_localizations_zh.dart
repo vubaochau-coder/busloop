@@ -154,6 +154,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get jamRestart => '再玩一次';
 
   @override
+  String get restartTitle => '再玩一次本关？';
+
+  @override
+  String get restartBody => '本关将从头开始。用掉的道具和金币不会退还。';
+
+  @override
   String unlockTitle(String name) {
     return '新道具：$name';
   }
@@ -587,6 +593,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get jamRestart => '再玩一次';
+
+  @override
+  String get restartTitle => '再玩一次本關？';
+
+  @override
+  String get restartBody => '本關將從頭開始。用掉的道具和金幣不會退還。';
 
   @override
   String unlockTitle(String name) {
