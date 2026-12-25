@@ -20,6 +20,7 @@ import 'package:busloop/screens/play/widgets/unlock_widget.dart';
 import 'package:busloop/screens/play/widgets/win_widget.dart';
 import 'package:busloop/widgets/pixel_icon.dart';
 import 'package:busloop/widgets/pixel_icon_widget.dart';
+import 'package:busloop/widgets/pixel_toggle_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -70,6 +71,15 @@ void main() {
       await pumpHome(tester);
       expect(find.byType(SettingsSheetWidget), findsOneWidget);
       expect(tester.takeException(), isNull);
+      final effects = find.byKey(const ValueKey('settings-bus-effects'));
+      await tester.tap(effects);
+      await tester.pump();
+      expect(store.savedSettings.busEffects, isFalse);
+      await tester.tap(
+        find.descendant(of: effects, matching: find.byType(PixelToggleWidget)),
+      );
+      await tester.pump();
+      expect(store.savedSettings.busEffects, isTrue, reason: 'one flip');
       await tester.tap(find.byKey(const ValueKey('settings-scenery')));
       await pumpHome(tester);
       await tester.tap(find.byKey(const ValueKey('scenery-time-dusk')));

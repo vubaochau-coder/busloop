@@ -300,6 +300,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get updateLater => 'Depois';
 
   @override
+  String get settingsBusEffects => 'Efeitos dos ônibus';
+
+  @override
   String get settingsScenery => 'Cenário';
 
   @override

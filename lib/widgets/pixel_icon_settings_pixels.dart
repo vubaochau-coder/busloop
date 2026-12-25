@@ -135,3 +135,23 @@ const sceneryPixels = [
   '................',
   '................',
 ];
+
+/// A bus seen from the side, its headlight on: the driving effects.
+const busEffectsPixels = [
+  '................',
+  '................',
+  '................',
+  '.kkkkkkkkk......',
+  'kyyyyyyyyyk.....',
+  'kyvvkvvkvvk.....',
+  'kyvvkvvkvvk...kk',
+  'kyvvkvvkvvk.kklk',
+  'kyyyyyyyyykklllk',
+  'kyyyyyyyyylllllk',
+  'kYYYYYYYYYkklllk',
+  'kYkkYYYkkYk.kklk',
+  '.kaakkkaakk...kk',
+  '..kk...kk.......',
+  '................',
+  '................',
+];

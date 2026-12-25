@@ -12,6 +12,7 @@ final class Settings extends Equatable {
     this.sceneWeather,
     this.busSkin,
     this.passengerSkin,
+    this.busEffects = true,
   });
 
   /// Volumes are percents, `0` to [maxVolume].
@@ -29,7 +30,8 @@ final class Settings extends Equatable {
   /// missing (saved before stage 11), the music and the volumes take their
   /// defaults when missing (saved before the settings sheet), the scenery
   /// is automatic when missing or unknown, the bus skin is the city bus
-  /// and the passenger skin the classic look when missing. The `speed` of the loop game
+  /// and the passenger skin the classic look when missing,
+  /// the driving effects are on when missing. The `speed` of the loop game
   /// (1x / 2x) and `haptics` (vibration, removed 2026-12-23) may still be
   /// there and are ignored.
   static Settings? fromJson(Map<String, Object?> json) {
@@ -42,6 +44,7 @@ final class Settings extends Equatable {
     final sceneWeather = json['sceneWeather'];
     final busSkin = json['busSkin'];
     final passengerSkin = json['passengerSkin'];
+    final busEffects = json['busEffects'];
     if (json['v'] != 1 || sound is! bool || music is! bool) return null;
     if (!_isVolume(soundVolume) || !_isVolume(musicVolume)) return null;
     if (language != null && language is! String) return null;
@@ -55,6 +58,7 @@ final class Settings extends Equatable {
       language: language as String?,
       busSkin: busSkin is String ? busSkin : null,
       passengerSkin: passengerSkin is String ? passengerSkin : null,
+      busEffects: busEffects is bool ? busEffects : true,
     );
   }
 
@@ -104,6 +108,10 @@ final class Settings extends Equatable {
   /// classic look.
   final String? passengerSkin;
 
+  /// Buses show the driving effects of their skin: headlights, flames,
+  /// dust and tire marks (roadmap 10).
+  final bool busEffects;
+
   /// The volume the sound effects play at: `0` when they are off.
   int get soundLevel => sound ? soundVolume : 0;
 
@@ -120,6 +128,7 @@ final class Settings extends Equatable {
     String? Function()? sceneWeather,
     String? Function()? busSkin,
     String? Function()? passengerSkin,
+    bool? busEffects,
   }) => Settings(
     sound: sound ?? this.sound,
     soundVolume: soundVolume ?? this.soundVolume,
@@ -130,6 +139,7 @@ final class Settings extends Equatable {
     sceneWeather: sceneWeather == null ? this.sceneWeather : sceneWeather(),
     busSkin: busSkin == null ? this.busSkin : busSkin(),
     passengerSkin: passengerSkin == null ? this.passengerSkin : passengerSkin(),
+    busEffects: busEffects ?? this.busEffects,
   );
 
   Map<String, Object?> toJson() => {
@@ -143,6 +153,7 @@ final class Settings extends Equatable {
     if (sceneWeather != null) 'sceneWeather': sceneWeather,
     if (busSkin != null) 'busSkin': busSkin,
     if (passengerSkin != null) 'passengerSkin': passengerSkin,
+    'busEffects': busEffects,
   };
 
   @override
@@ -156,5 +167,6 @@ final class Settings extends Equatable {
     sceneWeather,
     busSkin,
     passengerSkin,
+    busEffects,
   ];
 }

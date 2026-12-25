@@ -58,6 +58,9 @@ enum PixelIcon {
   /// A sun behind a cloud: the scenery (time of day and weather).
   scenery,
 
+  /// A bus with its headlight on: the driving effects of the buses.
+  busEffects,
+
   /// A calendar page: the daily challenge.
   calendar,
 

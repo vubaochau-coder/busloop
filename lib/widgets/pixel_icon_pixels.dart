@@ -30,6 +30,7 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.back => _back,
     PixelIcon.next => nextPixels,
     PixelIcon.scenery => sceneryPixels,
+    PixelIcon.busEffects => busEffectsPixels,
     PixelIcon.calendar => calendarPixels,
     PixelIcon.trophyGold => trophyGoldPixels,
     PixelIcon.trophySilver => trophySilverPixels,

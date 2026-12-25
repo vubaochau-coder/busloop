@@ -13,9 +13,16 @@ import 'passenger_stage_painter.dart';
 /// The stage of the shop (roadmap 10): [skin] in motion, as it looks in
 /// the lot. Stands still when the phone turns animations off.
 class SkinStageWidget extends StatefulWidget {
-  const SkinStageWidget({super.key, required this.skin});
+  const SkinStageWidget({
+    super.key,
+    required this.skin,
+    this.effects = true,
+  });
 
   final ShopSkin skin;
+
+  /// Whether buses show their driving effects (a setting).
+  final bool effects;
 
   @override
   State<SkinStageWidget> createState() => _SkinStageWidgetState();
@@ -31,11 +38,13 @@ class _SkinStageWidgetState extends State<SkinStageWidget>
   @override
   void initState() {
     super.initState();
-    _drive = _driveOf(widget.skin);
+    _drive = _newDrive();
   }
 
-  static StageDrive? _driveOf(ShopSkin skin) =>
-      skin is BusSkin ? StageDrive(skin) : null;
+  StageDrive? _newDrive() => switch (widget.skin) {
+    final BusSkin skin => StageDrive(skin, effects: widget.effects),
+    _ => null,
+  };
 
   @override
   void didChangeDependencies() {
@@ -51,7 +60,9 @@ class _SkinStageWidgetState extends State<SkinStageWidget>
   @override
   void didUpdateWidget(SkinStageWidget old) {
     super.didUpdateWidget(old);
-    if (old.skin != widget.skin) _drive = _driveOf(widget.skin);
+    if (old.skin != widget.skin || old.effects != widget.effects) {
+      _drive = _newDrive();
+    }
   }
 
   void _tick(Duration elapsed) {

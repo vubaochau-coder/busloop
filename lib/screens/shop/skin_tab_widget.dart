@@ -100,6 +100,7 @@ class _SkinTabWidgetState extends State<SkinTabWidget> {
         SkinStageCardWidget(
           key: ValueKey('${shelf.keyPrefix}-stage'),
           skin: picked,
+          effects: widget.services.settings.state.busEffects,
           title: shelf.nameOf(picked, l10n),
           price: economy.skinPriceOf(picked),
           owned: SkinShop.owns(_inventory, picked),

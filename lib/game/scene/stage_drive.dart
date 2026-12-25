@@ -10,9 +10,13 @@ import 'skin_trails.dart';
 /// the shop (roadmap 10): long enough on the straights for the lights and
 /// the dust, with bends for the tire marks. Only a picture.
 final class StageDrive {
-  StageDrive(this.skin);
+  StageDrive(this.skin, {this.effects = true});
 
   final BusSkin skin;
+
+  /// Whether the driving effects show, as in the lot (a setting).
+  final bool effects;
+
   final SkinTrails trails = SkinTrails();
 
   /// The buses, evenly spread round the road, and their length in tiles.
@@ -66,7 +70,7 @@ final class StageDrive {
     final dt = math.min(seconds, maxStep);
     if (_way == null || dt <= 0) return;
     clock += dt;
-    if (skin != BusSkin.raceCar) return;
+    if (!effects || skin != BusSkin.raceCar) return;
     for (var i = 0; i < colors.length; i++) {
       trails.race(i, length, poseOf(i), pixel, dt, clock);
     }

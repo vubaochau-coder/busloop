@@ -287,6 +287,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updateLater => '나중에';
 
   @override
+  String get settingsBusEffects => '버스 효과';
+
+  @override
   String get settingsScenery => '풍경';
 
   @override

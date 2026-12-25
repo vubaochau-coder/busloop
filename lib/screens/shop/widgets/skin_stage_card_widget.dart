@@ -22,6 +22,7 @@ class SkinStageCardWidget extends StatelessWidget {
     required this.worn,
     required this.onBuy,
     required this.onWear,
+    this.effects = true,
   });
 
   final ShopSkin skin;
@@ -31,6 +32,9 @@ class SkinStageCardWidget extends StatelessWidget {
   final bool worn;
   final VoidCallback onBuy;
   final VoidCallback onWear;
+
+  /// Whether buses show their driving effects (a setting).
+  final bool effects;
 
   static const double stageHeight = 196;
 
@@ -47,7 +51,7 @@ class SkinStageCardWidget extends StatelessWidget {
           children: [
             SizedBox(
               height: stageHeight,
-              child: SkinStageWidget(skin: skin),
+              child: SkinStageWidget(skin: skin, effects: effects),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(14, 10, 12, 11),

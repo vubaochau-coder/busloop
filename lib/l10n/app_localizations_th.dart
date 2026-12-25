@@ -292,6 +292,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get updateLater => 'ไว้ทีหลัง';
 
   @override
+  String get settingsBusEffects => 'เอฟเฟกต์รถบัส';
+
+  @override
   String get settingsScenery => 'ทิวทัศน์';
 
   @override

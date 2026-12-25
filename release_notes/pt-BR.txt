@@ -1,5 +1,6 @@
 • Novidade: os ônibus ganharam vida! Toque em um ônibus e os faróis se acendem.
 • Skin Foguete: solta chamas pela traseira.
 • Skin Carro de corrida: levanta poeira e deixa marcas de pneu nas curvas.
+• Configurações: dá para desligar "Efeitos dos ônibus".
 • Nova loja com abas. Veja cada skin em movimento antes de comprar.
 • Mais fácil de ler: os títulos e a porcentagem do volume agora usam uma letra clara e arredondada.

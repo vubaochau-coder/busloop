@@ -133,6 +133,7 @@ class _PlayScreenState extends State<PlayScreen> {
           ambienceOf: () => _services.settings.state.ambienceAt(DateTime.now()),
           skinOf: () => _services.busSkin,
           passengerSkinOf: () => _services.passengerSkin,
+          effectsOf: () => _services.settings.state.busEffects,
         );
       } else {
         game.start(level);

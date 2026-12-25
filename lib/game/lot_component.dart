@@ -132,7 +132,7 @@ class LotComponent extends PositionComponent
   void _lights(Canvas canvas, double pixel) {
     final scene = game.scene;
     final skin = game.skinOf();
-    if (!SkinLightPainter.lights(skin)) return;
+    if (!game.effectsOf() || !SkinLightPainter.lights(skin)) return;
     final painter = SkinLightPainter(pixel, phase: game.ambience.phase);
     for (final bus in scene.buses) {
       final waiting = bus.phase == BusPhase.waiting && !bus.craned;

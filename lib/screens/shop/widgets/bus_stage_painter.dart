@@ -36,7 +36,9 @@ class BusStagePainter extends CustomPainter {
     const length = StageDrive.length;
     for (var i = 0; i < StageDrive.colors.length; i++) {
       final pose = drive.poseOf(i);
-      lights.paint(canvas, pose, length, drive.skin, drive.clock, seed: i);
+      if (drive.effects) {
+        lights.paint(canvas, pose, length, drive.skin, drive.clock, seed: i);
+      }
       buses.paint(
         canvas,
         pose,

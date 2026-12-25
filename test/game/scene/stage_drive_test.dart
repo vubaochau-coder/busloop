@@ -35,6 +35,15 @@ void main() {
     expect(rocket.trails.marks, isEmpty);
   });
 
+  test('with the driving effects off the race car leaves nothing', () {
+    final drive = StageDrive(BusSkin.raceCar, effects: false)..resize(size);
+    for (var i = 0; i < 300; i++) {
+      drive.advance(1 / 60);
+    }
+    expect(drive.trails.puffs, isEmpty);
+    expect(drive.trails.marks, isEmpty);
+  });
+
   test('a long pause moves the buses by one short step', () {
     final drive = StageDrive(BusSkin.city)..resize(size);
     final before = drive.poseOf(0).center;

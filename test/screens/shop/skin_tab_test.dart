@@ -91,8 +91,8 @@ void main() {
     expect(button(tester).label, 'In use');
     expect(button(tester).onPressed, isNull);
     expect(card(tester, 'city').worn, isTrue);
-    expect(find.text('1200'), findsOneWidget);
     expect(find.text('1500'), findsOneWidget);
+    expect(find.text('2000'), findsOneWidget);
   });
 
   testWidgets('a card tapped is tried on the stage, not bought', (
@@ -101,7 +101,7 @@ void main() {
     await open(tester);
     await pick(tester, 'raceCar');
     expect(onStage(tester), BusSkin.raceCar);
-    expect(button(tester).label, '1500');
+    expect(button(tester).label, '2000');
     expect(card(tester, 'raceCar').picked, isTrue);
     expect(card(tester, 'city').worn, isTrue);
     expect(store.savedInventory.coins, 2000);
@@ -114,7 +114,7 @@ void main() {
     await open(tester);
     await pick(tester, 'rocket');
     await press(tester);
-    expect(store.savedInventory.coins, 800);
+    expect(store.savedInventory.coins, 500);
     expect(store.savedInventory.receivedOf('bus_skin_rocket'), 1);
     expect(store.savedSettings.busSkin, 'rocket');
     expect(button(tester).label, 'In use');
@@ -125,7 +125,7 @@ void main() {
     expect(store.savedSettings.busSkin, isNull);
     expect(card(tester, 'rocket').worn, isFalse);
     expect(card(tester, 'rocket').owned, isTrue);
-    expect(store.savedInventory.coins, 800);
+    expect(store.savedInventory.coins, 500);
   });
 
   testWidgets('short of coins the shop says so', (tester) async {

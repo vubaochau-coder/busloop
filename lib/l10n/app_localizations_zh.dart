@@ -286,6 +286,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateLater => '稍后';
 
   @override
+  String get settingsBusEffects => '巴士特效';
+
+  @override
   String get settingsScenery => '场景';
 
   @override
@@ -716,6 +719,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get updateLater => '稍後';
+
+  @override
+  String get settingsBusEffects => '巴士特效';
 
   @override
   String get settingsScenery => '場景';
