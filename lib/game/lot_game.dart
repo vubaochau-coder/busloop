@@ -4,6 +4,7 @@ import 'package:flame/game.dart';
 import 'package:flutter/foundation.dart';
 
 import '../economy/bus_skin.dart';
+import '../economy/passenger_skin.dart';
 import '../engine/level/level_spec.dart';
 import '../engine/rules/board.dart';
 import '../engine/rules/board_event.dart';
@@ -31,6 +32,7 @@ class LotGame extends FlameGame {
     this.onBayTap,
     this.ambienceOf = _clearDay,
     this.skinOf = _cityBus,
+    this.passengerSkinOf = _classicPassenger,
   }) : board = Board.fromLevel(level, vip: vip),
        _level = level {
     scene = _newScene();
@@ -59,6 +61,12 @@ class LotGame extends FlameGame {
   BusSkin Function() skinOf;
 
   static BusSkin _cityBus() => BusSkin.city;
+
+  /// Gives the skin passengers are drawn in (roadmap 10), asked every
+  /// frame like [skinOf].
+  PassengerSkin Function() passengerSkinOf;
+
+  static PassengerSkin _classicPassenger() => PassengerSkin.classic;
 
   /// Whether the player owns the VIP bay: levels start with it open.
   bool vip;

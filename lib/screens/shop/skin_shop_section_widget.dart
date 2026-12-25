@@ -7,20 +7,26 @@ import '../../audio/game_sound.dart';
 import '../../audio/sound_player.dart';
 import '../../core/l10n_ext.dart';
 import '../../data/inventory.dart';
-import '../../economy/bus_skin.dart';
+import '../../economy/shop_skin.dart';
 import '../../economy/skin_buy_result.dart';
 import '../../economy/skin_shop.dart';
 import '../../widgets/pixel_palette.dart';
 import '../../widgets/pixel_toast_widget.dart';
-import 'skin_labels.dart';
+import 'skin_shelf.dart';
 import 'widgets/skin_card_widget.dart';
 
-/// The bus skins of the shop (roadmap 10): a title, then two cards a row.
-/// A skin bought is worn at once; a skin owned is worn with "Use".
+/// The bus or passenger skins of the shop ([shelf], roadmap 10): a title,
+/// then two cards a row. A skin bought is worn at once; a skin owned is
+/// worn with "Use".
 class SkinShopSectionWidget extends StatefulWidget {
-  const SkinShopSectionWidget({super.key, required this.services});
+  const SkinShopSectionWidget({
+    super.key,
+    required this.services,
+    required this.shelf,
+  });
 
   final AppServices services;
+  final SkinShelf shelf;
 
   @override
   State<SkinShopSectionWidget> createState() => _SkinShopSectionState();
@@ -53,7 +59,7 @@ class _SkinShopSectionState extends State<SkinShopSectionWidget> {
     super.dispose();
   }
 
-  Future<void> _buy(BusSkin skin) async {
+  Future<void> _buy(ShopSkin skin) async {
     if (_busy) return;
     _busy = true;
     final messenger = ScaffoldMessenger.of(context);
@@ -77,26 +83,22 @@ class _SkinShopSectionState extends State<SkinShopSectionWidget> {
     await _wear(skin);
   }
 
-  Future<void> _wear(BusSkin skin) async {
-    await widget.services.settings.setBusSkin(
-      skin == BusSkin.city ? null : skin.name,
-    );
+  Future<void> _wear(ShopSkin skin) async {
+    await widget.shelf.wear(widget.services, skin);
     if (mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final worn = SkinShop.worn(
-      _inventory,
-      widget.services.settings.state.busSkin,
-    );
+    final shelf = widget.shelf;
+    final worn = shelf.wornIn(widget.services, _inventory);
     final cards = [
-      for (final skin in SkinShop.skins)
+      for (final skin in shelf.skins)
         SkinCardWidget(
-          key: ValueKey('skin-${skin.name}'),
-          skin: skin,
-          title: skin.titleIn(l10n),
+          key: ValueKey('${shelf.keyPrefix}-${skin.name}'),
+          preview: shelf.previewOf(skin),
+          title: shelf.nameOf(skin, l10n),
           price: widget.services.economy.skinPriceOf(skin),
           owned: SkinShop.owns(_inventory, skin),
           worn: skin == worn,
@@ -108,7 +110,7 @@ class _SkinShopSectionState extends State<SkinShopSectionWidget> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          l10n.shopSkinsTitle,
+          shelf.titleOf(l10n),
           style: const TextStyle(
             color: PixelPalette.paper,
             fontSize: 22,
@@ -116,7 +118,7 @@ class _SkinShopSectionState extends State<SkinShopSectionWidget> {
           ),
         ),
         Text(
-          l10n.shopSkinsNote,
+          shelf.noteOf(l10n),
           style: TextStyle(color: PixelPalette.paper.withValues(alpha: 0.8)),
         ),
         const SizedBox(height: 12),

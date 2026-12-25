@@ -436,4 +436,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'Nutzen';
+
+  @override
+  String get shopPassengerSkinsTitle => 'Fahrgast-Skins';
+
+  @override
+  String get shopPassengerSkinsNote =>
+      'Nur mit Münzen. Fahrgäste behalten die Farbe ihres Busses.';
+
+  @override
+  String get skinClassic => 'Klassisch';
+
+  @override
+  String get skinAstronaut => 'Astronaut';
+
+  @override
+  String get skinRacer => 'Rennfahrer';
 }

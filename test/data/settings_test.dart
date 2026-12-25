@@ -78,10 +78,17 @@ void main() {
     expect(settings.sceneWeather, isNull);
   });
 
-  test('the bus skin picked is saved by name', () {
+  test('the bus and passenger skins picked are saved by name', () {
     const settings = Settings(busSkin: 'rocket');
     expect(Settings.fromJson(settings.toJson())?.busSkin, 'rocket');
     expect(const Settings().toJson(), isNot(contains('busSkin')));
     expect(Settings.fromJson({'v': 1, 'busSkin': 3})?.busSkin, isNull);
+    const dressed = Settings(passengerSkin: 'astronaut');
+    expect(Settings.fromJson(dressed.toJson())?.passengerSkin, 'astronaut');
+    expect(const Settings().toJson(), isNot(contains('passengerSkin')));
+    expect(
+      Settings.fromJson({'v': 1, 'passengerSkin': 3})?.passengerSkin,
+      isNull,
+    );
   });
 }

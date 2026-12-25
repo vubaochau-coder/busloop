@@ -401,5 +401,16 @@
   },
   "@shopSkinWear": {
     "description": "Button that switches the buses to a skin already bought."
+  },
+  "shopPassengerSkinsTitle": "Passenger skins",
+  "shopPassengerSkinsNote": "Coins only. Passengers keep the color of their bus.",
+  "skinClassic": "Classic",
+  "skinAstronaut": "Astronaut",
+  "skinRacer": "Racer",
+  "@shopPassengerSkinsTitle": {
+    "description": "Title of the shop section that sells passenger skins (outfits for the passengers) for coins."
+  },
+  "@skinRacer": {
+    "description": "Passenger skin: a racing driver in helmet and racing suit."
   }
 }

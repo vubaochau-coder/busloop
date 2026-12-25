@@ -411,6 +411,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shopSkinWear => '使用';
+
+  @override
+  String get shopPassengerSkinsTitle => '乘客皮肤';
+
+  @override
+  String get shopPassengerSkinsNote => '仅用金币购买。乘客仍保持所等巴士的颜色。';
+
+  @override
+  String get skinClassic => '经典';
+
+  @override
+  String get skinAstronaut => '宇航员';
+
+  @override
+  String get skinRacer => '赛车手';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -820,4 +835,19 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shopSkinWear => '使用';
+
+  @override
+  String get shopPassengerSkinsTitle => '乘客造型';
+
+  @override
+  String get shopPassengerSkinsNote => '僅能用金幣購買。乘客仍保持所等巴士的顏色。';
+
+  @override
+  String get skinClassic => '經典';
+
+  @override
+  String get skinAstronaut => '太空人';
+
+  @override
+  String get skinRacer => '賽車手';
 }

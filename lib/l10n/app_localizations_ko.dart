@@ -416,4 +416,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shopSkinWear => '사용';
+
+  @override
+  String get shopPassengerSkinsTitle => '승객 스킨';
+
+  @override
+  String get shopPassengerSkinsNote => '코인으로만 구매. 승객은 버스 색을 그대로 유지합니다.';
+
+  @override
+  String get skinClassic => '클래식';
+
+  @override
+  String get skinAstronaut => '우주비행사';
+
+  @override
+  String get skinRacer => '레이서';
 }

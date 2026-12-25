@@ -432,4 +432,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'Выбрать';
+
+  @override
+  String get shopPassengerSkinsTitle => 'Скины пассажиров';
+
+  @override
+  String get shopPassengerSkinsNote =>
+      'Только за монеты. Пассажиры сохраняют цвет своего автобуса.';
+
+  @override
+  String get skinClassic => 'Обычный';
+
+  @override
+  String get skinAstronaut => 'Космонавт';
+
+  @override
+  String get skinRacer => 'Гонщик';
 }

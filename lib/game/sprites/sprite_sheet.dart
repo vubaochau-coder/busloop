@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import '../../economy/bus_skin.dart';
+import '../../economy/passenger_skin.dart';
 import '../../engine/model/bus_color.dart';
 import '../../engine/model/lock_kind.dart';
 import '../bus_palette.dart';
@@ -38,7 +39,8 @@ final class SpriteSheet {
   static SpriteSheet get instance => _instance ??= _bake();
   static SpriteSheet? _instance;
 
-  final Map<BusColor, Image> passengers;
+  /// Passengers by skin, then color (roadmap 10).
+  final Map<PassengerSkin, Map<BusColor, Image>> passengers;
 
   /// Bus bodies by skin, then color, then length (2 or 3).
   final Map<BusSkin, Map<BusColor, Map<int, Image>>> buses;
@@ -82,8 +84,11 @@ final class SpriteSheet {
 
   static SpriteSheet _bake() => SpriteSheet._(
     passengers: {
-      for (final color in BusColor.values)
-        color: bakePixels(passengerPixels(color), _colors(color)),
+      for (final skin in PassengerSkin.values)
+        skin: {
+          for (final color in BusColor.values)
+            color: bakePixels(passengerPixels(skin), _colors(color)),
+        },
     },
     buses: _buses(arrow: false),
     lotBuses: _buses(arrow: true),
