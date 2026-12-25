@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../app_services.dart';
 import '../../core/l10n_ext.dart';
-import '../../core/title_font.dart';
+import '../../core/title_style.dart';
 import '../../economy/challenge_day.dart';
 import '../../economy/challenge_month.dart';
 import '../../widgets/pixel_frame_painter.dart';
@@ -147,7 +147,7 @@ class _ChallengeScreenState extends State<ChallengeScreen>
               l10n.challengeTitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TitleFont.of(context, size: 24, color: PixelPalette.paper),
+              style: TitleStyle.screen(color: PixelPalette.paper),
             ),
           ),
           const SizedBox(width: 8),

@@ -1,5 +1,2 @@
-• Neu: Tägliche Herausforderung! Jeden Tag ein neues Level, über den Kalender-Knopf neben Spielen (ab Level 10).
-• Jeder geschaffte Tag bringt einen Stern und 20 Münzen (x2 mit Werbung). Tag verpasst? Im selben Monat nachholen.
-• Sammle Sterne für Monatspokale: Bronze ab 10, Silber ab 20, Gold für jeden Tag des Monats.
-• Neu ab Level 30: Rätselbus, verschlossener Bus mit Schlüssel, Schranke mit Karte.
-• Shop: Bus-Skins Rakete und Rennwagen, Fahrgast-Skins Astronaut und Rennfahrer, für Münzen.
+• Besser lesbar: Titel und Lautstärke-Prozentzahl nutzen jetzt eine klare, runde Schrift.
+• Die Titel der Bildschirme sind jetzt überall gleich groß.
