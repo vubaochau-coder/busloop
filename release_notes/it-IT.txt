@@ -1,7 +1,2 @@
-• Novità: gli autobus prendono vita! Tocca un autobus e si accendono i fari.
-• Skin Razzo: fiamme dalla coda.
-• Skin Auto da corsa: polvere dietro l'auto e segni di pneumatici in curva.
-• Impostazioni: puoi disattivare "Effetti degli autobus".
-• Nuovo negozio a schede. Guarda ogni skin in movimento prima di comprarla.
-• Più facile da leggere: i titoli e la percentuale del volume ora usano un carattere chiaro e arrotondato.
-• I titoli delle schermate ora hanno tutti la stessa dimensione.
+• Skin Auto da corsa: una freccia bianca indica la direzione.
+• I segni di pneumatici e la polvere ora si vedono anche di notte.
