@@ -5,7 +5,7 @@ import 'bus_pixels.dart';
 /// same frame as the city bus ([busPixelWidth] × [busPixelLength]) so the
 /// seats count and every rule stay where they were (roadmap 10). The
 /// city bus and the race car have the [arrow]; the rocket shows its front
-/// by shape.
+/// by shape. Without its arrow the race car shows its driver instead.
 ///
 /// Skins use the letters of `busPixels` plus `l` light body (the bus
 /// color mixed with white), `X` gray and `S` light gray. Details never use
@@ -20,9 +20,54 @@ List<String> skinBusPixels(BusSkin skin, int length, {bool arrow = false}) =>
 
 List<String> _raceCar(int length, {required bool arrow}) {
   final rows = _build(length, _raceFront, _raceSide, _raceRear);
-  if (arrow) drawBusArrow(rows);
+  if (arrow) {
+    drawBusArrow(rows);
+  } else {
+    _drawRaceTop(rows, length);
+  }
   return rows;
 }
+
+/// The race car out of the lot, where the arrow is gone: the driver in a
+/// white helmet, and behind them the engine cover, narrowing to the back,
+/// with a light ridge and dark vents.
+void _drawRaceTop(List<String> rows, int length) {
+  void put(int y, int x, String letters) =>
+      rows[y] = rows[y].replaceRange(x, x + letters.length, letters);
+  // As far back as the seats count allows.
+  final cockpit = length == 2 ? 9 : 12;
+  const middle = busPixelWidth ~/ 2;
+  final back = rows.length - 5;
+  final cover = cockpit + 4;
+  for (var y = 1; y < back; y++) {
+    if (y < cockpit || y > cover + 3) put(y, middle, 'l');
+  }
+  for (final side in [-3, 3]) {
+    put(cover - 1, middle + side, 'k');
+    for (var y = cover; y < back; y++) {
+      final narrow = (y - cover) * 19 ~/ ((back - cover) * 10);
+      put(y, middle + side - side.sign * narrow, 'd');
+    }
+  }
+  for (var y = back - 7; y < back - 1; y += 2) {
+    put(y, middle - 1, 'kkk');
+  }
+  for (final (i, row) in _cockpit.indexed) {
+    final x = row.indexOf(RegExp('[^.]'));
+    put(cockpit + i, middle - 2 + x, row.replaceAll('.', ''));
+  }
+}
+
+/// Windshield, then the driver's white helmet in a dark rim.
+const _cockpit = [
+  '.ggg.',
+  'gwggg',
+  'kgggk',
+  'kaaak',
+  'kaSak',
+  'kSSSk',
+  '.kkk.',
+];
 
 /// Whether buses of [skin] in the lot carry the white arrow on their roof.
 bool skinHasArrow(BusSkin skin) => skin != BusSkin.rocket;
@@ -66,7 +111,8 @@ const _rocketRear = [
 /// Front wing in the dark body color, small front wheels against the
 /// nose; big rear wheels and a gray rear wing with two
 /// lights. Drawn by the project owner (2026-12-25), who then dropped the
-/// dark cockpit: at the size of the lot it was only a black dot.
+/// dark cockpit: at the size of the lot it was only a black dot. On the
+/// road [_drawRaceTop] adds one with a driver.
 const _raceFront = [
   '..kkkkkkkkkkk..',
   '.kddddcccddddk.',

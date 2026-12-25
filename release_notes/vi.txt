@@ -2,6 +2,7 @@
 • Booster đã dùng và chỗ đỗ đã mở cũng được giữ lại.
 • Thử thách hằng ngày cũng vậy: mỗi ngày lưu riêng một ván.
 • Nút chơi lại ngay cạnh nút Cài đặt.
-• Skin Xe đua F1: thêm mũi tên trắng chỉ hướng xe chạy.
+• Skin Xe đua F1: mũi tên trắng khi còn trong bãi, ra đường thì thấy tay đua.
 • Vệt bánh và bụi của xe đua nay thấy rõ vào ban đêm.
+• Skin Tên lửa: phụt tia khí khi vào cua và khi lùi.
 • Skin Thành phố: đèn pha sáng đều và dịu hơn.

@@ -2,6 +2,7 @@
 • Kullanılan güçlendiriciler ve açılan park yerleri de korunur.
 • Günlük görev de öyle: her günün kendi kaydı var.
 • Ayarların yanında yeni tekrar oyna düğmesi.
-• Yarış arabası kaplaması: beyaz ok artık gideceği yönü gösteriyor.
+• Yarış arabası kaplaması: otoparkta beyaz ok, yolda görünen sürücü.
 • Lastik izleri ve toz artık gece de görünüyor.
+• Roket kaplaması: dönüşte ve geri giderken gaz püskürtür.
 • Şehir kaplaması: farlar daha yumuşak ve dengeli.

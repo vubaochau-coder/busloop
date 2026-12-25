@@ -2,6 +2,7 @@
 • Boosters used and bays opened are kept too.
 • Daily challenge as well: each day keeps its own game.
 • New play again button next to the settings.
-• Race car skin: a white arrow now shows which way it drives.
+• Race car skin: a white arrow in the lot, and a driver at the wheel on the road.
 • Its tire marks and dust can now be seen at night.
+• Rocket skin: gas jets when turning and backing out.
 • City skin: softer, more even headlights.

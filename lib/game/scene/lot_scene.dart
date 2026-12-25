@@ -153,6 +153,9 @@ final class LotScene {
   /// Where [bus] is drawn now.
   Pose poseOf(VisualBus bus) => _poser.at(bus, bus.elapsed(clock));
 
+  /// How fast [bus] turns now (see [BusPoser.turnRate]).
+  double turnOf(VisualBus bus) => _poser.turnRate(bus, bus.elapsed(clock));
+
   BusPoser get _poser => BusPoser(planner);
 
   /// Where a bus turning in or driving off will be in [seconds].

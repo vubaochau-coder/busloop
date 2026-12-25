@@ -1368,7 +1368,10 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   - **Xe đua F1** (**2000 xu**): cánh gió trước sắc đậm của màu xe, bánh
     trước nhỏ sát thân, bánh sau to, cánh gió sau xám có 2 đèn đỏ. Có mũi
     tên như xe Thành phố. Bản đồ pixel do chủ dự án tự vẽ; bỏ buồng lái
-    tối vì ở cỡ thật chỉ còn là một chấm đen (2026-12-25).
+    tối vì ở cỡ thật chỉ còn là một chấm đen (2026-12-25). Ra khỏi bãi,
+    hết mũi tên thì hiện tay đua đội mũ trắng trong buồng lái (sát số ghế)
+    và nắp máy thon về đuôi có sống sáng, khe gió tối, để thân xe không
+    trống.
 
   **Luật vẽ skin** (để tôn trọng luật màu xe): thân xe vẫn là đúng 6 màu
   (`fill`), chi tiết chỉ dùng sắc đậm (`dark`), sắc sáng (`fill` pha 35%
@@ -1387,8 +1390,10 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   - **Thành phố**: chạm xe là bật đèn pha, tắt khi vào ô đỗ; ban đêm sáng
     hơn ban ngày. Hai đèn vẽ gộp thành một luồng, khúc giao nhau không
     sáng hơn hai bên.
-  - **Tên lửa**: phun lửa ở đuôi khi chạy tới; đứng chờ hoặc lùi khỏi ô đỗ
-    thì chỉ còn lửa nhỏ.
+  - **Tên lửa** (`RocketFirePainter`): phun lửa ở đuôi khi chạy tới; đứng
+    chờ thì chỉ còn lửa nhỏ. Vào cua: lửa đuôi ngắn lại, tia khí trắng phụt
+    ở hông mũi phía ngoài cua và hông đuôi phía đối diện, càng gắt càng
+    dài. Lùi khỏi ô đỗ: tắt lửa đuôi, hai tia khí ở mũi phụt về phía trước.
   - **Xe đua F1**: bụi xám sau đuôi khi chạy tới; khúc cua để lại 2 vệt
     bánh, sau 3 giây thì mất (mờ dần trong giây cuối). Vệt đi theo tâm xe,
     vì đuôi xe dài văng rộng sẽ để lại vệt chéo nhau. Ban đêm vệt đổi sang
@@ -1882,6 +1887,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa; công tắc "Hiệu ứng
   xe" trong Cài đặt lưu / đọc, tắt là sạch hiệu ứng. Chưa làm: đo trên
   máy thật.
+- ✅ F1 có tay đua khi ra khỏi bãi, Tên lửa có tia khí khi vào cua và lùi
+  (`feat/skin-moves`, chủ dự án chọn 2026-12-25 sau các GIF, mục 10). Test:
+  buồng lái chỉ hiện khi không có mũi tên và không đè số ghế; tia khí đúng
+  phía khi rẽ trái / phải, tắt lửa đuôi khi lùi.
 - ✅ Đèn pha skin Thành phố gộp thành một luồng sáng đều
   (`feat/merged-headlights`, chủ dự án chọn 2026-12-25 sau ảnh so sánh, mục
   10). Test: khúc giao nhau sáng bằng giữa mỗi đèn, cả ngày, chiều và đêm.
@@ -2066,6 +2075,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-25 | **F1 hiện tay đua và nắp máy khi hết mũi tên; Tên lửa rẽ và lùi bằng tia khí** (chủ dự án chọn sau các GIF): thân F1 trơn nhìn trống, sọc trắng thẳng thì cứng; lửa đuôi Tên lửa đẩy tới cả khi lùi là vô lý |
 | 2026-12-25 | **Đèn pha skin Thành phố là một luồng sáng đều** (chủ dự án chọn sau ảnh so sánh): hai đèn vẽ riêng cộng sáng, tạo mảng hình thoi có cạnh trước mũi xe |
 | 2026-12-25 | **Skin F1 có mũi tên, bỏ buồng lái** (chủ dự án chọn sau khi chơi thử ban đêm): dáng xe không đủ để nhận ra hướng. Không thêm đèn pha. Vệt bánh và bụi có màu sáng riêng cho ban đêm |
 | 2026-12-25 | **Cửa hàng chia 4 tab ở đáy** (chủ dự án chọn trong 2 mockup): Ưu đãi, Booster, Xe, Khách, vì danh sách một cột đã dài gần 3 màn hình. Ưu đãi tuần xuống sau Gói booster. Skin xem thử chuyển động trên khung lớn rồi mới mua |
