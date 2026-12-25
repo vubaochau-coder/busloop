@@ -12,25 +12,40 @@ import '../play/booster_labels.dart';
 import 'coin_item_labels.dart';
 import 'widgets/coin_item_row_widget.dart';
 
-/// The coin part of the shop (roadmap 10): one row per [CoinItem], the
-/// weekly pack first. Coins and boosters change through the wallet, so
+/// Things sold for coins (roadmap 10): one row per [CoinItem] of [items],
+/// the [boosters] or the [weekly] pack. Coins and boosters change through the wallet, so
 /// the app bar follows it.
 class CoinShopSectionWidget extends StatefulWidget {
-  const CoinShopSectionWidget({super.key, required this.services, this.clock});
+  const CoinShopSectionWidget({
+    super.key,
+    required this.services,
+    required this.items,
+    this.clock,
+    this.onWeekly,
+  });
 
   final AppServices services;
 
   /// The phone's clock; tests set their own.
   final DateTime Function()? clock;
 
-  /// The order of the rows.
-  static const items = [
-    CoinItem.weeklyPack,
+  /// The rows, in order.
+  final List<CoinItem> items;
+
+  /// Told whether the weekly pack can be bought, once known and after a
+  /// buy.
+  final ValueChanged<bool>? onWeekly;
+
+  /// The rows of the boosters tab.
+  static const boosters = [
     CoinItem.crane,
     CoinItem.recolor,
     CoinItem.craneCombo,
     CoinItem.recolorCombo,
   ];
+
+  /// The row of the deals tab.
+  static const weekly = [CoinItem.weeklyPack];
 
   @override
   State<CoinShopSectionWidget> createState() => _CoinShopSectionState();
@@ -59,7 +74,9 @@ class _CoinShopSectionState extends State<CoinShopSectionWidget> {
 
   Future<void> _load() async {
     final owned = !await _shop.weeklyOpen();
-    if (mounted) setState(() => _weeklyOwned = owned);
+    if (!mounted) return;
+    setState(() => _weeklyOwned = owned);
+    widget.onWeekly?.call(!owned);
   }
 
   Future<void> _buy(CoinItem item) async {
@@ -96,7 +113,7 @@ class _CoinShopSectionState extends State<CoinShopSectionWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final item in CoinShopSectionWidget.items) ...[
+        for (final item in widget.items) ...[
           CoinItemRowWidget(
             key: ValueKey('coin-${item.name}'),
             icon: item.icon,

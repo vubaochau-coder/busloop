@@ -50,6 +50,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shopTitle => 'ショップ';
 
   @override
+  String get shopTabDeals => 'お得';
+
+  @override
+  String get shopTabBoosters => 'ブースター';
+
+  @override
+  String get shopTabBuses => 'バス';
+
+  @override
+  String get shopTabPassengers => '乗客';
+
+  @override
   String get shopNotAvailableHere => 'この端末ではショップを利用できません。';
 
   @override
@@ -395,12 +407,6 @@ class AppLocalizationsJa extends AppLocalizations {
       '出られるバスはすべてゲートに止められていて、カードを届けるために乗れる乗客もいません。\nクレーンでバスを持ち上げるか、もう一度プレイしましょう。';
 
   @override
-  String get shopSkinsTitle => 'バスのスキン';
-
-  @override
-  String get shopSkinsNote => 'コインのみで購入。駐車場のすべてのバスに反映されます。';
-
-  @override
   String get skinCity => 'シティ';
 
   @override
@@ -416,10 +422,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shopSkinWear => '使う';
 
   @override
-  String get shopPassengerSkinsTitle => '乗客のスキン';
-
-  @override
-  String get shopPassengerSkinsNote => 'コインのみで購入。乗客の色はバスの色のままです。';
+  String get shopSkinOwned => '入手済み';
 
   @override
   String get skinClassic => 'クラシック';

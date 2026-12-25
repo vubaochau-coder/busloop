@@ -6,17 +6,13 @@ import '../../../economy/passenger_skin.dart';
 import '../../../engine/model/bus_color.dart';
 import '../../../game/sprites/sprite_sheet.dart';
 
-/// Three passengers in [skin] side by side (red, blue, yellow), as they
-/// look in the passenger zone, for a card of the shop (roadmap 10).
+/// One passenger in [skin], as they look in the passenger zone, for a
+/// card or a tab of the shop (roadmap 10).
 class PassengerSkinPreviewPainter extends CustomPainter {
-  const PassengerSkinPreviewPainter(this.skin);
+  const PassengerSkinPreviewPainter(this.skin, {this.color = BusColor.blue});
 
   final PassengerSkin skin;
-
-  static const _colors = [BusColor.red, BusColor.blue, BusColor.yellow];
-
-  /// Sprite pixels across the three passengers and the gaps between them.
-  static const _across = 3 * 17;
+  final BusColor color;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -24,25 +20,32 @@ class PassengerSkinPreviewPainter extends CustomPainter {
     final ratio = PlatformDispatcher.instance.implicitView?.devicePixelRatio;
     final dpr = ratio ?? 1;
     final pixel =
-        (size.width * dpr / _across).floorToDouble().clamp(dpr, 6 * dpr) / dpr;
+        (size.shortestSide * dpr / 16).floorToDouble().clamp(dpr, 4 * dpr) /
+        dpr;
+    paintAt(canvas, skin, color, size.center(Offset.zero), pixel, dpr: dpr);
+  }
+
+  /// A passenger around [center], [pixel] logical pixels a sprite pixel,
+  /// on whole device pixels.
+  static void paintAt(
+    Canvas canvas,
+    PassengerSkin skin,
+    BusColor color,
+    Offset center,
+    double pixel, {
+    double dpr = 1,
+  }) {
     final side = pixel * 16;
-    final sprites = SpriteSheet.instance.passengers[skin]!;
-    final paint = SpriteSheet.paintFor();
-    for (var i = 0; i < _colors.length; i++) {
-      final center = Offset(
-        ((size.width / 2 + (i - 1) * pixel * 17) * dpr).roundToDouble() / dpr,
-        (size.height / 2 * dpr).roundToDouble() / dpr,
-      );
-      canvas.drawImageRect(
-        sprites[_colors[i]]!,
-        const Rect.fromLTWH(0, 0, 16, 16),
-        Rect.fromCenter(center: center, width: side, height: side),
-        paint,
-      );
-    }
+    double snap(double at) => ((at - side / 2) * dpr).roundToDouble() / dpr;
+    canvas.drawImageRect(
+      SpriteSheet.instance.passengers[skin]![color]!,
+      const Rect.fromLTWH(0, 0, 16, 16),
+      Rect.fromLTWH(snap(center.dx), snap(center.dy), side, side),
+      SpriteSheet.paintFor(),
+    );
   }
 
   @override
   bool shouldRepaint(PassengerSkinPreviewPainter oldDelegate) =>
-      oldDelegate.skin != skin;
+      oldDelegate.skin != skin || oldDelegate.color != color;
 }

@@ -55,6 +55,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopTitle => 'Магазин';
 
   @override
+  String get shopTabDeals => 'Акции';
+
+  @override
+  String get shopTabBoosters => 'Бустеры';
+
+  @override
+  String get shopTabBuses => 'Автобусы';
+
+  @override
+  String get shopTabPassengers => 'Пассажиры';
+
+  @override
   String get shopNotAvailableHere => 'Магазин недоступен на этом устройстве.';
 
   @override
@@ -412,13 +424,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Все автобусы, которые могут выехать, стоят за шлагбаумом, и никто не может сесть, чтобы принести карту.\nПоднимите автобус Краном или играйте снова.';
 
   @override
-  String get shopSkinsTitle => 'Скины автобусов';
-
-  @override
-  String get shopSkinsNote =>
-      'Только за монеты. Скин виден на каждом автобусе стоянки.';
-
-  @override
   String get skinCity => 'Город';
 
   @override
@@ -434,11 +439,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopSkinWear => 'Выбрать';
 
   @override
-  String get shopPassengerSkinsTitle => 'Скины пассажиров';
-
-  @override
-  String get shopPassengerSkinsNote =>
-      'Только за монеты. Пассажиры сохраняют цвет своего автобуса.';
+  String get shopSkinOwned => 'Есть';
 
   @override
   String get skinClassic => 'Обычный';

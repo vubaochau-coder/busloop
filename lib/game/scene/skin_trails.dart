@@ -75,11 +75,24 @@ final class SkinTrails {
     if (skin == BusSkin.raceCar) {
       for (final bus in scene.buses.where((bus) => onRoad(bus.phase))) {
         seen.add(bus.bus.id);
-        _race(bus, scene.poseOf(bus), pixel, dt, now);
+        race(
+          bus.bus.id,
+          bus.bus.length,
+          scene.poseOf(bus),
+          pixel,
+          dt,
+          now,
+          dusty: thrusting(bus, now),
+        );
       }
     }
     _last.removeWhere((id, _) => !seen.contains(id));
     _sinceDust.removeWhere((id, _) => !seen.contains(id));
+    fade(dt, now);
+  }
+
+  /// Moves the dust and drops what is gone at [now], [dt] seconds later.
+  void fade(double dt, double now) {
     for (final puff in puffs) {
       puff
         ..age += dt
@@ -90,8 +103,17 @@ final class SkinTrails {
     if (marks.length > maxMarks) marks.removeRange(0, marks.length - maxMarks);
   }
 
-  void _race(VisualBus bus, Pose pose, double pixel, double dt, double now) {
-    final id = bus.bus.id;
+  /// What race car [id] of [length] leaves on its way to [pose]; [dusty]
+  /// while it drives forwards.
+  void race(
+    int id,
+    int length,
+    Pose pose,
+    double pixel,
+    double dt,
+    double now, {
+    bool dusty = true,
+  }) {
     final last = _last[id];
     _last[id] = pose;
     if (last == null || dt <= 0) return;
@@ -108,27 +130,21 @@ final class SkinTrails {
         );
       }
     }
-    if (!thrusting(bus, now)) return;
+    if (!dusty) return;
     final since = (_sinceDust[id] ?? dustGap) + dt;
     _sinceDust[id] = since;
     if (since >= dustGap) {
       _sinceDust[id] = 0;
       for (final side in [-1.0, 1.0]) {
-        _dust(bus, pose, side, pixel, moved / dt);
+        _dust(length, pose, side, pixel, moved / dt);
       }
     }
   }
 
   /// A puff behind the rear wheel of [bus] on [side] (-1 left, 1 right),
   /// thrown back at a share of its [speed].
-  void _dust(
-    VisualBus bus,
-    Pose pose,
-    double side,
-    double pixel,
-    double speed,
-  ) {
-    final tail = busPixelLength(bus.bus.length) / 2;
+  void _dust(int length, Pose pose, double side, double pixel, double speed) {
+    final tail = busPixelLength(length) / 2;
     final from = at(pose, side * (3 + _random.nextDouble() * 3), tail, pixel);
     final behind = at(pose, 0, 1, 1) - pose.center;
     final drift = Offset(

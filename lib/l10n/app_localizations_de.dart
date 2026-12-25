@@ -56,6 +56,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shopTitle => 'Shop';
 
   @override
+  String get shopTabDeals => 'Angebote';
+
+  @override
+  String get shopTabBoosters => 'Booster';
+
+  @override
+  String get shopTabBuses => 'Busse';
+
+  @override
+  String get shopTabPassengers => 'Fahrgäste';
+
+  @override
   String get shopNotAvailableHere =>
       'Der Shop ist auf diesem Gerät nicht verfügbar.';
 
@@ -416,13 +428,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jeder Bus, der losfahren könnte, steht hinter einer Schranke, und niemand kann einsteigen, um eine Karte zu bringen.\nHeb mit dem Kran einen Bus darüber oder spiel nochmal.';
 
   @override
-  String get shopSkinsTitle => 'Bus-Skins';
-
-  @override
-  String get shopSkinsNote =>
-      'Nur mit Münzen. Dein Skin gilt für jeden Bus auf dem Parkplatz.';
-
-  @override
   String get skinCity => 'Stadt';
 
   @override
@@ -438,11 +443,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shopSkinWear => 'Nutzen';
 
   @override
-  String get shopPassengerSkinsTitle => 'Fahrgast-Skins';
-
-  @override
-  String get shopPassengerSkinsNote =>
-      'Nur mit Münzen. Fahrgäste behalten die Farbe ihres Busses.';
+  String get shopSkinOwned => 'Vorhanden';
 
   @override
   String get skinClassic => 'Klassisch';

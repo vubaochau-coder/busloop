@@ -53,6 +53,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shopTitle => 'Mağaza';
 
   @override
+  String get shopTabDeals => 'Fırsatlar';
+
+  @override
+  String get shopTabBoosters => 'Güçlendirici';
+
+  @override
+  String get shopTabBuses => 'Otobüs';
+
+  @override
+  String get shopTabPassengers => 'Yolcu';
+
+  @override
   String get shopNotAvailableHere => 'Mağaza bu cihazda kullanılamıyor.';
 
   @override
@@ -411,13 +423,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çıkabilecek her otobüs bir bariyerin arkasında ve kart getirmek için kimse binemiyor.\nBir otobüsü Vinç ile kaldır ya da tekrar oyna.';
 
   @override
-  String get shopSkinsTitle => 'Otobüs kaplamaları';
-
-  @override
-  String get shopSkinsNote =>
-      'Sadece jetonla. Kaplama otoparktaki her otobüste görünür.';
-
-  @override
   String get skinCity => 'Şehir';
 
   @override
@@ -433,11 +438,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shopSkinWear => 'Kullan';
 
   @override
-  String get shopPassengerSkinsTitle => 'Yolcu kaplamaları';
-
-  @override
-  String get shopPassengerSkinsNote =>
-      'Sadece altınla. Yolcular otobüslerinin rengini korur.';
+  String get shopSkinOwned => 'Sende var';
 
   @override
   String get skinClassic => 'Klasik';

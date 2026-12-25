@@ -201,6 +201,30 @@ abstract class AppLocalizations {
   /// **'Shop'**
   String get shopTitle;
 
+  /// Tab of the shop: Premium, the booster pack and the weekly pack. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Deals'**
+  String get shopTabDeals;
+
+  /// Tab of the shop: boosters for coins. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Boosters'**
+  String get shopTabBoosters;
+
+  /// Tab of the shop: bus skins. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Buses'**
+  String get shopTabBuses;
+
+  /// Tab of the shop: passenger skins. Keep it short
+  ///
+  /// In en, this message translates to:
+  /// **'Passengers'**
+  String get shopTabPassengers;
+
   /// No description provided for @shopNotAvailableHere.
   ///
   /// In en, this message translates to:
@@ -837,18 +861,6 @@ abstract class AppLocalizations {
   /// **'Every bus that could drive out is stuck behind a barrier, and nobody can get on to bring a card.\nUse the Crane to lift a bus past it, or play again.'**
   String get jamBarredBody;
 
-  /// Title of the shop section that sells bus skins (looks for the buses) for coins.
-  ///
-  /// In en, this message translates to:
-  /// **'Bus skins'**
-  String get shopSkinsTitle;
-
-  /// No description provided for @shopSkinsNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Coins only. Your skin shows on every bus in the lot.'**
-  String get shopSkinsNote;
-
   /// No description provided for @skinCity.
   ///
   /// In en, this message translates to:
@@ -879,17 +891,11 @@ abstract class AppLocalizations {
   /// **'Use'**
   String get shopSkinWear;
 
-  /// Title of the shop section that sells passenger skins (outfits for the passengers) for coins.
+  /// On the card of a skin the player has but does not use. Keep it short
   ///
   /// In en, this message translates to:
-  /// **'Passenger skins'**
-  String get shopPassengerSkinsTitle;
-
-  /// No description provided for @shopPassengerSkinsNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Coins only. Passengers keep the color of their bus.'**
-  String get shopPassengerSkinsNote;
+  /// **'Owned'**
+  String get shopSkinOwned;
 
   /// No description provided for @skinClassic.
   ///

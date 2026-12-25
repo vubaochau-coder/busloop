@@ -13,13 +13,11 @@ import 'widgets/passenger_skin_preview_painter.dart';
 import 'widgets/skin_preview_painter.dart';
 
 /// One kind of skin sold in the shop (roadmap 10), bus skins or passenger
-/// skins: what a `SkinShopSectionWidget` needs to show and wear them.
+/// skins: what a `SkinTabWidget` needs to show and wear them.
 final class SkinShelf {
   const SkinShelf._({
     required this.keyPrefix,
     required this.skins,
-    required this.titleOf,
-    required this.noteOf,
     required this.nameOf,
     required this.previewOf,
     required this.wornIn,
@@ -31,10 +29,6 @@ final class SkinShelf {
 
   /// The skins in the order of the shop, the free one first.
   final List<ShopSkin> skins;
-
-  /// The title and the note over the cards.
-  final String Function(AppLocalizations l10n) titleOf;
-  final String Function(AppLocalizations l10n) noteOf;
 
   /// The name of a skin of [skins].
   final String Function(ShopSkin skin, AppLocalizations l10n) nameOf;
@@ -52,8 +46,6 @@ final class SkinShelf {
   static final buses = SkinShelf._(
     keyPrefix: 'skin',
     skins: SkinShop.skins,
-    titleOf: (l10n) => l10n.shopSkinsTitle,
-    noteOf: (l10n) => l10n.shopSkinsNote,
     nameOf: (skin, l10n) => (skin as BusSkin).titleIn(l10n),
     previewOf: (skin) => SkinPreviewPainter(skin as BusSkin),
     wornIn: (services, inventory) =>
@@ -66,8 +58,6 @@ final class SkinShelf {
   static final passengers = SkinShelf._(
     keyPrefix: 'skin-passenger',
     skins: SkinShop.passengerSkins,
-    titleOf: (l10n) => l10n.shopPassengerSkinsTitle,
-    noteOf: (l10n) => l10n.shopPassengerSkinsNote,
     nameOf: (skin, l10n) => (skin as PassengerSkin).titleIn(l10n),
     previewOf: (skin) => PassengerSkinPreviewPainter(skin as PassengerSkin),
     wornIn: (services, inventory) => SkinShop.passengerWorn(

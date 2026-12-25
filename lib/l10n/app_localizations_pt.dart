@@ -56,6 +56,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shopTitle => 'Loja';
 
   @override
+  String get shopTabDeals => 'Ofertas';
+
+  @override
+  String get shopTabBoosters => 'Reforços';
+
+  @override
+  String get shopTabBuses => 'Ônibus';
+
+  @override
+  String get shopTabPassengers => 'Passageiros';
+
+  @override
   String get shopNotAvailableHere =>
       'A loja não está disponível neste aparelho.';
 
@@ -414,13 +426,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Todos os ônibus que podem sair estão presos atrás de uma cancela e ninguém pode embarcar para trazer um cartão.\nUse o Guindaste para levantar um ônibus por cima ou jogue de novo.';
 
   @override
-  String get shopSkinsTitle => 'Skins de ônibus';
-
-  @override
-  String get shopSkinsNote =>
-      'Só com moedas. Sua skin aparece em todo ônibus do estacionamento.';
-
-  @override
   String get skinCity => 'Cidade';
 
   @override
@@ -436,11 +441,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shopSkinWear => 'Usar';
 
   @override
-  String get shopPassengerSkinsTitle => 'Skins de passageiro';
-
-  @override
-  String get shopPassengerSkinsNote =>
-      'Só com moedas. Os passageiros mantêm a cor do seu ônibus.';
+  String get shopSkinOwned => 'Obtida';
 
   @override
   String get skinClassic => 'Clássico';

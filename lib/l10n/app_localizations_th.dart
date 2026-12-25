@@ -51,6 +51,18 @@ class AppLocalizationsTh extends AppLocalizations {
   String get shopTitle => 'ร้านค้า';
 
   @override
+  String get shopTabDeals => 'ดีล';
+
+  @override
+  String get shopTabBoosters => 'บูสเตอร์';
+
+  @override
+  String get shopTabBuses => 'รถบัส';
+
+  @override
+  String get shopTabPassengers => 'ผู้โดยสาร';
+
+  @override
   String get shopNotAvailableHere => 'ร้านค้าใช้ไม่ได้บนอุปกรณ์นี้';
 
   @override
@@ -405,13 +417,6 @@ class AppLocalizationsTh extends AppLocalizations {
       'รถบัสทุกคันที่ออกได้ติดไม้กั้นอยู่ และไม่มีใครขึ้นรถเพื่อนำบัตรมาได้\nใช้เครนยกรถบัสข้ามไป หรือเล่นอีกครั้ง';
 
   @override
-  String get shopSkinsTitle => 'สกินรถบัส';
-
-  @override
-  String get shopSkinsNote =>
-      'ซื้อด้วยเหรียญเท่านั้น สกินจะแสดงบนรถบัสทุกคันในลานจอด';
-
-  @override
   String get skinCity => 'เมือง';
 
   @override
@@ -427,11 +432,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get shopSkinWear => 'ใช้';
 
   @override
-  String get shopPassengerSkinsTitle => 'สกินผู้โดยสาร';
-
-  @override
-  String get shopPassengerSkinsNote =>
-      'ซื้อด้วยเหรียญเท่านั้น ผู้โดยสารยังคงเป็นสีเดียวกับรถบัสของตน';
+  String get shopSkinOwned => 'มีแล้ว';
 
   @override
   String get skinClassic => 'คลาสสิก';

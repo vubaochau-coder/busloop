@@ -52,6 +52,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shopTitle => 'Cửa hàng';
 
   @override
+  String get shopTabDeals => 'Ưu đãi';
+
+  @override
+  String get shopTabBoosters => 'Booster';
+
+  @override
+  String get shopTabBuses => 'Xe';
+
+  @override
+  String get shopTabPassengers => 'Khách';
+
+  @override
   String get shopNotAvailableHere => 'Cửa hàng chưa sẵn sàng trên máy này.';
 
   @override
@@ -407,13 +419,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mọi xe đi được đều bị barie chặn, và không khách nào lên xe để mang thẻ tới.\nDùng Cẩu Xe nhấc một xe qua barie, hoặc chơi lại.';
 
   @override
-  String get shopSkinsTitle => 'Skin xe';
-
-  @override
-  String get shopSkinsNote =>
-      'Chỉ mua bằng xu. Skin hiện trên mọi xe trong bãi.';
-
-  @override
   String get skinCity => 'Thành phố';
 
   @override
@@ -429,11 +434,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shopSkinWear => 'Dùng';
 
   @override
-  String get shopPassengerSkinsTitle => 'Skin khách';
-
-  @override
-  String get shopPassengerSkinsNote =>
-      'Chỉ mua bằng xu. Áo khách vẫn mang màu xe của họ.';
+  String get shopSkinOwned => 'Đã có';
 
   @override
   String get skinClassic => 'Mặc định';

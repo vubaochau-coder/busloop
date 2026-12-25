@@ -1,4 +1,5 @@
 • Nouveau : les bus s'animent ! Touche un bus et ses phares s'allument.
 • Skin Fusée : des flammes jaillissent à l'arrière.
 • Skin Voiture de course : de la poussière et des traces de pneus dans les virages.
+• Nouvelle boutique à onglets. Regarde chaque skin en mouvement avant d'acheter.
 • Plus lisible : les titres et le pourcentage du volume utilisent désormais une police claire et arrondie.
