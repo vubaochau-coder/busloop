@@ -1,8 +1,2 @@
-• ¡Sigue donde lo dejaste! Sal a mitad de un nivel y todo te espera tal cual.
-• También se conservan los potenciadores usados y las plazas abiertas.
-• Y en el Reto diario: cada día guarda su propia partida.
-• Nuevo botón para jugar de nuevo junto a los ajustes.
-• Aspecto Coche de carreras: flecha blanca al aparcar y piloto a la vista en marcha.
-• Las marcas de neumáticos y el polvo se ven de noche.
-• Aspecto Cohete: chorros al girar y dar marcha atrás.
-• Aspecto Ciudad: faros más uniformes.
+• Aspecto Coche de carreras: ahora se ve al piloto en marcha.
+• Aspecto Cohete: chorros de gas al girar y dar marcha atrás.
