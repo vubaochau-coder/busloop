@@ -68,6 +68,19 @@ void main() {
     }
   });
 
+  test('the rocket is made of plates: dark seams, light on its side', () {
+    for (final length in [2, 3]) {
+      final rows = skinBusPixels(BusSkin.rocket, length);
+      final body = rows.sublist(8, rows.length - 8);
+      final seams = [
+        for (final (y, row) in body.indexed)
+          if (row == '..kdddddddddk..') y,
+      ];
+      expect(seams, hasLength(length));
+      expect(body.where((row) => row.contains('l')).length, greaterThan(6));
+    }
+  });
+
   test('a rocket and a race car have their tail lights at the back', () {
     for (final skin in [BusSkin.rocket, BusSkin.raceCar]) {
       final rows = skinBusPixels(skin, 3);

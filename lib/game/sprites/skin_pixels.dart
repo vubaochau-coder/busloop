@@ -14,9 +14,26 @@ import 'bus_pixels.dart';
 List<String> skinBusPixels(BusSkin skin, int length, {bool arrow = false}) =>
     switch (skin) {
       BusSkin.city => busPixels(length, arrow: arrow),
-      BusSkin.rocket => _build(length, _rocketFront, _rocketSide, _rocketRear),
+      BusSkin.rocket => _rocket(length),
       BusSkin.raceCar => _raceCar(length, arrow: arrow),
     };
+
+/// The rocket, its body put together from plates: dark seams with rivets,
+/// and a light on its round side broken by them.
+List<String> _rocket(int length) {
+  final rows = _build(length, _rocketFront, _rocketSide, _rocketRear);
+  void put(int y, int x, String letters) =>
+      rows[y] = rows[y].replaceRange(x, x + letters.length, letters);
+  final end = rows.length - 8;
+  for (var y = _rocketFront.length + 1; y < end; y++) {
+    put(y, 5, 'l');
+  }
+  for (final seam in [11, if (length > 2) 20, end - 3]) {
+    put(seam, 4, 'ddddddd');
+    put(seam + 1, 4, 'lccdccd');
+  }
+  return rows;
+}
 
 List<String> _raceCar(int length, {required bool arrow}) {
   final rows = _build(length, _raceFront, _raceSide, _raceRear);
@@ -83,12 +100,12 @@ List<String> _build(
   return [...front, for (var i = 0; i < middle; i++) side, ...rear];
 }
 
-/// Round nose with a porthole, small fins at the back corners, nozzle with
-/// two lights.
+/// Round nose with a dark tip and a porthole, small fins at the back
+/// corners, nozzle with two lights. [_rocket] adds the plates.
 const _rocketFront = [
   '......kkk......',
-  '.....kccck.....',
-  '....kccccck....',
+  '.....kdldk.....',
+  '....kddlddk....',
   '...kcdddddck...',
   '...kcckkkcck...',
   '..kcckgagkcck..',
