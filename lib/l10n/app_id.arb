@@ -126,5 +126,10 @@
   "skinRaceCar": "Mobil balap",
   "shopSkinWorn": "Dipakai",
   "shopSkinWear": "Pakai",
+  "shopPassengerSkinsTitle": "Skin penumpang",
+  "shopPassengerSkinsNote": "Hanya dengan koin. Penumpang tetap berwarna sama dengan busnya.",
+  "skinClassic": "Klasik",
+  "skinAstronaut": "Astronaut",
+  "skinRacer": "Pembalap",
   "challengeLocked": "Tantangan harian terbuka di level {level}"
 }

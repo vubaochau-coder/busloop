@@ -126,5 +126,10 @@
   "skinRaceCar": "레이싱카",
   "shopSkinWorn": "사용 중",
   "shopSkinWear": "사용",
+  "shopPassengerSkinsTitle": "승객 스킨",
+  "shopPassengerSkinsNote": "코인으로만 구매. 승객은 버스 색을 그대로 유지합니다.",
+  "skinClassic": "클래식",
+  "skinAstronaut": "우주비행사",
+  "skinRacer": "레이서",
   "challengeLocked": "일일 챌린지는 레벨 {level}에서 열려요"
 }

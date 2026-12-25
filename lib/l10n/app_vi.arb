@@ -126,5 +126,10 @@
   "skinRaceCar": "Xe đua F1",
   "shopSkinWorn": "Đang dùng",
   "shopSkinWear": "Dùng",
+  "shopPassengerSkinsTitle": "Skin khách",
+  "shopPassengerSkinsNote": "Chỉ mua bằng xu. Áo khách vẫn mang màu xe của họ.",
+  "skinClassic": "Mặc định",
+  "skinAstronaut": "Phi hành gia",
+  "skinRacer": "Tay đua",
   "challengeLocked": "Thử thách hằng ngày mở ở màn {level}"
 }

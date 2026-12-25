@@ -126,5 +126,10 @@
   "skinRaceCar": "รถแข่ง",
   "shopSkinWorn": "ใช้อยู่",
   "shopSkinWear": "ใช้",
+  "shopPassengerSkinsTitle": "สกินผู้โดยสาร",
+  "shopPassengerSkinsNote": "ซื้อด้วยเหรียญเท่านั้น ผู้โดยสารยังคงเป็นสีเดียวกับรถบัสของตน",
+  "skinClassic": "คลาสสิก",
+  "skinAstronaut": "นักบินอวกาศ",
+  "skinRacer": "นักแข่ง",
   "challengeLocked": "ภารกิจประจำวันเปิดที่ด่าน {level}"
 }

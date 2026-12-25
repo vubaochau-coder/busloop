@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import '../../../economy/passenger_skin.dart';
 import '../../../engine/model/bus_color.dart';
 import '../../../game/ambience/ambience.dart';
 import '../../../game/ambience/weather.dart';
@@ -52,7 +53,7 @@ final class HomePassengerPainter {
       final top = feet - 16 * unit - hop;
       final box = Offset(terminal.cellLeft(cell), top) & Size.square(16 * unit);
       canvas.drawImageRect(
-        sheet.passengers[color]!,
+        sheet.passengers[PassengerSkin.classic]![color]!,
         const Rect.fromLTWH(0, 0, 16, 16),
         box,
         paint,

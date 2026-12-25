@@ -879,6 +879,36 @@ abstract class AppLocalizations {
   /// **'Use'**
   String get shopSkinWear;
 
+  /// Title of the shop section that sells passenger skins (outfits for the passengers) for coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Passenger skins'**
+  String get shopPassengerSkinsTitle;
+
+  /// No description provided for @shopPassengerSkinsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins only. Passengers keep the color of their bus.'**
+  String get shopPassengerSkinsNote;
+
+  /// No description provided for @skinClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get skinClassic;
+
+  /// No description provided for @skinAstronaut.
+  ///
+  /// In en, this message translates to:
+  /// **'Astronaut'**
+  String get skinAstronaut;
+
+  /// Passenger skin: a racing driver in helmet and racing suit.
+  ///
+  /// In en, this message translates to:
+  /// **'Racer'**
+  String get skinRacer;
+
   /// Notice when the locked calendar button on the home screen is tapped
   ///
   /// In en, this message translates to:

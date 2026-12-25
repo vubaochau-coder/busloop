@@ -1,4 +1,4 @@
-import 'package:busloop/engine/model/bus_color.dart';
+import 'package:busloop/economy/passenger_skin.dart';
 import 'package:busloop/game/sprites/bus_pixels.dart';
 import 'package:busloop/game/sprites/passenger_pixels.dart';
 import 'package:busloop/game/sprites/scenery_pixels.dart';
@@ -21,11 +21,9 @@ void expectLetters(List<String> rows, String allowed) {
 
 void main() {
   test('passengers are 16×16, told apart by shirt color only', () {
-    for (final color in BusColor.values) {
-      final rows = passengerPixels(color);
-      expectSize(rows, 16, 16);
-      expectLetters(rows, '.khscd');
-    }
+    final rows = passengerPixels(PassengerSkin.classic);
+    expectSize(rows, 16, 16);
+    expectLetters(rows, '.khscd');
   });
 
   test('buses show a round front and a square, red-lit back', () {

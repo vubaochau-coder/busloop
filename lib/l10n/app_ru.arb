@@ -126,5 +126,10 @@
   "skinRaceCar": "Болид",
   "shopSkinWorn": "Выбран",
   "shopSkinWear": "Выбрать",
+  "shopPassengerSkinsTitle": "Скины пассажиров",
+  "shopPassengerSkinsNote": "Только за монеты. Пассажиры сохраняют цвет своего автобуса.",
+  "skinClassic": "Обычный",
+  "skinAstronaut": "Космонавт",
+  "skinRacer": "Гонщик",
   "challengeLocked": "Ежедневное испытание откроется на уровне {level}"
 }

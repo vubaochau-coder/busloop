@@ -87,6 +87,7 @@ class LotComponent extends PositionComponent
       layout,
       winter: game.ambience.weather == Weather.snow,
       holiday: game.ambience.holiday,
+      skin: game.passengerSkinOf(),
     )..paintColumns(canvas, scene);
     for (final phase in [
       BusPhase.parked,

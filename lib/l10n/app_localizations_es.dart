@@ -434,6 +434,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shopSkinWear => 'Usar';
 
   @override
+  String get shopPassengerSkinsTitle => 'Aspectos de pasajero';
+
+  @override
+  String get shopPassengerSkinsNote =>
+      'Solo con monedas. Los pasajeros mantienen el color de su bus.';
+
+  @override
+  String get skinClassic => 'Clásico';
+
+  @override
+  String get skinAstronaut => 'Astronauta';
+
+  @override
+  String get skinRacer => 'Piloto';
+
+  @override
   String challengeLocked(int level) {
     return 'El reto diario se abre en el nivel $level';
   }

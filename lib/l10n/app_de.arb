@@ -126,5 +126,10 @@
   "skinRaceCar": "Rennwagen",
   "shopSkinWorn": "Aktiv",
   "shopSkinWear": "Nutzen",
+  "shopPassengerSkinsTitle": "Fahrgast-Skins",
+  "shopPassengerSkinsNote": "Nur mit Münzen. Fahrgäste behalten die Farbe ihres Busses.",
+  "skinClassic": "Klassisch",
+  "skinAstronaut": "Astronaut",
+  "skinRacer": "Rennfahrer",
   "challengeLocked": "Die tägliche Herausforderung öffnet ab Level {level}"
 }

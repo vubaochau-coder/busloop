@@ -126,5 +126,10 @@
   "skinRaceCar": "Coche de carreras",
   "shopSkinWorn": "En uso",
   "shopSkinWear": "Usar",
+  "shopPassengerSkinsTitle": "Aspectos de pasajero",
+  "shopPassengerSkinsNote": "Solo con monedas. Los pasajeros mantienen el color de su bus.",
+  "skinClassic": "Clásico",
+  "skinAstronaut": "Astronauta",
+  "skinRacer": "Piloto",
   "challengeLocked": "El reto diario se abre en el nivel {level}"
 }

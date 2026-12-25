@@ -126,5 +126,10 @@
   "skinRaceCar": "レーシングカー",
   "shopSkinWorn": "使用中",
   "shopSkinWear": "使う",
+  "shopPassengerSkinsTitle": "乗客のスキン",
+  "shopPassengerSkinsNote": "コインのみで購入。乗客の色はバスの色のままです。",
+  "skinClassic": "クラシック",
+  "skinAstronaut": "宇宙飛行士",
+  "skinRacer": "レーサー",
   "challengeLocked": "デイリーチャレンジはレベル{level}で解放"
 }

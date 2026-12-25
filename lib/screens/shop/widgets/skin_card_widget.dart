@@ -1,23 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n_ext.dart';
-import '../../../economy/bus_skin.dart';
 import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_button_widget.dart';
 import '../../../widgets/pixel_frame_painter.dart';
 import '../../../widgets/pixel_icon.dart';
 import '../../../widgets/pixel_icon_widget.dart';
 import '../../../widgets/pixel_palette.dart';
-import 'skin_preview_painter.dart';
 
-/// One bus skin of the shop (roadmap 10): three buses of the skin on top,
-/// its name and a button under them. The button says "In use" on a gold
+/// One skin of the shop (roadmap 10): three buses or passengers of the
+/// skin on top ([preview]), its name and a button under them. The button says "In use" on a gold
 /// card for the skin buses are drawn with, "Use" for a skin owned, else
 /// its price in coins.
 class SkinCardWidget extends StatelessWidget {
   const SkinCardWidget({
     super.key,
-    required this.skin,
+    required this.preview,
     required this.title,
     required this.price,
     required this.owned,
@@ -26,7 +24,7 @@ class SkinCardWidget extends StatelessWidget {
     required this.onWear,
   });
 
-  final BusSkin skin;
+  final CustomPainter preview;
   final String title;
   final int price;
   final bool owned;
@@ -51,7 +49,7 @@ class SkinCardWidget extends StatelessWidget {
             SizedBox(
               height: 140,
               width: double.infinity,
-              child: CustomPaint(painter: SkinPreviewPainter(skin)),
+              child: CustomPaint(painter: preview),
             ),
             const SizedBox(height: 8),
             Text(

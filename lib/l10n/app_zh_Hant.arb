@@ -126,5 +126,10 @@
   "skinRaceCar": "賽車",
   "shopSkinWorn": "使用中",
   "shopSkinWear": "使用",
+  "shopPassengerSkinsTitle": "乘客造型",
+  "shopPassengerSkinsNote": "僅能用金幣購買。乘客仍保持所等巴士的顏色。",
+  "skinClassic": "經典",
+  "skinAstronaut": "太空人",
+  "skinRacer": "賽車手",
   "challengeLocked": "每日挑戰在第 {level} 關開啟"
 }

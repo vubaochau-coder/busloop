@@ -126,5 +126,10 @@
   "skinRaceCar": "Yarış arabası",
   "shopSkinWorn": "Kullanılıyor",
   "shopSkinWear": "Kullan",
+  "shopPassengerSkinsTitle": "Yolcu kaplamaları",
+  "shopPassengerSkinsNote": "Sadece altınla. Yolcular otobüslerinin rengini korur.",
+  "skinClassic": "Klasik",
+  "skinAstronaut": "Astronot",
+  "skinRacer": "Yarışçı",
   "challengeLocked": "Günlük görev {level}. seviyede açılır"
 }
