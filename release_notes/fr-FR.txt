@@ -4,3 +4,4 @@
 • Nouveau bouton pour rejouer, à côté des paramètres.
 • Skin Voiture de course : une flèche blanche indique sa direction.
 • Ses traces de pneus et sa poussière se voient maintenant la nuit.
+• Skin Ville : phares plus homogènes.
