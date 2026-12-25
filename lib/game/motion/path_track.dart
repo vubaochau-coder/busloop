@@ -13,7 +13,10 @@ final class PathTrack {
     final points = _withoutRepeats(corners, 0.5);
     final smooth = <Offset>[points.first];
     for (var i = 1; i < points.length - 1; i++) {
-      smooth.addAll(_corner(points[i - 1], points[i], points[i + 1], radius));
+      final last = i == points.length - 2;
+      smooth.addAll(
+        _corner(points[i - 1], points[i], points[i + 1], radius, last: last),
+      );
     }
     smooth.add(points.last);
     final track = _withoutRepeats(smooth, 0.3);
@@ -62,15 +65,21 @@ final class PathTrack {
   }
 
   /// The rounded corner at [v] between [a] and [b], or [v] itself when the
-  /// three points are in line.
-  static List<Offset> _corner(Offset a, Offset v, Offset b, double radius) {
+  /// three points are in line. The [last] corner may bend up to [b].
+  static List<Offset> _corner(
+    Offset a,
+    Offset v,
+    Offset b,
+    double radius, {
+    required bool last,
+  }) {
     final inward = v - a;
     final outward = b - v;
     final cross = inward.dx * outward.dy - inward.dy * outward.dx;
     if (cross.abs() < 0.01) return [v];
     final r = math.min(
       radius,
-      math.min(inward.distance / 2, outward.distance / 2),
+      math.min(inward.distance / 2, outward.distance / (last ? 1 : 2)),
     );
     final p1 = v - inward / inward.distance * r;
     final p2 = v + outward / outward.distance * r;

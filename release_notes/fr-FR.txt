@@ -1,2 +1,3 @@
 • Skin Voiture de course : le pilote est maintenant visible sur la route.
 • Skin Fusée : jets de gaz en virage et en marche arrière.
+• Les bus ne pivotent plus d'un coup en sortant.

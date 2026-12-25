@@ -1,2 +1,3 @@
 • Skin Xe đua F1: ra đường là thấy tay đua trong buồng lái.
 • Skin Tên lửa: phụt tia khí khi vào cua và khi lùi.
+• Sửa lỗi xe quay ngoắt khi ra khỏi bãi.

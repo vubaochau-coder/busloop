@@ -1,2 +1,3 @@
 • Skin Rennwagen: Auf der Straße sieht man jetzt den Fahrer im Cockpit.
 • Skin Rakete: Gasdüsen beim Abbiegen und Zurücksetzen.
+• Busse drehen beim Ausfahren nicht mehr plötzlich um.

@@ -154,6 +154,7 @@ void main() {
     final bus = scene.buses.single;
     var turned = 0.0;
     var seen = 0.0;
+    var most = 0.0;
     expect(scene.turnOf(bus), 0);
     for (var i = 0; i < 900 && bus.phase != BusPhase.parked; i++) {
       final (phase, last) = (bus.phase, scene.poseOf(bus));
@@ -161,11 +162,12 @@ void main() {
       if (bus.phase != phase) continue;
       turned += scene.turnOf(bus) * dt;
       seen += last.turnTo(scene.poseOf(bus));
+      expect(turned, closeTo(seen, 0.3));
+      most = math.max(most, seen.abs());
     }
     expect(bus.phase, BusPhase.parked);
     expect(scene.turnOf(bus), 0, reason: 'standing');
-    expect(seen.abs(), greaterThan(1), reason: 'it took a bend');
-    expect(turned, closeTo(seen, 0.2));
+    expect(most, greaterThan(1), reason: 'it took a bend');
     bus
       ..phase = BusPhase.leaving
       ..phaseAt = scene.clock - 0.3;

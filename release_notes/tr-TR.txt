@@ -1,2 +1,3 @@
 • Yarış arabası kaplaması: yolda artık sürücü görünüyor.
 • Roket kaplaması: dönüşte ve geri giderken gaz püskürtür.
+• Otobüsler çıkarken artık aniden dönmüyor.
