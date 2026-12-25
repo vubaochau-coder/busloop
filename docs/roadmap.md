@@ -537,8 +537,9 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   nó khi hai xe sẽ đâm thẳng vào nhau, tức phần giữa thân xe (bớt 0,35
   tile mỗi phía) chạm nhau.
   **Hàng rào** (11d-5) chạy ngang màn hình ở mép Đ giáp T, chỉ chừa **một
-  lối** đúng bằng làn L: nhìn là hiểu xe phải đi vòng T → R → B → L mới ra
-  được Đ.
+  lối** quanh đầu làn L, rộng **2 làn** (mỗi bên hở thêm nửa làn; trước
+  2026-12-25 đúng bằng làn L, xe vừa qua lối vừa rẽ nên góc xe quẹt cọc
+  rào): nhìn là hiểu xe phải đi vòng T → R → B → L mới ra được Đ.
   Làn L, R nằm thẳng dưới khung 1, khung 7; khoảng cách giữa hai khung
   `max(1,75 tile, (rộng bãi + 1,2) / 6)` để vòng luôn bao quanh bãi (bãi
   hẹp thì vòng rộng hơn bãi). **Cổng chung** (11d-5): đỉnh làn L, mũi xe
@@ -1013,7 +1014,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   - `TitleStyle.sheet` 28: tiêu đề bảng trượt từ đáy.
 - **Hàng rào** giữa Đ và vòng quanh bãi (11d-5): thanh ngang be `#D9C9A0`
   cao 2 px, cọc gỗ `#6B5A3E` 2 × 4 px cách nhau khoảng 8 px, bóng tối 1 px
-  dưới chân; hở đúng làn L (`FencePainter`).
+  dưới chân; hở 2 làn quanh đầu làn L (`FencePainter`).
 - **Nút và bảng (11d-5)**: một kiểu chung cho cả app, trong `lib/widgets/`.
   `PixelButtonWidget`: hộp pixel viền `#1E2128` dày 3 dp, góc khuyết một
   pixel, vệt sáng mép trên, bóng cứng 2 pixel phía dưới, bấm thì lún xuống;
@@ -1731,7 +1732,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
        một kiểu pixel chung cho nút và bảng (mục 6.2); bảng thắng rộng hết
        màn hình, hàng 1 "Nhân đôi xu" + "Màn tiếp", hàng 2 link "Trang chủ"
        (có quảng cáo xen kẽ như "Màn tiếp"); Cửa hàng, chọn ngôn ngữ, nút màn
-       hình chính cùng kiểu; hàng rào giữa Đ và vòng, chỉ hở làn L (mục 4.8).
+       hình chính cùng kiểu; hàng rào giữa Đ và vòng, chỉ hở quanh làn L (mục 4.8).
        Sửa lỗi hàng chờ: trạm trên màn hình đầy thì chạm bị từ chối (mục
        4.2), xe chạy như giao thông, xếp hàng ở cổng chung đầu làn L, không
        còn hai xe đè nhau (mục 4.8). Test chạy ngẫu nhiên nhiều màn, hai cỡ
@@ -2066,6 +2067,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-25 | **Lối mở của hàng rào rộng gấp đôi** (chủ dự án yêu cầu: tránh cảm giác xe bị chạm khi đi ra): 2 làn thay vì 1, hở đều hai bên làn L. Chỉ đổi hình vẽ hàng rào, đường xe chạy và luật chơi giữ nguyên |
 | 2026-12-25 | **Đèn pha skin Thành phố là một luồng sáng đều** (chủ dự án chọn sau ảnh so sánh): hai đèn vẽ riêng cộng sáng, tạo mảng hình thoi có cạnh trước mũi xe |
 | 2026-12-25 | **Skin F1 có mũi tên, bỏ buồng lái** (chủ dự án chọn sau khi chơi thử ban đêm): dáng xe không đủ để nhận ra hướng. Không thêm đèn pha. Vệt bánh và bụi có màu sáng riêng cho ban đêm |
 | 2026-12-25 | **Cửa hàng chia 4 tab ở đáy** (chủ dự án chọn trong 2 mockup): Ưu đãi, Booster, Xe, Khách, vì danh sách một cột đã dài gần 3 màn hình. Ưu đãi tuần xuống sau Gói booster. Skin xem thử chuyển động trên khung lớn rồi mới mua |

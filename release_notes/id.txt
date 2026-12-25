@@ -1,7 +1,1 @@
-• Lanjutkan dari posisi terakhir! Keluar di tengah level, dan tempat parkir, halte, serta penumpang tetap seperti semula.
-• Booster yang dipakai dan tempat parkir yang dibuka juga tersimpan.
-• Tantangan harian juga: tiap hari punya simpanannya sendiri.
-• Tombol main lagi baru di samping pengaturan.
-• Skin Mobil balap: panah putih kini menunjukkan arah lajunya.
-• Bekas ban dan debunya kini terlihat di malam hari.
-• Skin Kota: lampu depan lebih lembut dan merata.
+• Jalan keluar tempat parkir kini dua kali lebih lebar, jadi bus lebih leluasa keluar.

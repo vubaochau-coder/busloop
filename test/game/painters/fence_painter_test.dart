@@ -21,7 +21,7 @@ void main() {
       );
       final (left, right) = FencePainter(l).opening;
       expect((left + right) / 2, closeTo(l.ringLeftX, 1e-9));
-      expect(right - left, closeTo(l.ring, 1e-9));
+      expect(right - left, closeTo(2 * l.ring, 1e-9));
       final planner = RoutePlanner(l);
       for (final heading in Heading.values) {
         final bus = Bus(

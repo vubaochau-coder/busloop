@@ -3,8 +3,8 @@ import 'dart:ui';
 import '../layout/scene_layout.dart';
 
 /// The fence between the road Đ and the ring around the lot (roadmap 4.8,
-/// 6.2): posts and a rail across the screen, open only above the ring's
-/// L lane, the one way from the lot to the station.
+/// 6.2): posts and a rail across the screen, open only around the top of
+/// the ring's L lane, the one way from the lot to the station.
 final class FencePainter {
   const FencePainter(this.layout);
 
@@ -17,9 +17,16 @@ final class FencePainter {
   /// Sprite pixels between two posts.
   static const int postEvery = 8;
 
-  /// The opening, left and right: the width of the L lane.
-  (double, double) get opening =>
-      (layout.ringLeftX - layout.ring / 2, layout.ringLeftX + layout.ring / 2);
+  /// Width of the opening, in L lanes: buses turn while they drive through,
+  /// and their corners swing half a lane past the L lane.
+  static const double openingLanes = 2;
+
+  /// The opening, left and right, centered on the L lane; on a narrow
+  /// screen it reaches past the left edge, leaving no fence there.
+  (double, double) get opening {
+    final half = layout.ring * openingLanes / 2;
+    return (layout.ringLeftX - half, layout.ringLeftX + half);
+  }
 
   void paint(Canvas canvas) {
     final (left, right) = opening;

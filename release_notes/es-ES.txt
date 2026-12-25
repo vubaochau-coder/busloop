@@ -1,7 +1,1 @@
-• ¡Sigue donde lo dejaste! Sal a mitad de un nivel y el aparcamiento, la parada y los pasajeros te esperan tal cual.
-• También se conservan los potenciadores usados y las plazas abiertas.
-• Igual en el Reto diario: cada día guarda su propia partida.
-• Nuevo botón para jugar de nuevo junto a los ajustes.
-• Aspecto Coche de carreras: una flecha blanca indica hacia dónde va.
-• Sus marcas de neumáticos y el polvo ya se ven de noche.
-• Aspecto Ciudad: faros más uniformes.
+• La salida del aparcamiento es el doble de ancha: los autobuses tienen más espacio para salir.
