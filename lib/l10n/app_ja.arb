@@ -45,6 +45,8 @@
   "jamRevive": "復活",
   "jamOrUseBooster": "または下のブースターを使う",
   "jamRestart": "もう一度",
+  "restartTitle": "このレベルをもう一度？",
+  "restartBody": "レベルは最初からになります。使ったブースターとコインは戻りません。",
   "unlockTitle": "新しいブースター：{name}",
   "unlockHoldHint": "ブースターを長押しすると、もう一度読めます。",
   "unlockGift": "{count}回分をプレゼント。",

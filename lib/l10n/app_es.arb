@@ -45,6 +45,8 @@
   "jamRevive": "Revivir",
   "jamOrUseBooster": "o usa un potenciador abajo",
   "jamRestart": "Jugar de nuevo",
+  "restartTitle": "¿Jugar este nivel de nuevo?",
+  "restartBody": "El nivel empieza desde el principio. Los potenciadores y monedas gastados no se devuelven.",
   "unlockTitle": "Nuevo potenciador: {name}",
   "unlockHoldHint": "Mantén pulsado un potenciador para volver a leer esto.",
   "unlockGift": "Te regalamos {count} usos.",

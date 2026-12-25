@@ -138,6 +138,13 @@ final class Board {
   /// The arrival number of the next bus sent to the station.
   int get nextArrival => _nextArrival;
 
+  /// Whether anything was done since the level started: a bus sent, a
+  /// booster used or a locked bay opened.
+  bool get touched =>
+      moves > 0 ||
+      recolorCount > 0 ||
+      station.bayCount > baseBays + (vip ? 1 : 0);
+
   BoardStatus get status => Outcome.of(columns, station, lot);
 
   /// Why the level is jammed, or null while it is not.

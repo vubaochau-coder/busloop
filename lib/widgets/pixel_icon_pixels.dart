@@ -30,6 +30,7 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.musicOff => musicOffPixels,
     PixelIcon.language => languagePixels,
     PixelIcon.back => _back,
+    PixelIcon.restart => restartPixels,
     PixelIcon.next => nextPixels,
     PixelIcon.scenery => sceneryPixels,
     PixelIcon.busEffects => busEffectsPixels,

@@ -163,6 +163,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get jamRestart => 'Jugar de nuevo';
 
   @override
+  String get restartTitle => '¿Jugar este nivel de nuevo?';
+
+  @override
+  String get restartBody =>
+      'El nivel empieza desde el principio. Los potenciadores y monedas gastados no se devuelven.';
+
+  @override
   String unlockTitle(String name) {
     return 'Nuevo potenciador: $name';
   }

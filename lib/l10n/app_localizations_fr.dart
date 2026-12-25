@@ -163,6 +163,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get jamRestart => 'Rejouer';
 
   @override
+  String get restartTitle => 'Rejouer ce niveau ?';
+
+  @override
+  String get restartBody =>
+      'Le niveau reprend au début. Les bonus et pièces dépensés ne sont pas rendus.';
+
+  @override
   String unlockTitle(String name) {
     return 'Nouveau bonus : $name';
   }

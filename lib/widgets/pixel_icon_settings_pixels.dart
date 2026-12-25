@@ -224,3 +224,23 @@ const boxCheckedPixels = [
   '..kkkkkkkkkkkk..',
   '................',
 ];
+
+/// A white arrow going round: the level again from its start.
+const restartPixels = [
+  '................',
+  '...........k....',
+  '.....kkkk.kwk...',
+  '...kkwwwwkkwwk..',
+  '..kwwwwwwwwwwwk.',
+  '..kwwkkkkwwwwwk.',
+  '.kwwk....kwwwwk.',
+  '.kwwk.....kkkk..',
+  '.kwwk........kk.',
+  '.kwwk.......kwwk',
+  '..kwwk.....kwwk.',
+  '..kwwwkkkkkwwwk.',
+  '...kwwwwwwwwwk..',
+  '....kkwwwwwkk...',
+  '......kkkkk.....',
+  '................',
+];

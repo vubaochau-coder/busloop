@@ -155,6 +155,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get jamRestart => '다시 하기';
 
   @override
+  String get restartTitle => '이 레벨을 다시 할까요?';
+
+  @override
+  String get restartBody => '레벨이 처음부터 시작됩니다. 사용한 부스터와 코인은 돌려받지 못합니다.';
+
+  @override
   String unlockTitle(String name) {
     return '새 부스터: $name';
   }

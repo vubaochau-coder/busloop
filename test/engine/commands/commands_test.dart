@@ -76,6 +76,17 @@ void main() {
     });
   });
 
+  test('a board is touched by a bus, a booster or a locked bay', () {
+    Board fresh({bool vip = false}) => Board.fromLevel(sampleLevel(), vip: vip);
+    expect(fresh().touched, isFalse);
+    expect(fresh(vip: true).touched, isFalse);
+    expect((fresh()..tapBus(1)).touched, isTrue);
+    expect((fresh()..addBay()).touched, isTrue);
+    final recolored = fresh();
+    RecolorCommand.apply(recolored);
+    expect(recolored.touched, isTrue);
+  });
+
   group('VIP bay', () {
     test('starts the level with one more bay and room for it', () {
       final board = Board.fromLevel(sampleLevel(), vip: true);

@@ -851,7 +851,7 @@ không vào nền), và mờ dần vào khi phát lại.
 
 | Vùng | Chiều cao (gần đúng) | Nội dung |
 |---|---|---|
-| HUD | ~8% | Nút về màn hình chính, số màn, xu, Cài đặt (bánh răng, thay nút âm thanh từ 2026-12-22; bỏ nút chơi lại ở 11d-2; bỏ thanh tiến độ rồi cả chữ `Khách còn x / y` ngày 2026-12-22: ít giá trị, cột khách đã cho thấy còn bao nhiêu) |
+| HUD | ~8% | Nút về màn hình chính, số màn, xu, Cài đặt (bánh răng, thay nút âm thanh từ 2026-12-22; nút **chơi lại** cạnh Cài đặt từ 2026-12-25: hỏi lại trước khi xoá ván, mờ khi màn chưa làm gì hoặc đã thắng / kẹt; bỏ thanh tiến độ rồi cả chữ `Khách còn x / y` ngày 2026-12-22: ít giá trị, cột khách đã cho thấy còn bao nhiêu) |
 | Nhà ga | ≥ 0,5 ô khách (+ phần dư) | Mặt tiền nhà ga gạch: mỗi cột khách một cửa, hàng thứ 7 (vẽ mờ) đứng trong cửa như khách vừa bước ra; mái hiên sọc, đồng hồ, mái, trời có mây trôi. Chiều cao dư của màn hình dồn lên đây trước (tối đa 2 ô khách) nên dưới bãi không còn khoảng trống |
 | Vùng khách | ~22% | `C` cột, hiện **6 hàng gần lề**, hàng thứ 7 vẽ mờ để biết phía sau còn khách. Khách đứng trên **nền gạch xám trắng**, hai bên có **lan can** ngăn với bãi cỏ (cỏ, hoa đung đưa, bướm bay). Vạch lề màu be ở đáy |
 | Trạm đón | ~12% | `B` chỗ đỗ ở giữa màn hình, kẻ vạch vàng; viền trạm vàng / cam / đỏ theo mục 4.5 |
@@ -2044,7 +2044,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   ghi chú phát hành viết lại. Test: lưu và mở lại sau từng nước đi ngẫu
   nhiên (có booster, xe "?", khoá, barie) vẫn chơi ra y hệt; box Hive; xe
   đang đỗ, barie đã mở, thắng lúc thoát; màn chính và từng ngày thử thách
-  lưu riêng; tắt app rồi mở lại màn chơi.
+  lưu riêng; tắt app rồi mở lại màn chơi. Cùng PR: nút chơi lại trên HUD,
+  có bảng hỏi lại (`RestartSheetWidget`). Test: huỷ thì giữ ván, đồng ý thì
+  về đầu màn và xoá bản lưu, màn chưa làm gì thì nút tắt.
 - 🟡 Giai đoạn 12 theo bảng trên. ✅ Workflow `Store build`
   (`.github/workflows/store_build.yml`): chạy tay, build `.aab` đã ký, gắn tag,
   lưu artifact 30 ngày; `track` khác `none` thì đẩy lên kênh đó của Play
@@ -2168,6 +2170,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-25 | **Nút thử thách hiện sẵn, khoá tới màn 10** (chủ dự án báo cập nhật app xong không thấy tính năng, chơi tới màn 10 mới thấy): trước màn 10 nút lịch xám có ổ khoá, chạm thì báo màn mở; mốc mở giữ màn 10 |
 | 2026-12-25 | **Lưu màn đang chơi dở** (chủ dự án yêu cầu): thoát giữa màn rồi vào lại thì chơi tiếp, cả thử thách hằng ngày; thay cách cũ vào lại là chơi từ đầu. Lưu trạng thái bãi sau mỗi thay đổi, không lưu chuỗi nước đi, để bản cập nhật app không làm hỏng ván cũ (mục 3.3) |
 | 2026-12-25 | **Duyệt mockup cổng không gian** (mục 4.13): kiểu A hố xoáy màu ngọc, một cặp cố định mỗi màn, hai chiều, hai cổng không cùng hàng / cột để xe không chạy vòng mãi. Vẫn để sau 1.0, chưa sửa code |
+| 2026-12-25 | **Nút chơi lại trở lại HUD, cạnh nút Cài đặt** (chủ dự án): thay quyết định 11d-2 chỉ có ở bảng kẹt, vì thoát ra vào lại không còn là cách chơi lại. Hỏi lại trước khi xoá ván vì booster và xu đã dùng không hoàn lại |
 
 ## 13. Còn cần chốt
 

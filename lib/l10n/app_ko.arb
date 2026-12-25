@@ -45,6 +45,8 @@
   "jamRevive": "부활",
   "jamOrUseBooster": "또는 아래 부스터 사용",
   "jamRestart": "다시 하기",
+  "restartTitle": "이 레벨을 다시 할까요?",
+  "restartBody": "레벨이 처음부터 시작됩니다. 사용한 부스터와 코인은 돌려받지 못합니다.",
   "unlockTitle": "새 부스터: {name}",
   "unlockHoldHint": "부스터 버튼을 길게 누르면 다시 볼 수 있어요.",
   "unlockGift": "{count}회 무료 사용을 드려요.",

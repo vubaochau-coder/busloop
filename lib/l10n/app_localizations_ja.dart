@@ -154,6 +154,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get jamRestart => 'もう一度';
 
   @override
+  String get restartTitle => 'このレベルをもう一度？';
+
+  @override
+  String get restartBody => 'レベルは最初からになります。使ったブースターとコインは戻りません。';
+
+  @override
   String unlockTitle(String name) {
     return '新しいブースター：$name';
   }

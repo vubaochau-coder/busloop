@@ -163,6 +163,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get jamRestart => 'Gioca ancora';
 
   @override
+  String get restartTitle => 'Giocare ancora questo livello?';
+
+  @override
+  String get restartBody =>
+      'Il livello ricomincia da capo. Potenziamenti e monete spesi non vengono restituiti.';
+
+  @override
   String unlockTitle(String name) {
     return 'Nuovo potenziamento: $name';
   }

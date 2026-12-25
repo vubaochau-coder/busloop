@@ -1,3 +1,4 @@
 • Weiterspielen, wo du aufgehört hast! Verlässt du ein Level mittendrin, bleiben Parkplatz, Haltestelle und Fahrgäste, wie sie waren.
 • Benutzte Booster und geöffnete Stellplätze bleiben auch erhalten.
 • Ebenso bei der täglichen Herausforderung: Jeder Tag hat seinen eigenen Spielstand.
+• Neue Taste zum Nochmalspielen neben den Einstellungen.

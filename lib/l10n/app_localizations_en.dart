@@ -160,6 +160,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get jamRestart => 'Play again';
 
   @override
+  String get restartTitle => 'Play this level again?';
+
+  @override
+  String get restartBody =>
+      'The level starts over. Boosters and coins spent are not returned.';
+
+  @override
   String unlockTitle(String name) {
     return 'New booster: $name';
   }

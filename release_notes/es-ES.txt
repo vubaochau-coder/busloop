@@ -1,3 +1,4 @@
 • ¡Sigue donde lo dejaste! Sal a mitad de un nivel y el aparcamiento, la parada y los pasajeros te esperan tal cual.
 • También se conservan los potenciadores usados y las plazas abiertas.
 • Igual en el Reto diario: cada día guarda su propia partida.
+• Nuevo botón para jugar de nuevo junto a los ajustes.

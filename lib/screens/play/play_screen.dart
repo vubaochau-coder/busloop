@@ -26,11 +26,11 @@ import 'play_feedback.dart';
 import 'play_report.dart';
 import 'play_state.dart';
 import '../settings/settings_sheet_widget.dart';
-import 'widgets/hud_widget.dart';
 import '../../widgets/pixel_loading_widget.dart';
 import '../../widgets/pixel_toast_widget.dart';
 import 'widgets/play_booster_bar_widget.dart';
 import 'widgets/play_overlay_widget.dart';
+import 'widgets/play_hud_widget.dart';
 import '../../core/l10n_ext.dart';
 
 /// The play screen (roadmap 5): HUD, the Flame scene, the booster bar and
@@ -254,17 +254,13 @@ class _PlayScreenState extends State<PlayScreen> {
       ..paused = state.introducing;
     return Column(
       children: [
-        ListenableBuilder(
-          listenable: _celebration,
-          builder: (context, _) => HudWidget(
-            levelNumber: state.levelNumber,
-            challenge: state.challenge?.date,
-            coins: _celebration.shownCoins(state),
-            walletKey: _celebration.walletKey,
-            onSettings: () => SettingsSheetWidget.show(context, _services),
-            onHome: () => Navigator.maybePop(context),
-            onShop: () => _shop.openShop(context),
-          ),
+        PlayHudWidget(
+          cubit: _cubit,
+          game: game,
+          celebration: _celebration,
+          onRestart: _restart,
+          onSettings: () => SettingsSheetWidget.show(context, _services),
+          onShop: () => _shop.openShop(context),
         ),
         Expanded(
           child: Stack(

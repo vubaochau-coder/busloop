@@ -158,6 +158,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get jamRestart => 'เล่นอีกครั้ง';
 
   @override
+  String get restartTitle => 'เล่นด่านนี้อีกครั้ง?';
+
+  @override
+  String get restartBody =>
+      'ด่านจะเริ่มใหม่ตั้งแต่ต้น บูสเตอร์และเหรียญที่ใช้ไปจะไม่คืน';
+
+  @override
   String unlockTitle(String name) {
     return 'บูสเตอร์ใหม่: $name';
   }

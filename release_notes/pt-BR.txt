@@ -1,3 +1,4 @@
 • Continue de onde parou! Saia no meio de um nível e o pátio, a parada e os passageiros ficam como estavam.
 • Os reforços usados e as vagas abertas também são mantidos.
 • No Desafio diário também: cada dia guarda a sua partida.
+• Novo botão para jogar de novo ao lado das configurações.

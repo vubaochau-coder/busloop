@@ -161,6 +161,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get jamRestart => 'Tekrar oyna';
 
   @override
+  String get restartTitle => 'Bu seviye tekrar oynansın mı?';
+
+  @override
+  String get restartBody =>
+      'Seviye baştan başlar. Harcanan güçlendiriciler ve altınlar geri verilmez.';
+
+  @override
   String unlockTitle(String name) {
     return 'Yeni güçlendirici: $name';
   }

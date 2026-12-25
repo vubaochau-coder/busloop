@@ -1,3 +1,4 @@
 • Riprendi da dove avevi lasciato! Esci a metà livello e il parcheggio, la fermata e i passeggeri restano com'erano.
 • Restano anche i potenziamenti usati e i posti aperti.
 • Vale anche per la Sfida del giorno: ogni giorno ha la sua partita salvata.
+• Nuovo pulsante per giocare ancora accanto alle impostazioni.
