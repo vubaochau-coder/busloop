@@ -1,8 +1,1 @@
-• Chơi tiếp chỗ đang dở! Thoát ra giữa màn, lần sau vào lại bãi xe, trạm và khách vẫn y nguyên.
-• Booster đã dùng và chỗ đỗ đã mở cũng được giữ lại.
-• Thử thách hằng ngày cũng vậy: mỗi ngày lưu riêng một ván.
-• Nút chơi lại ngay cạnh nút Cài đặt.
-• Skin Xe đua F1: thêm mũi tên trắng chỉ hướng xe chạy.
-• Vệt bánh và bụi của xe đua nay thấy rõ vào ban đêm.
-• Skin Thành phố: đèn pha sáng đều và dịu hơn.
 • Sửa lỗi xe quay ngoắt khi ra khỏi bãi.

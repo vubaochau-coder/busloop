@@ -1,8 +1,1 @@
-• Reprenez où vous en étiez ! Quittez un niveau en cours : tout vous attend.
-• Les bonus utilisés et les places ouvertes sont aussi conservés.
-• Le Défi du jour aussi : chaque jour garde sa propre partie.
-• Nouveau bouton pour rejouer, à côté des paramètres.
-• Skin Voiture de course : une flèche blanche indique sa direction.
-• Ses traces de pneus et sa poussière se voient maintenant la nuit.
-• Skin Ville : phares plus homogènes.
 • Les bus ne pivotent plus d'un coup en sortant.
