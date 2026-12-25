@@ -4,3 +4,4 @@
 • Ayarlar: "Otobüs efektleri" kapatılabilir.
 • Sekmeli yeni mağaza. Her kaplamayı almadan önce hareket halinde gör.
 • Daha kolay okunur: başlıklar ve ses yüzdesi artık net, yuvarlak hatlı bir yazı tipi kullanıyor.
+• Ekran başlıkları artık her yerde aynı boyutta.

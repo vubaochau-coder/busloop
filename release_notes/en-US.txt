@@ -4,3 +4,4 @@
 • Settings: "Bus effects" can be turned off.
 • New shop with tabs: Deals, Boosters, Buses, Passengers. See every skin in motion before you buy.
 • Easier to read: all titles and the volume percentage now use a clear, rounded font.
+• Screen titles are now the same size everywhere.

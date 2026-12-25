@@ -1006,14 +1006,16 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   một ô cho vừa và căn giữa; trước đây làm tròn theo pixel logic nên ở cỡ
   18 / 20 / 24 dp ô rộng ô hẹp xen kẽ, trông vỡ. Mọi biểu tượng có viền tối `#1E2128`
   để đọc được cả trên bảng giấy lẫn nền tối, màu lấy từ bảng màu xe. Bộ hiện
-  có: xu (đồng vàng), Trang chủ (nhà mái đỏ), Cài đặt (bánh răng), âm thanh
-  bật / tắt (loa trắng, sóng / dấu X đỏ), Cẩu Xe (cần cẩu vàng nhấc xe đỏ),
+  có: xu (đồng vàng), Trang chủ (nhà mái đỏ), Cài đặt (bánh răng), Cẩu Xe (cần cẩu vàng nhấc xe đỏ),
   Xáo Màu (mũi tên đỏ và xanh
   đuổi nhau), quảng cáo (màn hình có nút phát), premium (vương miện), khoá
-  (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng), nhạc bật / tắt (nốt
-  nhạc trắng / dấu X đỏ), ngôn ngữ (quả địa cầu), quay lại (mũi tên trắng), mở danh sách (mũi tên xám nhỏ). Thay icon Material ở HUD,
+  (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng), quay lại (mũi tên trắng), mở danh sách (mũi tên xám nhỏ). Thay icon Material ở HUD,
   thanh booster, banner chọn xe, bảng mở khoá / thắng / kẹt, màn hình chính,
   Cài đặt. Biểu tượng mới vẽ cùng cách, không dùng icon Material.
+  **Icon trong bảng Cài đặt** (chủ dự án chọn kiểu A 2026-12-25): mỗi dòng
+  một ô màu 16 × 16 cùng cỡ, hình trắng ở giữa: nhạc (tím), âm thanh (đỏ),
+  ngôn ngữ (xanh dương), cảnh vật (xanh ngọc), hiệu ứng xe (xanh lá); nhạc
+  / âm thanh tắt thì ô xám có dấu X. Dòng mới trong bảng cũng vẽ kiểu này.
 - **Icon, splash**: `tools/generate_icons.py` (Pillow) dựng mọi ảnh từ một
   ảnh gốc `assets/branding/icon_source.png` (1024 × 1024, chủ dự án chọn
   2026-12-23): xe buýt vàng nghiêng 3/4 đang nhảy, ba khách giơ tay (nóc
@@ -1831,7 +1833,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa; công tắc "Hiệu ứng
   xe" trong Cài đặt lưu / đọc, tắt là sạch hiệu ứng. Chưa làm: đo trên
   máy thật.
-- 🟡 Cửa hàng chia 4 tab (`feat/shop-tabs`, chủ dự án chọn mockup A
+- ✅ Cửa hàng chia 4 tab (#83, `feat/shop-tabs`, chủ dự án chọn mockup A
   2026-12-25, mục 10): Ưu đãi, Booster, Xe, Khách ở đáy màn hình; ưu đãi
   tuần nằm sau Gói booster; khung xem thử skin chuyển động dùng lại hiệu
   ứng khi chạy (`SkinTrails.race`). Test: chấm đỏ, thứ tự, xem thử không
@@ -2001,6 +2003,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 |---|---|
 | 2026-12-25 | **Cửa hàng chia 4 tab ở đáy** (chủ dự án chọn trong 2 mockup): Ưu đãi, Booster, Xe, Khách, vì danh sách một cột đã dài gần 3 màn hình. Ưu đãi tuần xuống sau Gói booster. Skin xem thử chuyển động trên khung lớn rồi mới mua |
 | 2026-12-25 | **Gỡ font pixel, mọi chữ dùng Nunito** (chủ dự án quyết định sau thời gian dùng thử): font pixel không có nhiều tác dụng mà làm nội dung khó đọc. Thay các quyết định về font tiêu đề ngày 2026-12-20, 12-21 và 12-22. Tiêu đề chỉ còn hai cỡ: màn hình 22, bảng 28 |
+| 2026-12-25 | **Icon bảng Cài đặt vẽ lại** (chủ dự án chọn kiểu A trong 2 mockup): ô màu cùng cỡ, hình trắng, thay các icon viền mảnh mỗi cái một kiểu |
 | 2026-12-25 | **Skin xe có hiệu ứng khi chạy** (chủ dự án đề xuất): Thành phố bật đèn pha, Tên lửa phun lửa, F1 có bụi và vệt bánh 3 giây ở khúc cua. Vẽ dưới mọi xe để không lệch màu xe. Có công tắc tắt trong Cài đặt, mặc định bật. Giá tăng theo: Tên lửa 1200 lên **1500 xu**, F1 1500 lên **2000 xu** |
 | 2026-12-25 | **Skin khách bán bằng xu** (chủ dự án chọn sau mockup 4 chủ đề): ra mắt trước Phi hành gia và Tay đua (800 xu mỗi skin), đi cặp với skin xe Tên lửa và F1; để sau Áo mèo, Robot. Phi hành gia hạ mũ kính để bộ đồ màu phủ gần nửa người. Giáng sinh vẫn là trang trí mùa cho mọi người, không thành gói skin |
 | 2026-12-25 | **Skin xe bán bằng xu** (chủ dự án chốt sau nhiều vòng mockup): chỉ 2 skin Tên lửa (1200 xu) và Xe đua F1 (1500 xu, chủ dự án tự vẽ bản đồ pixel); bỏ các chủ đề trường học, mui trần, xe điện, cổ điển, vịt, Giáng sinh, Tết vì không đủ khác biệt hoặc làm rối luật màu. Chi tiết skin không được dùng 6 màu xe; skin được đổi dáng xe nhưng vừa khung cũ; bỏ mũi tên khi dáng đã cho thấy đầu xe. Skin đã mua lưu trong `received` của kho (cùng lần lưu với xu), bỏ box `busloop_cosmetics_v1` |

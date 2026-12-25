@@ -4,3 +4,4 @@
 • Configurações: dá para desligar "Efeitos dos ônibus".
 • Nova loja com abas. Veja cada skin em movimento antes de comprar.
 • Mais fácil de ler: os títulos e a porcentagem do volume agora usam uma letra clara e arredondada.
+• Os títulos das telas agora têm o mesmo tamanho.

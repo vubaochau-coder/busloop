@@ -4,3 +4,4 @@
 • Pengaturan: "Efek bus" bisa dimatikan.
 • Toko baru dengan tab. Lihat setiap skin bergerak sebelum membeli.
 • Lebih mudah dibaca: judul dan persentase volume kini memakai huruf yang jelas dan membulat.
+• Judul layar kini berukuran sama.
