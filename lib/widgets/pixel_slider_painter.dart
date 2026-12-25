@@ -1,6 +1,5 @@
 import 'package:flutter/rendering.dart';
 
-import '../core/title_font.dart';
 import 'pixel_draw.dart';
 import 'pixel_palette.dart';
 
@@ -125,7 +124,8 @@ class PixelSliderPainter extends CustomPainter {
       text: TextSpan(
         text: '$value%',
         style: const TextStyle(
-          fontFamily: TitleFont.family,
+          fontFamily: 'Nunito',
+          fontWeight: FontWeight.w800,
           fontSize: 15,
           color: _bubbleInk,
         ),

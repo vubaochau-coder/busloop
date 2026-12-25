@@ -1,5 +1,2 @@
-• Mới: Thử thách hằng ngày! Mỗi ngày một màn mới, mở bằng nút lịch cạnh nút Chơi (mở khoá ở màn 10).
-• Mỗi ngày giải xong được một ngôi sao và 20 xu (x2 khi xem quảng cáo). Lỡ ngày nào thì chơi bù trong tháng.
-• Gom sao để nhận cúp tháng: đồng 10 sao, bạc 20 sao, vàng khi đủ sao cả tháng.
-• Cơ chế mới: Xe bí ẩn (màn 30), xe khoá mở bằng chìa (màn 35), barie mở bằng thẻ từ (màn 40).
-• Cửa hàng: skin xe Tên lửa và Xe đua F1, skin khách Phi hành gia và Tay đua, mua bằng xu.
+• Dễ đọc hơn: mọi tiêu đề và số % âm lượng chuyển sang font chữ tròn, rõ nét.
+• Tiêu đề các màn hình nay cùng một cỡ.

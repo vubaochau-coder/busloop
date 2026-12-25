@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_services.dart';
 import '../../core/l10n_ext.dart';
-import '../../core/title_font.dart';
+import '../../core/title_style.dart';
 import '../../economy/challenge_cup.dart';
 import '../../economy/challenge_month.dart';
 import '../../widgets/pixel_frame_painter.dart';
@@ -74,7 +74,7 @@ class _CupsScreenState extends State<CupsScreen> {
             context.l10n.cupsTitle,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TitleFont.of(context, size: 24, color: PixelPalette.paper),
+            style: TitleStyle.screen(color: PixelPalette.paper),
           ),
         ),
       ],

@@ -101,11 +101,8 @@ Cảnh xe (`lib/game/scene/`) chạy được trong test, không cần vẽ:
 
 - Đã có bộ dùng chung trong `lib/widgets/`: `PixelPalette`,
   `PixelButtonWidget` (`primary`, `secondary`, `neutral`, `link`),
-  `PixelSheetWidget` (bảng trượt từ đáy), `PixelFramePainter`. Font tiêu đề
-  pixel (`TitleFont`: Pixel Bus Sans, Fusion Pixel cho Nhật / Hàn / Trung),
-  chữ thường Nunito. Thêm chuỗi tiếng Nhật, Hàn, Trung thì chạy lại
-  `python3 assets/fonts/source/build_title_fonts.py` (cần `pip install
-  fonttools brotli`) để font giữ chữ mới.
+  `PixelSheetWidget` (bảng trượt từ đáy), `PixelFramePainter`. Mọi chữ
+  dùng Nunito; tiêu đề lấy từ `TitleStyle` (`screen`, `sheet`).
 - Đã dùng: màn hình chính, bảng thắng / kẹt / mở khoá, Cửa hàng, chọn ngôn
   ngữ, Cài đặt.
 - Biểu tượng: `PixelIconWidget(PixelIcon.x)` (bản đồ 16 × 16 trong
