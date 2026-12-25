@@ -1,14 +1,15 @@
 import 'dart:ui';
 
+import '../../economy/bus_skin.dart';
 import '../../engine/model/bus_color.dart';
 import '../../engine/model/lock_kind.dart';
 import '../bus_palette.dart';
 import 'barrier_pixels.dart';
-import 'bus_pixels.dart';
 import 'lock_pixels.dart';
 import 'passenger_pixels.dart';
 import 'pixel_baker.dart';
 import 'scenery_pixels.dart';
+import 'skin_pixels.dart';
 import '../scene/scenery_kind.dart';
 import 'sprite_colors.dart';
 import 'winter_wear_pixels.dart';
@@ -39,15 +40,16 @@ final class SpriteSheet {
 
   final Map<BusColor, Image> passengers;
 
-  /// Bus bodies by color, then length (2 or 3).
-  final Map<BusColor, Map<int, Image>> buses;
+  /// Bus bodies by skin, then color, then length (2 or 3).
+  final Map<BusSkin, Map<BusColor, Map<int, Image>>> buses;
 
-  /// The same with the arrow on the roof, for buses still in the lot.
-  final Map<BusColor, Map<int, Image>> lotBuses;
+  /// The same with the arrow on the roof (city bus only), for buses still
+  /// in the lot.
+  final Map<BusSkin, Map<BusColor, Map<int, Image>>> lotBuses;
 
-  /// Gray buses with the arrow, by length, for hidden buses still hiding
-  /// their color (roadmap 4.11).
-  final Map<int, Image> hiddenBuses;
+  /// Gray buses with the arrow, by skin, then length, for hidden buses
+  /// still hiding their color (roadmap 4.11).
+  final Map<BusSkin, Map<int, Image>> hiddenBuses;
 
   /// Locks of locked buses, shut and sprung open, and the keys that open
   /// them, by kind (roadmap 4.12).
@@ -83,23 +85,17 @@ final class SpriteSheet {
       for (final color in BusColor.values)
         color: bakePixels(passengerPixels(color), _colors(color)),
     },
-    buses: {
-      for (final color in BusColor.values)
-        color: {
-          for (final length in const [2, 3])
-            length: bakePixels(busPixels(length), _colors(color)),
-        },
-    },
-    lotBuses: {
-      for (final color in BusColor.values)
-        color: {
-          for (final length in const [2, 3])
-            length: bakePixels(busPixels(length, arrow: true), _colors(color)),
-        },
-    },
+    buses: _buses(arrow: false),
+    lotBuses: _buses(arrow: true),
     hiddenBuses: {
-      for (final length in const [2, 3])
-        length: bakePixels(busPixels(length, arrow: true), _hiddenColors),
+      for (final skin in BusSkin.values)
+        skin: {
+          for (final length in const [2, 3])
+            length: bakePixels(
+              skinBusPixels(skin, length, arrow: true),
+              _hiddenColors,
+            ),
+        },
     },
     padlocks: {
       for (final lock in LockKind.values)
@@ -143,6 +139,24 @@ final class SpriteSheet {
     ],
   );
 
+  /// Every skin of every color and length, with the [arrow] on the city
+  /// bus's roof when asked.
+  static Map<BusSkin, Map<BusColor, Map<int, Image>>> _buses({
+    required bool arrow,
+  }) => {
+    for (final skin in BusSkin.values)
+      skin: {
+        for (final color in BusColor.values)
+          color: {
+            for (final length in const [2, 3])
+              length: bakePixels(
+                skinBusPixels(skin, length, arrow: arrow),
+                _colors(color),
+              ),
+          },
+      },
+  };
+
   static List<List<String>> _sceneryFrames(SceneryKind kind) => switch (kind) {
     SceneryKind.tuft => tuftFrames,
     SceneryKind.redFlower ||
@@ -173,6 +187,7 @@ final class SpriteSheet {
     ..._colors(BusColor.red),
     'c': spriteHiddenBody,
     'd': spriteHiddenDark,
+    'l': spriteLight(spriteHiddenBody),
   };
 
   /// Colors of a lock and its key: gold, or silver (roadmap 4.12). The
@@ -226,5 +241,8 @@ final class SpriteSheet {
     'g': spriteGlass,
     'y': spriteHeadlight,
     'r': spriteTailLight,
+    'l': spriteLight(color.fill),
+    'X': spriteGray,
+    'S': spriteGrayLight,
   };
 }

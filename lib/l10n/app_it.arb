@@ -118,5 +118,12 @@
   "barrierTitle": "Sbarra",
   "barrierHelp": "Una sbarra bianca e rossa ferma ogni autobus dietro di sé.",
   "barrierHint": "Un passeggero tiene una tessera sopra la testa. Quando sale su un autobus, la tessera apre la sbarra del suo colore.",
-  "jamBarredBody": "Tutti gli autobus che possono uscire sono fermi dietro una sbarra e nessuno può salire per portare una tessera.\nUsa la Gru per sollevare un autobus oltre la sbarra o gioca ancora."
+  "jamBarredBody": "Tutti gli autobus che possono uscire sono fermi dietro una sbarra e nessuno può salire per portare una tessera.\nUsa la Gru per sollevare un autobus oltre la sbarra o gioca ancora.",
+  "shopSkinsTitle": "Skin bus",
+  "shopSkinsNote": "Solo con monete. La skin appare su ogni bus del parcheggio.",
+  "skinCity": "Città",
+  "skinRocket": "Razzo",
+  "skinRaceCar": "Auto da corsa",
+  "shopSkinWorn": "In uso",
+  "shopSkinWear": "Usa"
 }

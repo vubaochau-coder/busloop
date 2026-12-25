@@ -410,4 +410,26 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get jamBarredBody =>
       'Все автобусы, которые могут выехать, стоят за шлагбаумом, и никто не может сесть, чтобы принести карту.\nПоднимите автобус Краном или играйте снова.';
+
+  @override
+  String get shopSkinsTitle => 'Скины автобусов';
+
+  @override
+  String get shopSkinsNote =>
+      'Только за монеты. Скин виден на каждом автобусе стоянки.';
+
+  @override
+  String get skinCity => 'Город';
+
+  @override
+  String get skinRocket => 'Ракета';
+
+  @override
+  String get skinRaceCar => 'Болид';
+
+  @override
+  String get shopSkinWorn => 'Выбран';
+
+  @override
+  String get shopSkinWear => 'Выбрать';
 }

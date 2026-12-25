@@ -1,4 +1,5 @@
 • Nouveau : le défi du jour ! Un niveau inédit chaque jour dès le niveau 10, via le bouton calendrier à côté de Jouer.
 • Chaque jour réussi rapporte une étoile et 20 pièces (x2 avec une pub). Un jour manqué ? Rattrapez-le dans le mois.
-• Collectez des étoiles pour les coupes du mois : bronze à 10, argent à 20, or pour chaque jour du mois.
-• Nouveautés : bus mystère (niveau 30), bus cadenassé ouvert par une clé (niveau 35), barrière ouverte par une carte (niveau 40).
+• Coupes du mois : bronze à 10 étoiles, argent à 20, or pour chaque jour du mois.
+• Nouveautés : bus mystère (niveau 30), bus cadenassé et sa clé (niveau 35), barrière et sa carte (niveau 40).
+• Boutique : skins de bus Fusée et Voiture de course, en pièces.

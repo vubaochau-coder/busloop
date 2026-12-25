@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../../economy/bus_skin.dart';
 import '../../engine/model/bus_color.dart';
 import '../motion/pose.dart';
 import '../sprites/bus_pixels.dart';
@@ -11,14 +12,32 @@ import 'seat_label_painter.dart';
 /// upright whichever way the bus turns, and hidden once it is full
 /// (roadmap 6.2). Buses still in the lot also show their arrow. A [squash]
 /// above 0 draws it wider and shorter, below 0 longer and thinner. A
-/// [hidden] bus is gray with a `?` for its seats (roadmap 4.11).
+/// [hidden] bus is gray with a `?` for its seats (roadmap 4.11). Buses
+/// are drawn with [skin] (roadmap 10); only the city bus has the arrow.
 final class BusSpritePainter {
-  const BusSpritePainter(this.tile);
+  const BusSpritePainter(this.tile, {this.skin = BusSkin.city});
 
   /// Lot tile size: one sprite pixel is `tile / 16`.
   final double tile;
 
-  static const _shadow = Color(0x4D000000);
+  final BusSkin skin;
+
+  static const _shade = Color(0x4D000000);
+
+  /// The bus's shadow over [rect]: a plain box under the city bus, the
+  /// shape of [image] under the other skins.
+  void _shadow(Canvas canvas, Image image, Rect rect) {
+    if (skin == BusSkin.city) {
+      canvas.drawRect(rect, Paint()..color = _shade);
+      return;
+    }
+    canvas.drawImage(
+      image,
+      rect.topLeft,
+      SpriteSheet.paintFor()
+        ..colorFilter = const ColorFilter.mode(_shade, BlendMode.srcIn),
+    );
+  }
 
   void paint(
     Canvas canvas,
@@ -45,21 +64,15 @@ final class BusSpritePainter {
       ..rotate(pose.angle)
       ..scale(pixel * (1 + squash), pixel * (1 - squash));
     final lift = 1 + (pose.scale - 1) * 12;
-    canvas.drawRect(
-      body.shift(Offset(lift, lift * 1.5)),
-      Paint()..color = _shadow,
-    );
+    final sheet = SpriteSheet.instance;
+    final image = hidden
+        ? sheet.hiddenBuses[skin]![length]!
+        : (arrow ? sheet.lotBuses : sheet.buses)[skin]![color]![length]!;
+    _shadow(canvas, image, body.shift(Offset(lift, lift * 1.5)));
     if (outline != null) {
       canvas.drawRect(body.inflate(1), Paint()..color = outline);
     }
-    final sheet = SpriteSheet.instance;
-    canvas.drawImage(
-      hidden
-          ? sheet.hiddenBuses[length]!
-          : (arrow ? sheet.lotBuses : sheet.buses)[color]![length]!,
-      body.topLeft,
-      SpriteSheet.paintFor(),
-    );
+    canvas.drawImage(image, body.topLeft, SpriteSheet.paintFor());
     canvas.restore();
     final label = hidden ? '?' : (seatsLeft > 0 ? '$seatsLeft' : null);
     if (label != null) _label(canvas, pose, length, long, pixel, label);

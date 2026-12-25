@@ -405,4 +405,26 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get jamBarredBody =>
       'Mọi xe đi được đều bị barie chặn, và không khách nào lên xe để mang thẻ tới.\nDùng Cẩu Xe nhấc một xe qua barie, hoặc chơi lại.';
+
+  @override
+  String get shopSkinsTitle => 'Skin xe';
+
+  @override
+  String get shopSkinsNote =>
+      'Chỉ mua bằng xu. Skin hiện trên mọi xe trong bãi.';
+
+  @override
+  String get skinCity => 'Thành phố';
+
+  @override
+  String get skinRocket => 'Tên lửa';
+
+  @override
+  String get skinRaceCar => 'Xe đua F1';
+
+  @override
+  String get shopSkinWorn => 'Đang dùng';
+
+  @override
+  String get shopSkinWear => 'Dùng';
 }

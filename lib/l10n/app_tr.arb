@@ -118,5 +118,12 @@
   "barrierTitle": "Bariyer",
   "barrierHelp": "Kırmızı beyaz bariyer arkasındaki her otobüsü durdurur.",
   "barrierHint": "Bir yolcu başının üstünde bir kart tutar. O yolcu bir otobüse binince kart aynı renkteki bariyeri açar.",
-  "jamBarredBody": "Çıkabilecek her otobüs bir bariyerin arkasında ve kart getirmek için kimse binemiyor.\nBir otobüsü Vinç ile kaldır ya da tekrar oyna."
+  "jamBarredBody": "Çıkabilecek her otobüs bir bariyerin arkasında ve kart getirmek için kimse binemiyor.\nBir otobüsü Vinç ile kaldır ya da tekrar oyna.",
+  "shopSkinsTitle": "Otobüs kaplamaları",
+  "shopSkinsNote": "Sadece jetonla. Kaplama otoparktaki her otobüste görünür.",
+  "skinCity": "Şehir",
+  "skinRocket": "Roket",
+  "skinRaceCar": "Yarış arabası",
+  "shopSkinWorn": "Kullanılıyor",
+  "shopSkinWear": "Kullan"
 }

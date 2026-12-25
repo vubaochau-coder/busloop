@@ -408,4 +408,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get jamBarredBody =>
       'Every bus that could drive out is stuck behind a barrier, and nobody can get on to bring a card.\nUse the Crane to lift a bus past it, or play again.';
+
+  @override
+  String get shopSkinsTitle => 'Bus skins';
+
+  @override
+  String get shopSkinsNote =>
+      'Coins only. Your skin shows on every bus in the lot.';
+
+  @override
+  String get skinCity => 'City';
+
+  @override
+  String get skinRocket => 'Rocket';
+
+  @override
+  String get skinRaceCar => 'Race car';
+
+  @override
+  String get shopSkinWorn => 'In use';
+
+  @override
+  String get shopSkinWear => 'Use';
 }

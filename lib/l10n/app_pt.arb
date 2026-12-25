@@ -118,5 +118,12 @@
   "barrierTitle": "Cancela",
   "barrierHelp": "Uma cancela vermelha e branca para todos os ônibus atrás dela.",
   "barrierHint": "Um passageiro leva um cartão sobre a cabeça. Quando ele entra num ônibus, o cartão abre a cancela da mesma cor.",
-  "jamBarredBody": "Todos os ônibus que podem sair estão presos atrás de uma cancela e ninguém pode embarcar para trazer um cartão.\nUse o Guindaste para levantar um ônibus por cima ou jogue de novo."
+  "jamBarredBody": "Todos os ônibus que podem sair estão presos atrás de uma cancela e ninguém pode embarcar para trazer um cartão.\nUse o Guindaste para levantar um ônibus por cima ou jogue de novo.",
+  "shopSkinsTitle": "Skins de ônibus",
+  "shopSkinsNote": "Só com moedas. Sua skin aparece em todo ônibus do estacionamento.",
+  "skinCity": "Cidade",
+  "skinRocket": "Foguete",
+  "skinRaceCar": "Carro de corrida",
+  "shopSkinWorn": "Em uso",
+  "shopSkinWear": "Usar"
 }

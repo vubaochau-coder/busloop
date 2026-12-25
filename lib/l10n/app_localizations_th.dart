@@ -403,4 +403,26 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get jamBarredBody =>
       'รถบัสทุกคันที่ออกได้ติดไม้กั้นอยู่ และไม่มีใครขึ้นรถเพื่อนำบัตรมาได้\nใช้เครนยกรถบัสข้ามไป หรือเล่นอีกครั้ง';
+
+  @override
+  String get shopSkinsTitle => 'สกินรถบัส';
+
+  @override
+  String get shopSkinsNote =>
+      'ซื้อด้วยเหรียญเท่านั้น สกินจะแสดงบนรถบัสทุกคันในลานจอด';
+
+  @override
+  String get skinCity => 'เมือง';
+
+  @override
+  String get skinRocket => 'จรวด';
+
+  @override
+  String get skinRaceCar => 'รถแข่ง';
+
+  @override
+  String get shopSkinWorn => 'ใช้อยู่';
+
+  @override
+  String get shopSkinWear => 'ใช้';
 }

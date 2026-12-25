@@ -409,4 +409,26 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get jamBarredBody =>
       'Semua bus yang bisa keluar tertahan palang, dan tidak ada yang bisa naik untuk membawa kartu.\nAngkat bus melewatinya dengan Derek, atau main lagi.';
+
+  @override
+  String get shopSkinsTitle => 'Skin bus';
+
+  @override
+  String get shopSkinsNote =>
+      'Hanya dengan koin. Skin tampil di setiap bus di parkiran.';
+
+  @override
+  String get skinCity => 'Kota';
+
+  @override
+  String get skinRocket => 'Roket';
+
+  @override
+  String get skinRaceCar => 'Mobil balap';
+
+  @override
+  String get shopSkinWorn => 'Dipakai';
+
+  @override
+  String get shopSkinWear => 'Pakai';
 }

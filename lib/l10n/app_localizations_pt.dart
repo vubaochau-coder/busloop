@@ -412,4 +412,26 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get jamBarredBody =>
       'Todos os ônibus que podem sair estão presos atrás de uma cancela e ninguém pode embarcar para trazer um cartão.\nUse o Guindaste para levantar um ônibus por cima ou jogue de novo.';
+
+  @override
+  String get shopSkinsTitle => 'Skins de ônibus';
+
+  @override
+  String get shopSkinsNote =>
+      'Só com moedas. Sua skin aparece em todo ônibus do estacionamento.';
+
+  @override
+  String get skinCity => 'Cidade';
+
+  @override
+  String get skinRocket => 'Foguete';
+
+  @override
+  String get skinRaceCar => 'Carro de corrida';
+
+  @override
+  String get shopSkinWorn => 'Em uso';
+
+  @override
+  String get shopSkinWear => 'Usar';
 }

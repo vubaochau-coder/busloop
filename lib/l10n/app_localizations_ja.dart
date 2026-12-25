@@ -393,4 +393,25 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get jamBarredBody =>
       '出られるバスはすべてゲートに止められていて、カードを届けるために乗れる乗客もいません。\nクレーンでバスを持ち上げるか、もう一度プレイしましょう。';
+
+  @override
+  String get shopSkinsTitle => 'バスのスキン';
+
+  @override
+  String get shopSkinsNote => 'コインのみで購入。駐車場のすべてのバスに反映されます。';
+
+  @override
+  String get skinCity => 'シティ';
+
+  @override
+  String get skinRocket => 'ロケット';
+
+  @override
+  String get skinRaceCar => 'レーシングカー';
+
+  @override
+  String get shopSkinWorn => '使用中';
+
+  @override
+  String get shopSkinWear => '使う';
 }

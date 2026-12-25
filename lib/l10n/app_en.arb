@@ -385,5 +385,21 @@
   },
   "@jamBarredBody": {
     "description": "Jam card text when bays are free but every bus that could leave is behind a barrier and nobody can board"
+  },
+  "shopSkinsTitle": "Bus skins",
+  "shopSkinsNote": "Coins only. Your skin shows on every bus in the lot.",
+  "skinCity": "City",
+  "skinRocket": "Rocket",
+  "skinRaceCar": "Race car",
+  "shopSkinWorn": "In use",
+  "shopSkinWear": "Use",
+  "@shopSkinsTitle": {
+    "description": "Title of the shop section that sells bus skins (looks for the buses) for coins."
+  },
+  "@shopSkinWorn": {
+    "description": "Button on the skin the buses are drawn with now."
+  },
+  "@shopSkinWear": {
+    "description": "Button that switches the buses to a skin already bought."
   }
 }

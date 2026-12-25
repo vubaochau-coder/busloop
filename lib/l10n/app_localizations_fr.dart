@@ -411,4 +411,26 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get jamBarredBody =>
       'Tous les bus qui peuvent sortir sont bloqués par une barrière et personne ne peut monter pour apporter une carte.\nUtilisez la Grue pour faire passer un bus, ou rejouez.';
+
+  @override
+  String get shopSkinsTitle => 'Skins de bus';
+
+  @override
+  String get shopSkinsNote =>
+      'Uniquement avec des pièces. Ton skin s\'affiche sur chaque bus du parking.';
+
+  @override
+  String get skinCity => 'Ville';
+
+  @override
+  String get skinRocket => 'Fusée';
+
+  @override
+  String get skinRaceCar => 'Voiture de course';
+
+  @override
+  String get shopSkinWorn => 'Utilisé';
+
+  @override
+  String get shopSkinWear => 'Utiliser';
 }
