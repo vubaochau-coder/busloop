@@ -1185,8 +1185,11 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
     cùng màn. Màn thử thách không đóng băng như chuỗi chính: đổi bộ sinh
     thì màn của các ngày sau đổi theo. Cơ chế mới (4.9) vào thử thách khi
     có.
-  - **Mở từ màn 10**: trước đó trang chủ không có nút. Nút là ô vuông xanh
-    icon lịch cạnh nút Chơi, **chấm đỏ khi hôm nay chưa giải**.
+  - **Mở từ màn 10**. Nút là ô vuông icon lịch cạnh nút Chơi, hiện ngay
+    từ đầu: trước màn 10 nút xám có ổ khoá, chạm thì báo "Thử thách hằng
+    ngày mở ở màn 10" (chủ dự án chốt 2026-12-25: ẩn hẳn thì người chơi không
+    biết có tính năng); từ màn 10 nút xanh, **chấm đỏ khi hôm nay chưa
+    giải**.
   - **Màn lịch** của tháng hiện tại (tuần bắt đầu thứ Hai): ngày đã giải
     hiện **ngôi sao** (icon `star_rounded` của Flutter, không pixel: chủ dự
     án thấy sao pixel không đẹp), ngày bỏ lỡ hiện số như thường, ngày chưa
@@ -2064,6 +2067,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Thử thách hằng ngày thành lịch tháng** (chủ dự án duyệt mockup): nút lịch vuông cạnh nút Chơi, màn lịch có sao / bỏ lỡ / khoá / hôm nay, tự lùi về ngày bỏ lỡ gần nhất trong tháng sau khi giải hôm nay, mọi ngày +20 xu (cả chơi bù), cúp đồng 10 / bạc 20 / vàng đủ tháng và bộ sưu tập cúp. Sao dùng icon Flutter thay pixel. Ngày đã giải lưu trong `Inventory.received` cùng lần ghi với xu (mục 9) |
 | 2026-12-24 | **Barie mở bằng thẻ từ, chìa chỉ mở xe khoá** (chủ dự án chốt sau mockup màn 48): thay "barie dùng chung chìa" để một màn có đủ 2 xe khoá và 2 barie; thẻ vàng / bạc hình chữ nhật. Barie cỡ cũ trong bãi (không đặt ngoài bãi vì vướng xe chạy vòng), mở từ màn 40 (đề xuất), 1–2 mỗi màn. **Ô bãi rộng tới 18 px sprite, xe giữ 16** (bỏ dải trời, đất hai bên) để barie không sát xe; không bớt hàng khách; màn hình thấp giữ ô 16. **Xe khoá phủ tối + viền hồng vuông góc**, ổ khoá cỡ cũ (ổ to gấp đôi trông như xe vàng / xe "?") |
 | 2026-12-24 | **Barie từ màn 40, mỗi màn 1–2 cái** (chủ dự án chốt): màn 40 có 1 barie, từ màn 41 mọi màn có 1 hoặc 2 barie ngẫu nhiên (không có màn nào từ 40 thiếu barie); `generatorVersion` 4 chỉ thêm barie và thẻ, bãi và lời giải mẫu giữ nguyên |
+| 2026-12-25 | **Nút thử thách hiện sẵn, khoá tới màn 10** (chủ dự án báo cập nhật app xong không thấy tính năng, chơi tới màn 10 mới thấy): trước màn 10 nút lịch xám có ổ khoá, chạm thì báo màn mở; mốc mở giữ màn 10 |
 
 ## 13. Còn cần chốt
 

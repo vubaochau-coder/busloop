@@ -130,5 +130,6 @@
   "shopPassengerSkinsNote": "Solo con monete. I passeggeri mantengono il colore del loro bus.",
   "skinClassic": "Classico",
   "skinAstronaut": "Astronauta",
-  "skinRacer": "Pilota"
+  "skinRacer": "Pilota",
+  "challengeLocked": "La sfida del giorno si apre al livello {level}"
 }

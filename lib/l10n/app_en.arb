@@ -412,5 +412,14 @@
   },
   "@skinRacer": {
     "description": "Passenger skin: a racing driver in helmet and racing suit."
+  },
+  "challengeLocked": "Daily challenge opens at level {level}",
+  "@challengeLocked": {
+    "description": "Notice when the locked calendar button on the home screen is tapped",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   }
 }

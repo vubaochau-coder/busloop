@@ -130,5 +130,6 @@
   "shopPassengerSkinsNote": "Hanya dengan koin. Penumpang tetap berwarna sama dengan busnya.",
   "skinClassic": "Klasik",
   "skinAstronaut": "Astronaut",
-  "skinRacer": "Pembalap"
+  "skinRacer": "Pembalap",
+  "challengeLocked": "Tantangan harian terbuka di level {level}"
 }

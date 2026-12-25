@@ -130,5 +130,6 @@
   "shopPassengerSkinsNote": "ซื้อด้วยเหรียญเท่านั้น ผู้โดยสารยังคงเป็นสีเดียวกับรถบัสของตน",
   "skinClassic": "คลาสสิก",
   "skinAstronaut": "นักบินอวกาศ",
-  "skinRacer": "นักแข่ง"
+  "skinRacer": "นักแข่ง",
+  "challengeLocked": "ภารกิจประจำวันเปิดที่ด่าน {level}"
 }

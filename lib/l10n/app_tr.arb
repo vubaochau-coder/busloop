@@ -130,5 +130,6 @@
   "shopPassengerSkinsNote": "Sadece altınla. Yolcular otobüslerinin rengini korur.",
   "skinClassic": "Klasik",
   "skinAstronaut": "Astronot",
-  "skinRacer": "Yarışçı"
+  "skinRacer": "Yarışçı",
+  "challengeLocked": "Günlük görev {level}. seviyede açılır"
 }

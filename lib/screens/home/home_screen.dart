@@ -64,7 +64,7 @@ class _HomeScreenState extends State<HomeScreen> {
   /// once the first booster is unlocked.
   bool _weeklyReady = false;
 
-  /// Today's daily challenge is still to solve; `null` before it opens.
+  /// Today's daily challenge is still to solve; `null` while locked.
   bool? _challengeDot;
 
   /// The lawn behind the buttons, also under the system navigation bar.
@@ -285,6 +285,7 @@ class _HomeScreenState extends State<HomeScreen> {
           levelNumber: _levelNumber,
           onPlay: () => _open(PlayScreen(services: _services)),
           challengeDot: _challengeDot,
+          challengeLevel: _services.economy.challengeLevel,
           onChallenge: () => _open(ChallengeScreen(services: _services)),
         ),
         const SizedBox(height: 12),

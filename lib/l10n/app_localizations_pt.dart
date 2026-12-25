@@ -450,4 +450,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get skinRacer => 'Piloto';
+
+  @override
+  String challengeLocked(int level) {
+    return 'O desafio diário abre no nível $level';
+  }
 }

@@ -130,5 +130,6 @@
   "shopPassengerSkinsNote": "Только за монеты. Пассажиры сохраняют цвет своего автобуса.",
   "skinClassic": "Обычный",
   "skinAstronaut": "Космонавт",
-  "skinRacer": "Гонщик"
+  "skinRacer": "Гонщик",
+  "challengeLocked": "Ежедневное испытание откроется на уровне {level}"
 }

@@ -130,5 +130,6 @@
   "shopPassengerSkinsNote": "Chỉ mua bằng xu. Áo khách vẫn mang màu xe của họ.",
   "skinClassic": "Mặc định",
   "skinAstronaut": "Phi hành gia",
-  "skinRacer": "Tay đua"
+  "skinRacer": "Tay đua",
+  "challengeLocked": "Thử thách hằng ngày mở ở màn {level}"
 }

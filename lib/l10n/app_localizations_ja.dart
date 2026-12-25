@@ -429,4 +429,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get skinRacer => 'レーサー';
+
+  @override
+  String challengeLocked(int level) {
+    return 'デイリーチャレンジはレベル$levelで解放';
+  }
 }

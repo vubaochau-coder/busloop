@@ -431,4 +431,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get skinRacer => '레이서';
+
+  @override
+  String challengeLocked(int level) {
+    return '일일 챌린지는 레벨 $level에서 열려요';
+  }
 }

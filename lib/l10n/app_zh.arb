@@ -130,5 +130,6 @@
   "shopPassengerSkinsNote": "仅用金币购买。乘客仍保持所等巴士的颜色。",
   "skinClassic": "经典",
   "skinAstronaut": "宇航员",
-  "skinRacer": "赛车手"
+  "skinRacer": "赛车手",
+  "challengeLocked": "每日挑战在第 {level} 关开启"
 }

@@ -130,5 +130,6 @@
   "shopPassengerSkinsNote": "Uniquement avec des pièces. Les passagers gardent la couleur de leur bus.",
   "skinClassic": "Classique",
   "skinAstronaut": "Astronaute",
-  "skinRacer": "Pilote"
+  "skinRacer": "Pilote",
+  "challengeLocked": "Le défi du jour s'ouvre au niveau {level}"
 }

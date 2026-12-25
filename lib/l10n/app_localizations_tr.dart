@@ -447,4 +447,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get skinRacer => 'Yarışçı';
+
+  @override
+  String challengeLocked(int level) {
+    return 'Günlük görev $level. seviyede açılır';
+  }
 }

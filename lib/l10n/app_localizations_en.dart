@@ -446,4 +446,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skinRacer => 'Racer';
+
+  @override
+  String challengeLocked(int level) {
+    return 'Daily challenge opens at level $level';
+  }
 }

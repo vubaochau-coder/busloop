@@ -183,25 +183,42 @@ class PlayCubit extends Cubit<PlayState> {
   /// The unlock announcement was seen.
   void unlockSeen() => emit(state.copyWith(unlocked: () => null));
 
-  /// [level] is on screen: the first mechanic in it the player has not
-  /// met yet gets its card, saved as seen at once (roadmap 4.9). Daily
-  /// challenges count too: they bring mechanics before their level.
+  /// Mechanics of the level on screen still to explain, after the one
+  /// whose card shows.
+  final List<Mechanic> _mechanicsAhead = [];
+
+  /// [level] is on screen: every mechanic in it the player has not met yet
+  /// gets its card, one after the other, each saved as seen once it shows
+  /// (roadmap 4.9). Daily challenges count too: they can bring several
+  /// mechanics at once, before their level.
   Future<void> meet(LevelSpec level) async {
-    final mechanic = [
-      if (level.buses.any((bus) => bus.hidden)) Mechanic.hiddenBus,
-      if (level.keys.isNotEmpty) Mechanic.lockedBus,
-      if (level.barriers.isNotEmpty) Mechanic.barrier,
-    ].where((mechanic) => !_progress.mechanicsSeen.contains(mechanic));
-    if (mechanic.isEmpty) return;
-    emit(state.copyWith(mechanic: () => mechanic.first));
+    _mechanicsAhead
+      ..clear()
+      ..addAll(
+        [
+          if (level.buses.any((bus) => bus.hidden)) Mechanic.hiddenBus,
+          if (level.keys.isNotEmpty) Mechanic.lockedBus,
+          if (level.barriers.isNotEmpty) Mechanic.barrier,
+        ].where((mechanic) => !_progress.mechanicsSeen.contains(mechanic)),
+      );
+    await _nextMechanic();
+  }
+
+  /// The mechanic card was read: the next one shows, if any.
+  Future<void> mechanicSeen() => _nextMechanic();
+
+  Future<void> _nextMechanic() async {
+    if (_mechanicsAhead.isEmpty) {
+      emit(state.copyWith(mechanic: () => null));
+      return;
+    }
+    final mechanic = _mechanicsAhead.removeAt(0);
+    emit(state.copyWith(mechanic: () => mechanic));
     _progress = _progress.copyWith(
-      mechanicsSeen: {..._progress.mechanicsSeen, mechanic.first},
+      mechanicsSeen: {..._progress.mechanicsSeen, mechanic},
     );
     await store.saveProgress(_progress);
   }
-
-  /// The mechanic card was read.
-  void mechanicSeen() => emit(state.copyWith(mechanic: () => null));
 
   /// Starts [levelNumber], giving the gift of every booster unlocked by now
   /// and not given yet (also for players who skipped an unlock level).

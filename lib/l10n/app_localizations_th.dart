@@ -441,4 +441,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get skinRacer => 'นักแข่ง';
+
+  @override
+  String challengeLocked(int level) {
+    return 'ภารกิจประจำวันเปิดที่ด่าน $level';
+  }
 }

@@ -130,5 +130,6 @@
   "shopPassengerSkinsNote": "コインのみで購入。乗客の色はバスの色のままです。",
   "skinClassic": "クラシック",
   "skinAstronaut": "宇宙飛行士",
-  "skinRacer": "レーサー"
+  "skinRacer": "レーサー",
+  "challengeLocked": "デイリーチャレンジはレベル{level}で解放"
 }
