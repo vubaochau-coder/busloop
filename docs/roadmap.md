@@ -1801,7 +1801,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   xu / không mua hai lần, skin chưa mua về Thành phố, cài đặt đọc / ghi
   `busSkin`, mục Skin xe trong cửa hàng. Chưa làm: xe chạy ở trang chủ
   theo skin.
-- ✅ Skin khách trong cửa hàng (`feat/passenger-skins`, chủ dự án chốt
+- ✅ Skin khách trong cửa hàng (#80, `feat/passenger-skins`, chủ dự án chốt
   2026-12-25, mục 10): Phi hành gia 800 xu, Tay đua 800 xu, mua bằng xu,
   chọn "Dùng"; bản đồ pixel trong `lib/game/sprites/passenger_pixels.dart`.
   Test: bản đồ 16 × 16, chỉ chữ cái được phép, màu phủ ít nhất bằng khách
