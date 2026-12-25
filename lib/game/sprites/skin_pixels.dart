@@ -30,7 +30,7 @@ List<String> _raceCar(int length, {required bool arrow}) {
 
 /// The race car out of the lot, where the arrow is gone: the driver in a
 /// white helmet, and behind them the engine cover, narrowing to the back,
-/// with a light ridge and dark vents.
+/// with a light ridge and vents in the dark body color.
 void _drawRaceTop(List<String> rows, int length) {
   void put(int y, int x, String letters) =>
       rows[y] = rows[y].replaceRange(x, x + letters.length, letters);
@@ -50,7 +50,7 @@ void _drawRaceTop(List<String> rows, int length) {
     }
   }
   for (var y = back - 7; y < back - 1; y += 2) {
-    put(y, middle - 1, 'kkk');
+    put(y, middle - 1, 'ddd');
   }
   for (final (i, row) in _cockpit.indexed) {
     final x = row.indexOf(RegExp('[^.]'));

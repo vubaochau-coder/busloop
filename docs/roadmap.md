@@ -1370,7 +1370,7 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
     tên như xe Thành phố. Bản đồ pixel do chủ dự án tự vẽ; bỏ buồng lái
     tối vì ở cỡ thật chỉ còn là một chấm đen (2026-12-25). Ra khỏi bãi,
     hết mũi tên thì hiện tay đua đội mũ trắng trong buồng lái (sát số ghế)
-    và nắp máy thon về đuôi có sống sáng, khe gió tối, để thân xe không
+    và nắp máy thon về đuôi có sống sáng, khe gió sắc đậm của màu xe, để thân xe không
     trống.
 
   **Luật vẽ skin** (để tôn trọng luật màu xe): thân xe vẫn là đúng 6 màu
