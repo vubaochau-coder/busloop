@@ -52,9 +52,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('the city skin is worn until another is bought', (
-    tester,
-  ) async {
+  testWidgets('the city skin is worn until another is bought', (tester) async {
     await open(tester);
     await tester.scrollUntilVisible(buttonOf('raceCar'), 200);
     expect(find.text('Bus skins'), findsOneWidget);
