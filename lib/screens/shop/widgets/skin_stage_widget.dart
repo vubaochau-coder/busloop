@@ -13,11 +13,7 @@ import 'passenger_stage_painter.dart';
 /// The stage of the shop (roadmap 10): [skin] in motion, as it looks in
 /// the lot. Stands still when the phone turns animations off.
 class SkinStageWidget extends StatefulWidget {
-  const SkinStageWidget({
-    super.key,
-    required this.skin,
-    this.effects = true,
-  });
+  const SkinStageWidget({super.key, required this.skin, this.effects = true});
 
   final ShopSkin skin;
 

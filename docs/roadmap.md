@@ -992,7 +992,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   trượt. `PixelIconButtonWidget`: nút vuông xám đậm một icon (HUD, Cửa
   hàng). `PixelPressableWidget`: hàng bấm được, nền be `#E9E1CC` vuông góc
   khi bấm, nền vàng nhạt `#FFE9A8` cho mục đang chọn; ô tick pixel ở danh
-  sách ngôn ngữ (`PixelCheckBoxPainter`), mũi tên `PixelIcon.next`.
+  sách ngôn ngữ (`PixelIcon.boxEmpty` / `boxChecked`, lưới 16 × 16 nét mảnh như biểu tượng), mũi tên `PixelIcon.next`.
   `PixelToastWidget`: thông báo nhanh nền giấy có khung (màn chơi: nổi trên
   thanh booster). `PixelLoadingWidget`: 8 khối pixel sáng lần lượt. Nút
   booster: `BoosterButtonWidget`, ô số lượt / giá `BoosterChipWidget`
@@ -1983,7 +1983,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   tiêu đề màn hình, tiêu đề bảng và số % của thanh âm lượng về Nunito;
   tiêu đề Cửa hàng cùng cỡ với Thử thách và Cúp; bỏ 5 file font và script
   dựng font. Bản 0.6.1, ghi chú phát hành viết lại. Test: ba màn hình cùng
-  cỡ tiêu đề, bảng dùng cỡ của bảng, không còn font khác Nunito.
+  cỡ tiêu đề, bảng dùng cỡ của bảng, không còn font khác Nunito. Cùng PR:
+  ô tick ở danh sách ngôn ngữ vẽ lại nét mảnh, dấu tích có lề (bỏ
+  `PixelCheckBoxPainter`). Test: chỉ ngôn ngữ đang chọn có dấu tích.
 - 🟡 Giai đoạn 12 theo bảng trên. ✅ Workflow `Store build`
   (`.github/workflows/store_build.yml`): chạy tay, build `.aab` đã ký, gắn tag,
   lưu artifact 30 ngày; `track` khác `none` thì đẩy lên kênh đó của Play

@@ -91,8 +91,8 @@ void main() {
     expect(button(tester).label, 'In use');
     expect(button(tester).onPressed, isNull);
     expect(card(tester, 'city').worn, isTrue);
-    expect(find.text('1500'), findsOneWidget);
-    expect(find.text('2000'), findsOneWidget);
+    expect(card(tester, 'rocket').price, 1500);
+    expect(card(tester, 'raceCar').price, 2000);
   });
 
   testWidgets('a card tapped is tried on the stage, not bought', (
