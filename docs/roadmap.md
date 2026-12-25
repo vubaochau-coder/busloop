@@ -1368,7 +1368,9 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   Chạm giá là mua ngay và dùng luôn. Có 3 skin:
   - **Thành phố**: xe gốc, miễn phí, mặc định.
   - **Tên lửa** (**1500 xu**): mũi tròn, cửa sổ tròn, vây nhỏ ở hai góc
-    đuôi, ống xả có 2 đèn đỏ. Không có mũi tên.
+    đuôi, ống xả có 2 đèn đỏ. Chóp mũi sắc đậm, thân ghép tấm: đường ghép
+    và đinh tán sắc đậm, vệt sáng bên hông ngắt ở đường ghép. Không có mũi
+    tên.
   - **Xe đua F1** (**2000 xu**): cánh gió trước sắc đậm của màu xe, bánh
     trước nhỏ sát thân, bánh sau to, cánh gió sau xám có 2 đèn đỏ. Có mũi
     tên như xe Thành phố. Bản đồ pixel do chủ dự án tự vẽ; bỏ buồng lái
@@ -1894,6 +1896,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 - ✅ Xe quay lên ở cột trái không còn quay ngoắt 90–180 độ khi ra bãi
   (`fix/exit-spin`, mục 4.8). Test: mọi cột trái, xe 2 và 3 tile, đường ra
   và đường vào nối liền hướng.
+- ✅ Thân Tên lửa có chi tiết (`feat/rocket-details`, chủ dự án chọn
+  2026-12-25 trong 3 mockup, mục 10): đường ghép tấm, đinh tán, vệt sáng,
+  chóp mũi sắc đậm. Test: đủ đường ghép ở xe 2 và 3 tile.
 - ✅ F1 có tay đua khi ra khỏi bãi, Tên lửa có tia khí khi vào cua và lùi
   (`feat/skin-moves`, chủ dự án chọn 2026-12-25 sau các GIF, mục 10). Test:
   buồng lái chỉ hiện khi không có mũi tên và không đè số ghế; tia khí đúng
@@ -2084,6 +2089,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 |---|---|
 | 2026-12-25 | **Lối mở của hàng rào rộng gấp đôi** (chủ dự án yêu cầu: tránh cảm giác xe bị chạm khi đi ra): 2 làn thay vì 1, hở đều hai bên làn L. Chỉ đổi hình vẽ hàng rào, đường xe chạy và luật chơi giữ nguyên |
 | 2026-12-25 | **Xe quay lên ở cột sát làn L chờ trong bãi thay vì trên T**: điểm chờ trên T nằm bên phải cột đó, nên xe phải nhích sang phải rồi quay ngoắt 180 độ |
+| 2026-12-25 | **Thân Tên lửa ghép tấm** (chủ dự án chọn trong 3 mockup): thân cũ quá trơn so với F1. Không chọn cửa sổ có phi hành gia và tên lửa đẩy phụ |
 | 2026-12-25 | **F1 hiện tay đua và nắp máy khi hết mũi tên; Tên lửa rẽ và lùi bằng tia khí** (chủ dự án chọn sau các GIF): thân F1 trơn nhìn trống, sọc trắng thẳng thì cứng; lửa đuôi Tên lửa đẩy tới cả khi lùi là vô lý |
 | 2026-12-25 | **Đèn pha skin Thành phố là một luồng sáng đều** (chủ dự án chọn sau ảnh so sánh): hai đèn vẽ riêng cộng sáng, tạo mảng hình thoi có cạnh trước mũi xe |
 | 2026-12-25 | **Skin F1 có mũi tên, bỏ buồng lái** (chủ dự án chọn sau khi chơi thử ban đêm): dáng xe không đủ để nhận ra hướng. Không thêm đèn pha. Vệt bánh và bụi có màu sáng riêng cho ban đêm |
