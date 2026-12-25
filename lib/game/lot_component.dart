@@ -145,6 +145,8 @@ class LotComponent extends PositionComponent
         scene.clock,
         idle: !SkinTrails.thrusting(bus, scene.clock),
         seed: bus.bus.id,
+        turn: scene.turnOf(bus),
+        backing: SkinTrails.backing(bus, scene.clock),
       );
     }
   }

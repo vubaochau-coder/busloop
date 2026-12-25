@@ -31,14 +31,15 @@ void main() {
       expect(skinHasArrow(skin), skin != BusSkin.rocket);
       expect(marked != plain, skinHasArrow(skin), reason: '$skin');
       if (skinHasArrow(skin)) {
-        expect(plain, isNot(contains('a')), reason: '$skin on the road');
-        expect(marked, contains('a'), reason: '$skin in the lot');
+        expect(marked, contains('aaaaa'), reason: '$skin in the lot');
+        expect(plain, isNot(contains('aaaaa')), reason: '$skin on the road');
       }
     }
   });
 
-  test('the race car has no cockpit, and the arrow of the city bus', () {
-    expect(skinBusPixels(BusSkin.raceCar, 2).join(), isNot(contains('g')));
+  test('the race car has no cockpit, but the arrow of the city bus', () {
+    final marked = skinBusPixels(BusSkin.raceCar, 2, arrow: true);
+    expect(marked.join(), isNot(contains('g')));
     for (final length in [2, 3]) {
       List<int> arrowOf(BusSkin skin) {
         final all = skinBusPixels(skin, length, arrow: true).join();
@@ -49,6 +50,21 @@ void main() {
       }
 
       expect(arrowOf(BusSkin.raceCar), arrowOf(BusSkin.city));
+    }
+  });
+
+  test('the race car shows its driver on the road, clear of the seats', () {
+    for (final length in [2, 3]) {
+      final rows = skinBusPixels(BusSkin.raceCar, length);
+      final helmet = [
+        for (final (y, row) in rows.indexed)
+          if (row.contains('a')) y,
+      ];
+      expect(helmet, isNotEmpty);
+      expect(rows[helmet.first - 1], contains('kgggk'));
+      // The count is drawn 6.5 pixels high.
+      final (_, seats) = busLabelCenter(length);
+      expect(helmet.last + 2, lessThan(seats - 6.5 / 2));
     }
   });
 

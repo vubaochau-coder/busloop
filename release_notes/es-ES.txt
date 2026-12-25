@@ -1,1 +1,3 @@
+• Aspecto Coche de carreras: ahora se ve al piloto en marcha.
+• Aspecto Cohete: chorros de gas al girar y dar marcha atrás.
 • Los autobuses ya no giran de golpe al salir.

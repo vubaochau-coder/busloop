@@ -13,7 +13,7 @@ import 'seat_label_painter.dart';
 /// (roadmap 6.2). Buses still in the lot also show their arrow. A [squash]
 /// above 0 draws it wider and shorter, below 0 longer and thinner. A
 /// [hidden] bus is gray with a `?` for its seats (roadmap 4.11). Buses
-/// are drawn with [skin] (roadmap 10); only the city bus has the arrow.
+/// are drawn with [skin] (roadmap 10); all but the rocket have the arrow.
 final class BusSpritePainter {
   const BusSpritePainter(this.tile, {this.skin = BusSkin.city});
 
