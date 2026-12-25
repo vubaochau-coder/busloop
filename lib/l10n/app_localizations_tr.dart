@@ -431,4 +431,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'Kullan';
+
+  @override
+  String get shopPassengerSkinsTitle => 'Yolcu kaplamaları';
+
+  @override
+  String get shopPassengerSkinsNote =>
+      'Sadece altınla. Yolcular otobüslerinin rengini korur.';
+
+  @override
+  String get skinClassic => 'Klasik';
+
+  @override
+  String get skinAstronaut => 'Astronot';
+
+  @override
+  String get skinRacer => 'Yarışçı';
 }

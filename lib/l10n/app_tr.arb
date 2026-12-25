@@ -125,5 +125,10 @@
   "skinRocket": "Roket",
   "skinRaceCar": "Yarış arabası",
   "shopSkinWorn": "Kullanılıyor",
-  "shopSkinWear": "Kullan"
+  "shopSkinWear": "Kullan",
+  "shopPassengerSkinsTitle": "Yolcu kaplamaları",
+  "shopPassengerSkinsNote": "Sadece altınla. Yolcular otobüslerinin rengini korur.",
+  "skinClassic": "Klasik",
+  "skinAstronaut": "Astronot",
+  "skinRacer": "Yarışçı"
 }

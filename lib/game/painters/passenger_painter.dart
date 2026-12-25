@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import '../../economy/passenger_skin.dart';
+
 import '../layout/scene_layout.dart';
 import '../scene/lot_scene.dart';
 import '../sprites/sprite_sheet.dart';
@@ -15,6 +17,7 @@ final class PassengerPainter {
     this.layout, {
     this.winter = false,
     this.holiday = false,
+    this.skin = PassengerSkin.classic,
   });
 
   final SceneLayout layout;
@@ -24,6 +27,12 @@ final class PassengerPainter {
 
   /// Christmas: some of the hats are Santa hats.
   final bool holiday;
+
+  /// The outfit passengers are drawn in (roadmap 10).
+  final PassengerSkin skin;
+
+  WinterWearPainter get _wear =>
+      WinterWearPainter(holiday: holiday, hats: !skin.helmet);
 
   void paintColumns(Canvas canvas, LotScene scene) {
     final l = layout;
@@ -40,15 +49,13 @@ final class PassengerPainter {
         final opacity = row >= SceneLayout.visibleRows ? 0.35 : 1.0;
         final box = Rect.fromLTWH(l.columnX(c) - z / 2, top, z, z);
         canvas.drawImageRect(
-          sheet.passengers[column[row]]!,
+          sheet.passengers[skin]![column[row]]!,
           const Rect.fromLTWH(0, 0, 16, 16),
           box,
           SpriteSheet.paintFor(opacity),
         );
         if (winter) {
-          WinterWearPainter(
-            holiday: holiday,
-          ).paint(canvas, c * 997 + column.length - row, box, opacity);
+          _wear.paint(canvas, c * 997 + column.length - row, box, opacity);
         }
         _held(canvas, scene, c, row, box, opacity);
       }
@@ -70,13 +77,13 @@ final class PassengerPainter {
           Offset(0, math.sin(k * math.pi) * l.zoneTile * 0.9);
       final box = Rect.fromCenter(center: at, width: size, height: size);
       canvas.drawImageRect(
-        sheet.passengers[hop.color]!,
+        sheet.passengers[skin]![hop.color]!,
         const Rect.fromLTWH(0, 0, 16, 16),
         box,
         SpriteSheet.paintFor(),
       );
       if (winter) {
-        WinterWearPainter(holiday: holiday).paint(canvas, hop.passenger, box);
+        _wear.paint(canvas, hop.passenger, box);
       }
       final key = hop.key;
       if (key != null) {

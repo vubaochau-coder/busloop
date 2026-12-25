@@ -64,6 +64,11 @@ class SettingsCubit extends Cubit<Settings> {
   Future<void> setBusSkin(String? name) =>
       _update(state.copyWith(busSkin: () => name));
 
+  /// Draws passengers in the skin called [name] (`PassengerSkin`); `null`
+  /// is the classic look.
+  Future<void> setPassengerSkin(String? name) =>
+      _update(state.copyWith(passengerSkin: () => name));
+
   /// A volume too low to hear comes back at [fallback].
   static int _audible(int volume, int fallback) =>
       volume < Settings.minAudibleVolume ? fallback : volume;

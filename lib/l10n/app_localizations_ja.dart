@@ -414,4 +414,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shopSkinWear => '使う';
+
+  @override
+  String get shopPassengerSkinsTitle => '乗客のスキン';
+
+  @override
+  String get shopPassengerSkinsNote => 'コインのみで購入。乗客の色はバスの色のままです。';
+
+  @override
+  String get skinClassic => 'クラシック';
+
+  @override
+  String get skinAstronaut => '宇宙飛行士';
+
+  @override
+  String get skinRacer => 'レーサー';
 }

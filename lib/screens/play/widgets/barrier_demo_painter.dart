@@ -1,5 +1,6 @@
 import 'package:flutter/rendering.dart';
 
+import '../../../economy/passenger_skin.dart';
 import '../../../engine/model/bus_color.dart';
 import '../../../engine/model/lock_kind.dart';
 import '../../../game/motion/pose.dart';
@@ -51,7 +52,7 @@ class BarrierDemoPainter extends CustomPainter {
       height: tile,
     );
     canvas.drawImageRect(
-      SpriteSheet.instance.passengers[BusColor.green]!,
+      SpriteSheet.instance.passengers[PassengerSkin.classic]![BusColor.green]!,
       const Rect.fromLTWH(0, 0, 16, 16),
       passenger,
       SpriteSheet.paintFor(),

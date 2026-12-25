@@ -427,4 +427,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'Dùng';
+
+  @override
+  String get shopPassengerSkinsTitle => 'Skin khách';
+
+  @override
+  String get shopPassengerSkinsNote =>
+      'Chỉ mua bằng xu. Áo khách vẫn mang màu xe của họ.';
+
+  @override
+  String get skinClassic => 'Mặc định';
+
+  @override
+  String get skinAstronaut => 'Phi hành gia';
+
+  @override
+  String get skinRacer => 'Tay đua';
 }

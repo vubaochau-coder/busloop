@@ -125,5 +125,10 @@
   "skinRocket": "Ракета",
   "skinRaceCar": "Болид",
   "shopSkinWorn": "Выбран",
-  "shopSkinWear": "Выбрать"
+  "shopSkinWear": "Выбрать",
+  "shopPassengerSkinsTitle": "Скины пассажиров",
+  "shopPassengerSkinsNote": "Только за монеты. Пассажиры сохраняют цвет своего автобуса.",
+  "skinClassic": "Обычный",
+  "skinAstronaut": "Космонавт",
+  "skinRacer": "Гонщик"
 }

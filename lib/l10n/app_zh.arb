@@ -125,5 +125,10 @@
   "skinRocket": "火箭",
   "skinRaceCar": "赛车",
   "shopSkinWorn": "使用中",
-  "shopSkinWear": "使用"
+  "shopSkinWear": "使用",
+  "shopPassengerSkinsTitle": "乘客皮肤",
+  "shopPassengerSkinsNote": "仅用金币购买。乘客仍保持所等巴士的颜色。",
+  "skinClassic": "经典",
+  "skinAstronaut": "宇航员",
+  "skinRacer": "赛车手"
 }

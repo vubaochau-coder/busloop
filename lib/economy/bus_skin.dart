@@ -1,14 +1,18 @@
+import 'shop_skin.dart';
+
 /// The looks a bus can be drawn with (roadmap 10): the city bus everyone
 /// has, and skins bought with coins in the shop. A skin changes only the
 /// drawing: never the bus color, its size or the rules.
-enum BusSkin {
+enum BusSkin implements ShopSkin {
   city,
   rocket,
   raceCar;
 
-  /// The `Inventory.received` source noting that this skin was bought,
-  /// saved in the same write as the coins paid for it.
+  @override
   String get source => 'bus_skin_$name';
+
+  @override
+  bool get free => this == city;
 
   /// The skin called [name], or [city] when [name] is missing or unknown
   /// (a skin of a later version).

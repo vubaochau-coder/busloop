@@ -125,5 +125,10 @@
   "skinRocket": "Tên lửa",
   "skinRaceCar": "Xe đua F1",
   "shopSkinWorn": "Đang dùng",
-  "shopSkinWear": "Dùng"
+  "shopSkinWear": "Dùng",
+  "shopPassengerSkinsTitle": "Skin khách",
+  "shopPassengerSkinsNote": "Chỉ mua bằng xu. Áo khách vẫn mang màu xe của họ.",
+  "skinClassic": "Mặc định",
+  "skinAstronaut": "Phi hành gia",
+  "skinRacer": "Tay đua"
 }

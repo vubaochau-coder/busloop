@@ -1,5 +1,5 @@
 • Nuevo: ¡Reto diario! Un nivel nuevo cada día desde el nivel 10, en el botón de calendario junto a Jugar.
 • Cada día superado da una estrella y 20 monedas (x2 con un anuncio). ¿Perdiste un día? Juégalo luego en el mismo mes.
 • Copas del mes: bronce con 10 estrellas, plata con 20, oro con todos los días.
-• Novedades: autobús misterioso (nivel 30), autobús con candado y llave (nivel 35), barrera con tarjeta (nivel 40).
-• Tienda: aspectos de bus Cohete y Coche de carreras, con monedas.
+• Novedades desde el nivel 30: autobús misterioso, autobús con candado y llave, barrera con tarjeta.
+• Tienda: buses Cohete y Coche de carreras, pasajeros Astronauta y Piloto, con monedas.

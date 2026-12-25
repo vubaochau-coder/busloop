@@ -312,7 +312,7 @@ trường `"v"`.
 | `busloop_premium_v1` | Gói không quảng cáo; bộ đếm chỉ tăng những gì Play đã giao: `packsBought` (gói booster), `premiumCoinGifts` (lần được 500 xu Premium); `deliveredTokens`: mã 20 giao dịch Play gần nhất đã đếm. Save cũ (`unclaimedPacks`, `coinsDue`) đọc thành bộ đếm, nên đúng phần còn nợ vẫn được cộng |
 | `busloop_daily_v1` | Quà hằng ngày: ngày lịch của lần nhận gần nhất, số lần đã nhận |
 | `busloop_shop_v1` | Cửa hàng xu: tuần mua ưu đãi tuần gần nhất |
-| `busloop_cosmetics_v1` | Không dùng (2026-12-25): skin đã mua nằm trong `received` của `busloop_inventory_v1` (cùng lần lưu với xu), skin đang dùng nằm trong `busSkin` của `busloop_settings_v1` |
+| `busloop_cosmetics_v1` | Không dùng (2026-12-25): skin đã mua nằm trong `received` của `busloop_inventory_v1` (cùng lần lưu với xu), skin đang dùng nằm trong `busSkin` / `passengerSkin` của `busloop_settings_v1` |
 | `busloop_update_v1` | Lần cuối người chơi từ chối bản cập nhật: số build và hạn không hỏi lại (`lib/update/`, ngoài `GameStore`) |
 
 Mỗi box lưu **một** chuỗi JSON dưới khoá `data` (ví dụ `{"v":1,"levelNumber":12,
@@ -1332,10 +1332,38 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   cách. Giá trong `EconomyConfig.skinPrices` (Remote Config chưa đè).
   Analytics: `coin_shop_buy` với `item` `bus_skin_rocket` /
   `bus_skin_raceCar`.
+- **Skin khách** (chủ dự án chốt 2026-12-25; `PassengerSkin`,
+  `SkinShop`, `SkinShelf`): cũng chỉ bán bằng **xu**. Mục "Skin khách"
+  ngay dưới "Skin xe", cùng kiểu thẻ và nút; trên thẻ là 3 khách mẫu (đỏ,
+  xanh dương, vàng). Có 3 skin:
+  - **Mặc định**: khách gốc, miễn phí.
+  - **Phi hành gia** (**800 xu**): mũ kính trắng thấp có kính tối, bộ đồ
+    màu khách, găng tay và khoá kéo trắng.
+  - **Tay đua** (**800 xu**): mũ bảo hiểm màu khách có sọc trắng và kính
+    tối rộng, bộ đồ đua màu khách có khoá kéo trắng, găng xám.
+
+  **Luật vẽ**: cùng lưới 16 × 16 và cùng chân như khách gốc; áo / bộ đồ
+  luôn là màu khách (`fill` / `dark`) và **phủ ít nhất bằng khách gốc**,
+  để cột khách vẫn đọc ra màu ngay; chi tiết chỉ dùng màu trung tính
+  (viền, trắng, xám, kính tối), không dùng 6 màu xe. Mũ kính trắng của
+  Phi hành gia là ngoại lệ của luật "đồ của khách không trắng" (mục 6.2)
+  vì có viền đen và nhỏ hơn nửa người. Chìa / thẻ từ vẫn lơ lửng trên
+  đầu như cũ. Mùa đông: khách đội mũ bảo hiểm (`PassengerSkin.helmet`)
+  không đội mũ len / mũ Noel, vẫn khoác áo và quàng khăn. Khách ở trang
+  chủ và trong thẻ "Cơ chế mới" vẫn là khách gốc.
+
+  **Lưu**: như skin xe, `received` `passenger_skin_<tên>` = 1 trong cùng
+  lần trừ xu, đang dùng là `passengerSkin` trong cài đặt (không có, không
+  biết hoặc chưa mua thì là Mặc định). Giá trong
+  `EconomyConfig.passengerSkinPrices`. Analytics: `coin_shop_buy` với
+  `item` `passenger_skin_astronaut` / `passenger_skin_racer`.
+
+  **Giáng sinh không phải skin**: trang trí mùa (mục 6.2) tự bật cho mọi
+  người, chồng lên skin đang dùng, không bán trong cửa hàng.
 - **Firebase Analytics ngay từ đầu**: `level_start`, `level_win`, `jam`,
   `revive` (`paid_with` ad / coins), `bay_open` (mở chỗ khoá, `paid_with`),
   `booster_use`, `daily_reward` (`day` 1–7, `doubled` 0 / 1),
-  `coin_shop_buy` (`item` crane / recolor / craneCombo / recolorCombo / weeklyPack / bus_skin_rocket / bus_skin_raceCar, `price`), `ad_shown`
+  `coin_shop_buy` (`item` crane / recolor / craneCombo / recolorCombo / weeklyPack / bus_skin_rocket / bus_skin_raceCar / passenger_skin_astronaut / passenger_skin_racer, `price`), `ad_shown`
   (theo vị trí),
   `ad_impression` (doanh thu từng lượt hiển thị); sự kiện màn kèm
   `level_number`, `generator_version`, `seconds` (thời gian thật trên màn,
@@ -1772,7 +1800,14 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   skin. Test: bản đồ đúng khung và chỉ dùng chữ cái được phép, mua / thiếu
   xu / không mua hai lần, skin chưa mua về Thành phố, cài đặt đọc / ghi
   `busSkin`, mục Skin xe trong cửa hàng. Chưa làm: xe chạy ở trang chủ
-  theo skin, skin khách.
+  theo skin.
+- ✅ Skin khách trong cửa hàng (`feat/passenger-skins`, chủ dự án chốt
+  2026-12-25, mục 10): Phi hành gia 800 xu, Tay đua 800 xu, mua bằng xu,
+  chọn "Dùng"; bản đồ pixel trong `lib/game/sprites/passenger_pixels.dart`.
+  Test: bản đồ 16 × 16, chỉ chữ cái được phép, màu phủ ít nhất bằng khách
+  gốc, cùng chân; mua / thiếu xu / không mua hai lần, skin chưa mua về Mặc
+  định; cài đặt đọc / ghi `passengerSkin`; mục Skin khách trong cửa hàng,
+  không tràn chữ 15 ngôn ngữ. Chưa làm: khách ở trang chủ theo skin.
 - ✅ Huy hiệu VIP ở màn hình chính và quà 500 xu của Premium
   (`feat/premium-badge`, chủ dự án chọn phương án C và 500 xu 2026-12-24,
   mục 10): đã mua Premium thì cạnh nút quà điểm danh (góc trên trái) có
@@ -1922,6 +1957,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-25 | **Skin khách bán bằng xu** (chủ dự án chọn sau mockup 4 chủ đề): ra mắt trước Phi hành gia và Tay đua (800 xu mỗi skin), đi cặp với skin xe Tên lửa và F1; để sau Áo mèo, Robot. Phi hành gia hạ mũ kính để bộ đồ màu phủ gần nửa người. Giáng sinh vẫn là trang trí mùa cho mọi người, không thành gói skin |
 | 2026-12-25 | **Skin xe bán bằng xu** (chủ dự án chốt sau nhiều vòng mockup): chỉ 2 skin Tên lửa (1200 xu) và Xe đua F1 (1500 xu, chủ dự án tự vẽ bản đồ pixel); bỏ các chủ đề trường học, mui trần, xe điện, cổ điển, vịt, Giáng sinh, Tết vì không đủ khác biệt hoặc làm rối luật màu. Chi tiết skin không được dùng 6 màu xe; skin được đổi dáng xe nhưng vừa khung cũ; bỏ mũi tên khi dáng đã cho thấy đầu xe. Skin đã mua lưu trong `received` của kho (cùng lần lưu với xu), bỏ box `busloop_cosmetics_v1` |
 | 2026-12-24 | **Xe khoá** (chủ dự án duyệt mockup kiểu A): xích + ổ khoá trên xe giữ màu thật, chìa lơ lửng trên đầu khách; cặp khoá–chìa phân biệt bằng màu vàng / bạc (tối đa 2 xe khoá mỗi màn); mở ở màn 35 (trước là 45), từ đó ít nhất nửa số màn có 1–2 xe khoá rải ngẫu nhiên; giữ seed và màn cũ, `generatorVersion` 3 chỉ thêm khoá |
 | 2026-12-24 | **Xe "?" (Xe bí ẩn)** (chủ dự án duyệt mockup): số ghế cũng ẩn; màn 30 có 3 xe "?", sau đó 4–6; không vẽ tay màn 30 mà dùng thẻ "Cơ chế mới" hiện lần đầu gặp (cả trong thử thách hằng ngày); `generatorVersion` 2 chỉ thêm cờ ẩn, giữ seed, golden đổi từ màn 30 |

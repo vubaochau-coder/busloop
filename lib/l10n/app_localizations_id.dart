@@ -431,4 +431,20 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'Pakai';
+
+  @override
+  String get shopPassengerSkinsTitle => 'Skin penumpang';
+
+  @override
+  String get shopPassengerSkinsNote =>
+      'Hanya dengan koin. Penumpang tetap berwarna sama dengan busnya.';
+
+  @override
+  String get skinClassic => 'Klasik';
+
+  @override
+  String get skinAstronaut => 'Astronaut';
+
+  @override
+  String get skinRacer => 'Pembalap';
 }

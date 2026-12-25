@@ -1,6 +1,8 @@
 import '../engine/commands/booster_kind.dart';
 import 'bus_skin.dart';
 import 'daily_prize.dart';
+import 'passenger_skin.dart';
+import 'shop_skin.dart';
 
 /// Prices and rewards (roadmap 10). Defaults packaged in the app; Remote
 /// Config may override the numbers (`RemoteEconomy`). Never the difficulty
@@ -25,6 +27,10 @@ final class EconomyConfig {
     this.challengeCoins = 20,
     this.challengeLevel = 10,
     this.skinPrices = const {BusSkin.rocket: 1200, BusSkin.raceCar: 1500},
+    this.passengerSkinPrices = const {
+      PassengerSkin.astronaut: 800,
+      PassengerSkin.racer: 800,
+    },
   });
 
   /// The seven days of the daily reward (roadmap 10): coins only, growing
@@ -97,8 +103,16 @@ final class EconomyConfig {
   /// free.
   final Map<BusSkin, int> skinPrices;
 
-  /// Coins for [skin]: 0 for the city bus.
-  int skinPriceOf(BusSkin skin) => skinPrices[skin] ?? 0;
+  /// Coins for each passenger skin of the shop (roadmap 10); the classic
+  /// look is free.
+  final Map<PassengerSkin, int> passengerSkinPrices;
+
+  /// Coins for [skin]: 0 for the free ones.
+  int skinPriceOf(ShopSkin skin) => switch (skin) {
+    BusSkin() => skinPrices[skin] ?? 0,
+    PassengerSkin() => passengerSkinPrices[skin] ?? 0,
+    _ => 0,
+  };
 
   bool isUnlocked(BoosterKind kind, int levelNumber) =>
       levelNumber >= (unlockLevels[kind] ?? 1);

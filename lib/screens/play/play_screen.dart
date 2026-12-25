@@ -132,6 +132,7 @@ class _PlayScreenState extends State<PlayScreen> {
           onBayTap: _bays.tap,
           ambienceOf: () => _services.settings.state.ambienceAt(DateTime.now()),
           skinOf: () => _services.busSkin,
+          passengerSkinOf: () => _services.passengerSkin,
         );
       } else {
         game.start(level);

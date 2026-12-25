@@ -125,5 +125,10 @@
   "skinRocket": "Razzo",
   "skinRaceCar": "Auto da corsa",
   "shopSkinWorn": "In uso",
-  "shopSkinWear": "Usa"
+  "shopSkinWear": "Usa",
+  "shopPassengerSkinsTitle": "Skin passeggeri",
+  "shopPassengerSkinsNote": "Solo con monete. I passeggeri mantengono il colore del loro bus.",
+  "skinClassic": "Classico",
+  "skinAstronaut": "Astronauta",
+  "skinRacer": "Pilota"
 }

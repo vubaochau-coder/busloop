@@ -425,4 +425,20 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get shopSkinWear => 'ใช้';
+
+  @override
+  String get shopPassengerSkinsTitle => 'สกินผู้โดยสาร';
+
+  @override
+  String get shopPassengerSkinsNote =>
+      'ซื้อด้วยเหรียญเท่านั้น ผู้โดยสารยังคงเป็นสีเดียวกับรถบัสของตน';
+
+  @override
+  String get skinClassic => 'คลาสสิก';
+
+  @override
+  String get skinAstronaut => 'นักบินอวกาศ';
+
+  @override
+  String get skinRacer => 'นักแข่ง';
 }

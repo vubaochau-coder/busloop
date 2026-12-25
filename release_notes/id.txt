@@ -1,5 +1,5 @@
 • Baru: Tantangan harian! Level baru setiap hari mulai level 10, lewat tombol kalender di samping Main.
-• Setiap hari yang selesai memberi satu bintang dan 20 koin (x2 dengan iklan). Terlewat? Mainkan nanti di bulan yang sama.
+• Setiap hari yang selesai memberi satu bintang dan 20 koin (x2 dengan iklan). Terlewat? Mainkan di bulan yang sama.
 • Kumpulkan bintang untuk piala bulanan: perunggu 10, perak 20, emas untuk setiap hari dalam sebulan.
-• Baru: Bus misteri (level 30), bus terkunci yang dibuka kunci (level 35), palang yang dibuka kartu (level 40).
-• Toko: skin bus Roket dan Mobil balap, dengan koin.
+• Baru mulai level 30: Bus misteri, bus terkunci yang dibuka kunci, palang yang dibuka kartu.
+• Toko: bus Roket dan Mobil balap, penumpang Astronaut dan Pembalap, dengan koin.
