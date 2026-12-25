@@ -1,7 +1,2 @@
-• Pick up where you left off! Leave in the middle of a level and the lot, the station and the passengers wait for you.
-• Boosters used and bays opened are kept too.
-• Daily challenge as well: each day keeps its own game.
-• New play again button next to the settings.
-• Race car skin: a white arrow now shows which way it drives.
-• Its tire marks and dust can now be seen at night.
-• City skin: softer, more even headlights.
+• Race car skin: you can now see the driver at the wheel on the road.
+• Rocket skin: gas jets when turning and backing out.

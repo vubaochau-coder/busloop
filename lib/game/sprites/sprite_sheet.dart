@@ -45,7 +45,7 @@ final class SpriteSheet {
   /// Bus bodies by skin, then color, then length (2 or 3).
   final Map<BusSkin, Map<BusColor, Map<int, Image>>> buses;
 
-  /// The same with the arrow on the roof (city bus only), for buses still
+  /// The same with the arrow on the roof (not the rocket), for buses still
   /// in the lot.
   final Map<BusSkin, Map<BusColor, Map<int, Image>>> lotBuses;
 
@@ -144,8 +144,8 @@ final class SpriteSheet {
     ],
   );
 
-  /// Every skin of every color and length, with the [arrow] on the city
-  /// bus's roof when asked.
+  /// Every skin of every color and length, with the [arrow] on the
+  /// roof when asked.
   static Map<BusSkin, Map<BusColor, Map<int, Image>>> _buses({
     required bool arrow,
   }) => {

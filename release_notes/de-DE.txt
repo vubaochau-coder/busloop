@@ -1,7 +1,2 @@
-• Weiterspielen, wo du aufgehört hast! Verlässt du ein Level mittendrin, bleiben Parkplatz, Haltestelle und Fahrgäste, wie sie waren.
-• Booster und geöffnete Plätze bleiben auch.
-• Ebenso bei der täglichen Herausforderung: Jeder Tag hat seinen eigenen Spielstand.
-• Neue Taste zum Nochmalspielen neben den Einstellungen.
-• Skin Rennwagen: Ein weißer Pfeil zeigt jetzt die Fahrtrichtung.
-• Reifenspuren und Staub sind jetzt auch nachts zu sehen.
-• Skin Stadt: gleichmäßigeres Licht.
+• Skin Rennwagen: Auf der Straße sieht man jetzt den Fahrer im Cockpit.
+• Skin Rakete: Gasdüsen beim Abbiegen und Zurücksetzen.
