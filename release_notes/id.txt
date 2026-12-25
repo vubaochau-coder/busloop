@@ -1,3 +1,4 @@
 • Skin Mobil balap: pembalapnya kini terlihat saat di jalan.
 • Skin Roket: semburan gas saat berbelok dan mundur.
 • Bus tidak lagi berputar mendadak saat keluar.
+• Jalan keluar tempat parkir kini dua kali lebih lebar, jadi bus lebih leluasa keluar.
