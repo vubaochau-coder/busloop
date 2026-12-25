@@ -3,7 +3,7 @@ import 'package:flutter/painting.dart';
 import 'pixel_palette.dart';
 
 /// Colors of the icon letters: `k` outline, `w` white, `y`/`Y`/`l` gold
-/// and its shade and shine, `r`/`R` red, `b`/`B` blue, `g` green, `s`/`a`/`A`
+/// and its shade and shine, `r`/`R` red, `b`/`B` blue, `g`/`G` green, `s`/`a`/`A`
 /// light, mid and dark grey, `c` wall, `n`/`N` wood, `v` window glass,
 /// `o`/`O`/`p` bronze and its shade and shine; the tiles of the settings
 /// icons, each with its shine and shade: `m`/`h`/`M` purple, `t`/`i`/`T`
@@ -21,6 +21,7 @@ const pixelIconColors = <String, Color>{
   'b': Color(0xFF548EE7),
   'B': Color(0xFF2758B0),
   'g': Color(0xFF3BAA50),
+  'G': Color(0xFF2A7F3B),
   's': Color(0xFFD7DBE0),
   'a': Color(0xFF9AA0A8),
   'A': Color(0xFF5C6370),

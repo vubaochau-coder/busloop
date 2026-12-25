@@ -4,7 +4,8 @@ import '../../../core/app_locale.dart';
 import '../../../core/l10n_ext.dart';
 import '../../../widgets/pixel_button_variant.dart';
 import '../../../widgets/pixel_button_widget.dart';
-import '../../../widgets/pixel_check_box_painter.dart';
+import '../../../widgets/pixel_icon.dart';
+import '../../../widgets/pixel_icon_widget.dart';
 import '../../../widgets/pixel_palette.dart';
 import '../../../widgets/pixel_pressable_widget.dart';
 import '../../../widgets/pixel_sheet_widget.dart';
@@ -71,9 +72,9 @@ class LanguageDialogWidget extends StatelessWidget {
         child: Row(
           children: [
             const SizedBox(width: 12),
-            CustomPaint(
-              size: const Size.square(PixelCheckBoxPainter.side),
-              painter: PixelCheckBoxPainter(checked: selected),
+            PixelIconWidget(
+              selected ? PixelIcon.boxChecked : PixelIcon.boxEmpty,
+              size: 24,
             ),
             const SizedBox(width: 14),
             Expanded(

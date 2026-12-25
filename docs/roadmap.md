@@ -243,7 +243,7 @@ Giữ giống Akari / Tents, chỉ thêm thư viện khi giai đoạn dùng tớ
 | State app (menu, HUD, tiến độ) | `flutter_bloc`, `equatable` | ✅ |
 | Lưu trữ | `hive_flutter`, chia box theo nhóm dữ liệu (mục 3.3), giá trị là chuỗi JSON có `"v"` | ✅ |
 | Đa ngôn ngữ | `gen-l10n`, **15 ngôn ngữ như họ Pixel** | ✅ (giai đoạn 11a) |
-| Giao diện ngoài màn chơi | HUD, thanh booster, màn hình chính, cài đặt là widget Flutter (Nunito); font pixel Pixel Bus Sans / Fusion Pixel chỉ cho tiêu đề lớn | ✅ |
+| Giao diện ngoài màn chơi | HUD, thanh booster, màn hình chính, cài đặt là widget Flutter, mọi chữ dùng Nunito | ✅ |
 | Âm thanh | `audioplayers` (chép từ Akari, kênh `USAGE_GAME`); bỏ rung ngày 2026-12-23 | ✅ |
 | Quảng cáo | `google_mobile_ads` (chép `lib/ads/` từ Akari) | ✅ |
 | Mua trong app | `in_app_purchase` (chép `lib/premium/` từ Akari) | ✅ |
@@ -284,8 +284,7 @@ lib/
   ads/ premium/ data/ analytics/ remote/ firebase/ l10n/
 assets/
   levels/               seeds.json (seed đã kiểm của từng màn) + màn vẽ tay
-  sounds/ fonts/         Nunito (chữ), Pixel Bus Sans + Fusion Pixel (tiêu đề lớn),
-                         kèm giấy phép OFL; source/ là script dựng font
+  sounds/ fonts/         Nunito (mọi chữ), kèm giấy phép OFL
   branding/             Logo (sinh bằng tools/generate_icons.py)
 tools/
   generate_icons.py     Icon, splash, logo (Pillow)
@@ -960,27 +959,13 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   kèm tên bên dưới, ô đang chọn viền vàng có dấu tích (góp ý chủ dự án):
   ô giờ luôn vẽ trời quang, không theo thời tiết; ô thời tiết vẽ theo giờ
   đang chọn; ô Tự động vẽ cảnh lúc này (`SceneryTileWidget`).
-- **Chữ**: Nunito cho mọi chữ, trừ **tiêu đề lớn** ("Thắng!", "Kẹt!",
-  tiêu đề bảng; tên game ở màn hình chính là logo chữ pixel vẽ trong code)
-  dùng font pixel (`TitleFont` trong `lib/core/`), cỡ 0,8 lần cỡ cũ vì
-  rộng hơn Handjet:
-  - Chữ Latin, Nga: **Pixel Bus Sans** (`assets/fonts/PixelBusSans-Bold.ttf`)
-    là Pixelify Sans (OFL, không có tên dành riêng) đậm 700, tự thêm đủ chữ
-    tiếng Việt (dấu hỏi, móc ơ / ư, dấu nặng, dấu chồng trên â / ă), chữ Nga
-    О, П còn thiếu và mở rộng khe chữ C / c cho khỏi giống O / o.
-  - Tiếng Nhật, Hàn, Trung giản thể, Trung phồn thể: **Fusion Pixel** 12 px
-    (OFL), mỗi ngôn ngữ một file `FusionPixel-<JA|KO|SC|TC>.ttf` chỉ giữ chữ
-    có trong file `.arb` của ngôn ngữ đó (vài chục KB). Nét thường, không
-    làm đậm: chữ Hán dày nét bị bết.
-  - Tiếng Thái chưa có font pixel OFL phù hợp nên giữ Nunito.
-  - Cả hai font dựng bằng `assets/fonts/source/build_title_fonts.py`.
-    Thêm / sửa chuỗi tiếng Nhật, Hàn, Trung thì chạy lại script, không thì
-    chữ mới rơi về font hệ thống.
-  - **Mọi con số** (số lượt `x2` trên nút booster, giá xu, số xu đang có)
-    dùng Nunito ExtraBold như phần chữ thường, không dùng font pixel hay chữ
-    số pixel vẽ tay (bỏ 2026-12-24: chủ dự án thấy xấu và lệch tông với số
-    Nunito ở chỗ khác). Số 2 của Pixel Bus Sans trông như số 8 nên số cũng
-    không quay lại font tiêu đề.
+- **Chữ**: Nunito cho **mọi chữ và mọi con số**, kể cả tiêu đề; app không
+  còn font pixel (gỡ 2026-12-25: khó đọc mà không thêm được gì). Tên game ở
+  màn hình chính là logo chữ pixel vẽ trong code. Tiêu đề lấy từ
+  `TitleStyle` (`lib/core/`), ExtraBold, chỉ hai cỡ:
+  - `TitleStyle.screen` 22: tiêu đề trên đầu màn hình (Cửa hàng, Thử thách
+    hằng ngày, Bộ sưu tập cúp).
+  - `TitleStyle.sheet` 28: tiêu đề bảng trượt từ đáy.
 - **Hàng rào** giữa Đ và vòng quanh bãi (11d-5): thanh ngang be `#D9C9A0`
   cao 2 px, cọc gỗ `#6B5A3E` 2 × 4 px cách nhau khoảng 8 px, bóng tối 1 px
   dưới chân; hở đúng làn L (`FencePainter`).
@@ -990,7 +975,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   kiểu `primary` vàng `#F2C94C` (hành động chính), `secondary` xanh
   `#4F8EDB` (quảng cáo, phụ), `neutral` xám đậm (nút trên nền tối), `link`
   chữ gạch chân (lối ra ít nổi bật). `PixelSheetWidget`: bảng nền giấy
-  `#F4EFE2` viền pixel, sát đáy màn hình, tiêu đề font pixel (`TitleFont`). Mọi popup là
+  `#F4EFE2` viền pixel, sát đáy màn hình, tiêu đề Nunito (`TitleStyle.sheet`). Mọi popup là
   bảng từ dưới lên: thắng / kẹt / mở khoá (trong vùng chơi), Premium, chọn
   ngôn ngữ, Cài đặt (`PixelSheetWidget.show`). Cửa hàng là màn hình riêng
   (`ShopScreen`, mục 10). Không dùng `AlertDialog`, `Card` hay
@@ -1007,7 +992,7 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   trượt. `PixelIconButtonWidget`: nút vuông xám đậm một icon (HUD, Cửa
   hàng). `PixelPressableWidget`: hàng bấm được, nền be `#E9E1CC` vuông góc
   khi bấm, nền vàng nhạt `#FFE9A8` cho mục đang chọn; ô tick pixel ở danh
-  sách ngôn ngữ (`PixelCheckBoxPainter`), mũi tên `PixelIcon.next`.
+  sách ngôn ngữ (`PixelIcon.boxEmpty` / `boxChecked`, lưới 16 × 16 nét mảnh như biểu tượng), mũi tên `PixelIcon.next`.
   `PixelToastWidget`: thông báo nhanh nền giấy có khung (màn chơi: nổi trên
   thanh booster). `PixelLoadingWidget`: 8 khối pixel sáng lần lượt. Nút
   booster: `BoosterButtonWidget`, ô số lượt / giá `BoosterChipWidget`
@@ -1976,6 +1961,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   tiếng bấm. Bản 0.4.2, ghi chú phát hành viết lại. Test: bộ chữ số đủ 0–9 và
   `x`, không hai số trùng hình, đo cỡ; nút quà có tiếng bấm; thanh booster
   hiện số lượt và giá.
+- 🟡 Gỡ font pixel (`fix/nunito-titles`, chủ dự án 2026-12-25, mục 6.2):
+  tiêu đề màn hình, tiêu đề bảng và số % của thanh âm lượng về Nunito;
+  tiêu đề Cửa hàng cùng cỡ với Thử thách và Cúp; bỏ 5 file font và script
+  dựng font. Bản 0.6.1, ghi chú phát hành viết lại. Test: ba màn hình cùng
+  cỡ tiêu đề, bảng dùng cỡ của bảng, không còn font khác Nunito. Cùng PR:
+  ô tick ở danh sách ngôn ngữ vẽ lại nét mảnh, dấu tích có lề (bỏ
+  `PixelCheckBoxPainter`). Test: chỉ ngôn ngữ đang chọn có dấu tích.
 - 🟡 Giai đoạn 12 theo bảng trên. ✅ Workflow `Store build`
   (`.github/workflows/store_build.yml`): chạy tay, build `.aab` đã ký, gắn tag,
   lưu artifact 30 ngày; `track` khác `none` thì đẩy lên kênh đó của Play
@@ -1987,6 +1979,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 |---|---|
 | 2026-12-25 | **Icon bảng Cài đặt vẽ lại** (chủ dự án chọn kiểu A trong 2 mockup): ô màu cùng cỡ, hình trắng, thay các icon viền mảnh mỗi cái một kiểu |
 | 2026-12-25 | **Skin xe có hiệu ứng khi chạy** (chủ dự án đề xuất): Thành phố bật đèn pha, Tên lửa phun lửa, F1 có bụi và vệt bánh 3 giây ở khúc cua. Vẽ dưới mọi xe để không lệch màu xe. Có công tắc tắt trong Cài đặt, mặc định bật. Giá tăng theo: Tên lửa 1200 lên **1500 xu**, F1 1500 lên **2000 xu** |
+| 2026-12-25 | **Gỡ font pixel, mọi chữ dùng Nunito** (chủ dự án quyết định sau thời gian dùng thử): font pixel không có nhiều tác dụng mà làm nội dung khó đọc. Thay các quyết định về font tiêu đề ngày 2026-12-20, 12-21 và 12-22. Tiêu đề chỉ còn hai cỡ: màn hình 22, bảng 28 |
 | 2026-12-25 | **Skin khách bán bằng xu** (chủ dự án chọn sau mockup 4 chủ đề): ra mắt trước Phi hành gia và Tay đua (800 xu mỗi skin), đi cặp với skin xe Tên lửa và F1; để sau Áo mèo, Robot. Phi hành gia hạ mũ kính để bộ đồ màu phủ gần nửa người. Giáng sinh vẫn là trang trí mùa cho mọi người, không thành gói skin |
 | 2026-12-25 | **Skin xe bán bằng xu** (chủ dự án chốt sau nhiều vòng mockup): chỉ 2 skin Tên lửa (1200 xu) và Xe đua F1 (1500 xu, chủ dự án tự vẽ bản đồ pixel); bỏ các chủ đề trường học, mui trần, xe điện, cổ điển, vịt, Giáng sinh, Tết vì không đủ khác biệt hoặc làm rối luật màu. Chi tiết skin không được dùng 6 màu xe; skin được đổi dáng xe nhưng vừa khung cũ; bỏ mũi tên khi dáng đã cho thấy đầu xe. Skin đã mua lưu trong `received` của kho (cùng lần lưu với xu), bỏ box `busloop_cosmetics_v1` |
 | 2026-12-24 | **Xe khoá** (chủ dự án duyệt mockup kiểu A): xích + ổ khoá trên xe giữ màu thật, chìa lơ lửng trên đầu khách; cặp khoá–chìa phân biệt bằng màu vàng / bạc (tối đa 2 xe khoá mỗi màn); mở ở màn 35 (trước là 45), từ đó ít nhất nửa số màn có 1–2 xe khoá rải ngẫu nhiên; giữ seed và màn cũ, `generatorVersion` 3 chỉ thêm khoá |

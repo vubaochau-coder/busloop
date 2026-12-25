@@ -1,8 +1,6 @@
-import 'pixel_icon_colors.dart';
-import 'dart:ui';
-
 import 'pixel_icon.dart';
 import 'pixel_icon_challenge_pixels.dart';
+import 'pixel_icon_colors.dart';
 import 'pixel_icon_settings_pixels.dart';
 
 export 'pixel_icon_colors.dart';
@@ -26,6 +24,8 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.shop => _shop,
     PixelIcon.gift => _gift,
     PixelIcon.check => _check,
+    PixelIcon.boxEmpty => boxEmptyPixels,
+    PixelIcon.boxChecked => boxCheckedPixels,
     PixelIcon.musicOn => musicOnPixels,
     PixelIcon.musicOff => musicOffPixels,
     PixelIcon.language => languagePixels,

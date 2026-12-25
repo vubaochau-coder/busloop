@@ -5,7 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../app_services.dart';
 import '../../core/l10n_ext.dart';
-import '../../core/title_font.dart';
+import '../../core/title_style.dart';
 import '../../engine/commands/booster_kind.dart';
 import '../../premium/shop_cubit.dart';
 import '../../premium/shop_offer_status.dart';
@@ -129,7 +129,7 @@ class _ShopScreenState extends State<ShopScreen> {
               l10n.shopTitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TitleFont.of(context, size: 40, color: PixelPalette.paper),
+              style: TitleStyle.screen(color: PixelPalette.paper),
             ),
           ),
           ValueListenableBuilder<int?>(

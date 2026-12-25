@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../core/title_font.dart';
+import '../core/title_style.dart';
 import 'pixel_frame_painter.dart';
 import 'pixel_palette.dart';
 
@@ -60,7 +60,7 @@ class PixelSheetWidget extends StatelessWidget {
                   Text(
                     title,
                     textAlign: TextAlign.center,
-                    style: TitleFont.of(context, size: 40, color: titleColor),
+                    style: TitleStyle.sheet(color: titleColor),
                   ),
                 const SizedBox(height: 8),
                 ...children,

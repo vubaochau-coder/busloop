@@ -40,6 +40,10 @@ enum PixelIcon {
   /// A green tick: done, such as a daily reward claimed.
   check,
 
+  /// A check box of a list of choices: empty, and picked with a tick.
+  boxEmpty,
+  boxChecked,
+
   /// A purple tile, two joined notes: music is on.
   musicOn,
 

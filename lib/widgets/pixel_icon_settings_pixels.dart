@@ -184,3 +184,43 @@ const nextPixels = [
   '................',
   '................',
 ];
+
+/// An empty check box.
+const boxEmptyPixels = [
+  '................',
+  '..kkkkkkkkkkkk..',
+  '.kssssssssssssk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '.kwwwwwwwwwwwwk.',
+  '..kkkkkkkkkkkk..',
+  '................',
+];
+
+/// A green check box with a white tick.
+const boxCheckedPixels = [
+  '................',
+  '..kkkkkkkkkkkk..',
+  '.kggggggggggggk.',
+  '.kggggggggggggk.',
+  '.kgggggggggwwgk.',
+  '.kggggggggwwwgk.',
+  '.kgggggggwwwggk.',
+  '.kgwwgggwwwgggk.',
+  '.kgwwwgwwwggggk.',
+  '.kggwwwwwgggggk.',
+  '.kgggwwwggggggk.',
+  '.kggggwgggggggk.',
+  '.kggggggggggggk.',
+  '.kGGGGGGGGGGGGk.',
+  '..kkkkkkkkkkkk..',
+  '................',
+];
