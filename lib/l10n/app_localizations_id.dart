@@ -53,6 +53,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get shopTitle => 'Toko';
 
   @override
+  String get shopTabDeals => 'Promo';
+
+  @override
+  String get shopTabBoosters => 'Booster';
+
+  @override
+  String get shopTabBuses => 'Bus';
+
+  @override
+  String get shopTabPassengers => 'Penumpang';
+
+  @override
   String get shopNotAvailableHere => 'Toko tidak tersedia di perangkat ini.';
 
   @override
@@ -414,13 +426,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Semua bus yang bisa keluar tertahan palang, dan tidak ada yang bisa naik untuk membawa kartu.\nAngkat bus melewatinya dengan Derek, atau main lagi.';
 
   @override
-  String get shopSkinsTitle => 'Skin bus';
-
-  @override
-  String get shopSkinsNote =>
-      'Hanya dengan koin. Skin tampil di setiap bus di parkiran.';
-
-  @override
   String get skinCity => 'Kota';
 
   @override
@@ -436,11 +441,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get shopSkinWear => 'Pakai';
 
   @override
-  String get shopPassengerSkinsTitle => 'Skin penumpang';
-
-  @override
-  String get shopPassengerSkinsNote =>
-      'Hanya dengan koin. Penumpang tetap berwarna sama dengan busnya.';
+  String get shopSkinOwned => 'Dimiliki';
 
   @override
   String get skinClassic => 'Klasik';

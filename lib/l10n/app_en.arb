@@ -30,6 +30,10 @@
   "pickBusToCrane": "Tap a bus in the lot to lift it",
   "cancel": "Cancel",
   "shopTitle": "Shop",
+  "shopTabDeals": "Deals",
+  "shopTabBoosters": "Boosters",
+  "shopTabBuses": "Buses",
+  "shopTabPassengers": "Passengers",
   "shopNotAvailableHere": "The shop isn't available on this device.",
   "shopBoosterPack": "Booster pack",
   "shopBoosterPackDetail": "{boosters} of each booster + {coins} coins",
@@ -390,30 +394,21 @@
   "@jamBarredBody": {
     "description": "Jam card text when bays are free but every bus that could leave is behind a barrier and nobody can board"
   },
-  "shopSkinsTitle": "Bus skins",
-  "shopSkinsNote": "Coins only. Your skin shows on every bus in the lot.",
   "skinCity": "City",
   "skinRocket": "Rocket",
   "skinRaceCar": "Race car",
   "shopSkinWorn": "In use",
   "shopSkinWear": "Use",
-  "@shopSkinsTitle": {
-    "description": "Title of the shop section that sells bus skins (looks for the buses) for coins."
-  },
+  "shopSkinOwned": "Owned",
   "@shopSkinWorn": {
     "description": "Button on the skin the buses are drawn with now."
   },
   "@shopSkinWear": {
     "description": "Button that switches the buses to a skin already bought."
   },
-  "shopPassengerSkinsTitle": "Passenger skins",
-  "shopPassengerSkinsNote": "Coins only. Passengers keep the color of their bus.",
   "skinClassic": "Classic",
   "skinAstronaut": "Astronaut",
   "skinRacer": "Racer",
-  "@shopPassengerSkinsTitle": {
-    "description": "Title of the shop section that sells passenger skins (outfits for the passengers) for coins."
-  },
   "@skinRacer": {
     "description": "Passenger skin: a racing driver in helmet and racing suit."
   },
@@ -425,5 +420,20 @@
         "type": "int"
       }
     }
+  },
+  "@shopTabDeals": {
+    "description": "Tab of the shop: Premium, the booster pack and the weekly pack. Keep it short"
+  },
+  "@shopTabBoosters": {
+    "description": "Tab of the shop: boosters for coins. Keep it short"
+  },
+  "@shopTabBuses": {
+    "description": "Tab of the shop: bus skins. Keep it short"
+  },
+  "@shopTabPassengers": {
+    "description": "Tab of the shop: passenger skins. Keep it short"
+  },
+  "@shopSkinOwned": {
+    "description": "On the card of a skin the player has but does not use. Keep it short"
   }
 }

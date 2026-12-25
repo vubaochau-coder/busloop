@@ -2,5 +2,6 @@
 • Skin Tên lửa: phun lửa ở đuôi khi chạy.
 • Skin Xe đua F1: tung bụi sau đuôi và để lại vệt bánh ở khúc cua.
 • Cài đặt: tắt được "Hiệu ứng xe" nếu thấy rối mắt.
+• Cửa hàng mới chia tab: Ưu đãi, Booster, Xe, Khách. Xem skin chuyển động trước khi mua.
 • Dễ đọc hơn: mọi tiêu đề và số % âm lượng chuyển sang font chữ tròn, rõ nét.
 • Tiêu đề các màn hình nay cùng một cỡ.

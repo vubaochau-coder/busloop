@@ -2,5 +2,5 @@
 • Aspecto Cohete: lanza llamas por la cola.
 • Aspecto Coche de carreras: levanta polvo y deja marcas de neumáticos en las curvas.
 • Ajustes: puedes desactivar "Efectos de los buses".
+• Nueva tienda con pestañas. Mira cada aspecto en movimiento antes de comprarlo.
 • Más fácil de leer: los títulos y el porcentaje de volumen usan ahora una letra clara y redondeada.
-• Los títulos de las pantallas tienen ahora el mismo tamaño.

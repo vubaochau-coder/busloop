@@ -1258,6 +1258,28 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   icon Cửa hàng.
   Mở màn hình là hỏi lại giá. Chạm chỗ VIP trong màn chơi vẫn mở bảng
   Premium.
+- **Cửa hàng chia 4 tab** (chủ dự án chọn mockup A 2026-12-25; `ShopTab`,
+  `ShopTabBarWidget`), thanh tab ở **đáy màn hình** cho gần ngón cái, mỗi
+  tab một icon và một tên ngắn, tab đang mở trên nền vàng. Mở cửa hàng là
+  vào tab đầu:
+  - **Ưu đãi**: Premium, Gói booster, rồi **Ưu đãi tuần cuối cùng**. Tab có
+    **chấm đỏ** khi ưu đãi tuần chưa mua.
+  - **Booster**: x1 và Combo x3, mua bằng xu.
+  - **Xe**, **Khách**: skin (`SkinTabWidget`). Trên cùng là **khung xem
+    thử** (`SkinStageWidget`), dưới khung là tên và một nút (giá / "Dùng" /
+    "Đang dùng"), rồi lưới thẻ nhỏ 3 cột. Chạm thẻ chỉ đổi skin trên khung,
+    **không mua**; mua hay dùng bằng nút trên khung. Lúc mở, khung chiếu
+    skin đang dùng.
+  - Khung xe (chủ dự án chốt 2026-12-25, thay đường chạy vòng;
+    `StageDrive`), màu nền như trong màn chơi: bên trái là bãi đỗ 4 × 3 ô có
+    3 xe (hai xe 3 ô, một xe 2 ô). Khung chỉ cao 112 px và thẻ skin 110 px
+    để chừa chỗ cho nhiều skin (chủ dự án yêu cầu thu chiều cao). Xe đỏ 2 ô nổ máy như lúc chờ xe khác (đèn pha
+    sáng, tên lửa lửa nhỏ), rồi chạy sang phải qua hai khúc cua và ra khỏi
+    khung, với đúng hiệu ứng khi chạy của skin. Xe ra khỏi khung thì chu
+    trình lặp lại từ đầu.
+  - Khung khách: 6 khách đủ 6 màu đứng một hàng, nhảy lần lượt. Máy
+    tắt hiệu ứng chuyển động thì khung đứng yên; tắt "Hiệu ứng xe" trong Cài đặt
+    thì xe trên khung cũng không có hiệu ứng, đúng như trong bãi.
 - **IAP** (Google Play): `remove_ads`, hiện tên
   **Premium** (một lần, bỏ quảng cáo xen kẽ + chỗ đỗ VIP vĩnh viễn, mục
   4.10; mở cả từ chỗ VIP trên trạm; khôi phục khi cài lại, thu hồi khi
@@ -1270,7 +1292,7 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   màn hình chính, cửa hàng hay màn chơi), đúng một lần nhờ bộ đếm "đã cộng"
   trong kho (mục 3.3). Skin xe bán bằng xu, xem mục Skin xe bên dưới.
 - **Cửa hàng xu** (chủ dự án chốt 2026-12-24; `CoinShop`, `CoinItem`):
-  dưới 2 gói tiền thật, **mỗi món một hàng** (thẻ pixel): bên trái icon và
+  ưu đãi tuần cuối tab Ưu đãi, còn lại ở tab Booster, **mỗi món một hàng** (thẻ pixel): bên trái icon và
   tên ghi rõ món (`x1 Cẩu Xe`, `Combo x3 Xáo Màu`), bên phải nút giá xu
   (số Nunito). Món có giảm giá thì thẻ đỏ `-N%` ở góc trên phải. Số xu
   đang có ở góc phải thanh trên cùng của cửa hàng. Thứ tự:
@@ -1291,10 +1313,9 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   đỏ** khi ưu đãi tuần chưa mua (từ khi Cẩu Xe mở, màn 3). Mở cửa hàng từ
   HUD thì quay lại màn chơi đọc lại kho.
 - **Skin xe** (chủ dự án chốt 2026-12-25; `BusSkin`, `SkinShop`): chỉ
-  bán bằng **xu**, không bán tiền thật. Mục "Skin xe" ở cuối cửa hàng,
-  dưới các món booster, mỗi hàng 2 thẻ: trên là 3 xe mẫu (đỏ, xanh dương,
-  vàng, 3 ô), dưới là tên và nút. Nút: **Đang dùng** (xanh lá, thẻ vàng),
-  **Dùng** (đã mua), giá xu (chưa mua; thiếu xu thì báo "Không đủ xu").
+  bán bằng **xu**, không bán tiền thật. Tab "Xe" của cửa hàng,
+  nút dưới khung xem thử: **Đang dùng** (xám), **Dùng** (đã mua), giá xu
+  (chưa mua; thiếu xu thì báo "Không đủ xu").
   Chạm giá là mua ngay và dùng luôn. Có 3 skin:
   - **Thành phố**: xe gốc, miễn phí, mặc định.
   - **Tên lửa** (**1500 xu**): mũi tròn, cửa sổ tròn, vây nhỏ ở hai góc
@@ -1340,9 +1361,8 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   Analytics: `coin_shop_buy` với `item` `bus_skin_rocket` /
   `bus_skin_raceCar`.
 - **Skin khách** (chủ dự án chốt 2026-12-25; `PassengerSkin`,
-  `SkinShop`, `SkinShelf`): cũng chỉ bán bằng **xu**. Mục "Skin khách"
-  ngay dưới "Skin xe", cùng kiểu thẻ và nút; trên thẻ là 3 khách mẫu (đỏ,
-  xanh dương, vàng). Có 3 skin:
+  `SkinShop`, `SkinShelf`): cũng chỉ bán bằng **xu**. Tab "Khách"
+  của cửa hàng, cùng khung xem thử, thẻ và nút như tab "Xe". Có 3 skin:
   - **Mặc định**: khách gốc, miễn phí.
   - **Phi hành gia** (**800 xu**): mũ kính trắng thấp có kính tối, bộ đồ
     màu khách, găng tay và khoá kéo trắng.
@@ -1814,6 +1834,11 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa; công tắc "Hiệu ứng
   xe" trong Cài đặt lưu / đọc, tắt là sạch hiệu ứng. Chưa làm: đo trên
   máy thật.
+- ✅ Cửa hàng chia 4 tab (#83, `feat/shop-tabs`, chủ dự án chọn mockup A
+  2026-12-25, mục 10): Ưu đãi, Booster, Xe, Khách ở đáy màn hình; ưu đãi
+  tuần nằm sau Gói booster; khung xem thử skin chuyển động dùng lại hiệu
+  ứng khi chạy (`SkinTrails.race`). Test: chấm đỏ, thứ tự, xem thử không
+  mất xu, mua / dùng, đứng yên khi tắt hiệu ứng, 15 ngôn ngữ máy nhỏ.
 - ✅ Skin khách trong cửa hàng (#80, `feat/passenger-skins`, chủ dự án chốt
   2026-12-25, mục 10): Phi hành gia 800 xu, Tay đua 800 xu, mua bằng xu,
   chọn "Dùng"; bản đồ pixel trong `lib/game/sprites/passenger_pixels.dart`.
@@ -1977,9 +2002,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-25 | **Cửa hàng chia 4 tab ở đáy** (chủ dự án chọn trong 2 mockup): Ưu đãi, Booster, Xe, Khách, vì danh sách một cột đã dài gần 3 màn hình. Ưu đãi tuần xuống sau Gói booster. Skin xem thử chuyển động trên khung lớn rồi mới mua |
+| 2026-12-25 | **Gỡ font pixel, mọi chữ dùng Nunito** (chủ dự án quyết định sau thời gian dùng thử): font pixel không có nhiều tác dụng mà làm nội dung khó đọc. Thay các quyết định về font tiêu đề ngày 2026-12-20, 12-21 và 12-22. Tiêu đề chỉ còn hai cỡ: màn hình 22, bảng 28 |
 | 2026-12-25 | **Icon bảng Cài đặt vẽ lại** (chủ dự án chọn kiểu A trong 2 mockup): ô màu cùng cỡ, hình trắng, thay các icon viền mảnh mỗi cái một kiểu |
 | 2026-12-25 | **Skin xe có hiệu ứng khi chạy** (chủ dự án đề xuất): Thành phố bật đèn pha, Tên lửa phun lửa, F1 có bụi và vệt bánh 3 giây ở khúc cua. Vẽ dưới mọi xe để không lệch màu xe. Có công tắc tắt trong Cài đặt, mặc định bật. Giá tăng theo: Tên lửa 1200 lên **1500 xu**, F1 1500 lên **2000 xu** |
-| 2026-12-25 | **Gỡ font pixel, mọi chữ dùng Nunito** (chủ dự án quyết định sau thời gian dùng thử): font pixel không có nhiều tác dụng mà làm nội dung khó đọc. Thay các quyết định về font tiêu đề ngày 2026-12-20, 12-21 và 12-22. Tiêu đề chỉ còn hai cỡ: màn hình 22, bảng 28 |
 | 2026-12-25 | **Skin khách bán bằng xu** (chủ dự án chọn sau mockup 4 chủ đề): ra mắt trước Phi hành gia và Tay đua (800 xu mỗi skin), đi cặp với skin xe Tên lửa và F1; để sau Áo mèo, Robot. Phi hành gia hạ mũ kính để bộ đồ màu phủ gần nửa người. Giáng sinh vẫn là trang trí mùa cho mọi người, không thành gói skin |
 | 2026-12-25 | **Skin xe bán bằng xu** (chủ dự án chốt sau nhiều vòng mockup): chỉ 2 skin Tên lửa (1200 xu) và Xe đua F1 (1500 xu, chủ dự án tự vẽ bản đồ pixel); bỏ các chủ đề trường học, mui trần, xe điện, cổ điển, vịt, Giáng sinh, Tết vì không đủ khác biệt hoặc làm rối luật màu. Chi tiết skin không được dùng 6 màu xe; skin được đổi dáng xe nhưng vừa khung cũ; bỏ mũi tên khi dáng đã cho thấy đầu xe. Skin đã mua lưu trong `received` của kho (cùng lần lưu với xu), bỏ box `busloop_cosmetics_v1` |
 | 2026-12-24 | **Xe khoá** (chủ dự án duyệt mockup kiểu A): xích + ổ khoá trên xe giữ màu thật, chìa lơ lửng trên đầu khách; cặp khoá–chìa phân biệt bằng màu vàng / bạc (tối đa 2 xe khoá mỗi màn); mở ở màn 35 (trước là 45), từ đó ít nhất nửa số màn có 1–2 xe khoá rải ngẫu nhiên; giữ seed và màn cũ, `generatorVersion` 3 chỉ thêm khoá |

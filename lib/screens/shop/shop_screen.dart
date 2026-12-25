@@ -1,36 +1,29 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../app_services.dart';
 import '../../core/l10n_ext.dart';
 import '../../core/title_style.dart';
-import '../../engine/commands/booster_kind.dart';
 import '../../premium/shop_cubit.dart';
-import '../../premium/shop_offer_status.dart';
-import '../../premium/shop_product.dart';
 import '../../premium/shop_state.dart';
 import '../../widgets/pixel_icon.dart';
 import '../../widgets/pixel_icon_button_widget.dart';
-import '../../widgets/pixel_icon_widget.dart';
 import '../../widgets/pixel_palette.dart';
-import '../play/booster_labels.dart';
-import 'shop_product_labels.dart';
 import 'coin_shop_section_widget.dart';
 import 'skin_shelf.dart';
-import 'skin_shop_section_widget.dart';
-import 'shop_purchase.dart';
+import 'skin_tab_widget.dart';
+import 'shop_tab.dart';
+import 'shop_deals_tab_widget.dart';
+import 'widgets/shop_tab_bar_widget.dart';
+import '../../economy/coin_shop.dart';
 import 'shop_rewards.dart';
-import 'widgets/shop_offer_widget.dart';
 import 'widgets/shop_wallet_widget.dart';
-import 'widgets/shop_perk_widget.dart';
 
-/// The shop (roadmap 10), a screen of its own so that it can grow: one
-/// card per [ShopProduct], Premium first, then boosters for coins
-/// ([CoinShopSectionWidget]), then bus skins and passenger skins
-/// ([SkinShopSectionWidget]). Opened from the home screen and
-/// from the coins on the HUD; asks the store for prices again on opening.
+/// The shop (roadmap 10), a screen of its own with one tab per kind of
+/// thing sold ([ShopTab]): the tabs are at the bottom, near the thumb, so
+/// that the shop can grow. Opened from the home screen and from the coins
+/// on the HUD; asks the store for prices again on opening.
 class ShopScreen extends StatefulWidget {
   const ShopScreen({super.key, required this.services, this.clock});
 
@@ -51,6 +44,9 @@ class ShopScreen extends StatefulWidget {
 
 class _ShopScreenState extends State<ShopScreen> {
   static const _background = Color(0xFF2A2F36);
+
+  ShopTab _tab = ShopTab.deals;
+  bool _weeklyOpen = false;
 
   ShopCubit? get _shop => widget.services.shop;
 
@@ -77,6 +73,7 @@ class _ShopScreenState extends State<ShopScreen> {
     final wallet = widget.services.wallet;
     _walletChanges = wallet.changes.listen((i) => _coins.value = i.coins);
     unawaited(wallet.load().then((i) => mounted ? _coins.value = i.coins : 0));
+    unawaited(_loadWeekly());
     final shop = _shop;
     if (shop == null) return;
     _shopChanges = shop.stream.listen(
@@ -86,28 +83,72 @@ class _ShopScreenState extends State<ShopScreen> {
     unawaited(shop.refresh());
   }
 
+  /// The red dot on the deals tab, known at once whatever the tab.
+  Future<void> _loadWeekly() async {
+    final services = widget.services;
+    final open = await CoinShop(
+      store: services.store,
+      wallet: services.wallet,
+      economy: services.economy,
+      clock: widget.clock,
+    ).weeklyOpen();
+    _setWeekly(open);
+  }
+
+  void _setWeekly(bool open) {
+    if (mounted && open != _weeklyOpen) setState(() => _weeklyOpen = open);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final shop = _shop;
     return Scaffold(
       backgroundColor: _background,
+      bottomNavigationBar: ShopTabBarWidget(
+        selected: _tab,
+        weeklyOpen: _weeklyOpen,
+        onSelect: (tab) => setState(() => _tab = tab),
+      ),
       body: SafeArea(
+        bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _header(context),
-            Expanded(
-              child: shop == null
-                  ? _offers(context, const ShopState())
-                  : BlocBuilder<ShopCubit, ShopState>(
-                      bloc: shop,
-                      builder: _offers,
-                    ),
-            ),
+            Expanded(child: _body()),
           ],
         ),
       ),
     );
+  }
+
+  Widget _body() {
+    final services = widget.services;
+    return switch (_tab) {
+      ShopTab.deals => ShopDealsTabWidget(
+        services: services,
+        clock: widget.clock,
+        onWeekly: _setWeekly,
+      ),
+      ShopTab.boosters => ListView(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+        children: [
+          CoinShopSectionWidget(
+            services: services,
+            items: CoinShopSectionWidget.boosters,
+          ),
+        ],
+      ),
+      ShopTab.buses => SkinTabWidget(
+        key: const ValueKey('shop-buses'),
+        services: services,
+        shelf: SkinShelf.buses,
+      ),
+      ShopTab.passengers => SkinTabWidget(
+        key: const ValueKey('shop-passengers'),
+        services: services,
+        shelf: SkinShelf.passengers,
+      ),
+    };
   }
 
   Widget _header(BuildContext context) {
@@ -143,110 +184,6 @@ class _ShopScreenState extends State<ShopScreen> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _offers(BuildContext context, ShopState state) {
-    final statuses = [for (final p in ShopProduct.values) state.statusOf(p)];
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-      children: [
-        if (statuses.contains(ShopOfferStatus.unavailable))
-          _note(context.l10n.shopNotAvailableHere)
-        else if (statuses.contains(ShopOfferStatus.notOnSale))
-          _note(context.l10n.shopComingSoonNote),
-        for (final product in ShopProduct.values) ...[
-          _offer(context, state, product),
-          const SizedBox(height: 16),
-        ],
-        const SizedBox(height: 8),
-        CoinShopSectionWidget(services: widget.services, clock: widget.clock),
-        const SizedBox(height: 8),
-        SkinShopSectionWidget(
-          services: widget.services,
-          shelf: SkinShelf.buses,
-        ),
-        const SizedBox(height: 8),
-        SkinShopSectionWidget(
-          services: widget.services,
-          shelf: SkinShelf.passengers,
-        ),
-      ],
-    );
-  }
-
-  Widget _note(String text) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 0, 4, 14),
-      child: Text(
-        text,
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: PixelPalette.paper.withValues(alpha: 0.8),
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-
-  Widget _offer(BuildContext context, ShopState state, ShopProduct product) {
-    final l10n = context.l10n;
-    final shop = _shop;
-    return ShopOfferWidget(
-      key: ValueKey('shop-${product.id}'),
-      icon: product.icon,
-      title: product.titleIn(l10n),
-      detail: product.detailIn(l10n, widget.services.economy),
-      featured: product.featured,
-      contents: _contents(context, product),
-      status: state.statusOf(product),
-      price: state.priceOf(product),
-      onBuy: () {
-        if (shop != null) unawaited(ShopPurchase.buy(context, shop, product));
-      },
-    );
-  }
-
-  /// What is inside [product].
-  Widget _contents(BuildContext context, ShopProduct product) {
-    final l10n = context.l10n;
-    final economy = widget.services.economy;
-    return switch (product) {
-      ShopProduct.premium => Column(
-        children: [
-          for (final perk in [
-            l10n.premiumBenefitVip,
-            l10n.premiumBenefitNoAds,
-            l10n.premiumBenefitRewarded,
-            l10n.premiumBenefitCoins(economy.premiumCoins),
-          ])
-            ShopPerkWidget(text: perk),
-        ],
-      ),
-      ShopProduct.boosterPack => Wrap(
-        spacing: 16,
-        runSpacing: 6,
-        alignment: WrapAlignment.center,
-        children: [
-          for (final kind in BoosterKind.values)
-            _count(kind.icon, '×${economy.packBoosters}', kind.titleIn(l10n)),
-          _count(PixelIcon.coin, '${economy.packCoins}', null),
-        ],
-      ),
-    };
-  }
-
-  Widget _count(PixelIcon icon, String count, String? label) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        PixelIconWidget(icon, size: 32, semanticLabel: label),
-        const SizedBox(width: 4),
-        Text(
-          count,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900),
-        ),
-      ],
     );
   }
 }

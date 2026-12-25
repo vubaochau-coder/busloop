@@ -50,6 +50,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shopTitle => '상점';
 
   @override
+  String get shopTabDeals => '특가';
+
+  @override
+  String get shopTabBoosters => '부스터';
+
+  @override
+  String get shopTabBuses => '버스';
+
+  @override
+  String get shopTabPassengers => '승객';
+
+  @override
   String get shopNotAvailableHere => '이 기기에서는 상점을 이용할 수 없습니다.';
 
   @override
@@ -400,12 +412,6 @@ class AppLocalizationsKo extends AppLocalizations {
       '나갈 수 있는 버스가 모두 차단기에 막혀 있고, 카드를 가져올 승객도 탈 수 없습니다.\n크레인으로 버스를 들어 올리거나 다시 하세요.';
 
   @override
-  String get shopSkinsTitle => '버스 스킨';
-
-  @override
-  String get shopSkinsNote => '코인으로만 구매. 주차장의 모든 버스에 적용됩니다.';
-
-  @override
   String get skinCity => '시티';
 
   @override
@@ -421,10 +427,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shopSkinWear => '사용';
 
   @override
-  String get shopPassengerSkinsTitle => '승객 스킨';
-
-  @override
-  String get shopPassengerSkinsNote => '코인으로만 구매. 승객은 버스 색을 그대로 유지합니다.';
+  String get shopSkinOwned => '보유 중';
 
   @override
   String get skinClassic => '클래식';

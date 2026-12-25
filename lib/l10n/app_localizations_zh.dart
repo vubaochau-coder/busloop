@@ -50,6 +50,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopTitle => '商店';
 
   @override
+  String get shopTabDeals => '特惠';
+
+  @override
+  String get shopTabBoosters => '道具';
+
+  @override
+  String get shopTabBuses => '巴士';
+
+  @override
+  String get shopTabPassengers => '乘客';
+
+  @override
   String get shopNotAvailableHere => '此设备无法使用商店。';
 
   @override
@@ -395,12 +407,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get jamBarredBody => '能开出的巴士都被道闸拦住，也没有乘客能上车送卡片。\n用吊车吊起一辆巴士，或者再玩一次。';
 
   @override
-  String get shopSkinsTitle => '巴士皮肤';
-
-  @override
-  String get shopSkinsNote => '仅用金币购买。皮肤会显示在停车场的每辆巴士上。';
-
-  @override
   String get skinCity => '城市';
 
   @override
@@ -416,10 +422,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shopSkinWear => '使用';
 
   @override
-  String get shopPassengerSkinsTitle => '乘客皮肤';
-
-  @override
-  String get shopPassengerSkinsNote => '仅用金币购买。乘客仍保持所等巴士的颜色。';
+  String get shopSkinOwned => '已拥有';
 
   @override
   String get skinClassic => '经典';
@@ -480,6 +483,18 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get shopTitle => '商店';
+
+  @override
+  String get shopTabDeals => '特惠';
+
+  @override
+  String get shopTabBoosters => '道具';
+
+  @override
+  String get shopTabBuses => '巴士';
+
+  @override
+  String get shopTabPassengers => '乘客';
 
   @override
   String get shopNotAvailableHere => '此裝置無法使用商店。';
@@ -827,12 +842,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get jamBarredBody => '能開出的巴士都被柵欄擋住，也沒有乘客能上車送卡片。\n用吊車吊起一輛巴士，或者再玩一次。';
 
   @override
-  String get shopSkinsTitle => '巴士造型';
-
-  @override
-  String get shopSkinsNote => '僅能用金幣購買。造型會顯示在停車場的每輛巴士上。';
-
-  @override
   String get skinCity => '城市';
 
   @override
@@ -848,10 +857,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get shopSkinWear => '使用';
 
   @override
-  String get shopPassengerSkinsTitle => '乘客造型';
-
-  @override
-  String get shopPassengerSkinsNote => '僅能用金幣購買。乘客仍保持所等巴士的顏色。';
+  String get shopSkinOwned => '已擁有';
 
   @override
   String get skinClassic => '經典';

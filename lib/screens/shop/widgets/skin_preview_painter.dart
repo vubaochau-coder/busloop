@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/rendering.dart';
 
 import '../../../economy/bus_skin.dart';
@@ -5,31 +7,42 @@ import '../../../engine/model/bus_color.dart';
 import '../../../game/motion/pose.dart';
 import '../../../game/painters/bus_sprite_painter.dart';
 
-/// Three buses of [skin] side by side (red, blue, yellow, three tiles
-/// long), as they look in the lot, for a card of the shop (roadmap 10).
+/// One bus of [skin] as it looks in the lot, facing up or [sideways], for
+/// a card or a tab of the shop (roadmap 10).
 class SkinPreviewPainter extends CustomPainter {
-  const SkinPreviewPainter(this.skin);
+  const SkinPreviewPainter(
+    this.skin, {
+    this.color = BusColor.blue,
+    this.length = 3,
+    this.sideways = false,
+  });
 
   final BusSkin skin;
+  final BusColor color;
 
-  static const _colors = [BusColor.red, BusColor.blue, BusColor.yellow];
-
-  /// Sprite pixels across the three buses and the gaps between them.
-  static const _across = 3 * 16;
+  /// Tiles long.
+  final int length;
+  final bool sideways;
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Whole logical pixels per sprite pixel, so the art stays sharp.
-    final pixel = (size.width / _across).floorToDouble().clamp(1.0, 8.0);
-    final tile = pixel * 16;
-    final buses = BusSpritePainter(tile, skin: skin);
-    for (var i = 0; i < _colors.length; i++) {
-      final center = Offset(size.width / 2 + (i - 1) * tile, size.height / 2);
-      buses.paint(canvas, Pose(center, 0), _colors[i], 3, 3, arrow: true);
-    }
+    final along = sideways ? size.width : size.height;
+    // Quarters of a logical pixel, so the art stays sharp on most phones.
+    final pixel = ((along / (length * 16) * 4).floor() / 4).clamp(0.5, 4.0);
+    BusSpritePainter(pixel * 16, skin: skin).paint(
+      canvas,
+      Pose(size.center(Offset.zero), sideways ? math.pi / 2 : 0),
+      color,
+      length,
+      2 * length,
+      arrow: true,
+    );
   }
 
   @override
   bool shouldRepaint(SkinPreviewPainter oldDelegate) =>
-      oldDelegate.skin != skin;
+      oldDelegate.skin != skin ||
+      oldDelegate.color != color ||
+      oldDelegate.length != length ||
+      oldDelegate.sideways != sideways;
 }

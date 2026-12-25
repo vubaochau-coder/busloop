@@ -2,5 +2,6 @@
 • Skin Rakete: Flammen schießen aus dem Heck.
 • Skin Rennwagen: Staub hinter dem Wagen und Reifenspuren in den Kurven.
 • Einstellungen: „Bus-Effekte“ lässt sich ausschalten.
+• Neuer Shop mit Tabs. Sieh dir jeden Skin vor dem Kauf in Bewegung an.
 • Besser lesbar: Titel und Lautstärke-Prozentzahl nutzen jetzt eine klare, runde Schrift.
 • Die Titel der Bildschirme sind jetzt überall gleich groß.

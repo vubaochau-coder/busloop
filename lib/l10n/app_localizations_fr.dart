@@ -54,6 +54,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shopTitle => 'Boutique';
 
   @override
+  String get shopTabDeals => 'Offres';
+
+  @override
+  String get shopTabBoosters => 'Bonus';
+
+  @override
+  String get shopTabBuses => 'Bus';
+
+  @override
+  String get shopTabPassengers => 'Passagers';
+
+  @override
   String get shopNotAvailableHere =>
       'La boutique n\'est pas disponible sur cet appareil.';
 
@@ -416,13 +428,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tous les bus qui peuvent sortir sont bloqués par une barrière et personne ne peut monter pour apporter une carte.\nUtilisez la Grue pour faire passer un bus, ou rejouez.';
 
   @override
-  String get shopSkinsTitle => 'Skins de bus';
-
-  @override
-  String get shopSkinsNote =>
-      'Uniquement avec des pièces. Ton skin s\'affiche sur chaque bus du parking.';
-
-  @override
   String get skinCity => 'Ville';
 
   @override
@@ -438,11 +443,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shopSkinWear => 'Utiliser';
 
   @override
-  String get shopPassengerSkinsTitle => 'Skins de passager';
-
-  @override
-  String get shopPassengerSkinsNote =>
-      'Uniquement avec des pièces. Les passagers gardent la couleur de leur bus.';
+  String get shopSkinOwned => 'Obtenu';
 
   @override
   String get skinClassic => 'Classique';

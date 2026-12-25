@@ -10,29 +10,25 @@ import '../../data/inventory.dart';
 import '../../economy/shop_skin.dart';
 import '../../economy/skin_buy_result.dart';
 import '../../economy/skin_shop.dart';
-import '../../widgets/pixel_palette.dart';
 import '../../widgets/pixel_toast_widget.dart';
 import 'skin_shelf.dart';
 import 'widgets/skin_card_widget.dart';
+import 'widgets/skin_stage_card_widget.dart';
 
-/// The bus or passenger skins of the shop ([shelf], roadmap 10): a title,
-/// then two cards a row. A skin bought is worn at once; a skin owned is
-/// worn with "Use".
-class SkinShopSectionWidget extends StatefulWidget {
-  const SkinShopSectionWidget({
-    super.key,
-    required this.services,
-    required this.shelf,
-  });
+/// The tab of the bus or passenger skins ([shelf], roadmap 10): the skin
+/// picked in motion on a stage, the button to buy or wear it, then a card
+/// for each skin, three a row. A skin bought is worn at once.
+class SkinTabWidget extends StatefulWidget {
+  const SkinTabWidget({super.key, required this.services, required this.shelf});
 
   final AppServices services;
   final SkinShelf shelf;
 
   @override
-  State<SkinShopSectionWidget> createState() => _SkinShopSectionState();
+  State<SkinTabWidget> createState() => _SkinTabWidgetState();
 }
 
-class _SkinShopSectionState extends State<SkinShopSectionWidget> {
+class _SkinTabWidgetState extends State<SkinTabWidget> {
   late final SoundPlayer _sounds = SoundPlayer(
     volume: () => widget.services.settings.state.soundLevel,
     engine: widget.services.sound,
@@ -40,6 +36,9 @@ class _SkinShopSectionState extends State<SkinShopSectionWidget> {
   late Inventory _inventory = widget.services.wallet.inventory;
   StreamSubscription<Inventory>? _walletChanges;
   bool _busy = false;
+
+  /// The skin on the stage; `null` until a card is tapped: the one worn.
+  ShopSkin? _picked;
 
   @override
   void initState() {
@@ -92,54 +91,48 @@ class _SkinShopSectionState extends State<SkinShopSectionWidget> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final shelf = widget.shelf;
+    final economy = widget.services.economy;
     final worn = shelf.wornIn(widget.services, _inventory);
-    final cards = [
-      for (final skin in shelf.skins)
-        SkinCardWidget(
-          key: ValueKey('${shelf.keyPrefix}-${skin.name}'),
-          preview: shelf.previewOf(skin),
-          title: shelf.nameOf(skin, l10n),
-          price: widget.services.economy.skinPriceOf(skin),
-          owned: SkinShop.owns(_inventory, skin),
-          worn: skin == worn,
-          onBuy: () => _buy(skin),
-          onWear: () => _wear(skin),
-        ),
-    ];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final picked = _picked ?? worn;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        Text(
-          shelf.titleOf(l10n),
-          style: const TextStyle(
-            color: PixelPalette.paper,
-            fontSize: 22,
-            fontWeight: FontWeight.w900,
+        SkinStageCardWidget(
+          key: ValueKey('${shelf.keyPrefix}-stage'),
+          skin: picked,
+          effects: widget.services.settings.state.busEffects,
+          title: shelf.nameOf(picked, l10n),
+          price: economy.skinPriceOf(picked),
+          owned: SkinShop.owns(_inventory, picked),
+          worn: picked == worn,
+          onBuy: () => _buy(picked),
+          onWear: () => _wear(picked),
+        ),
+        const SizedBox(height: 14),
+        GridView(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            mainAxisExtent: SkinCardWidget.height,
           ),
+          children: [
+            for (final skin in shelf.skins)
+              SkinCardWidget(
+                key: ValueKey('${shelf.keyPrefix}-${skin.name}'),
+                preview: shelf.previewOf(skin),
+                title: shelf.nameOf(skin, l10n),
+                price: economy.skinPriceOf(skin),
+                owned: SkinShop.owns(_inventory, skin),
+                worn: skin == worn,
+                picked: skin == picked,
+                onPick: () => setState(() => _picked = skin),
+              ),
+          ],
         ),
-        Text(
-          shelf.noteOf(l10n),
-          style: TextStyle(color: PixelPalette.paper.withValues(alpha: 0.8)),
-        ),
-        const SizedBox(height: 12),
-        for (var i = 0; i < cards.length; i += 2) ...[
-          _row(cards[i], i + 1 < cards.length ? cards[i + 1] : null),
-          const SizedBox(height: 16),
-        ],
       ],
-    );
-  }
-
-  Widget _row(Widget left, Widget? right) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(child: left),
-          const SizedBox(width: 14),
-          Expanded(child: right ?? const SizedBox.shrink()),
-        ],
-      ),
     );
   }
 }
