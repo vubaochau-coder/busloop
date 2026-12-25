@@ -286,6 +286,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get updateLater => 'Позже';
 
   @override
+  String get settingsBusEffects => 'Эффекты автобусов';
+
+  @override
   String get settingsScenery => 'Пейзаж';
 
   @override

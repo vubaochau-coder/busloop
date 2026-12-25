@@ -26,7 +26,7 @@ final class EconomyConfig {
     this.dailyPrizes = defaultDailyPrizes,
     this.challengeCoins = 20,
     this.challengeLevel = 10,
-    this.skinPrices = const {BusSkin.rocket: 1200, BusSkin.raceCar: 1500},
+    this.skinPrices = const {BusSkin.rocket: 1500, BusSkin.raceCar: 2000},
     this.passengerSkinPrices = const {
       PassengerSkin.astronaut: 800,
       PassengerSkin.racer: 800,

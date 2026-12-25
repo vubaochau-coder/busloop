@@ -23,8 +23,8 @@ void main() {
   test('the skins and their prices', () {
     expect(SkinShop.skins, [BusSkin.city, BusSkin.rocket, BusSkin.raceCar]);
     expect(economy.skinPriceOf(BusSkin.city), 0);
-    expect(economy.skinPriceOf(BusSkin.rocket), 1200);
-    expect(economy.skinPriceOf(BusSkin.raceCar), 1500);
+    expect(economy.skinPriceOf(BusSkin.rocket), 1500);
+    expect(economy.skinPriceOf(BusSkin.raceCar), 2000);
     expect(BusSkin.rocket.source, 'bus_skin_rocket');
   });
 
@@ -32,7 +32,7 @@ void main() {
     openWith(2000);
     expect(await shop.buy(BusSkin.rocket), SkinBuyResult.bought);
     final saved = store.savedInventory;
-    expect(saved.coins, 800);
+    expect(saved.coins, 500);
     expect(SkinShop.owns(saved, BusSkin.rocket), isTrue);
     expect(SkinShop.owns(saved, BusSkin.raceCar), isFalse);
   });
@@ -41,7 +41,7 @@ void main() {
     openWith(2000);
     await shop.buy(BusSkin.rocket);
     expect(await shop.buy(BusSkin.rocket), SkinBuyResult.alreadyOwned);
-    expect(wallet.inventory.coins, 800);
+    expect(wallet.inventory.coins, 500);
   });
 
   test('the city skin is free and always owned', () async {
@@ -51,9 +51,9 @@ void main() {
   });
 
   test('too few coins buys nothing', () async {
-    openWith(1499);
+    openWith(1999);
     expect(await shop.buy(BusSkin.raceCar), SkinBuyResult.notEnoughCoins);
-    expect(wallet.inventory.coins, 1499);
+    expect(wallet.inventory.coins, 1999);
     expect(SkinShop.owns(wallet.inventory, BusSkin.raceCar), isFalse);
   });
 

@@ -285,6 +285,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get updateLater => 'Nanti';
 
   @override
+  String get settingsBusEffects => 'Efek bus';
+
+  @override
   String get settingsScenery => 'Pemandangan';
 
   @override

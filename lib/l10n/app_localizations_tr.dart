@@ -285,6 +285,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get updateLater => 'Sonra';
 
   @override
+  String get settingsBusEffects => 'Otobüs efektleri';
+
+  @override
   String get settingsScenery => 'Manzara';
 
   @override

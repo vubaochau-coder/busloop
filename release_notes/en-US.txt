@@ -1,2 +1,6 @@
+• New: buses come alive on the road! Tap a bus and its headlights turn on.
+• Rocket skin: flames shoot from the tail.
+• Race car skin: dust behind the car and tire marks on the bends.
+• Settings: "Bus effects" can be turned off.
 • Easier to read: all titles and the volume percentage now use a clear, rounded font.
 • Screen titles are now the same size everywhere.

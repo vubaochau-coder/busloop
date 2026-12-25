@@ -10,10 +10,10 @@ enum PixelIcon {
   /// A gear: settings.
   settings,
 
-  /// A speaker with sound waves: sound is on.
+  /// A red tile, a speaker with waves: sound is on.
   soundOn,
 
-  /// A speaker with a red cross: sound is off.
+  /// A gray tile, a speaker and a cross: sound is off.
   soundOff,
 
   /// A tower crane lifting a bus: the Crane booster.
@@ -44,13 +44,13 @@ enum PixelIcon {
   boxEmpty,
   boxChecked,
 
-  /// Two white notes: music is on.
+  /// A purple tile, two joined notes: music is on.
   musicOn,
 
-  /// A white note with a red cross: music is off.
+  /// A gray tile, a note and a cross: music is off.
   musicOff,
 
-  /// A blue globe: the language.
+  /// A blue tile, a globe: the language.
   language,
 
   /// A white arrow pointing left: back to the previous screen.
@@ -59,8 +59,11 @@ enum PixelIcon {
   /// A small grey arrow pointing right: opens a list of choices.
   next,
 
-  /// A sun behind a cloud: the scenery (time of day and weather).
+  /// A teal tile, a sun behind a cloud: the scenery (time of day and weather).
   scenery,
+
+  /// A green tile, a bus with its headlights on: the driving effects.
+  busEffects,
 
   /// A calendar page: the daily challenge.
   calendar,

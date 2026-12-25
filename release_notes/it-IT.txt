@@ -1,2 +1,6 @@
+• Novità: gli autobus prendono vita! Tocca un autobus e si accendono i fari.
+• Skin Razzo: fiamme dalla coda.
+• Skin Auto da corsa: polvere dietro l'auto e segni di pneumatici in curva.
+• Impostazioni: puoi disattivare "Effetti degli autobus".
 • Più facile da leggere: i titoli e la percentuale del volume ora usano un carattere chiaro e arrotondato.
 • I titoli delle schermate ora hanno tutti la stessa dimensione.

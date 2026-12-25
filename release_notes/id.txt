@@ -1,2 +1,6 @@
+• Baru: bus kini lebih hidup! Ketuk bus dan lampu depannya menyala.
+• Skin Roket: semburan api dari ekor.
+• Skin Mobil balap: debu di belakang mobil dan bekas ban di tikungan.
+• Pengaturan: "Efek bus" bisa dimatikan.
 • Lebih mudah dibaca: judul dan persentase volume kini memakai huruf yang jelas dan membulat.
 • Judul layar kini berukuran sama.

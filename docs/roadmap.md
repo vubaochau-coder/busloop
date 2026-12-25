@@ -788,7 +788,8 @@ và **hiệu ứng âm thanh**, mỗi thứ một thanh chỉnh mức (0–100, 
 60, hiệu ứng 100), chạm icon để tắt / mở hẳn (mở lại về mức cũ; mức dưới 10
 thì về mặc định), kéo về 0 là tắt; ngôn ngữ (16 lựa chọn: theo điện
 thoại hoặc một trong 15 ngôn ngữ, đổi là cả app đổi ngay); quyền riêng tư
-quảng cáo (chỉ hiện khi luật đồng ý áp dụng). Cài đặt dùng chung một
+quảng cáo (chỉ hiện khi luật đồng ý áp dụng); **Hiệu ứng xe** (công tắc,
+mặc định bật: đèn pha, lửa, bụi, vệt bánh, mục 10). Cài đặt dùng chung một
 `SettingsCubit` cho cả app.
 
 **Nhạc nền**: một bản lặp êm, chậm (72 nhịp/phút, Đô trưởng: pad ấm, piano
@@ -1005,14 +1006,16 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
   một ô cho vừa và căn giữa; trước đây làm tròn theo pixel logic nên ở cỡ
   18 / 20 / 24 dp ô rộng ô hẹp xen kẽ, trông vỡ. Mọi biểu tượng có viền tối `#1E2128`
   để đọc được cả trên bảng giấy lẫn nền tối, màu lấy từ bảng màu xe. Bộ hiện
-  có: xu (đồng vàng), Trang chủ (nhà mái đỏ), Cài đặt (bánh răng), âm thanh
-  bật / tắt (loa trắng, sóng / dấu X đỏ), Cẩu Xe (cần cẩu vàng nhấc xe đỏ),
+  có: xu (đồng vàng), Trang chủ (nhà mái đỏ), Cài đặt (bánh răng), Cẩu Xe (cần cẩu vàng nhấc xe đỏ),
   Xáo Màu (mũi tên đỏ và xanh
   đuổi nhau), quảng cáo (màn hình có nút phát), premium (vương miện), khoá
-  (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng), nhạc bật / tắt (nốt
-  nhạc trắng / dấu X đỏ), ngôn ngữ (quả địa cầu), quay lại (mũi tên trắng), mở danh sách (mũi tên xám nhỏ). Thay icon Material ở HUD,
+  (ổ khoá vàng), Cửa hàng (mái hiên sọc đỏ trắng), quay lại (mũi tên trắng), mở danh sách (mũi tên xám nhỏ). Thay icon Material ở HUD,
   thanh booster, banner chọn xe, bảng mở khoá / thắng / kẹt, màn hình chính,
   Cài đặt. Biểu tượng mới vẽ cùng cách, không dùng icon Material.
+  **Icon trong bảng Cài đặt** (chủ dự án chọn kiểu A 2026-12-25): mỗi dòng
+  một ô màu 16 × 16 cùng cỡ, hình trắng ở giữa: nhạc (tím), âm thanh (đỏ),
+  ngôn ngữ (xanh dương), cảnh vật (xanh ngọc), hiệu ứng xe (xanh lá); nhạc
+  / âm thanh tắt thì ô xám có dấu X. Dòng mới trong bảng cũng vẽ kiểu này.
 - **Icon, splash**: `tools/generate_icons.py` (Pillow) dựng mọi ảnh từ một
   ảnh gốc `assets/branding/icon_source.png` (1024 × 1024, chủ dự án chọn
   2026-12-23): xe buýt vàng nghiêng 3/4 đang nhảy, ba khách giơ tay (nóc
@@ -1294,9 +1297,9 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   **Dùng** (đã mua), giá xu (chưa mua; thiếu xu thì báo "Không đủ xu").
   Chạm giá là mua ngay và dùng luôn. Có 3 skin:
   - **Thành phố**: xe gốc, miễn phí, mặc định.
-  - **Tên lửa** (**1200 xu**): mũi tròn, cửa sổ tròn, vây nhỏ ở hai góc
+  - **Tên lửa** (**1500 xu**): mũi tròn, cửa sổ tròn, vây nhỏ ở hai góc
     đuôi, ống xả có 2 đèn đỏ. Không có mũi tên.
-  - **Xe đua F1** (**1500 xu**): cánh gió trước sắc đậm của màu xe, bánh
+  - **Xe đua F1** (**2000 xu**): cánh gió trước sắc đậm của màu xe, bánh
     trước nhỏ sát thân, buồng lái tối, bánh sau to, cánh gió sau xám có 2
     đèn đỏ. Không có mũi tên. Bản đồ pixel do chủ dự án tự vẽ.
 
@@ -1311,6 +1314,22 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   vẫn xám (thay `fill` / `dark` bằng xám), xe khoá vẫn phủ tối và viền
   hồng như cũ. Bóng xe theo đúng dáng skin. Xe chạy ở trang chủ chưa đổi
   theo skin.
+
+  **Hiệu ứng khi chạy** (chủ dự án đề xuất 2026-12-25; `SkinTrails`,
+  `SkinLightPainter`, `SkinTrailPainter`), chỉ là hình, không đổi luật:
+  - **Thành phố**: chạm xe là bật đèn pha, tắt khi vào ô đỗ; ban đêm sáng
+    hơn ban ngày.
+  - **Tên lửa**: phun lửa ở đuôi khi chạy tới; đứng chờ hoặc lùi khỏi ô đỗ
+    thì chỉ còn lửa nhỏ.
+  - **Xe đua F1**: bụi xám sau đuôi khi chạy tới; khúc cua để lại 2 vệt
+    bánh, sau 3 giây thì mất (mờ dần trong giây cuối). Vệt đi theo tâm xe,
+    vì đuôi xe dài văng rộng sẽ để lại vệt chéo nhau.
+
+  Tất cả vẽ trên mặt đường, **dưới** mọi xe và khách, để ánh sáng không
+  làm lệch màu xe khác. Xe do Cẩu Xe nhấc không có hiệu ứng. Số vệt bánh
+  tối đa `SkinTrails.maxMarks`. Người chơi tắt được bằng công tắc "Hiệu ứng
+  xe" trong Cài đặt (`busEffects` trong `busloop_settings_v1`, mặc định
+  bật): tắt là mất ngay, kể cả bụi và vệt bánh đang có.
 
   **Lưu**: mua = một lần `Wallet.update` trừ xu và ghi `received`
   `bus_skin_<tên>` = 1, nên không bao giờ trừ xu mà không có skin, cũng
@@ -1783,12 +1802,18 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   tới rồi lùi, lưu / đọc, cửa hàng (tên món, mua, thiếu xu, "Đã mua",
   không tràn chữ 15 ngôn ngữ), chấm đỏ, màn chơi đọc lại kho.
 - ✅ Skin xe trong cửa hàng (`feat/bus-skins`, chủ dự án chốt 2026-12-25,
-  mục 10): Tên lửa 1200 xu, Xe đua F1 1500 xu, mua bằng xu, chọn "Dùng";
+  mục 10): Tên lửa 1500 xu, Xe đua F1 2000 xu (trước 0.7.0: 1200 / 1500), mua bằng xu, chọn "Dùng";
   bản đồ pixel trong `lib/game/sprites/skin_pixels.dart`, bóng theo dáng
   skin. Test: bản đồ đúng khung và chỉ dùng chữ cái được phép, mua / thiếu
   xu / không mua hai lần, skin chưa mua về Thành phố, cài đặt đọc / ghi
   `busSkin`, mục Skin xe trong cửa hàng. Chưa làm: xe chạy ở trang chủ
   theo skin.
+- 🟡 Hiệu ứng khi chạy theo skin xe (`feat/skin-motion-effects`, chủ dự án
+  đề xuất 2026-12-25, mục 10): đèn pha Thành phố, lửa Tên lửa, bụi và vệt
+  bánh F1. Bản 0.7.0. Test: chỉ F1 có bụi / vệt bánh, vệt chỉ ở khúc cua,
+  mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa; công tắc "Hiệu ứng
+  xe" trong Cài đặt lưu / đọc, tắt là sạch hiệu ứng. Chưa làm: đo trên
+  máy thật.
 - ✅ Skin khách trong cửa hàng (#80, `feat/passenger-skins`, chủ dự án chốt
   2026-12-25, mục 10): Phi hành gia 800 xu, Tay đua 800 xu, mua bằng xu,
   chọn "Dùng"; bản đồ pixel trong `lib/game/sprites/passenger_pixels.dart`.
@@ -1952,6 +1977,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-25 | **Icon bảng Cài đặt vẽ lại** (chủ dự án chọn kiểu A trong 2 mockup): ô màu cùng cỡ, hình trắng, thay các icon viền mảnh mỗi cái một kiểu |
+| 2026-12-25 | **Skin xe có hiệu ứng khi chạy** (chủ dự án đề xuất): Thành phố bật đèn pha, Tên lửa phun lửa, F1 có bụi và vệt bánh 3 giây ở khúc cua. Vẽ dưới mọi xe để không lệch màu xe. Có công tắc tắt trong Cài đặt, mặc định bật. Giá tăng theo: Tên lửa 1200 lên **1500 xu**, F1 1500 lên **2000 xu** |
 | 2026-12-25 | **Gỡ font pixel, mọi chữ dùng Nunito** (chủ dự án quyết định sau thời gian dùng thử): font pixel không có nhiều tác dụng mà làm nội dung khó đọc. Thay các quyết định về font tiêu đề ngày 2026-12-20, 12-21 và 12-22. Tiêu đề chỉ còn hai cỡ: màn hình 22, bảng 28 |
 | 2026-12-25 | **Skin khách bán bằng xu** (chủ dự án chọn sau mockup 4 chủ đề): ra mắt trước Phi hành gia và Tay đua (800 xu mỗi skin), đi cặp với skin xe Tên lửa và F1; để sau Áo mèo, Robot. Phi hành gia hạ mũ kính để bộ đồ màu phủ gần nửa người. Giáng sinh vẫn là trang trí mùa cho mọi người, không thành gói skin |
 | 2026-12-25 | **Skin xe bán bằng xu** (chủ dự án chốt sau nhiều vòng mockup): chỉ 2 skin Tên lửa (1200 xu) và Xe đua F1 (1500 xu, chủ dự án tự vẽ bản đồ pixel); bỏ các chủ đề trường học, mui trần, xe điện, cổ điển, vịt, Giáng sinh, Tết vì không đủ khác biệt hoặc làm rối luật màu. Chi tiết skin không được dùng 6 màu xe; skin được đổi dáng xe nhưng vừa khung cũ; bỏ mũi tên khi dáng đã cho thấy đầu xe. Skin đã mua lưu trong `received` của kho (cùng lần lưu với xu), bỏ box `busloop_cosmetics_v1` |

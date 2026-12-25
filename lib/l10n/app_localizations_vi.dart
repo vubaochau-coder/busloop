@@ -282,6 +282,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get updateLater => 'Để sau';
 
   @override
+  String get settingsBusEffects => 'Hiệu ứng xe';
+
+  @override
   String get settingsScenery => 'Cảnh vật';
 
   @override

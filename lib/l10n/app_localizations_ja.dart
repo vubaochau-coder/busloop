@@ -274,6 +274,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updateLater => 'あとで';
 
   @override
+  String get settingsBusEffects => 'バスのエフェクト';
+
+  @override
   String get settingsScenery => '景色';
 
   @override
