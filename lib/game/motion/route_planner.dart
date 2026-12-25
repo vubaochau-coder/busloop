@@ -54,7 +54,9 @@ final class RoutePlanner {
   /// drive into its bay (roadmap 4.8). A bus facing down or left goes left
   /// along B and up L to the gate on top of L; a bus facing up goes up onto
   /// T, one facing right up R and onto T, and drives left along T to
-  /// [hold], just right of L, queueing behind the buses there.
+  /// [hold], just right of L, queueing behind the buses there; or, facing
+  /// up with no room to turn left before there, it goes a little further
+  /// ([_holdUp]) or waits facing up at the edge of the lot ([waitUp]).
   PathTrack drive(Bus bus) {
     final start = lotPose(bus).center;
     final l = layout;
@@ -62,7 +64,12 @@ final class RoutePlanner {
     final hold = this.hold(bus.length);
     switch (bus.heading) {
       case Heading.up:
-        points.addAll([Offset(start.dx, l.ringTopY), hold]);
+        final end = _holdUp(start.dx, hold);
+        points.addAll(
+          start.dx - end.dx < l.tile * _leastTurn
+              ? [waitUp(bus)]
+              : [Offset(start.dx, l.ringTopY), end],
+        );
       case Heading.right:
         points.addAll([
           Offset(l.ringRightX, start.dy),
@@ -90,6 +97,22 @@ final class RoutePlanner {
     layout.ringTopY,
   );
 
+  /// Least room to turn left onto T without a jerk, in tiles.
+  static const double _leastTurn = 0.5;
+
+  /// Where a bus coming up onto T at [x] waits: at [hold], or further on,
+  /// at most with its nose at the edge of the L lane, to turn in a wide
+  /// bend.
+  Offset _holdUp(double x, Offset hold) {
+    final edge = hold.dx - layout.tile / 2;
+    return Offset((x - layout.tile * 0.6).clamp(edge, hold.dx), hold.dy);
+  }
+
+  /// Where [bus], facing up too close to the L lane, waits for its turn:
+  /// in the first row of the lot, off the T lane.
+  Offset waitUp(Bus bus) =>
+      layout.tileCenter(bus.x.toDouble(), (bus.length - 1) / 2);
+
   /// Where a bus of [length] waits for its bay: at the top of the L lane,
   /// its nose at the opening in the fence, off the road (roadmap 4.8).
   /// It lies above every lot row, so buses only ever drive up to it.
@@ -98,7 +121,8 @@ final class RoutePlanner {
     layout.roadBottom + busPixelLength(length) / 32 * layout.tile,
   );
 
-  /// From where a bus waits ([from]: the gate on L or [hold] on T) up
+  /// From where a bus waits ([from]: the gate on L, [hold] on T, or
+  /// [waitUp] in the lot, from where it first turns left onto T) up
   /// through the opening onto the road and into [bay]: straight up for
   /// bay 0, which lines up with the L lane; for the others right along the
   /// near half of the road, then up.
@@ -108,9 +132,11 @@ final class RoutePlanner {
     final at = from.center;
     final left = l.ringLeftX;
     final onL = (at.dx - left).abs() < l.tile / 4;
+    final inLot = at.dy > l.lotTop;
+    final out = inLot && !onL ? l.ringTopY : at.dy;
     return PathTrack.through([
       at,
-      if (!onL) Offset(left, at.dy),
+      if (!onL) ...[if (inLot) Offset(at.dx, out), Offset(left, out)],
       if (bay > 0) ...[Offset(left, l.roadInY), Offset(park.dx, l.roadInY)],
       park,
     ], l.tile * 0.8);

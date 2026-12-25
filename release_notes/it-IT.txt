@@ -1,7 +1,8 @@
-• Riprendi da dove avevi lasciato! Esci a metà livello e il parcheggio, la fermata e i passeggeri restano com'erano.
+• Riprendi da dove avevi lasciato! Esci a metà livello e tutto resta com'era.
 • Restano anche i potenziamenti usati e i posti aperti.
 • Vale anche per la Sfida del giorno: ogni giorno ha la sua partita salvata.
 • Nuovo pulsante per giocare ancora accanto alle impostazioni.
 • Skin Auto da corsa: una freccia bianca indica la direzione.
 • I segni di pneumatici e la polvere ora si vedono anche di notte.
 • Skin Città: fari più uniformi.
+• I bus non si girano più di scatto in uscita.

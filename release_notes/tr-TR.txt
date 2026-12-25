@@ -5,3 +5,4 @@
 • Yarış arabası kaplaması: beyaz ok artık gideceği yönü gösteriyor.
 • Lastik izleri ve toz artık gece de görünüyor.
 • Şehir kaplaması: farlar daha yumuşak ve dengeli.
+• Otobüsler çıkarken artık aniden dönmüyor.

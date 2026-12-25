@@ -547,7 +547,10 @@ Mỗi booster là một **lệnh** (`command`) tác động lên trạng thái e
   chạy sang trái trên T và **xếp hàng trên T**, mũi xe đầu hàng sát bên
   phải làn L (bản thử theo góp ý 2026-12-23 của chủ dự án: trước đó xe ra
   T chờ trong bãi tới khi cả đường vào khung trống, chạm rồi đứng im vài
-  giây). Tới lượt thì chạy tiếp sang trái, rẽ lên L, qua lối mở. **Vào khung đúng thứ tự chạm****Vào khung đúng thứ tự chạm** (chủ dự án
+  giây). Xe quay lên ở cột sát làn L không đủ chỗ rẽ trái trước điểm chờ
+  đó thì chờ lấn thêm tối đa nửa tile (mũi vừa chạm mép làn L); vẫn không
+  đủ (cột đầu; xe 3 tile thì hai cột đầu) thì chờ ngay hàng đầu của bãi,
+  mũi hướng lên, tới lượt mới rẽ. Tới lượt thì chạy tiếp sang trái, rẽ lên L, qua lối mở. **Vào khung đúng thứ tự chạm****Vào khung đúng thứ tự chạm** (chủ dự án
   chốt 2026-12-23; trước là theo thứ tự tới cổng, và xe ra T / R xuất phát
   trước rồi giữ cả đường khiến xe chạm trước phải nhường): xe chưa nhận
   khung lúc chạm mà xếp hàng theo thứ tự chạm; khi một khung **trống hẳn
@@ -1882,6 +1885,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa; công tắc "Hiệu ứng
   xe" trong Cài đặt lưu / đọc, tắt là sạch hiệu ứng. Chưa làm: đo trên
   máy thật.
+- ✅ Xe quay lên ở cột trái không còn quay ngoắt 90–180 độ khi ra bãi
+  (`fix/exit-spin`, mục 4.8). Test: mọi cột trái, xe 2 và 3 tile, đường ra
+  và đường vào nối liền hướng.
 - ✅ Đèn pha skin Thành phố gộp thành một luồng sáng đều
   (`feat/merged-headlights`, chủ dự án chọn 2026-12-25 sau ảnh so sánh, mục
   10). Test: khúc giao nhau sáng bằng giữa mỗi đèn, cả ngày, chiều và đêm.
@@ -2066,6 +2072,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-25 | **Xe quay lên ở cột sát làn L chờ trong bãi thay vì trên T**: điểm chờ trên T nằm bên phải cột đó, nên xe phải nhích sang phải rồi quay ngoắt 180 độ |
 | 2026-12-25 | **Đèn pha skin Thành phố là một luồng sáng đều** (chủ dự án chọn sau ảnh so sánh): hai đèn vẽ riêng cộng sáng, tạo mảng hình thoi có cạnh trước mũi xe |
 | 2026-12-25 | **Skin F1 có mũi tên, bỏ buồng lái** (chủ dự án chọn sau khi chơi thử ban đêm): dáng xe không đủ để nhận ra hướng. Không thêm đèn pha. Vệt bánh và bụi có màu sáng riêng cho ban đêm |
 | 2026-12-25 | **Cửa hàng chia 4 tab ở đáy** (chủ dự án chọn trong 2 mockup): Ưu đãi, Booster, Xe, Khách, vì danh sách một cột đã dài gần 3 màn hình. Ưu đãi tuần xuống sau Gói booster. Skin xem thử chuyển động trên khung lớn rồi mới mua |

@@ -5,3 +5,4 @@
 • Race car skin: a white arrow now shows which way it drives.
 • Its tire marks and dust can now be seen at night.
 • City skin: softer, more even headlights.
+• Buses no longer spin round on the spot on their way out.
