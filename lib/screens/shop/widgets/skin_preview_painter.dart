@@ -34,7 +34,7 @@ class SkinPreviewPainter extends CustomPainter {
       Pose(size.center(Offset.zero), sideways ? math.pi / 2 : 0),
       color,
       length,
-      length,
+      2 * length,
       arrow: true,
     );
   }

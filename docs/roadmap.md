@@ -1268,9 +1268,13 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
     "Đang dùng"), rồi lưới thẻ nhỏ 3 cột. Chạm thẻ chỉ đổi skin trên khung,
     **không mua**; mua hay dùng bằng nút trên khung. Lúc mở, khung chiếu
     skin đang dùng.
-  - Khung xe: 2 xe (đỏ, xanh dương) chạy vòng quanh một đường khép kín với
-    đúng hiệu ứng khi chạy của skin (đèn pha, lửa, bụi, vệt bánh ở khúc
-    cua; `StageDrive`). Khung khách: 6 khách đủ 6 màu nhảy lần lượt. Máy
+  - Khung xe (chủ dự án chốt 2026-12-25, thay đường chạy vòng;
+    `StageDrive`), màu nền như trong màn chơi: bên trái là bãi đỗ có 3 xe
+    (hai xe 3 ô, một xe 2 ô). Xe đỏ 2 ô nổ máy như lúc chờ xe khác (đèn pha
+    sáng, tên lửa lửa nhỏ), rồi chạy sang phải qua hai khúc cua và ra khỏi
+    khung, với đúng hiệu ứng khi chạy của skin. Xe ra khỏi khung thì chu
+    trình lặp lại từ đầu.
+  - Khung khách: 6 khách đủ 6 màu nhảy lần lượt. Máy
     tắt hiệu ứng chuyển động thì khung đứng yên; tắt "Hiệu ứng xe" trong Cài đặt
     thì xe trên khung cũng không có hiệu ứng, đúng như trong bãi.
 - **IAP** (Google Play): `remove_ads`, hiện tên

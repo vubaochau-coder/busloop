@@ -15,22 +15,45 @@ void main() {
     return drive;
   }
 
-  test('buses stay on the stage, apart from each other', () {
-    final drive = StageDrive(BusSkin.city)..resize(size);
-    for (var i = 0; i < 600; i++) {
-      drive.advance(1 / 60);
-      final a = drive.poseOf(0).center;
-      final b = drive.poseOf(1).center;
-      expect((Offset.zero & size).deflate(20).contains(a), isTrue);
-      expect((a - b).distance, greaterThan(70));
-    }
+  test('the bus rests, waits with its lights on, then drives off', () {
+    const mover = StageDrive.mover;
+    final home = mover.poseIn(StageDrive.lot, StageDrive.tile).center;
+    final resting = driven(BusSkin.rocket, 0.5);
+    expect(resting.started, isFalse);
+    expect(resting.pose.center, home);
+    final waiting = driven(BusSkin.rocket, 1.5);
+    expect(waiting.started, isTrue);
+    expect(waiting.driving, isFalse);
+    expect(waiting.pose.center, home);
+    final driving = driven(BusSkin.rocket, 3);
+    expect(driving.driving, isTrue);
+    expect(driving.pose.center.dx, greaterThan(home.dx));
   });
 
+  for (final width in [200.0, 314.0, 344.0, 600.0]) {
+    test('it takes two bends, leaves on the right and starts over '
+        '($width wide)', () {
+      final drive = StageDrive(BusSkin.city)..resize(Size(width, 196));
+      final angles = <int>{};
+      var left = false;
+      var again = false;
+      for (var i = 0; i < 60 * 12 && !again; i++) {
+        drive.advance(1 / 60);
+        angles.add((drive.pose.angle * 10).round());
+        left |= drive.gone;
+        again = left && !drive.started;
+      }
+      expect(angles, containsAll([0, 16]), reason: 'up, then right');
+      expect(left, isTrue);
+      expect(again, isTrue);
+    });
+  }
+
   test('only the race car leaves dust and tire marks', () {
-    final race = driven(BusSkin.raceCar, 5);
+    final race = driven(BusSkin.raceCar, 4);
     expect(race.trails.puffs, isNotEmpty);
     expect(race.trails.marks, isNotEmpty);
-    final rocket = driven(BusSkin.rocket, 5);
+    final rocket = driven(BusSkin.rocket, 4);
     expect(rocket.trails.puffs, isEmpty);
     expect(rocket.trails.marks, isEmpty);
   });
@@ -44,10 +67,10 @@ void main() {
     expect(drive.trails.marks, isEmpty);
   });
 
-  test('a long pause moves the buses by one short step', () {
-    final drive = StageDrive(BusSkin.city)..resize(size);
-    final before = drive.poseOf(0).center;
+  test('a long pause is one short step', () {
+    final drive = driven(BusSkin.city, 3);
+    final before = drive.pose.center;
     drive.advance(60);
-    expect((drive.poseOf(0).center - before).distance, lessThan(10));
+    expect((drive.pose.center - before).distance, lessThan(10));
   });
 }
