@@ -4,3 +4,4 @@
 • Nuevo botón para jugar de nuevo junto a los ajustes.
 • Aspecto Coche de carreras: una flecha blanca indica hacia dónde va.
 • Sus marcas de neumáticos y el polvo ya se ven de noche.
+• Aspecto Ciudad: faros más uniformes.

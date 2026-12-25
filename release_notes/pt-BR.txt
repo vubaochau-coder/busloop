@@ -4,3 +4,4 @@
 • Novo botão para jogar de novo ao lado das configurações.
 • Skin Carro de corrida: uma seta branca mostra para onde ele vai.
 • As marcas de pneu e a poeira agora aparecem à noite.
+• Skin Cidade: faróis mais uniformes.

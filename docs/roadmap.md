@@ -1385,7 +1385,8 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   **Hiệu ứng khi chạy** (chủ dự án đề xuất 2026-12-25; `SkinTrails`,
   `SkinLightPainter`, `SkinTrailPainter`), chỉ là hình, không đổi luật:
   - **Thành phố**: chạm xe là bật đèn pha, tắt khi vào ô đỗ; ban đêm sáng
-    hơn ban ngày.
+    hơn ban ngày. Hai đèn vẽ gộp thành một luồng, khúc giao nhau không
+    sáng hơn hai bên.
   - **Tên lửa**: phun lửa ở đuôi khi chạy tới; đứng chờ hoặc lùi khỏi ô đỗ
     thì chỉ còn lửa nhỏ.
   - **Xe đua F1**: bụi xám sau đuôi khi chạy tới; khúc cua để lại 2 vệt
@@ -1881,6 +1882,9 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa; công tắc "Hiệu ứng
   xe" trong Cài đặt lưu / đọc, tắt là sạch hiệu ứng. Chưa làm: đo trên
   máy thật.
+- ✅ Đèn pha skin Thành phố gộp thành một luồng sáng đều
+  (`feat/merged-headlights`, chủ dự án chọn 2026-12-25 sau ảnh so sánh, mục
+  10). Test: khúc giao nhau sáng bằng giữa mỗi đèn, cả ngày, chiều và đêm.
 - ✅ Skin F1 dễ nhìn hơn, nhất là ban đêm (`feat/race-car-night`, chủ dự án
   chọn 2026-12-25 sau các mockup, mục 10): bỏ buồng lái, thêm mũi tên; vệt
   bánh và bụi sáng hơn ban đêm. Bản 0.7.1. Test: mũi tên đúng chỗ như xe
@@ -2062,6 +2066,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-25 | **Đèn pha skin Thành phố là một luồng sáng đều** (chủ dự án chọn sau ảnh so sánh): hai đèn vẽ riêng cộng sáng, tạo mảng hình thoi có cạnh trước mũi xe |
 | 2026-12-25 | **Skin F1 có mũi tên, bỏ buồng lái** (chủ dự án chọn sau khi chơi thử ban đêm): dáng xe không đủ để nhận ra hướng. Không thêm đèn pha. Vệt bánh và bụi có màu sáng riêng cho ban đêm |
 | 2026-12-25 | **Cửa hàng chia 4 tab ở đáy** (chủ dự án chọn trong 2 mockup): Ưu đãi, Booster, Xe, Khách, vì danh sách một cột đã dài gần 3 màn hình. Ưu đãi tuần xuống sau Gói booster. Skin xem thử chuyển động trên khung lớn rồi mới mua |
 | 2026-12-25 | **Gỡ font pixel, mọi chữ dùng Nunito** (chủ dự án quyết định sau thời gian dùng thử): font pixel không có nhiều tác dụng mà làm nội dung khó đọc. Thay các quyết định về font tiêu đề ngày 2026-12-20, 12-21 và 12-22. Tiêu đề chỉ còn hai cỡ: màn hình 22, bảng 28 |

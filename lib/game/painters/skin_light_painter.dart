@@ -63,39 +63,49 @@ final class SkinLightPainter {
     DayPhase.night => 0.3,
   };
 
-  /// Two soft beams ahead of the lamps on the front row [front].
+  /// One soft light ahead of both lamps on the front row [front]: the two
+  /// beams are filled as one shape, so where they cross is no brighter.
   void _beams(Canvas canvas, double front) {
     final alpha = _beamAlpha;
-    for (final x in [-lampSide, lampSide]) {
-      for (final share in [1.0, 0.8, 0.6]) {
-        final reach = beamReach * share;
-        canvas.drawPath(
-          _beam(x, front, reach, share),
-          Paint()
-            ..blendMode = BlendMode.plus
-            ..shader = Gradient.linear(
-              Offset(0, front),
-              Offset(0, front - reach),
-              [
-                _beamColor.withValues(alpha: alpha),
-                _beamColor.withValues(alpha: alpha * 0.5),
-                _beamColor.withValues(alpha: alpha * 0.12),
-                _beamColor.withValues(alpha: 0),
-              ],
-              [0, 0.4, 0.75, 1],
-            ),
-        );
+    for (final share in [1.0, 0.8, 0.6]) {
+      final reach = beamReach * share;
+      final light = Path();
+      for (final x in [-lampSide, lampSide]) {
+        _addBeam(light, x, front, reach, share);
       }
+      canvas.drawPath(
+        light,
+        Paint()
+          ..blendMode = BlendMode.plus
+          ..shader = Gradient.linear(
+            Offset(0, front),
+            Offset(0, front - reach),
+            [
+              _beamColor.withValues(alpha: alpha),
+              _beamColor.withValues(alpha: alpha * 0.5),
+              _beamColor.withValues(alpha: alpha * 0.12),
+              _beamColor.withValues(alpha: 0),
+            ],
+            [0, 0.4, 0.75, 1],
+          ),
+      );
     }
   }
 
-  /// A beam from the lamp at [x], [front], [reach] long, widening ahead
-  /// and rounded at its far end; [share] narrows the inner beam.
-  Path _beam(double x, double front, double reach, double share) {
+  /// Adds to [light] a beam from the lamp at [x], [front], [reach] long,
+  /// widening ahead and rounded at its far end; [share] narrows the inner
+  /// beam.
+  void _addBeam(
+    Path light,
+    double x,
+    double front,
+    double reach,
+    double share,
+  ) {
     const near = 1.2;
     final far = 7 * share;
     final end = front - reach;
-    return Path()
+    light
       ..moveTo(x - near, front)
       ..lineTo(x - far, end + far)
       ..quadraticBezierTo(x, end - far * 0.6, x + far, end + far)

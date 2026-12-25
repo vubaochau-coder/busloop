@@ -4,3 +4,4 @@
 • Nút chơi lại ngay cạnh nút Cài đặt.
 • Skin Xe đua F1: thêm mũi tên trắng chỉ hướng xe chạy.
 • Vệt bánh và bụi của xe đua nay thấy rõ vào ban đêm.
+• Skin Thành phố: đèn pha sáng đều và dịu hơn.

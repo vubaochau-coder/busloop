@@ -4,3 +4,4 @@
 • Nuovo pulsante per giocare ancora accanto alle impostazioni.
 • Skin Auto da corsa: una freccia bianca indica la direzione.
 • I segni di pneumatici e la polvere ora si vedono anche di notte.
+• Skin Città: fari più uniformi.
