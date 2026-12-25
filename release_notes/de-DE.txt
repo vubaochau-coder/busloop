@@ -1,7 +1,2 @@
-• Neu: Mehr Leben auf der Straße! Tippe einen Bus an und seine Scheinwerfer gehen an.
-• Skin Rakete: Flammen schießen aus dem Heck.
-• Skin Rennwagen: Staub hinter dem Wagen und Reifenspuren in den Kurven.
-• Einstellungen: „Bus-Effekte“ lässt sich ausschalten.
-• Neuer Shop mit Tabs. Sieh dir jeden Skin vor dem Kauf in Bewegung an.
-• Besser lesbar: Titel und Lautstärke-Prozentzahl nutzen jetzt eine klare, runde Schrift.
-• Die Titel der Bildschirme sind jetzt überall gleich groß.
+• Skin Rennwagen: Ein weißer Pfeil zeigt jetzt die Fahrtrichtung.
+• Reifenspuren und Staub sind jetzt auch nachts zu sehen.

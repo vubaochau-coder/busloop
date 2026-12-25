@@ -15,7 +15,7 @@ int busPixelLength(int length) => 16 * length - 2;
 List<String> busPixels(int length, {bool arrow = false}) {
   final middle = busPixelLength(length) - _front.length - _rear.length;
   final rows = [..._front, for (var i = 0; i < middle; i++) _side, ..._rear];
-  if (arrow) _drawArrow(rows);
+  if (arrow) drawBusArrow(rows);
   return rows;
 }
 
@@ -30,7 +30,9 @@ const busArrowTop = 8;
   (busArrowTop + _arrow.length + 1 + busPixelLength(length) - _rear.length) / 2,
 );
 
-void _drawArrow(List<String> rows) {
+/// Stamps the white arrow with its dark shadow on the roof of [rows], from
+/// [busArrowTop] down.
+void drawBusArrow(List<String> rows) {
   final left = (busPixelWidth - _arrow.first.length) ~/ 2;
   void stamp(int top, String letter) {
     for (var y = 0; y < _arrow.length; y++) {
