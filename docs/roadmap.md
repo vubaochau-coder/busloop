@@ -1366,8 +1366,9 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   - **Tên lửa** (**1500 xu**): mũi tròn, cửa sổ tròn, vây nhỏ ở hai góc
     đuôi, ống xả có 2 đèn đỏ. Không có mũi tên.
   - **Xe đua F1** (**2000 xu**): cánh gió trước sắc đậm của màu xe, bánh
-    trước nhỏ sát thân, buồng lái tối, bánh sau to, cánh gió sau xám có 2
-    đèn đỏ. Không có mũi tên. Bản đồ pixel do chủ dự án tự vẽ.
+    trước nhỏ sát thân, bánh sau to, cánh gió sau xám có 2 đèn đỏ. Có mũi
+    tên như xe Thành phố. Bản đồ pixel do chủ dự án tự vẽ; bỏ buồng lái
+    tối vì ở cỡ thật chỉ còn là một chấm đen (2026-12-25).
 
   **Luật vẽ skin** (để tôn trọng luật màu xe): thân xe vẫn là đúng 6 màu
   (`fill`), chi tiết chỉ dùng sắc đậm (`dark`), sắc sáng (`fill` pha 35%
@@ -1376,7 +1377,7 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   tiết, vì một vây đỏ trên xe vàng sẽ bị nhầm là xe đỏ. Skin vừa khít
   khung sprite xe cũ (15 × `16 × length − 2` pixel), nên luật chơi, đường
   chạy và vị trí số ghế không đổi. Skin bỏ mũi tên chỉ khi **dáng xe đã
-  cho thấy đầu xe** (mũi nhọn, đuôi có ống xả / cánh gió). Xe "?" của skin
+  cho thấy đầu xe** cả ban đêm (mũi nhọn, đuôi có ống xả như Tên lửa). Xe "?" của skin
   vẫn xám (thay `fill` / `dark` bằng xám), xe khoá vẫn phủ tối và viền
   hồng như cũ. Bóng xe theo đúng dáng skin. Xe chạy ở trang chủ chưa đổi
   theo skin.
@@ -1389,7 +1390,8 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
     thì chỉ còn lửa nhỏ.
   - **Xe đua F1**: bụi xám sau đuôi khi chạy tới; khúc cua để lại 2 vệt
     bánh, sau 3 giây thì mất (mờ dần trong giây cuối). Vệt đi theo tâm xe,
-    vì đuôi xe dài văng rộng sẽ để lại vệt chéo nhau.
+    vì đuôi xe dài văng rộng sẽ để lại vệt chéo nhau. Ban đêm vệt đổi sang
+    xám xanh sáng, bụi sáng và đậm hơn, vì màu ban ngày chìm vào nền tối.
 
   Tất cả vẽ trên mặt đường, **dưới** mọi xe và khách, để ánh sáng không
   làm lệch màu xe khác. Xe do Cẩu Xe nhấc không có hiệu ứng. Số vệt bánh
@@ -1879,6 +1881,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa; công tắc "Hiệu ứng
   xe" trong Cài đặt lưu / đọc, tắt là sạch hiệu ứng. Chưa làm: đo trên
   máy thật.
+- ✅ Skin F1 dễ nhìn hơn, nhất là ban đêm (`feat/race-car-night`, chủ dự án
+  chọn 2026-12-25 sau các mockup, mục 10): bỏ buồng lái, thêm mũi tên; vệt
+  bánh và bụi sáng hơn ban đêm. Bản 0.7.1. Test: mũi tên đúng chỗ như xe
+  Thành phố, mất khi ra đường, không còn buồng lái, màu vệt ngày / đêm.
 - ✅ Cửa hàng chia 4 tab (#83, `feat/shop-tabs`, chủ dự án chọn mockup A
   2026-12-25, mục 10): Ưu đãi, Booster, Xe, Khách ở đáy màn hình; ưu đãi
   tuần nằm sau Gói booster; khung xem thử skin chuyển động dùng lại hiệu
@@ -2056,6 +2062,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-25 | **Skin F1 có mũi tên, bỏ buồng lái** (chủ dự án chọn sau khi chơi thử ban đêm): dáng xe không đủ để nhận ra hướng. Không thêm đèn pha. Vệt bánh và bụi có màu sáng riêng cho ban đêm |
 | 2026-12-25 | **Cửa hàng chia 4 tab ở đáy** (chủ dự án chọn trong 2 mockup): Ưu đãi, Booster, Xe, Khách, vì danh sách một cột đã dài gần 3 màn hình. Ưu đãi tuần xuống sau Gói booster. Skin xem thử chuyển động trên khung lớn rồi mới mua |
 | 2026-12-25 | **Gỡ font pixel, mọi chữ dùng Nunito** (chủ dự án quyết định sau thời gian dùng thử): font pixel không có nhiều tác dụng mà làm nội dung khó đọc. Thay các quyết định về font tiêu đề ngày 2026-12-20, 12-21 và 12-22. Tiêu đề chỉ còn hai cỡ: màn hình 22, bảng 28 |
 | 2026-12-25 | **Icon bảng Cài đặt vẽ lại** (chủ dự án chọn kiểu A trong 2 mockup): ô màu cùng cỡ, hình trắng, thay các icon viền mảnh mỗi cái một kiểu |

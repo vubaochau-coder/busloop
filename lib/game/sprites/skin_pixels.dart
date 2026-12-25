@@ -3,8 +3,9 @@ import 'bus_pixels.dart';
 
 /// A bus of [length] tiles drawn with [skin], front at the top, in the
 /// same frame as the city bus ([busPixelWidth] × [busPixelLength]) so the
-/// seats count and every rule stay where they were (roadmap 10). Only the
-/// city bus has the [arrow]: the other skins show their front by shape.
+/// seats count and every rule stay where they were (roadmap 10). The
+/// city bus and the race car have the [arrow]; the rocket shows its front
+/// by shape.
 ///
 /// Skins use the letters of `busPixels` plus `l` light body (the bus
 /// color mixed with white), `X` gray and `S` light gray. Details never use
@@ -14,11 +15,17 @@ List<String> skinBusPixels(BusSkin skin, int length, {bool arrow = false}) =>
     switch (skin) {
       BusSkin.city => busPixels(length, arrow: arrow),
       BusSkin.rocket => _build(length, _rocketFront, _rocketSide, _rocketRear),
-      BusSkin.raceCar => _build(length, _raceFront, _raceSide, _raceRear),
+      BusSkin.raceCar => _raceCar(length, arrow: arrow),
     };
 
+List<String> _raceCar(int length, {required bool arrow}) {
+  final rows = _build(length, _raceFront, _raceSide, _raceRear);
+  if (arrow) drawBusArrow(rows);
+  return rows;
+}
+
 /// Whether buses of [skin] in the lot carry the white arrow on their roof.
-bool skinHasArrow(BusSkin skin) => skin == BusSkin.city;
+bool skinHasArrow(BusSkin skin) => skin != BusSkin.rocket;
 
 /// [front], then [side] as many times as needed, then [rear].
 List<String> _build(
@@ -57,18 +64,19 @@ const _rocketRear = [
 ];
 
 /// Front wing in the dark body color, small front wheels against the
-/// nose, dark cockpit; big rear wheels and a gray rear wing with two
-/// lights. Drawn by the project owner (2026-12-25).
+/// nose; big rear wheels and a gray rear wing with two
+/// lights. Drawn by the project owner (2026-12-25), who then dropped the
+/// dark cockpit: at the size of the lot it was only a black dot.
 const _raceFront = [
   '..kkkkkkkkkkk..',
   '.kddddcccddddk.',
   '.kdk.dcccd.kdk.',
   '....kdcccdk....',
   '..kkkccccckkk..',
-  '.kSXkccgcckXSk.',
-  '.kXXkcgggckXXk.',
-  '..kkkcgggckkk..',
-  '...kdckkkcdk...',
+  '.kSXkccccckXSk.',
+  '.kXXkccccckXXk.',
+  '..kkkccccckkk..',
+  '...kdcccccdk...',
 ];
 
 const _raceSide = '..kdcccccccdk..';

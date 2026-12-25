@@ -2,3 +2,5 @@
 • Kullanılan güçlendiriciler ve açılan park yerleri de korunur.
 • Günlük görev de öyle: her günün kendi kaydı var.
 • Ayarların yanında yeni tekrar oyna düğmesi.
+• Yarış arabası kaplaması: beyaz ok artık gideceği yönü gösteriyor.
+• Lastik izleri ve toz artık gece de görünüyor.
