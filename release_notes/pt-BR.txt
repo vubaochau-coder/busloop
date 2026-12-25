@@ -1,7 +1,3 @@
-• Novidade: os ônibus ganharam vida! Toque em um ônibus e os faróis se acendem.
-• Skin Foguete: solta chamas pela traseira.
-• Skin Carro de corrida: levanta poeira e deixa marcas de pneu nas curvas.
-• Configurações: dá para desligar "Efeitos dos ônibus".
-• Nova loja com abas. Veja cada skin em movimento antes de comprar.
-• Mais fácil de ler: os títulos e a porcentagem do volume agora usam uma letra clara e arredondada.
-• Os títulos das telas agora têm o mesmo tamanho.
+• Continue de onde parou! Saia no meio de um nível e o pátio, a parada e os passageiros ficam como estavam.
+• Os reforços usados e as vagas abertas também são mantidos.
+• No Desafio diário também: cada dia guarda a sua partida.

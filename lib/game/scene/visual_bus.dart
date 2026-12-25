@@ -1,6 +1,7 @@
 import '../../engine/model/bus.dart';
 import '../motion/path_track.dart';
 import '../motion/pose.dart';
+import '../motion/route_planner.dart';
 import 'bus_phase.dart';
 
 /// A bus the engine sent to the station, as the screen shows it: it may
@@ -16,6 +17,26 @@ final class VisualBus {
     required this.launchAt,
     required this.plan,
   });
+
+  /// [bus] about to leave its place in the lot, at [launchAt].
+  factory VisualBus.driving(
+    Bus bus,
+    RoutePlanner planner, {
+    required bool craned,
+    double launchAt = 0,
+  }) {
+    final drive = planner.drive(bus);
+    final gate = drive.poseAt(drive.length);
+    return VisualBus(
+      bus: bus,
+      from: planner.lotPose(bus),
+      drive: drive,
+      cruise: planner.cruiseSpeed(drive),
+      craned: craned,
+      launchAt: launchAt,
+      plan: planner.enter(gate, 0, bus.length),
+    );
+  }
 
   final Bus bus;
 

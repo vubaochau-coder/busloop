@@ -1,6 +1,3 @@
-• Nouveau : les bus s'animent ! Touche un bus et ses phares s'allument.
-• Skin Fusée : des flammes jaillissent à l'arrière.
-• Skin Voiture de course : de la poussière et des traces de pneus dans les virages.
-• Paramètres : « Effets des bus » peut être désactivé.
-• Nouvelle boutique à onglets. Regarde chaque skin en mouvement avant d'acheter.
-• Plus lisible : les titres et le pourcentage du volume utilisent désormais une police claire et arrondie.
+• Reprenez où vous en étiez ! Quittez un niveau en cours : le parking, l'arrêt et les passagers vous attendent.
+• Les bonus utilisés et les places ouvertes sont aussi conservés.
+• Le Défi du jour aussi : chaque jour garde sa propre partie.

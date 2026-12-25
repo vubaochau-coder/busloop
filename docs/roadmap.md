@@ -307,6 +307,7 @@ trường `"v"`.
 |---|---|
 | `busloop_settings_v1` | Hiệu ứng âm thanh và mức (`sound`, `soundVolume`), nhạc nền và mức (`music`, `musicVolume`), ngôn ngữ (thiếu trường mới thì lấy mặc định; trường `haptics` của bản có rung bị bỏ qua; trường tốc độ 1x / 2x của lối chơi cũ bỏ ở giai đoạn 10, vẫn đọc được dữ liệu cũ) |
 | `busloop_progress_v1` | Màn hiện tại, số màn đã thắng, số lần kẹt / hồi sinh tổng |
+| `busloop_unfinished_v1` | Màn đang chơi dở, **mỗi màn một khoá** là số màn (màn chính và từng ngày thử thách riêng), xem "Màn đang chơi dở" bên dưới |
 | `busloop_inventory_v1` | Xu, số lượng từng booster, booster đã nhận quà mở khoá (booster của lối chơi cũ bị bỏ qua khi đọc; quà mở khoá booster mới tặng lại), `received`: số hàng Play đã cộng theo nguồn (`booster_pack`, `premium_coins`), tuần mua ưu đãi (`weekly_pack`) và ngày nhận quà (`daily_reward`) gần nhất, ngày thử thách đã giải của từng tháng (`daily_challenge_<yyyymm>`, dãy bit) (save cũ không có thì là 0) |
 | `busloop_premium_v1` | Gói không quảng cáo; bộ đếm chỉ tăng những gì Play đã giao: `packsBought` (gói booster), `premiumCoinGifts` (lần được 500 xu Premium); `deliveredTokens`: mã 20 giao dịch Play gần nhất đã đếm. Save cũ (`unclaimedPacks`, `coinsDue`) đọc thành bộ đếm, nên đúng phần còn nợ vẫn được cộng |
 | `busloop_daily_v1` | Quà hằng ngày: ngày lịch của lần nhận gần nhất, số lần đã nhận |
@@ -316,8 +317,30 @@ trường `"v"`.
 
 Mỗi box lưu **một** chuỗi JSON dưới khoá `data` (ví dụ `{"v":1,"levelNumber":12,
 "levelsWon":11,"jams":3,"revives":1}`). Đọc lỗi thì coi như người chơi mới.
+(Riêng `busloop_unfinished_v1`: mỗi số màn một khoá, đọc lỗi thì màn đó chơi từ đầu.)
 Code đọc / ghi qua một interface `GameStore` (Hive trong app, bộ nhớ trong
 test), gọn hơn Akari (mỗi box một store) vì dữ liệu còn ít.
+
+**Màn đang chơi dở** (chủ dự án yêu cầu 2026-12-25). Thoát giữa màn (bấm
+back, tắt app, máy tắt app) rồi vào lại thì chơi tiếp đúng chỗ đó:
+
+- **Lưu sau mỗi thay đổi của bãi** (chạm xe, booster, mở chỗ, hồi sinh),
+  ngay khi engine xử lý xong, không đợi hoạt cảnh hay sự kiện vòng đời app;
+  nên app bị tắt đột ngột cũng không mất. Vào lại thì hoạt cảnh dang dở
+  coi như đã xong.
+- **Lưu trạng thái, không lưu chuỗi nước đi** (`BoardCodec`): bãi (xe "?",
+  khoá, barie), cột khách kèm chìa / thẻ, trạm, số lần xáo màu. Kèm màn gốc
+  (`LevelSpec`) để chơi lại. Nhờ vậy cập nhật app đổi luật hay bộ sinh màn
+  thì ván cũ vẫn mở được, và thử thách mở lại không phải dò seed.
+- Lưu thêm: đã dùng hồi sinh bằng quảng cáo chưa, đang ở bảng kẹt chưa (để
+  không đếm lần kẹt hai lần), số lần chạm và số giây cho analytics. Vào lại
+  không gửi thêm `level_start`.
+- Thoát lúc xe cuối đang chạy (engine đã thắng / kẹt) thì vào lại hiện bảng
+  thắng / kẹt.
+- **Xoá bản lưu** khi thắng hoặc bấm chơi lại. Màn chính chỉ giữ màn hiện
+  tại; thử thách giữ từng ngày của tháng (hôm qua dở thì chơi bù vẫn tiếp
+  được), sang tháng thì xoá khi mở thử thách.
+- Mua Premium trong lúc màn còn dở thì vào lại chỗ VIP mở luôn.
 
 **Xu và booster chỉ đổi qua `Wallet`** (`lib/economy/wallet.dart`, một ví
 cho cả app, giữ trong `AppServices`). Ví là chỗ duy nhất đọc / ghi
@@ -1993,6 +2016,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   cỡ tiêu đề, bảng dùng cỡ của bảng, không còn font khác Nunito. Cùng PR:
   ô tick ở danh sách ngôn ngữ vẽ lại nét mảnh, dấu tích có lề (bỏ
   `PixelCheckBoxPainter`). Test: chỉ ngôn ngữ đang chọn có dấu tích.
+- 🟡 Lưu màn đang chơi dở (`feat/resume-level`, chủ dự án 2026-12-25, mục
+  3.3): thoát giữa màn rồi vào lại thì chơi tiếp, cả thử thách hằng ngày.
+  Box `busloop_unfinished_v1`, `BoardCodec`, `UnfinishedLevel`. Bản 0.8.0,
+  ghi chú phát hành viết lại. Test: lưu và mở lại sau từng nước đi ngẫu
+  nhiên (có booster, xe "?", khoá, barie) vẫn chơi ra y hệt; box Hive; xe
+  đang đỗ, barie đã mở, thắng lúc thoát; màn chính và từng ngày thử thách
+  lưu riêng; tắt app rồi mở lại màn chơi.
 - 🟡 Giai đoạn 12 theo bảng trên. ✅ Workflow `Store build`
   (`.github/workflows/store_build.yml`): chạy tay, build `.aab` đã ký, gắn tag,
   lưu artifact 30 ngày; `track` khác `none` thì đẩy lên kênh đó của Play
@@ -2114,6 +2144,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-24 | **Barie mở bằng thẻ từ, chìa chỉ mở xe khoá** (chủ dự án chốt sau mockup màn 48): thay "barie dùng chung chìa" để một màn có đủ 2 xe khoá và 2 barie; thẻ vàng / bạc hình chữ nhật. Barie cỡ cũ trong bãi (không đặt ngoài bãi vì vướng xe chạy vòng), mở từ màn 40 (đề xuất), 1–2 mỗi màn. **Ô bãi rộng tới 18 px sprite, xe giữ 16** (bỏ dải trời, đất hai bên) để barie không sát xe; không bớt hàng khách; màn hình thấp giữ ô 16. **Xe khoá phủ tối + viền hồng vuông góc**, ổ khoá cỡ cũ (ổ to gấp đôi trông như xe vàng / xe "?") |
 | 2026-12-24 | **Barie từ màn 40, mỗi màn 1–2 cái** (chủ dự án chốt): màn 40 có 1 barie, từ màn 41 mọi màn có 1 hoặc 2 barie ngẫu nhiên (không có màn nào từ 40 thiếu barie); `generatorVersion` 4 chỉ thêm barie và thẻ, bãi và lời giải mẫu giữ nguyên |
 | 2026-12-25 | **Nút thử thách hiện sẵn, khoá tới màn 10** (chủ dự án báo cập nhật app xong không thấy tính năng, chơi tới màn 10 mới thấy): trước màn 10 nút lịch xám có ổ khoá, chạm thì báo màn mở; mốc mở giữ màn 10 |
+| 2026-12-25 | **Lưu màn đang chơi dở** (chủ dự án yêu cầu): thoát giữa màn rồi vào lại thì chơi tiếp, cả thử thách hằng ngày; thay cách cũ vào lại là chơi từ đầu. Lưu trạng thái bãi sau mỗi thay đổi, không lưu chuỗi nước đi, để bản cập nhật app không làm hỏng ván cũ (mục 3.3) |
 
 ## 13. Còn cần chốt
 

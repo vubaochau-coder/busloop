@@ -1,7 +1,3 @@
-• Novità: gli autobus prendono vita! Tocca un autobus e si accendono i fari.
-• Skin Razzo: fiamme dalla coda.
-• Skin Auto da corsa: polvere dietro l'auto e segni di pneumatici in curva.
-• Impostazioni: puoi disattivare "Effetti degli autobus".
-• Nuovo negozio a schede. Guarda ogni skin in movimento prima di comprarla.
-• Più facile da leggere: i titoli e la percentuale del volume ora usano un carattere chiaro e arrotondato.
-• I titoli delle schermate ora hanno tutti la stessa dimensione.
+• Riprendi da dove avevi lasciato! Esci a metà livello e il parcheggio, la fermata e i passeggeri restano com'erano.
+• Restano anche i potenziamenti usati e i posti aperti.
+• Vale anche per la Sfida del giorno: ogni giorno ha la sua partita salvata.

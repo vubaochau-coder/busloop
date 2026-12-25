@@ -1,7 +1,3 @@
-• New: buses come alive on the road! Tap a bus and its headlights turn on.
-• Rocket skin: flames shoot from the tail.
-• Race car skin: dust behind the car and tire marks on the bends.
-• Settings: "Bus effects" can be turned off.
-• New shop with tabs: Deals, Boosters, Buses, Passengers. See every skin in motion before you buy.
-• Easier to read: all titles and the volume percentage now use a clear, rounded font.
-• Screen titles are now the same size everywhere.
+• Pick up where you left off! Leave in the middle of a level and the lot, the station and the passengers wait for you.
+• Boosters used and bays opened are kept too.
+• Daily challenge as well: each day keeps its own game.

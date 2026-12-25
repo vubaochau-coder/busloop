@@ -37,6 +37,7 @@ final class LotScene {
           [for (final passenger in column.passengers) passenger.color],
       ],
       bayCount = board.station.bayCount,
+      buses = BayPlaces.standing(board, planner),
       locks = SceneLocks(board),
       barriers = SceneBarriers(board) {
     drops = List.filled(columns.length, 0);
@@ -64,7 +65,7 @@ final class LotScene {
   /// Bays open as shown (the engine may already have more).
   int bayCount;
 
-  final List<VisualBus> buses = [];
+  final List<VisualBus> buses;
   final List<Hop> hops = [];
   final SceneEffects effects = SceneEffects();
 
@@ -142,18 +143,8 @@ final class LotScene {
   void _park(Bus bus, bool craned) {
     final launch = math.max(clock, _lastLaunch + launchGap);
     _lastLaunch = launch;
-    final drive = planner.drive(bus);
-    final gate = drive.poseAt(drive.length);
     buses.add(
-      VisualBus(
-        bus: bus,
-        from: planner.lotPose(bus),
-        drive: drive,
-        cruise: planner.cruiseSpeed(drive),
-        craned: craned,
-        launchAt: launch,
-        plan: planner.enter(gate, 0, bus.length),
-      ),
+      VisualBus.driving(bus, planner, craned: craned, launchAt: launch),
     );
   }
 

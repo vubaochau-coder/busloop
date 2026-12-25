@@ -1,6 +1,3 @@
-• Novedad: ¡los buses cobran vida! Toca un autobús y se encienden sus faros.
-• Aspecto Cohete: lanza llamas por la cola.
-• Aspecto Coche de carreras: levanta polvo y deja marcas de neumáticos en las curvas.
-• Ajustes: puedes desactivar "Efectos de los buses".
-• Nueva tienda con pestañas. Mira cada aspecto en movimiento antes de comprarlo.
-• Más fácil de leer: los títulos y el porcentaje de volumen usan ahora una letra clara y redondeada.
+• ¡Sigue donde lo dejaste! Sal a mitad de un nivel y el aparcamiento, la parada y los pasajeros te esperan tal cual.
+• También se conservan los potenciadores usados y las plazas abiertas.
+• Igual en el Reto diario: cada día guarda su propia partida.

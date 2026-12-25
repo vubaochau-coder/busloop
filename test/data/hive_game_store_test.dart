@@ -7,10 +7,14 @@ import 'package:busloop/data/inventory.dart';
 import 'package:busloop/data/premium.dart';
 import 'package:busloop/data/progress.dart';
 import 'package:busloop/data/settings.dart';
+import 'package:busloop/data/unfinished_level.dart';
 import 'package:busloop/data/weekly_deals.dart';
 import 'package:busloop/engine/commands/booster_kind.dart';
+import 'package:busloop/engine/rules/board.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+
+import '../engine/lot_test_helpers.dart';
 
 void main() {
   late Directory dir;
@@ -73,5 +77,38 @@ void main() {
     await box.put(HiveGameStore.key, '{"v":1,"speed":2}');
     final store = await HiveGameStore.open();
     expect(await store.settings(), const Settings());
+  });
+
+  test('unfinished levels come back, each under its number', () async {
+    final level = sampleLevel();
+    UnfinishedLevel left(int levelNumber) => UnfinishedLevel(
+      levelNumber: levelNumber,
+      level: level,
+      board: Board.fromLevel(level)..tapBus(1),
+      adReviveUsed: true,
+      taps: 1,
+      seconds: 9,
+    );
+    final store = await HiveGameStore.open();
+    expect(await store.unfinishedLevel(12), isNull);
+    await store.saveUnfinishedLevel(left(12));
+    await store.saveUnfinishedLevel(left(1020811));
+    await Hive.close();
+    final again = await HiveGameStore.open();
+    expect((await again.unfinishedLevel(12))!.toJson(), left(12).toJson());
+    await again.dropUnfinishedLevels((levelNumber) => levelNumber == 12);
+    expect(await again.unfinishedLevel(12), isNull);
+    expect(await again.unfinishedLevel(1020811), isNotNull);
+  });
+
+  test('an unfinished level that cannot be read starts afresh', () async {
+    final box = await Hive.openBox<String>(HiveBoxes.unfinished);
+    await box.put('1', 'not json');
+    await box.put('2', '{"v":2}');
+    await box.put('3', '{"v":1,"levelNumber":3}');
+    final store = await HiveGameStore.open();
+    for (final levelNumber in [1, 2, 3]) {
+      expect(await store.unfinishedLevel(levelNumber), isNull);
+    }
   });
 }

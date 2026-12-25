@@ -122,16 +122,16 @@ void main() {
     final ads = FakeAds();
     final store = MemoryGameStore(savedInventory: const Inventory(coins: 200));
     final cubit = await loaded(store, ads: ads);
-    await cubit.jammed();
+    cubit.jammed();
     expect(cubit.state.phase, PlayPhase.jammed);
     expect(await cubit.reviveWithAd(), isTrue);
     expect(ads.shown, [AdPlacement.revive]);
     expect(cubit.state.phase, PlayPhase.playing);
-    await cubit.jammed();
+    cubit.jammed();
     expect(await cubit.reviveWithAd(), isFalse, reason: 'ad already used');
     expect(await cubit.reviveWithCoins(), isTrue);
     expect(cubit.state.inventory.coins, 50);
-    await cubit.jammed();
+    cubit.jammed();
     expect(await cubit.reviveWithCoins(), isFalse, reason: 'not enough');
     expect(store.savedProgress.jams, 3);
     expect(store.savedProgress.revives, 2);
@@ -139,7 +139,7 @@ void main() {
 
   test('an ad that does not pay out does not revive', () async {
     final cubit = await loaded(MemoryGameStore(), ads: FakeAds(reward: false));
-    await cubit.jammed();
+    cubit.jammed();
     expect(await cubit.reviveWithAd(), isFalse);
     expect(cubit.state.phase, PlayPhase.jammed);
     expect(cubit.state.adReviveUsed, isFalse);
@@ -178,7 +178,7 @@ void main() {
         savedInventory: const Inventory(coins: 0),
       ),
     );
-    await cubit.jammed();
+    cubit.jammed();
     expect(await cubit.payForBooster(BoosterKind.crane), isTrue);
     expect(cubit.state.phase, PlayPhase.playing);
   });
@@ -204,7 +204,7 @@ void main() {
     final cubit = await loaded(
       MemoryGameStore(savedInventory: const Inventory(coins: 100)),
     );
-    await cubit.jammed();
+    cubit.jammed();
     expect(await cubit.payForBay(), isTrue);
     expect(cubit.state.phase, PlayPhase.playing);
     expect(cubit.state.inventory.coins, 0);
@@ -213,7 +213,7 @@ void main() {
   test('restart gives the ad revive back', () async {
     final store = MemoryGameStore();
     final cubit = await loaded(store);
-    await cubit.jammed();
+    cubit.jammed();
     await cubit.reviveWithAd();
     cubit.restart();
     expect(cubit.state.adReviveUsed, isFalse);

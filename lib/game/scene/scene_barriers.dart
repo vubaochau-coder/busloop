@@ -53,6 +53,16 @@ final class SceneBarriers {
   /// When a bus stuck behind a barrier was last tapped, by kind.
   final Map<LockKind, double> _nudges = {};
 
+  /// Shows the barriers of [level] that were open before this scene began
+  /// (an unfinished level) lifted.
+  void addOpen(Iterable<Barrier> level) {
+    for (final barrier in level) {
+      if (barriers.containsKey(barrier.lock)) continue;
+      barriers[barrier.lock] = barrier;
+      _liftedAt[barrier.lock] = -liftSeconds;
+    }
+  }
+
   /// Plays a barrier event of a command.
   void play(BoardEvent event) {
     if (event is BarrierOpened) _opening.add(event.barrier.lock);

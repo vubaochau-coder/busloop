@@ -22,11 +22,14 @@ import 'station/station_look.dart';
 
 /// The Flame game of one level (roadmap 4, 5): taps go to the engine, which
 /// resolves them at once; the scene replays the events in time. No rule
-/// lives here.
+/// lives here. A [board] given is [level] as it was left (roadmap 3.3).
 class LotGame extends FlameGame {
   LotGame({
-    required LevelSpec level,
+    required this.level,
+    Board? board,
     this.vip = false,
+    this.taps = 0,
+    this.onChanged,
     this.onCue,
     this.onSettled,
     this.onBayTap,
@@ -34,10 +37,14 @@ class LotGame extends FlameGame {
     this.skinOf = _cityBus,
     this.passengerSkinOf = _classicPassenger,
     this.effectsOf = _effectsOn,
-  }) : board = Board.fromLevel(level, vip: vip),
-       _level = level {
+  }) : board = board ?? Board.fromLevel(level, vip: vip) {
+    if (vip) this.board.openVipBay();
     scene = _newScene();
+    _settled = this.board.status == BoardStatus.playing;
   }
+
+  /// Called after every change of the board, before it is played out.
+  VoidCallback? onChanged;
 
   /// Called for every sound moment.
   void Function(LotCue cue)? onCue;
@@ -87,7 +94,7 @@ class LotGame extends FlameGame {
   void Function(int busId)? onPick;
 
   Board board;
-  LevelSpec _level;
+  LevelSpec level;
   late LotScene scene;
   SceneLayout? layout;
 
@@ -95,7 +102,7 @@ class LotGame extends FlameGame {
   double devicePixelRatio = 1;
 
   /// Taps that sent a bus since the level started (for analytics).
-  int taps = 0;
+  int taps;
 
   /// Bumped whenever the HUD may need to redraw.
   final ValueNotifier<int> revision = ValueNotifier(0);
@@ -134,7 +141,7 @@ class LotGame extends FlameGame {
 
   /// Starts [level] from the beginning.
   void start(LevelSpec level) {
-    _level = level;
+    this.level = level;
     board = Board.fromLevel(level, vip: vip);
     scene = _newScene();
     taps = 0;
@@ -145,7 +152,7 @@ class LotGame extends FlameGame {
   }
 
   /// The same level from the start.
-  void restart() => start(_level);
+  void restart() => start(level);
 
   /// The Premium pack was bought: opens the VIP bay now (roadmap 4.10).
   void openVip() {
@@ -158,6 +165,7 @@ class LotGame extends FlameGame {
   void play(List<BoardEvent> events) {
     scene.play(events);
     _settled = false;
+    onChanged?.call();
     revision.value++;
   }
 
@@ -267,29 +275,25 @@ class LotGame extends FlameGame {
   }
 
   void _relayout(Vector2 size) {
-    final fitted = SceneLayout.fit(
-      size: Size(size.x, size.y),
-      pixelRatio: devicePixelRatio,
-      lotWidth: board.lot.width,
-      lotHeight: board.lot.height,
-      columnCount: board.columns.length,
-    );
+    final fitted = _fit(Size(size.x, size.y), devicePixelRatio);
     layout = fitted;
     scene.planner = RoutePlanner(fitted);
   }
 
-  LotScene _newScene() => LotScene(
-    board: board,
-    planner: RoutePlanner(
-      layout ??
-          SceneLayout.fit(
-            size: const Size(360, 640),
-            pixelRatio: 1,
-            lotWidth: board.lot.width,
-            lotHeight: board.lot.height,
-            columnCount: board.columns.length,
-          ),
-    ),
-    onCue: (cue) => onCue?.call(cue),
-  )..texts = _texts;
+  SceneLayout _fit(Size size, double pixelRatio) => SceneLayout.fit(
+    size: size,
+    pixelRatio: pixelRatio,
+    lotWidth: board.lot.width,
+    lotHeight: board.lot.height,
+    columnCount: board.columns.length,
+  );
+
+  LotScene _newScene() =>
+      LotScene(
+          board: board,
+          planner: RoutePlanner(layout ?? _fit(const Size(360, 640), 1)),
+          onCue: (cue) => onCue?.call(cue),
+        )
+        ..texts = _texts
+        ..barriers.addOpen(level.barriers);
 }

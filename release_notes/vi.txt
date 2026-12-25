@@ -1,7 +1,3 @@
-• Mới: xe chạy sinh động hơn! Chạm xe là đèn pha bật sáng.
-• Skin Tên lửa: phun lửa ở đuôi khi chạy.
-• Skin Xe đua F1: tung bụi sau đuôi và để lại vệt bánh ở khúc cua.
-• Cài đặt: tắt được "Hiệu ứng xe" nếu thấy rối mắt.
-• Cửa hàng mới chia tab: Ưu đãi, Booster, Xe, Khách. Xem skin chuyển động trước khi mua.
-• Dễ đọc hơn: mọi tiêu đề và số % âm lượng chuyển sang font chữ tròn, rõ nét.
-• Tiêu đề các màn hình nay cùng một cỡ.
+• Chơi tiếp chỗ đang dở! Thoát ra giữa màn, lần sau vào lại bãi xe, trạm và khách vẫn y nguyên.
+• Booster đã dùng và chỗ đỗ đã mở cũng được giữ lại.
+• Thử thách hằng ngày cũng vậy: mỗi ngày lưu riêng một ván.

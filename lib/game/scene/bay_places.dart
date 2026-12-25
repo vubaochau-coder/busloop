@@ -1,3 +1,4 @@
+import '../../engine/rules/board.dart';
 import '../motion/route_planner.dart';
 import 'bus_phase.dart';
 import 'visual_bus.dart';
@@ -10,6 +11,23 @@ import 'visual_bus.dart';
 /// Where a bus parks never changes the rules: passengers board by the
 /// order buses were tapped, not by place.
 abstract final class BayPlaces {
+  /// The buses standing in the bays of [board] when its scene begins (an
+  /// unfinished level), the earliest tapped first.
+  static List<VisualBus> standing(Board board, RoutePlanner planner) {
+    final standing = <(int, VisualBus)>[];
+    for (var bay = 0; bay < board.station.bayCount; bay++) {
+      final parked = board.station.bayAt(bay);
+      if (parked == null) continue;
+      final bus = VisualBus.driving(parked.bus, planner, craned: false)
+        ..bay = bay
+        ..phase = BusPhase.parked
+        ..seats = parked.passengerCount;
+      standing.add((parked.arrival, bus));
+    }
+    standing.sort((a, b) => a.$1 - b.$1);
+    return [for (final (_, bus) in standing) bus];
+  }
+
   /// The leftmost of the [open] places that shows free at [clock], or
   /// null when none does.
   static int? free(List<VisualBus> buses, int open, double clock) {

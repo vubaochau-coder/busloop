@@ -56,6 +56,30 @@ final class Board {
     );
   }
 
+  /// A board in the middle of a level, as it was left.
+  factory Board.restored({
+    required Lot lot,
+    required List<Column> columns,
+    required Station station,
+    required int seed,
+    required int baseBays,
+    required bool vip,
+    required int moves,
+    required int recolorCount,
+    required int nextArrival,
+  }) =>
+      Board._(
+          lot: lot,
+          columns: columns,
+          station: station,
+          seed: seed,
+          baseBays: baseBays,
+          vip: vip,
+        )
+        ..moves = moves
+        ..recolorCount = recolorCount
+        .._nextArrival = nextArrival;
+
   /// The passengers of [level], keys and cards in hand (roadmap 4.12).
   static List<Column> _columnsOf(LevelSpec level) => [
     for (var column = 0; column < level.columns.length; column++)
@@ -110,6 +134,9 @@ final class Board {
   int recolorCount = 0;
 
   int _nextArrival = 0;
+
+  /// The arrival number of the next bus sent to the station.
+  int get nextArrival => _nextArrival;
 
   BoardStatus get status => Outcome.of(columns, station, lot);
 
