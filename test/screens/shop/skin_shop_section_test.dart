@@ -59,8 +59,10 @@ void main() {
     expect(find.text('Bus skins'), findsOneWidget);
     expect(button(tester, 'city').label, 'In use');
     expect(button(tester, 'city').onPressed, isNull);
-    expect(button(tester, 'rocket').label, '1500');
-    expect(button(tester, 'raceCar').label, '2000');
+    Finder price(String skin, String coins) =>
+        find.descendant(of: buttonOf(skin), matching: find.text(coins));
+    expect(price('rocket', '1500'), findsOneWidget);
+    expect(price('raceCar', '2000'), findsOneWidget);
   });
 
   testWidgets('a skin bought is paid in coins and worn at once', (
