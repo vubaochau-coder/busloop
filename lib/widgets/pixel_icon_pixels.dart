@@ -1,9 +1,11 @@
+import 'pixel_icon_colors.dart';
 import 'dart:ui';
 
 import 'pixel_icon.dart';
 import 'pixel_icon_challenge_pixels.dart';
 import 'pixel_icon_settings_pixels.dart';
-import 'pixel_palette.dart';
+
+export 'pixel_icon_colors.dart';
 
 /// The 16×16 pixel map of each [PixelIcon], one string per row and one
 /// letter per pixel; a letter missing from [pixelIconColors] (`.`) is
@@ -38,34 +40,6 @@ extension PixelIconPixels on PixelIcon {
     PixelIcon.trophyNone => trophyNonePixels,
   };
 }
-
-/// Colors of the icon letters: `k` outline, `w` white, `y`/`Y`/`l` gold
-/// and its shade and shine, `r`/`R` red, `b`/`B` blue, `g` green, `s`/`a`/`A`
-/// light, mid and dark grey, `c` wall, `n`/`N` wood, `v` window glass,
-/// `o`/`O`/`p` bronze and its shade and shine. The game colors match
-/// `bus_palette.dart`.
-const pixelIconColors = <String, Color>{
-  'k': PixelPalette.outline,
-  'w': Color(0xFFFFFFFF),
-  'y': Color(0xFFF6C531),
-  'Y': Color(0xFFB88A12),
-  'l': Color(0xFFFFF3B0),
-  'r': Color(0xFFE33C32),
-  'R': Color(0xFFA02822),
-  'b': Color(0xFF548EE7),
-  'B': Color(0xFF2758B0),
-  'g': Color(0xFF3BAA50),
-  's': Color(0xFFD7DBE0),
-  'a': Color(0xFF9AA0A8),
-  'A': Color(0xFF5C6370),
-  'c': PixelPalette.paper,
-  'n': Color(0xFF8A5A32),
-  'N': Color(0xFF5A3A22),
-  'v': Color(0xFFCFE8F5),
-  'o': Color(0xFFD08A45),
-  'O': Color(0xFF8C5523),
-  'p': Color(0xFFF2C08A),
-};
 
 const _coin = [
   '................',
