@@ -1,4 +1,5 @@
 • Novo: Desafio diário! Um nível novo todo dia a partir do nível 10, no botão de calendário ao lado de Jogar.
 • Cada dia vencido dá uma estrela e 20 moedas (x2 com anúncio). Perdeu um dia? Jogue depois no mesmo mês.
 • Junte estrelas para as taças do mês: bronze com 10, prata com 20 e ouro com todos os dias.
-• Novas mecânicas: ônibus misterioso (nível 30), ônibus trancado aberto por chave (nível 35), cancela aberta por cartão (nível 40).
+• Novidades: ônibus misterioso (nível 30), ônibus trancado e chave (nível 35), cancela e cartão (nível 40).
+• Loja: skins de ônibus Foguete e Carro de corrida, com moedas.

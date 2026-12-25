@@ -54,7 +54,7 @@ class LotComponent extends PositionComponent
     final layout = game.layout;
     if (layout == null) return;
     final scene = game.scene;
-    final buses = BusSpritePainter(layout.busTile);
+    final buses = BusSpritePainter(layout.busTile, skin: game.skinOf());
     GroundPainter(layout).paint(
       canvas,
       game.stationLook,

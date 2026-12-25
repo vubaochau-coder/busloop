@@ -1,0 +1,49 @@
+import '../data/inventory.dart';
+import 'bus_skin.dart';
+import 'economy_config.dart';
+import 'skin_buy_result.dart';
+import 'wallet.dart';
+import 'wallet_change.dart';
+
+/// The bus skins of the shop (roadmap 10), bought with coins only.
+///
+/// A skin bought is noted in `Inventory.received` in the same save as the
+/// coins it cost: closing the app never takes the coins without the skin,
+/// and a skin is never paid for twice.
+final class SkinShop {
+  const SkinShop({required this.wallet, required this.economy});
+
+  final Wallet wallet;
+  final EconomyConfig economy;
+
+  /// The skins in the order of the shop.
+  static const skins = BusSkin.values;
+
+  /// Whether [inventory] owns [skin]; everyone owns the city bus.
+  static bool owns(Inventory inventory, BusSkin skin) =>
+      skin == BusSkin.city || inventory.receivedOf(skin.source) > 0;
+
+  /// The skin buses are drawn with: the one picked in the settings
+  /// ([picked], a [BusSkin] name), or the city bus when that one is not
+  /// owned or not known.
+  static BusSkin worn(Inventory inventory, String? picked) {
+    final skin = BusSkin.byName(picked);
+    return owns(inventory, skin) ? skin : BusSkin.city;
+  }
+
+  /// Buys [skin] when it is not owned yet and there are coins enough.
+  Future<SkinBuyResult> buy(BusSkin skin) async {
+    final price = economy.skinPriceOf(skin);
+    var result = SkinBuyResult.notEnoughCoins;
+    await wallet.update((inventory) {
+      if (owns(inventory, skin)) {
+        result = SkinBuyResult.alreadyOwned;
+        return null;
+      }
+      if (inventory.coins < price) return null;
+      result = SkinBuyResult.bought;
+      return WalletChange(coins: -price, received: {skin.source: 1});
+    });
+    return result;
+  }
+}

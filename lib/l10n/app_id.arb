@@ -118,5 +118,12 @@
   "barrierTitle": "Palang",
   "barrierHelp": "Palang merah putih menahan semua bus di belakangnya.",
   "barrierHint": "Seorang penumpang memegang kartu di atas kepala. Saat ia naik bus, kartu itu membuka palang dengan warna yang sama.",
-  "jamBarredBody": "Semua bus yang bisa keluar tertahan palang, dan tidak ada yang bisa naik untuk membawa kartu.\nAngkat bus melewatinya dengan Derek, atau main lagi."
+  "jamBarredBody": "Semua bus yang bisa keluar tertahan palang, dan tidak ada yang bisa naik untuk membawa kartu.\nAngkat bus melewatinya dengan Derek, atau main lagi.",
+  "shopSkinsTitle": "Skin bus",
+  "shopSkinsNote": "Hanya dengan koin. Skin tampil di setiap bus di parkiran.",
+  "skinCity": "Kota",
+  "skinRocket": "Roket",
+  "skinRaceCar": "Mobil balap",
+  "shopSkinWorn": "Dipakai",
+  "shopSkinWear": "Pakai"
 }

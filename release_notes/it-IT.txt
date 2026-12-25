@@ -1,4 +1,5 @@
 • Novità: la sfida del giorno! Un livello nuovo ogni giorno dal livello 10, dal pulsante calendario accanto a Gioca.
 • Ogni giorno superato dà una stella e 20 monete (x2 con una pubblicità). Perso un giorno? Recuperalo nello stesso mese.
-• Raccogli stelle per le coppe del mese: bronzo a 10, argento a 20, oro per ogni giorno del mese.
-• Novità: autobus misterioso (livello 30), autobus lucchettato aperto da una chiave (livello 35), sbarra aperta da una tessera (livello 40).
+• Coppe del mese: bronzo a 10 stelle, argento a 20, oro per ogni giorno del mese.
+• Novità: autobus misterioso (livello 30), autobus con lucchetto e chiave (livello 35), sbarra con tessera (livello 40).
+• Negozio: skin bus Razzo e Auto da corsa, con monete.

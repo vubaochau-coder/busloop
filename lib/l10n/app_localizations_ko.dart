@@ -395,4 +395,25 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get jamBarredBody =>
       '나갈 수 있는 버스가 모두 차단기에 막혀 있고, 카드를 가져올 승객도 탈 수 없습니다.\n크레인으로 버스를 들어 올리거나 다시 하세요.';
+
+  @override
+  String get shopSkinsTitle => '버스 스킨';
+
+  @override
+  String get shopSkinsNote => '코인으로만 구매. 주차장의 모든 버스에 적용됩니다.';
+
+  @override
+  String get skinCity => '시티';
+
+  @override
+  String get skinRocket => '로켓';
+
+  @override
+  String get skinRaceCar => '레이싱카';
+
+  @override
+  String get shopSkinWorn => '사용 중';
+
+  @override
+  String get shopSkinWear => '사용';
 }

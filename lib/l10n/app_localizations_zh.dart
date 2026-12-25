@@ -390,6 +390,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get jamBarredBody => '能开出的巴士都被道闸拦住，也没有乘客能上车送卡片。\n用吊车吊起一辆巴士，或者再玩一次。';
+
+  @override
+  String get shopSkinsTitle => '巴士皮肤';
+
+  @override
+  String get shopSkinsNote => '仅用金币购买。皮肤会显示在停车场的每辆巴士上。';
+
+  @override
+  String get skinCity => '城市';
+
+  @override
+  String get skinRocket => '火箭';
+
+  @override
+  String get skinRaceCar => '赛车';
+
+  @override
+  String get shopSkinWorn => '使用中';
+
+  @override
+  String get shopSkinWear => '使用';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -778,4 +799,25 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get jamBarredBody => '能開出的巴士都被柵欄擋住，也沒有乘客能上車送卡片。\n用吊車吊起一輛巴士，或者再玩一次。';
+
+  @override
+  String get shopSkinsTitle => '巴士造型';
+
+  @override
+  String get shopSkinsNote => '僅能用金幣購買。造型會顯示在停車場的每輛巴士上。';
+
+  @override
+  String get skinCity => '城市';
+
+  @override
+  String get skinRocket => '火箭';
+
+  @override
+  String get skinRaceCar => '賽車';
+
+  @override
+  String get shopSkinWorn => '使用中';
+
+  @override
+  String get shopSkinWear => '使用';
 }

@@ -836,6 +836,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every bus that could drive out is stuck behind a barrier, and nobody can get on to bring a card.\nUse the Crane to lift a bus past it, or play again.'**
   String get jamBarredBody;
+
+  /// Title of the shop section that sells bus skins (looks for the buses) for coins.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus skins'**
+  String get shopSkinsTitle;
+
+  /// No description provided for @shopSkinsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins only. Your skin shows on every bus in the lot.'**
+  String get shopSkinsNote;
+
+  /// No description provided for @skinCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get skinCity;
+
+  /// No description provided for @skinRocket.
+  ///
+  /// In en, this message translates to:
+  /// **'Rocket'**
+  String get skinRocket;
+
+  /// No description provided for @skinRaceCar.
+  ///
+  /// In en, this message translates to:
+  /// **'Race car'**
+  String get skinRaceCar;
+
+  /// Button on the skin the buses are drawn with now.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get shopSkinWorn;
+
+  /// Button that switches the buses to a skin already bought.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get shopSkinWear;
 }
 
 class _AppLocalizationsDelegate

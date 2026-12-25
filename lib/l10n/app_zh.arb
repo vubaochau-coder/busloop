@@ -118,5 +118,12 @@
   "barrierTitle": "道闸",
   "barrierHelp": "红白道闸会拦住它后面的所有巴士。",
   "barrierHint": "有一位乘客头顶举着卡片。他上车后，卡片就会打开同色的道闸。",
-  "jamBarredBody": "能开出的巴士都被道闸拦住，也没有乘客能上车送卡片。\n用吊车吊起一辆巴士，或者再玩一次。"
+  "jamBarredBody": "能开出的巴士都被道闸拦住，也没有乘客能上车送卡片。\n用吊车吊起一辆巴士，或者再玩一次。",
+  "shopSkinsTitle": "巴士皮肤",
+  "shopSkinsNote": "仅用金币购买。皮肤会显示在停车场的每辆巴士上。",
+  "skinCity": "城市",
+  "skinRocket": "火箭",
+  "skinRaceCar": "赛车",
+  "shopSkinWorn": "使用中",
+  "shopSkinWear": "使用"
 }

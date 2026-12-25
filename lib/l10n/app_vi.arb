@@ -118,5 +118,12 @@
   "barrierTitle": "Barie",
   "barrierHelp": "Barie sọc đỏ trắng chặn mọi xe phía sau nó.",
   "barrierHint": "Một khách giơ thẻ từ trên đầu. Khách đó lên xe là thẻ bay tới mở barie cùng màu.",
-  "jamBarredBody": "Mọi xe đi được đều bị barie chặn, và không khách nào lên xe để mang thẻ tới.\nDùng Cẩu Xe nhấc một xe qua barie, hoặc chơi lại."
+  "jamBarredBody": "Mọi xe đi được đều bị barie chặn, và không khách nào lên xe để mang thẻ tới.\nDùng Cẩu Xe nhấc một xe qua barie, hoặc chơi lại.",
+  "shopSkinsTitle": "Skin xe",
+  "shopSkinsNote": "Chỉ mua bằng xu. Skin hiện trên mọi xe trong bãi.",
+  "skinCity": "Thành phố",
+  "skinRocket": "Tên lửa",
+  "skinRaceCar": "Xe đua F1",
+  "shopSkinWorn": "Đang dùng",
+  "shopSkinWear": "Dùng"
 }

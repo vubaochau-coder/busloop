@@ -409,4 +409,26 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get jamBarredBody =>
       'Çıkabilecek her otobüs bir bariyerin arkasında ve kart getirmek için kimse binemiyor.\nBir otobüsü Vinç ile kaldır ya da tekrar oyna.';
+
+  @override
+  String get shopSkinsTitle => 'Otobüs kaplamaları';
+
+  @override
+  String get shopSkinsNote =>
+      'Sadece jetonla. Kaplama otoparktaki her otobüste görünür.';
+
+  @override
+  String get skinCity => 'Şehir';
+
+  @override
+  String get skinRocket => 'Roket';
+
+  @override
+  String get skinRaceCar => 'Yarış arabası';
+
+  @override
+  String get shopSkinWorn => 'Kullanılıyor';
+
+  @override
+  String get shopSkinWear => 'Kullan';
 }

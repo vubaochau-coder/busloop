@@ -410,4 +410,26 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get jamBarredBody =>
       'Todos los autobuses que pueden salir están detrás de una barrera y nadie puede subir para traer una tarjeta.\nUsa la Grúa para pasar un autobús por encima o juega de nuevo.';
+
+  @override
+  String get shopSkinsTitle => 'Aspectos de bus';
+
+  @override
+  String get shopSkinsNote =>
+      'Solo con monedas. Tu aspecto se ve en cada bus del aparcamiento.';
+
+  @override
+  String get skinCity => 'Ciudad';
+
+  @override
+  String get skinRocket => 'Cohete';
+
+  @override
+  String get skinRaceCar => 'Coche de carreras';
+
+  @override
+  String get shopSkinWorn => 'En uso';
+
+  @override
+  String get shopSkinWear => 'Usar';
 }

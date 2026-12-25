@@ -312,7 +312,7 @@ trường `"v"`.
 | `busloop_premium_v1` | Gói không quảng cáo; bộ đếm chỉ tăng những gì Play đã giao: `packsBought` (gói booster), `premiumCoinGifts` (lần được 500 xu Premium); `deliveredTokens`: mã 20 giao dịch Play gần nhất đã đếm. Save cũ (`unclaimedPacks`, `coinsDue`) đọc thành bộ đếm, nên đúng phần còn nợ vẫn được cộng |
 | `busloop_daily_v1` | Quà hằng ngày: ngày lịch của lần nhận gần nhất, số lần đã nhận |
 | `busloop_shop_v1` | Cửa hàng xu: tuần mua ưu đãi tuần gần nhất |
-| `busloop_cosmetics_v1` | Skin xe đã mở và đang dùng (chừa sẵn, làm sau) |
+| `busloop_cosmetics_v1` | Không dùng (2026-12-25): skin đã mua nằm trong `received` của `busloop_inventory_v1` (cùng lần lưu với xu), skin đang dùng nằm trong `busSkin` của `busloop_settings_v1` |
 | `busloop_update_v1` | Lần cuối người chơi từ chối bản cập nhật: số build và hạn không hỏi lại (`lib/update/`, ngoài `GameStore`) |
 
 Mỗi box lưu **một** chuỗi JSON dưới khoá `data` (ví dụ `{"v":1,"levelNumber":12,
@@ -1277,8 +1277,7 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   tiền được đếm vào `packsBought` trước, để không mất khi app tắt giữa
   chừng. Cộng ngay khi Play giao hàng, ở màn hình đang mở (`ShopRewards`:
   màn hình chính, cửa hàng hay màn chơi), đúng một lần nhờ bộ đếm "đã cộng"
-  trong kho (mục 3.3). Skin xe pixel là hướng mở rộng (chừa sẵn
-  box `busloop_cosmetics_v1`).
+  trong kho (mục 3.3). Skin xe bán bằng xu, xem mục Skin xe bên dưới.
 - **Cửa hàng xu** (chủ dự án chốt 2026-12-24; `CoinShop`, `CoinItem`):
   dưới 2 gói tiền thật, **mỗi món một hàng** (thẻ pixel): bên trái icon và
   tên ghi rõ món (`x1 Cẩu Xe`, `Combo x3 Xáo Màu`), bên phải nút giá xu
@@ -1300,10 +1299,43 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   chừng không mua được hai lần. Nút Cửa hàng ở màn hình chính có **chấm
   đỏ** khi ưu đãi tuần chưa mua (từ khi Cẩu Xe mở, màn 3). Mở cửa hàng từ
   HUD thì quay lại màn chơi đọc lại kho.
+- **Skin xe** (chủ dự án chốt 2026-12-25; `BusSkin`, `SkinShop`): chỉ
+  bán bằng **xu**, không bán tiền thật. Mục "Skin xe" ở cuối cửa hàng,
+  dưới các món booster, mỗi hàng 2 thẻ: trên là 3 xe mẫu (đỏ, xanh dương,
+  vàng, 3 ô), dưới là tên và nút. Nút: **Đang dùng** (xanh lá, thẻ vàng),
+  **Dùng** (đã mua), giá xu (chưa mua; thiếu xu thì báo "Không đủ xu").
+  Chạm giá là mua ngay và dùng luôn. Có 3 skin:
+  - **Thành phố**: xe gốc, miễn phí, mặc định.
+  - **Tên lửa** (**1200 xu**): mũi tròn, cửa sổ tròn, vây nhỏ ở hai góc
+    đuôi, ống xả có 2 đèn đỏ. Không có mũi tên.
+  - **Xe đua F1** (**1500 xu**): cánh gió trước sắc đậm của màu xe, bánh
+    trước nhỏ sát thân, buồng lái tối, bánh sau to, cánh gió sau xám có 2
+    đèn đỏ. Không có mũi tên. Bản đồ pixel do chủ dự án tự vẽ.
+
+  **Luật vẽ skin** (để tôn trọng luật màu xe): thân xe vẫn là đúng 6 màu
+  (`fill`), chi tiết chỉ dùng sắc đậm (`dark`), sắc sáng (`fill` pha 35%
+  trắng) của chính màu xe, hoặc màu trung tính (viền, xám, kính tối, trắng,
+  đèn hậu đỏ như xe gốc); **không dùng màu nào trong 6 màu xe** cho chi
+  tiết, vì một vây đỏ trên xe vàng sẽ bị nhầm là xe đỏ. Skin vừa khít
+  khung sprite xe cũ (15 × `16 × length − 2` pixel), nên luật chơi, đường
+  chạy và vị trí số ghế không đổi. Skin bỏ mũi tên chỉ khi **dáng xe đã
+  cho thấy đầu xe** (mũi nhọn, đuôi có ống xả / cánh gió). Xe "?" của skin
+  vẫn xám (thay `fill` / `dark` bằng xám), xe khoá vẫn phủ tối và viền
+  hồng như cũ. Bóng xe theo đúng dáng skin. Xe chạy ở trang chủ chưa đổi
+  theo skin.
+
+  **Lưu**: mua = một lần `Wallet.update` trừ xu và ghi `received`
+  `bus_skin_<tên>` = 1, nên không bao giờ trừ xu mà không có skin, cũng
+  không mua hai lần. Skin đang dùng là `busSkin` trong cài đặt (không có
+  hoặc không biết thì là Thành phố; skin chưa mua cũng về Thành phố). Đặt
+  tên `bus_skin_*` để sau này thêm skin khách (`passenger_skin_*`) cùng
+  cách. Giá trong `EconomyConfig.skinPrices` (Remote Config chưa đè).
+  Analytics: `coin_shop_buy` với `item` `bus_skin_rocket` /
+  `bus_skin_raceCar`.
 - **Firebase Analytics ngay từ đầu**: `level_start`, `level_win`, `jam`,
   `revive` (`paid_with` ad / coins), `bay_open` (mở chỗ khoá, `paid_with`),
   `booster_use`, `daily_reward` (`day` 1–7, `doubled` 0 / 1),
-  `coin_shop_buy` (`item` crane / recolor / craneCombo / recolorCombo / weeklyPack, `price`), `ad_shown`
+  `coin_shop_buy` (`item` crane / recolor / craneCombo / recolorCombo / weeklyPack / bus_skin_rocket / bus_skin_raceCar, `price`), `ad_shown`
   (theo vị trí),
   `ad_impression` (doanh thu từng lượt hiển thị); sự kiện màn kèm
   `level_number`, `generator_version`, `seconds` (thời gian thật trên màn,
@@ -1734,6 +1766,13 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   tuần, thiếu xu, một lần mỗi tuần, qua thứ Hai mở lại, lùi giờ, chỉnh giờ
   tới rồi lùi, lưu / đọc, cửa hàng (tên món, mua, thiếu xu, "Đã mua",
   không tràn chữ 15 ngôn ngữ), chấm đỏ, màn chơi đọc lại kho.
+- ✅ Skin xe trong cửa hàng (`feat/bus-skins`, chủ dự án chốt 2026-12-25,
+  mục 10): Tên lửa 1200 xu, Xe đua F1 1500 xu, mua bằng xu, chọn "Dùng";
+  bản đồ pixel trong `lib/game/sprites/skin_pixels.dart`, bóng theo dáng
+  skin. Test: bản đồ đúng khung và chỉ dùng chữ cái được phép, mua / thiếu
+  xu / không mua hai lần, skin chưa mua về Thành phố, cài đặt đọc / ghi
+  `busSkin`, mục Skin xe trong cửa hàng. Chưa làm: xe chạy ở trang chủ
+  theo skin, skin khách.
 - ✅ Huy hiệu VIP ở màn hình chính và quà 500 xu của Premium
   (`feat/premium-badge`, chủ dự án chọn phương án C và 500 xu 2026-12-24,
   mục 10): đã mua Premium thì cạnh nút quà điểm danh (góc trên trái) có
@@ -1883,6 +1922,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-25 | **Skin xe bán bằng xu** (chủ dự án chốt sau nhiều vòng mockup): chỉ 2 skin Tên lửa (1200 xu) và Xe đua F1 (1500 xu, chủ dự án tự vẽ bản đồ pixel); bỏ các chủ đề trường học, mui trần, xe điện, cổ điển, vịt, Giáng sinh, Tết vì không đủ khác biệt hoặc làm rối luật màu. Chi tiết skin không được dùng 6 màu xe; skin được đổi dáng xe nhưng vừa khung cũ; bỏ mũi tên khi dáng đã cho thấy đầu xe. Skin đã mua lưu trong `received` của kho (cùng lần lưu với xu), bỏ box `busloop_cosmetics_v1` |
 | 2026-12-24 | **Xe khoá** (chủ dự án duyệt mockup kiểu A): xích + ổ khoá trên xe giữ màu thật, chìa lơ lửng trên đầu khách; cặp khoá–chìa phân biệt bằng màu vàng / bạc (tối đa 2 xe khoá mỗi màn); mở ở màn 35 (trước là 45), từ đó ít nhất nửa số màn có 1–2 xe khoá rải ngẫu nhiên; giữ seed và màn cũ, `generatorVersion` 3 chỉ thêm khoá |
 | 2026-12-24 | **Xe "?" (Xe bí ẩn)** (chủ dự án duyệt mockup): số ghế cũng ẩn; màn 30 có 3 xe "?", sau đó 4–6; không vẽ tay màn 30 mà dùng thẻ "Cơ chế mới" hiện lần đầu gặp (cả trong thử thách hằng ngày); `generatorVersion` 2 chỉ thêm cờ ẩn, giữ seed, golden đổi từ màn 30 |
 | 2026-12-24 | **Cơ chế mở rộng làm trước 1.0** (chủ dự án chốt theo đề xuất, trong 14 ngày thử kín): thử thách hằng ngày thay màn khó định kỳ (+20 xu, x2 bằng quảng cáo, không đụng chuỗi màn chính), xe "?" lộ màu khi đường trước mũi trống, khoá + chìa do khách cầm, barie, kẹt = không xe nào chạm được và không ai lên được, Cẩu Xe nhấc được xe khoá. Bỏ ô bê tông / hàng rào cố định (không chắn được ai vì xe chỉ chạy thẳng), khách "?", xe ngủ, xe dài 4, trạm hai phía, booster Lùi Lại. Để sau 1.0: nhà xe, khách đổi cột, đoàn khách. Chưa làm iOS (tài khoản Apple Developer 99 USD/năm). Chỉnh độ khó một lần trước 1.0 theo số liệu thử kín |

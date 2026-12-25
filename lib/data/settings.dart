@@ -10,6 +10,7 @@ final class Settings extends Equatable {
     this.language,
     this.scenePhase,
     this.sceneWeather,
+    this.busSkin,
   });
 
   /// Volumes are percents, `0` to [maxVolume].
@@ -26,7 +27,8 @@ final class Settings extends Equatable {
   /// missing (saved before stage 6), the language follows the phone when
   /// missing (saved before stage 11), the music and the volumes take their
   /// defaults when missing (saved before the settings sheet), the scenery
-  /// is automatic when missing or unknown. The `speed` of the loop game
+  /// is automatic when missing or unknown, the bus skin is the city bus
+  /// when missing. The `speed` of the loop game
   /// (1x / 2x) and `haptics` (vibration, removed 2026-12-23) may still be
   /// there and are ignored.
   static Settings? fromJson(Map<String, Object?> json) {
@@ -37,6 +39,7 @@ final class Settings extends Equatable {
     final language = json['language'];
     final scenePhase = json['scenePhase'];
     final sceneWeather = json['sceneWeather'];
+    final busSkin = json['busSkin'];
     if (json['v'] != 1 || sound is! bool || music is! bool) return null;
     if (!_isVolume(soundVolume) || !_isVolume(musicVolume)) return null;
     if (language != null && language is! String) return null;
@@ -48,6 +51,7 @@ final class Settings extends Equatable {
       music: music,
       musicVolume: musicVolume as int,
       language: language as String?,
+      busSkin: busSkin is String ? busSkin : null,
     );
   }
 
@@ -88,6 +92,10 @@ final class Settings extends Equatable {
   /// every few hours.
   final String? sceneWeather;
 
+  /// The name of the bus skin picked in the shop (`BusSkin`); `null` is
+  /// the city bus. A skin not owned or not known draws the city bus.
+  final String? busSkin;
+
   /// The volume the sound effects play at: `0` when they are off.
   int get soundLevel => sound ? soundVolume : 0;
 
@@ -102,6 +110,7 @@ final class Settings extends Equatable {
     String? Function()? language,
     String? Function()? scenePhase,
     String? Function()? sceneWeather,
+    String? Function()? busSkin,
   }) => Settings(
     sound: sound ?? this.sound,
     soundVolume: soundVolume ?? this.soundVolume,
@@ -110,6 +119,7 @@ final class Settings extends Equatable {
     language: language == null ? this.language : language(),
     scenePhase: scenePhase == null ? this.scenePhase : scenePhase(),
     sceneWeather: sceneWeather == null ? this.sceneWeather : sceneWeather(),
+    busSkin: busSkin == null ? this.busSkin : busSkin(),
   );
 
   Map<String, Object?> toJson() => {
@@ -121,6 +131,7 @@ final class Settings extends Equatable {
     if (language != null) 'language': language,
     if (scenePhase != null) 'scenePhase': scenePhase,
     if (sceneWeather != null) 'sceneWeather': sceneWeather,
+    if (busSkin != null) 'busSkin': busSkin,
   };
 
   @override
@@ -132,5 +143,6 @@ final class Settings extends Equatable {
     language,
     scenePhase,
     sceneWeather,
+    busSkin,
   ];
 }

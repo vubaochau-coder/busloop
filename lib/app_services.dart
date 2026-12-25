@@ -4,8 +4,10 @@ import 'analytics/game_analytics.dart';
 import 'analytics/no_analytics_sink.dart';
 import 'audio/game_sound_engine.dart';
 import 'data/game_store.dart';
+import 'economy/bus_skin.dart';
 import 'economy/daily_challenges.dart';
 import 'economy/economy_config.dart';
+import 'economy/skin_shop.dart';
 import 'economy/wallet.dart';
 import 'premium/shop_cubit.dart';
 import 'settings/settings_cubit.dart';
@@ -58,4 +60,11 @@ class AppServices {
     economy: economy,
     clock: clock,
   );
+
+  /// The bus skins of the shop (roadmap 10).
+  late final SkinShop skins = SkinShop(wallet: wallet, economy: economy);
+
+  /// The skin buses are drawn with: the one picked, if owned.
+  BusSkin get busSkin =>
+      SkinShop.worn(wallet.inventory, settings.state.busSkin);
 }

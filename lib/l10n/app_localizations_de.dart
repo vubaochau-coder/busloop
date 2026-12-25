@@ -414,4 +414,26 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get jamBarredBody =>
       'Jeder Bus, der losfahren könnte, steht hinter einer Schranke, und niemand kann einsteigen, um eine Karte zu bringen.\nHeb mit dem Kran einen Bus darüber oder spiel nochmal.';
+
+  @override
+  String get shopSkinsTitle => 'Bus-Skins';
+
+  @override
+  String get shopSkinsNote =>
+      'Nur mit Münzen. Dein Skin gilt für jeden Bus auf dem Parkplatz.';
+
+  @override
+  String get skinCity => 'Stadt';
+
+  @override
+  String get skinRocket => 'Rakete';
+
+  @override
+  String get skinRaceCar => 'Rennwagen';
+
+  @override
+  String get shopSkinWorn => 'Aktiv';
+
+  @override
+  String get shopSkinWear => 'Nutzen';
 }
