@@ -1,3 +1,4 @@
+• Ogni skin guida a modo suo: il bus di città ondeggia e mette la freccia, l'auto da corsa derapa, il razzo fluttua.
 • Skin Auto da corsa: ora su strada si vede il pilota.
 • Skin Razzo: scafo a pannelli più dettagliato e getti di gas in curva e in retromarcia.
 • I bus non si girano più di scatto in uscita.

@@ -1,3 +1,4 @@
+• Mỗi skin xe chạy một kiểu: xe Thành phố lắc thân và bật xi-nhan, Xe đua F1 drift, Tên lửa bay lơ lửng.
 • Skin Xe đua F1: ra đường là thấy tay đua trong buồng lái.
 • Skin Tên lửa: thân ghép tấm chi tiết hơn, phụt tia khí khi vào cua và khi lùi.
 • Sửa lỗi xe quay ngoắt khi ra khỏi bãi.

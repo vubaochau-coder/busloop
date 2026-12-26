@@ -1,3 +1,4 @@
+• Cada skin anda do seu jeito: o ônibus urbano balança e dá seta, o carro de corrida faz drift, o foguete flutua.
 • Skin Carro de corrida: agora dá para ver o piloto na rua.
 • Skin Foguete: fuselagem de placas mais detalhada e jatos de gás nas curvas e na ré.
 • Os ônibus não giram mais de repente ao sair.

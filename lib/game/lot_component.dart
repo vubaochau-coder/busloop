@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 
+import '../economy/bus_skin.dart';
 import '../engine/model/bus.dart';
 import 'lot_game.dart';
 import 'motion/pose.dart';
@@ -15,6 +16,7 @@ import 'painters/lock_painter.dart';
 import 'painters/unlock_painter.dart';
 import 'painters/ground_painter.dart';
 import 'painters/passenger_painter.dart';
+import 'painters/signal_lamp_painter.dart';
 import 'painters/skin_light_painter.dart';
 import 'painters/skin_trail_painter.dart';
 import 'layout/scene_layout.dart';
@@ -25,6 +27,8 @@ import 'scene/lamp_planner.dart';
 import 'scene/scenery_planner.dart';
 import 'scene/scenery_spot.dart';
 import 'scene/skin_trails.dart';
+import 'scene/turn_signals.dart';
+import 'scene/visual_bus.dart';
 
 /// Draws the level in logical pixels and turns taps into lot tiles.
 class LotComponent extends PositionComponent
@@ -112,14 +116,16 @@ class LotComponent extends PositionComponent
         final left = phase == BusPhase.leaving
             ? 0
             : bus.bus.capacity - bus.seats;
+        final body = scene.sway.bodyOf(scene, bus, game.skinOf());
         buses.paint(
           canvas,
-          scene.poseOf(bus),
+          body,
           bus.bus.color,
           bus.bus.length,
           left,
           squash: effects.squashOf(bus.bus.id, scene.clock),
         );
+        _signals(canvas, bus, body);
       }
     }
     passengers.paintHops(canvas, scene);
@@ -139,7 +145,7 @@ class LotComponent extends PositionComponent
       if (!waiting && !SkinTrails.onRoad(bus.phase)) continue;
       painter.paint(
         canvas,
-        waiting ? bus.from : scene.poseOf(bus),
+        waiting ? bus.from : scene.sway.bodyOf(scene, bus, skin),
         bus.bus.length,
         skin,
         scene.clock,
@@ -149,6 +155,20 @@ class LotComponent extends PositionComponent
         backing: SkinTrails.backing(bus, scene.clock),
       );
     }
+  }
+
+  /// Turn signals and reversing lights of the city bus [bus], over it.
+  void _signals(Canvas canvas, VisualBus bus, Pose body) {
+    if (!game.effectsOf() || game.skinOf() != BusSkin.city) return;
+    final layout = game.layout!;
+    SignalLampPainter(layout.busTile / 16).paint(
+      canvas,
+      body,
+      bus.bus.length,
+      game.scene.clock,
+      side: TurnSignals.of(bus, layout.tile),
+      backing: SkinTrails.backing(bus, game.scene.clock),
+    );
   }
 
   void _lotBus(Canvas canvas, BusSpritePainter painter, Bus bus) {

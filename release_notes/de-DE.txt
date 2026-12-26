@@ -1,3 +1,4 @@
+• Jeder Skin fährt jetzt anders: Der Stadtbus schwankt und blinkt, der Rennwagen driftet, die Rakete schwebt.
 • Skin Rennwagen: Auf der Straße sieht man jetzt den Fahrer im Cockpit.
 • Skin Rakete: detaillierterer Rumpf aus Platten, Gasdüsen beim Abbiegen und Zurücksetzen.
 • Busse drehen beim Ausfahren nicht mehr plötzlich um.

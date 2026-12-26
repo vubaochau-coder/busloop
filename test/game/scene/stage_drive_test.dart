@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:busloop/economy/bus_skin.dart';
@@ -66,6 +67,23 @@ void main() {
     }
     expect(drive.trails.puffs, isEmpty);
     expect(drive.trails.marks, isEmpty);
+  });
+
+  test('on the stage each skin moves its body as in the lot', () {
+    for (final skin in BusSkin.values) {
+      for (final effects in [true, false]) {
+        final drive = StageDrive(skin, effects: effects)..resize(size);
+        var most = 0.0;
+        final signals = <int>{};
+        while (!drive.gone) {
+          drive.advance(1 / 60);
+          most = math.max(most, drive.pose.turnTo(drive.body).abs());
+          signals.add(drive.signal);
+        }
+        expect(most > 0.01, effects, reason: '${skin.name} $effects');
+        expect(signals, {0, -1, 1}, reason: 'a left and a right bend');
+      }
+    }
   });
 
   test('a long pause is one short step', () {

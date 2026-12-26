@@ -1405,11 +1405,29 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
     vì đuôi xe dài văng rộng sẽ để lại vệt chéo nhau. Ban đêm vệt đổi sang
     xám xanh sáng, bụi sáng và đậm hơn, vì màu ban ngày chìm vào nền tối.
 
-  Tất cả vẽ trên mặt đường, **dưới** mọi xe và khách, để ánh sáng không
+  **Dáng chạy riêng từng skin** (chủ dự án chọn 2026-12-26 sau các GIF;
+  `BodySpring`, `SkinSway`): một lò xo kéo theo tốc độ rẽ của xe làm thân xe
+  lệch khỏi đường chạy rồi về lại. Chỉ là chỗ **vẽ** thân xe
+  (`SkinSway.bodyOf`); xe nối đuôi, tránh nhau và luật chơi vẫn tính theo
+  `LotScene.poseOf`, nên đường chạy và tốc độ không đổi.
+  - **Thành phố**: thân nặng, nghiêng ra ngoài cua rồi lắc nhẹ về chỗ. Bật
+    xi-nhan cam phía sắp rẽ từ trước khúc cua 2,6 tile (`TurnSignals`,
+    `SignalLampPainter`); lùi khỏi ô đỗ thì sáng đèn lùi trắng và nháy cả
+    hai bên. Các đèn này vẽ trên thân xe.
+  - **Xe đua F1**: drift. Mũi vào cua sớm, đuôi văng ra ngoài kèm khói lốp
+    rồi bật thẳng lại; lùi khỏi ô đỗ thì quất đầu mạnh hơn.
+  - **Tên lửa**: lơ lửng. Thân xoay trễ theo quán tính rồi bắt kịp; hơi
+    nhấc khỏi mặt đường khi chạy, nhấc cao nhất khi lùi.
+
+  Đuôi F1 và Tên lửa có thể lấn nhẹ qua hàng rào hay xe bên cạnh trong khúc
+  cua (chủ dự án đã xem và chọn mức này). Khung thử trong cửa hàng chạy cùng
+  dáng.
+
+  Hiệu ứng trên mặt đường vẽ **dưới** mọi xe và khách, để ánh sáng không
   làm lệch màu xe khác. Xe do Cẩu Xe nhấc không có hiệu ứng. Số vệt bánh
   tối đa `SkinTrails.maxMarks`. Người chơi tắt được bằng công tắc "Hiệu ứng
   xe" trong Cài đặt (`busEffects` trong `busloop_settings_v1`, mặc định
-  bật): tắt là mất ngay, kể cả bụi và vệt bánh đang có.
+  bật): tắt là mất ngay, kể cả bụi, vệt bánh đang có và dáng chạy riêng.
 
   **Lưu**: mua = một lần `Wallet.update` trừ xu và ghi `received`
   `bus_skin_<tên>` = 1, nên không bao giờ trừ xu mà không có skin, cũng
@@ -1893,6 +1911,12 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa; công tắc "Hiệu ứng
   xe" trong Cài đặt lưu / đọc, tắt là sạch hiệu ứng. Chưa làm: đo trên
   máy thật.
+- ✅ Dáng chạy riêng từng skin (`feat/skin-handling`, chủ dự án chọn
+  2026-12-26 sau các GIF, mục 10): Thành phố lắc thân, xi-nhan, đèn lùi; F1
+  drift; Tên lửa lơ lửng. Bản 0.9.0. Test: thân về đúng chỗ sau cua, không
+  lệch quá mức, mỗi skin lệch đúng kiểu, xi-nhan đúng phía, xe chạy y như
+  khi không có hiệu ứng, tắt "Hiệu ứng xe" là hết. Chưa làm: xem trên máy
+  thật.
 - ✅ Xe quay lên ở cột trái không còn quay ngoắt 90–180 độ khi ra bãi
   (`fix/exit-spin`, mục 4.8). Test: mọi cột trái, xe 2 và 3 tile, đường ra
   và đường vào nối liền hướng.
@@ -2087,6 +2111,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-26 | **Mỗi skin xe vào cua, lùi và quay đầu một kiểu** (chủ dự án đề xuất, chọn mức như GIF): Thành phố lắc thân có xi-nhan và đèn lùi, F1 drift, Tên lửa lơ lửng. Chỉ đổi chỗ vẽ thân xe, không đổi đường chạy; chấp nhận đuôi xe lấn nhẹ hàng rào hoặc xe bên cạnh trong khúc cua |
 | 2026-12-25 | **Lối mở của hàng rào rộng gấp đôi** (chủ dự án yêu cầu: tránh cảm giác xe bị chạm khi đi ra): 2 làn thay vì 1, hở đều hai bên làn L. Chỉ đổi hình vẽ hàng rào, đường xe chạy và luật chơi giữ nguyên |
 | 2026-12-25 | **Xe quay lên ở cột sát làn L chờ trong bãi thay vì trên T**: điểm chờ trên T nằm bên phải cột đó, nên xe phải nhích sang phải rồi quay ngoắt 180 độ |
 | 2026-12-25 | **Thân Tên lửa ghép tấm** (chủ dự án chọn trong 3 mockup): thân cũ quá trơn so với F1. Không chọn cửa sổ có phi hành gia và tên lửa đẩy phụ |

@@ -5,9 +5,11 @@ import '../../economy/bus_skin.dart';
 import '../../engine/model/bus_color.dart';
 import '../motion/pose.dart';
 import '../sprites/bus_pixels.dart';
+import 'body_spring.dart';
 import 'scene_effects.dart';
 import 'skin_trails.dart';
 import 'stage_bus.dart';
+import 'turn_signals.dart';
 
 /// The show of a bus [skin] on the stage of the shop (roadmap 10): three
 /// buses in a small lot on the left; the same one each time starts, waits
@@ -23,6 +25,8 @@ final class StageDrive {
   final bool effects;
 
   final SkinTrails trails = SkinTrails();
+
+  BodySpring _spring = BodySpring();
 
   /// Logical pixels per sprite pixel, and the side of a tile of the lot.
   static const double pixel = 2;
@@ -107,6 +111,7 @@ final class StageDrive {
     if (size == _size) return;
     _size = size;
     elapsed = 0;
+    _spring = BodySpring();
     trails.clear();
     _way = roadOn(size).computeMetrics().firstOrNull;
   }
@@ -128,6 +133,14 @@ final class StageDrive {
 
   /// Where the mover is now.
   Pose get pose => _poseAt(travelled);
+
+  /// Where the body of the mover is drawn, leaning, drifting or hovering
+  /// as in the lot.
+  Pose get body =>
+      _spring.bodyAt(pose, skin, mover.length, pixel, now: elapsed);
+
+  /// The side the mover signals to: -1 left, 1 right, 0 none.
+  int get signal => driving ? TurnSignals.ahead(_poseAt, travelled, tile) : 0;
 
   /// How fast the mover turns, in radians a second, clockwise above 0.
   double get turn {
@@ -163,11 +176,17 @@ final class StageDrive {
     if (_goneFor >= goneSeconds) {
       elapsed = 0;
       _goneFor = 0;
+      _spring = BodySpring();
       trails.clear();
     }
-    if (!effects || skin != BusSkin.raceCar) return;
+    if (!effects) return;
+    _spring.advance(skin, dt, turn: turn, backing: false, onRoad: driving);
+    if (skin != BusSkin.raceCar) return;
     if (driving && !gone) {
       trails.race(0, mover.length, pose, pixel, dt, clock);
+      if (_spring.swing.abs() > BodySpring.driftSwing) {
+        trails.smoke(0, mover.length, body, pixel, dt);
+      }
     }
     trails.fade(dt, clock);
   }

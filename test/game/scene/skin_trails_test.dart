@@ -48,7 +48,7 @@ void main() {
   }) {
     for (var t = 0.0; t < seconds; t += dt) {
       scene.update(dt);
-      scene.trails.update(scene, skin, dt);
+      scene.moveSkin(skin, dt, effects: true);
       each?.call();
     }
   }
@@ -172,6 +172,36 @@ void main() {
       ..phase = BusPhase.leaving
       ..phaseAt = scene.clock - 0.3;
     expect(scene.turnOf(bus), greaterThan(0), reason: 'nose to the right');
+  });
+
+  test('the bodies move for show only: traffic drives the same', () {
+    final plain = _tapped();
+    final shown = _tapped();
+    final (a, b) = (plain.buses.single, shown.buses.single);
+    var most = 0.0;
+    for (var t = 0.0; t < 6; t += dt) {
+      plain.update(dt);
+      shown
+        ..update(dt)
+        ..moveSkin(BusSkin.raceCar, dt, effects: true);
+      final pose = shown.poseOf(b);
+      expect(pose.center, plain.poseOf(a).center);
+      expect(pose.angle, plain.poseOf(a).angle);
+      final body = shown.sway.bodyOf(shown, b, BusSkin.raceCar);
+      most = math.max(most, pose.turnTo(body).abs());
+    }
+    expect(most, greaterThan(0.1), reason: 'it drifted');
+  });
+
+  test('without the effects a bus is drawn right on its way', () {
+    final scene = _tapped();
+    final bus = scene.buses.single;
+    run(scene, BusSkin.rocket, 0.6);
+    Pose body() => scene.sway.bodyOf(scene, bus, BusSkin.rocket);
+    expect(body().scale, greaterThan(1));
+    scene.moveSkin(BusSkin.rocket, dt, effects: false);
+    expect(body().scale, 1);
+    expect(body().angle, scene.poseOf(bus).angle);
   });
 
   test('points on a bus turn with it', () {

@@ -21,6 +21,7 @@ import 'visual_bus.dart';
 import '../lot_texts.dart';
 import 'scene_barriers.dart';
 import 'scene_locks.dart';
+import 'skin_sway.dart';
 import 'skin_trails.dart';
 
 export 'lot_scene_status.dart';
@@ -71,6 +72,9 @@ final class LotScene {
 
   /// Dust and tire marks of race cars (roadmap 10), moved on by the game.
   final SkinTrails trails = SkinTrails();
+
+  /// How the bodies lean, drift and hover (roadmap 10).
+  final SkinSway sway = SkinSway();
 
   /// When hidden buses show their color (roadmap 4.11).
   final HiddenBuses hidden = HiddenBuses();
