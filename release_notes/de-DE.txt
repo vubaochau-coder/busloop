@@ -3,3 +3,4 @@
 • Skin Rakete: detaillierterer Rumpf aus Platten, Gasdüsen beim Abbiegen und Zurücksetzen.
 • Busse drehen beim Ausfahren nicht mehr plötzlich um.
 • Die Ausfahrt des Parkplatzes ist doppelt so breit: Busse haben mehr Platz beim Hinausfahren.
+• Schranken und Schlösser werden nicht mehr zur Falle.

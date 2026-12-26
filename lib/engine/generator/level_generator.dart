@@ -24,8 +24,10 @@ final class LevelGenerator {
   /// Version 3 adds locked buses from level 35 (roadmap 4.12) and leaves
   /// levels without locks as version 2 built them. Version 4 adds
   /// barriers from level 40 and leaves levels without barriers as version
-  /// 3 built them.
-  static const int version = 4;
+  /// 3 built them. Version 5 leaves out locks and barriers that can trap
+  /// the player (roadmap 8.4) and leaves levels 1–34 as version 4 built
+  /// them.
+  static const int version = 5;
 
   /// Lot attempts per seed before giving up on it.
   final int maxAttempts;

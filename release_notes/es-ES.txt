@@ -3,3 +3,4 @@
 • Aspecto Cohete: fuselaje de placas más detallado y chorros de gas al girar y dar marcha atrás.
 • Los autobuses ya no giran de golpe al salir.
 • La salida del aparcamiento es el doble de ancha: los autobuses tienen más espacio para salir.
+• Barreras y candados ya no te dejan atascado.

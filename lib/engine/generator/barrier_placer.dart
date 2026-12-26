@@ -1,3 +1,4 @@
+import '../difficulty/lock_trap_check.dart';
 import '../difficulty/solution_check.dart';
 import '../level/level_spec.dart';
 import '../math/rng.dart';
@@ -27,37 +28,59 @@ typedef _Play = ({
 /// goes on an edge that two or more buses of the reference solution drive
 /// across, and its card to a passenger who boards before the first of
 /// them leaves, so the solution still wins and the level keeps its lot,
-/// columns, locks and seed.
+/// columns, locks and seed. A barrier that can trap the player is not
+/// placed (roadmap 8.4).
 final class BarrierPlacer {
-  const BarrierPlacer();
+  const BarrierPlacer({this.trapCheck = const LockTrapCheck()});
+
+  /// Card holders tried for each edge.
+  static const int holderTries = 4;
+
+  final LockTrapCheck trapCheck;
 
   /// [generated] with up to [count] barriers, chosen with [rng]; as it
   /// was when no edge fits.
   GeneratedLevel place(GeneratedLevel generated, int count, Rng rng) {
     if (count == 0) return generated;
-    final level = generated.level;
-    final play = _play(level, generated.solution);
+    final taps = generated.solution;
+    final play = _play(generated.level, taps);
     if (play == null) return generated;
-    final candidates = _candidates(level, play, generated.solution.length);
+    final candidates = _candidates(generated.level, play, taps.length);
     rng.shuffle(candidates);
-    final barriers = <Barrier>[];
-    final cards = <CardSpot>[];
+    var level = generated.level;
     final used = <int>{};
-    final taken = {for (final spot in level.keys) (spot.column, spot.row)};
     for (final edge in candidates) {
-      if (barriers.length == count) break;
+      if (level.barriers.length == count) break;
       if (edge.users.any(used.contains)) continue;
-      final spot = _holder(play.boardedBefore[edge.first], taken, rng);
-      if (spot == null) continue;
-      final lock = LockKind.values[barriers.length];
-      final at = edge.barrier;
-      barriers.add(Barrier(x: at.x, y: at.y, side: at.side, lock: lock));
-      cards.add(CardSpot(column: spot.$1, row: spot.$2, lock: lock));
-      taken.add(spot);
+      final boarded = play.boardedBefore[edge.first];
+      final barred = _bar(level, taps, edge.barrier, boarded, rng);
+      if (barred == null) continue;
+      level = barred;
       used.addAll(edge.users);
     }
-    if (barriers.isEmpty) return generated;
-    final barred = LevelSpec(
+    return GeneratedLevel(level: level, solution: taps);
+  }
+
+  /// [level] with a barrier on the edge [at] and its card given to one of
+  /// [boarded]; null when every holder tried makes a trap.
+  LevelSpec? _bar(
+    LevelSpec level,
+    List<int> taps,
+    Barrier at,
+    List<(int, int)> boarded,
+    Rng rng,
+  ) {
+    for (final spot in _holders(level, boarded, rng)) {
+      final barred = _withBarrier(level, at, spot);
+      if (!const SolutionCheck().wins(barred, taps)) continue;
+      if (!trapCheck.traps(barred)) return barred;
+    }
+    return null;
+  }
+
+  LevelSpec _withBarrier(LevelSpec level, Barrier at, (int, int) spot) {
+    final lock = LockKind.values[level.barriers.length];
+    return LevelSpec(
       width: level.width,
       height: level.height,
       buses: level.buses,
@@ -65,13 +88,15 @@ final class BarrierPlacer {
       bayCount: level.bayCount,
       seed: level.seed,
       keys: level.keys,
-      barriers: barriers,
-      cards: cards,
+      barriers: [
+        ...level.barriers,
+        Barrier(x: at.x, y: at.y, side: at.side, lock: lock),
+      ],
+      cards: [
+        ...level.cards,
+        CardSpot(column: spot.$1, row: spot.$2, lock: lock),
+      ],
     );
-    if (!const SolutionCheck().wins(barred, generated.solution)) {
-      return generated;
-    }
-    return GeneratedLevel(level: barred, solution: generated.solution);
   }
 
   /// Edges two or more buses drive across, the first of them not in the
@@ -89,24 +114,27 @@ final class BarrierPlacer {
     ];
   }
 
-  /// A passenger of [boarded] holding nothing yet, preferring one who does
-  /// not start at the curb, so the card is not used at once.
-  (int, int)? _holder(
+  /// Up to [holderTries] passengers of [boarded] holding nothing yet,
+  /// those who do not start at the curb first, so the card is not used at
+  /// once.
+  Iterable<(int, int)> _holders(
+    LevelSpec level,
     List<(int, int)> boarded,
-    Set<(int, int)> taken,
     Rng rng,
   ) {
+    final taken = {
+      for (final spot in level.keys) (spot.column, spot.row),
+      for (final spot in level.cards) (spot.column, spot.row),
+    };
     final free = [
       for (final spot in boarded)
         if (!taken.contains(spot)) spot,
     ];
-    final back = [
-      for (final spot in free)
-        if (spot.$2 > 0) spot,
-    ];
-    final any = back.isNotEmpty ? back : free;
-    if (any.isEmpty) return null;
-    return any[rng.nextInt(any.length)];
+    rng.shuffle(free);
+    return [
+      ...free.where((spot) => spot.$2 > 0),
+      ...free.where((spot) => spot.$2 == 0),
+    ].take(holderTries);
   }
 
   /// Plays [taps] on [level]: the edges each bus drives across and, for

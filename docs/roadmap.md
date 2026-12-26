@@ -1133,6 +1133,14 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
 - **Chấm độ khó bằng chơi ngẫu nhiên**: chạy 300 lượt chạm ngẫu nhiên (mỗi lượt
   chọn đều một xe đang đi được) với bộ sinh số cố định; tỷ lệ thắng phải nằm
   trong khoảng mục tiêu của màn (mục 9), không thì thử seed kế tiếp.
+- **Không có bẫy khoá** (chủ dự án báo thử thách 24/12/2026 kẹt khi trạm còn
+  trống 3 chỗ): khách cầm chìa / thẻ cần xe màu X, mà các xe màu X còn lại
+  đều nằm sau chính khoá / barie đó. `LockTrapCheck` chơi thử mỗi khoá và
+  barie lúc đặt, mở đủ 7 chỗ đỗ: 60 lượt chạm ngẫu nhiên, cộng 24 lượt cho
+  mỗi khoá / barie cố giữ nó đóng lâu nhất có thể. Có lượt nào kẹt vì khoá
+  hay barie thì đổi khách cầm (tối đa 4 khách), rồi đổi xe / cạnh. Đây là
+  chơi thử chứ không phải chứng minh, nên bẫy rất hiếm vẫn có thể lọt.
+  Kẹt vì trạm đầy vẫn là cách thua bình thường.
 - **Màn 1**: thử **mọi thứ tự chạm** hợp lệ (7 xe, vài nghìn thứ tự), thứ tự
   nào cũng phải thắng.
 - Thực tế bản thử: sinh một màn 34 xe mất khoảng 20–300 ms trên trình duyệt.
@@ -1175,6 +1183,10 @@ mọi góc (hoạt cảnh vào cua); lúc đỗ và lúc ở bãi luôn thẳng 
 - **Phiên bản 3** (0.6.0): như phiên bản 2, thêm xe khoá từ màn 35 (mục
   4.12) bằng `Rng` riêng sau xe "?"; seed giữ nguyên, chỉ màn có khoá đổi
   mã băm (`--hashes-only`).
+- **Phiên bản 5** (0.9.0): như phiên bản 4, nhưng không đặt khoá / barie có
+  bẫy (mục 8.4). Seed, bãi và cột khách giữ nguyên; từ màn 35 đổi chỗ khoá,
+  barie, chìa, thẻ (`--hashes-only`). Dựng một màn tốn thêm khoảng 50 ms
+  trên máy dev, chạy trong isolate.
 - **Trước khi phát hành lần đầu** được sửa bộ sinh và chạy lại
   `tools/build_seeds.dart` thoải mái (chưa ai chơi). Đổi luật đón khách thì
   **bắt buộc chạy lại tool** để kiểm lại mọi seed.
@@ -2233,6 +2245,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 | 2026-12-25 | **Lưu màn đang chơi dở** (chủ dự án yêu cầu): thoát giữa màn rồi vào lại thì chơi tiếp, cả thử thách hằng ngày; thay cách cũ vào lại là chơi từ đầu. Lưu trạng thái bãi sau mỗi thay đổi, không lưu chuỗi nước đi, để bản cập nhật app không làm hỏng ván cũ (mục 3.3) |
 | 2026-12-25 | **Duyệt mockup cổng không gian** (mục 4.13): kiểu A hố xoáy màu ngọc, một cặp cố định mỗi màn, hai chiều, hai cổng không cùng hàng / cột để xe không chạy vòng mãi. Vẫn để sau 1.0, chưa sửa code |
 | 2026-12-25 | **Nút chơi lại trở lại HUD, cạnh nút Cài đặt** (chủ dự án): thay quyết định 11d-2 chỉ có ở bảng kẹt, vì thoát ra vào lại không còn là cách chơi lại. Hỏi lại trước khi xoá ván vì booster và xu đã dùng không hoàn lại |
+| 2026-12-26 | **Khoá và barie không được tự khoá mình** (chủ dự án báo thử thách 24/12 kẹt khi còn 3 chỗ trống): bộ sinh loại cách đặt khiến khách cầm chìa / thẻ chỉ lên được xe nằm sau chính khoá / barie đó (mục 8.4). `generatorVersion` 5, màn 35+ và thử thách hằng ngày đổi chỗ khoá, barie; làm được vì chưa tới 1.0 |
 
 ## 13. Còn cần chốt
 
