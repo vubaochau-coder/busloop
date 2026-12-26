@@ -3,3 +3,4 @@
 • Skin Roket: badan berpanel yang lebih detail, dan semburan gas saat berbelok dan mundur.
 • Bus tidak lagi berputar mendadak saat keluar.
 • Jalan keluar tempat parkir kini dua kali lebih lebar, jadi bus lebih leluasa keluar.
+• Palang dan gembok tidak lagi menjebakmu tiba-tiba.

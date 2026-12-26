@@ -3,3 +3,4 @@
 • Skin Foguete: fuselagem de placas mais detalhada e jatos de gás nas curvas e na ré.
 • Os ônibus não giram mais de repente ao sair.
 • A saída do pátio está duas vezes mais larga: os ônibus têm mais espaço para sair.
+• Cancelas e cadeados não prendem mais você de surpresa.

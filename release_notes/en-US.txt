@@ -3,3 +3,4 @@
 • Rocket skin: a more detailed body made of plates, and gas jets when turning and backing out.
 • Buses no longer spin round on the spot on their way out.
 • The way out of the parking lot is twice as wide, so buses have more room to drive out.
+• Locks and barriers no longer trap you by surprise.

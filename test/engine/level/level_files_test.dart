@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:busloop/engine/difficulty/every_order_check.dart';
 import 'package:busloop/engine/difficulty/solution_check.dart';
@@ -20,22 +21,22 @@ void main() {
     expect(seeds.seeds, hasLength(1000));
   });
 
-  test('levels keep their golden hash: released levels never change', () {
-    final lines = File('test/golden/level_hashes.txt').readAsLinesSync().where(
-      (line) => line.isNotEmpty && !line.startsWith('#'),
-    );
-    expect(lines.length, seeds.seeds.length);
-    for (final line in lines) {
-      final [number, hash] = line.split(' ');
-      final n = int.parse(number);
-      final actual = const LevelHash().of(source.specFor(n));
-      expect(
-        actual.toRadixString(16).padLeft(8, '0'),
-        hash,
-        reason: 'level $n',
-      );
-    }
-  });
+  test(
+    'levels keep their golden hash: released levels never change',
+    () async {
+      final lines = File('test/golden/level_hashes.txt')
+          .readAsLinesSync()
+          .where((line) => line.isNotEmpty && !line.startsWith('#'))
+          .toList();
+      expect(lines.length, seeds.seeds.length);
+      final wrong = await Future.wait([
+        for (var part = 0; part < _parts; part++)
+          Isolate.run(() => _wrongLevels(seeds, lines, part)),
+      ]);
+      expect(wrong.expand((levels) => levels), isEmpty);
+    },
+    timeout: const Timeout(Duration(minutes: 5)),
+  );
 
   test('level 1 is won in every tap order', () {
     final result = const EveryOrderCheck().run(source.specFor(1));
@@ -52,4 +53,22 @@ void main() {
       );
     }
   });
+}
+
+/// Isolates the levels are split between: building all takes a while.
+const _parts = 4;
+
+/// The levels of [lines] number [part], [part] + [_parts]... whose hash is
+/// not the golden one.
+List<String> _wrongLevels(SeedList seeds, List<String> lines, int part) {
+  final source = LevelSource(seeds: seeds);
+  final wrong = <String>[];
+  for (var i = part; i < lines.length; i += _parts) {
+    final [number, hash] = lines[i].split(' ');
+    final actual = const LevelHash().of(source.specFor(int.parse(number)));
+    if (actual.toRadixString(16).padLeft(8, '0') != hash) {
+      wrong.add('level $number');
+    }
+  }
+  return wrong;
 }

@@ -3,3 +3,4 @@
 • Skin Razzo: scafo a pannelli più dettagliato e getti di gas in curva e in retromarcia.
 • I bus non si girano più di scatto in uscita.
 • L'uscita del parcheggio è larga il doppio: gli autobus hanno più spazio per uscire.
+• Sbarre e lucchetti non ti bloccano più a sorpresa.
