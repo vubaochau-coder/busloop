@@ -1,5 +1,5 @@
 • Chaque skin roule à sa façon : le bus de ville tangue et clignote, la voiture de course dérape, la fusée flotte.
-• Skin Voiture de course : le pilote est maintenant visible sur la route.
+• Skin Voiture de course : le pilote est maintenant visible sur la route et dans la boutique.
 • Skin Fusée : fuselage en plaques plus détaillé et jets de gaz en virage et en marche arrière.
 • Les bus ne pivotent plus d'un coup en sortant.
 • La sortie du parking est deux fois plus large : les bus ont plus de place pour sortir.

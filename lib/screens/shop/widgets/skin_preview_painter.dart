@@ -7,8 +7,8 @@ import '../../../engine/model/bus_color.dart';
 import '../../../game/motion/pose.dart';
 import '../../../game/painters/bus_sprite_painter.dart';
 
-/// One bus of [skin] as it looks in the lot, facing up or [sideways], for
-/// a card or a tab of the shop (roadmap 10).
+/// One bus of [skin], facing up or [sideways], for a card or a tab of the
+/// shop (roadmap 10).
 class SkinPreviewPainter extends CustomPainter {
   const SkinPreviewPainter(
     this.skin, {
@@ -24,6 +24,11 @@ class SkinPreviewPainter extends CustomPainter {
   final int length;
   final bool sideways;
 
+  /// Whether the shop shows [skin] with the arrow it has in the lot. The
+  /// arrow hides the driver of the race car, so the shop shows that one as
+  /// it looks on the road.
+  static bool arrowOn(BusSkin skin) => skin != BusSkin.raceCar;
+
   @override
   void paint(Canvas canvas, Size size) {
     final along = sideways ? size.width : size.height;
@@ -35,7 +40,7 @@ class SkinPreviewPainter extends CustomPainter {
       color,
       length,
       2 * length,
-      arrow: true,
+      arrow: arrowOn(skin),
     );
   }
 

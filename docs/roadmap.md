@@ -1338,6 +1338,9 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
     sáng, tên lửa lửa nhỏ), rồi chạy sang phải qua hai khúc cua và ra khỏi
     khung, với đúng hiệu ứng khi chạy của skin. Xe ra khỏi khung thì chu
     trình lặp lại từ đầu.
+  - **Xe đua F1 trong cửa hàng** (thẻ skin và xe đỏ chạy thử) luôn vẽ như
+    khi ra đường: có tay đua, không có mũi tên
+    (`SkinPreviewPainter.arrowOn`). Hai xe đỗ vẫn có mũi tên như trong bãi.
   - Khung khách: 6 khách đủ 6 màu đứng một hàng, nhảy lần lượt. Máy
     tắt hiệu ứng chuyển động thì khung đứng yên; tắt "Hiệu ứng xe" trong Cài đặt
     thì xe trên khung cũng không có hiệu ứng, đúng như trong bãi.
@@ -1386,10 +1389,11 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
   - **Xe đua F1** (**2000 xu**): cánh gió trước sắc đậm của màu xe, bánh
     trước nhỏ sát thân, bánh sau to, cánh gió sau xám có 2 đèn đỏ. Có mũi
     tên như xe Thành phố. Bản đồ pixel do chủ dự án tự vẽ; bỏ buồng lái
-    tối vì ở cỡ thật chỉ còn là một chấm đen (2026-12-25). Ra khỏi bãi,
-    hết mũi tên thì hiện tay đua đội mũ trắng trong buồng lái (sát số ghế)
-    và nắp máy thon về đuôi có sống sáng, khe gió sắc đậm của màu xe, để thân xe không
-    trống.
+    tối vì ở cỡ thật chỉ còn là một chấm đen (2026-12-25). Thân có
+    nắp máy thon về đuôi, sống sáng và khe gió sắc đậm của màu xe, cả trong
+    bãi lẫn ngoài đường. Ra khỏi bãi, hết mũi tên thì hiện thêm tay đua đội
+    mũ trắng trong buồng lái (sát số ghế); trong bãi không vẽ tay đua vì mũ
+    trắng sát mũi tên trắng nhìn rối.
 
   **Luật vẽ skin** (để tôn trọng luật màu xe): thân xe vẫn là đúng 6 màu
   (`fill`), chi tiết chỉ dùng sắc đậm (`dark`), sắc sáng (`fill` pha 35%
@@ -1923,6 +1927,10 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa; công tắc "Hiệu ứng
   xe" trong Cài đặt lưu / đọc, tắt là sạch hiệu ứng. Chưa làm: đo trên
   máy thật.
+- ✅ Thẻ skin và xe chạy thử F1 trong cửa hàng hiện tay đua và nắp máy
+  (`fix/shop-skin-detail`, mục 10); F1 trong bãi cũng có nắp máy và khe gió.
+  Test: chỉ F1 bỏ mũi tên trong cửa hàng, nắp máy trong bãi và ngoài đường
+  giống nhau.
 - ✅ Dáng chạy riêng từng skin (`feat/skin-handling`, chủ dự án chọn
   2026-12-26 sau các GIF, mục 10): Thành phố lắc thân, xi-nhan, đèn lùi; F1
   drift; Tên lửa lơ lửng. Bản 0.9.0. Test: thân về đúng chỗ sau cua, không
@@ -2123,6 +2131,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-26 | **F1 trong bãi có nắp máy và khe gió, giữ mũi tên, không có tay đua** (chủ dự án chọn trong 4 kiểu): đủ chi tiết kèm mũi tên thì rối, nhất là xe 2 tile; bỏ mũi tên thì khó đọc hướng |
+| 2026-12-26 | **Cửa hàng hiện F1 có tay đua** (chủ dự án hỏi vì sao xem trước vẫn là xe trơn): bản có mũi tên giấu tay đua, nên người chơi không thấy thứ họ mua |
 | 2026-12-26 | **Mỗi skin xe vào cua, lùi và quay đầu một kiểu** (chủ dự án đề xuất, chọn mức như GIF): Thành phố lắc thân có xi-nhan và đèn lùi, F1 drift, Tên lửa lơ lửng. Chỉ đổi chỗ vẽ thân xe, không đổi đường chạy; chấp nhận đuôi xe lấn nhẹ hàng rào hoặc xe bên cạnh trong khúc cua |
 | 2026-12-25 | **Lối mở của hàng rào rộng gấp đôi** (chủ dự án yêu cầu: tránh cảm giác xe bị chạm khi đi ra): 2 làn thay vì 1, hở đều hai bên làn L. Chỉ đổi hình vẽ hàng rào, đường xe chạy và luật chơi giữ nguyên |
 | 2026-12-25 | **Xe quay lên ở cột sát làn L chờ trong bãi thay vì trên T**: điểm chờ trên T nằm bên phải cột đó, nên xe phải nhích sang phải rồi quay ngoắt 180 độ |

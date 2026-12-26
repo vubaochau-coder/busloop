@@ -37,41 +37,57 @@ List<String> _rocket(int length) {
 
 List<String> _raceCar(int length, {required bool arrow}) {
   final rows = _build(length, _raceFront, _raceSide, _raceRear);
+  _drawEngineCover(rows, length);
   if (arrow) {
     drawBusArrow(rows);
   } else {
-    _drawRaceTop(rows, length);
+    _drawDriver(rows, length);
   }
   return rows;
 }
 
-/// The race car out of the lot, where the arrow is gone: the driver in a
-/// white helmet, and behind them the engine cover, narrowing to the back,
-/// with a light ridge and vents in the dark body color.
-void _drawRaceTop(List<String> rows, int length) {
-  void put(int y, int x, String letters) =>
-      rows[y] = rows[y].replaceRange(x, x + letters.length, letters);
-  // As far back as the seats count allows.
-  final cockpit = length == 2 ? 9 : 12;
+/// First row of the race car's cockpit: as far back as the seats count
+/// allows.
+int _cockpitTop(int length) => length == 2 ? 9 : 12;
+
+void _put(List<String> rows, int y, int x, String letters) =>
+    rows[y] = rows[y].replaceRange(x, x + letters.length, letters);
+
+/// The engine cover of the race car, behind the arrow or the driver: it
+/// narrows to the back, with a light ridge and vents in the dark body
+/// color.
+void _drawEngineCover(List<String> rows, int length) {
   const middle = busPixelWidth ~/ 2;
   final back = rows.length - 5;
-  final cover = cockpit + 4;
-  for (var y = 1; y < back; y++) {
-    if (y < cockpit || y > cover + 3) put(y, middle, 'l');
+  final cover = _cockpitTop(length) + 4;
+  for (var y = cover + 4; y < back; y++) {
+    _put(rows, y, middle, 'l');
   }
   for (final side in [-3, 3]) {
-    put(cover - 1, middle + side, 'k');
     for (var y = cover; y < back; y++) {
       final narrow = (y - cover) * 19 ~/ ((back - cover) * 10);
-      put(y, middle + side - side.sign * narrow, 'd');
+      _put(rows, y, middle + side - side.sign * narrow, 'd');
     }
   }
   for (var y = back - 7; y < back - 1; y += 2) {
-    put(y, middle - 1, 'ddd');
+    _put(rows, y, middle - 1, 'ddd');
+  }
+}
+
+/// The race car out of the lot, where the arrow is gone: a light stripe on
+/// its nose and the driver in a white helmet.
+void _drawDriver(List<String> rows, int length) {
+  const middle = busPixelWidth ~/ 2;
+  final cockpit = _cockpitTop(length);
+  for (var y = 1; y < cockpit; y++) {
+    _put(rows, y, middle, 'l');
+  }
+  for (final side in [-3, 3]) {
+    _put(rows, cockpit + 3, middle + side, 'k');
   }
   for (final (i, row) in _cockpit.indexed) {
     final x = row.indexOf(RegExp('[^.]'));
-    put(cockpit + i, middle - 2 + x, row.replaceAll('.', ''));
+    _put(rows, cockpit + i, middle - 2 + x, row.replaceAll('.', ''));
   }
 }
 
@@ -129,7 +145,7 @@ const _rocketRear = [
 /// nose; big rear wheels and a gray rear wing with two
 /// lights. Drawn by the project owner (2026-12-25), who then dropped the
 /// dark cockpit: at the size of the lot it was only a black dot. On the
-/// road [_drawRaceTop] adds one with a driver.
+/// road [_drawDriver] adds one with a driver.
 const _raceFront = [
   '..kkkkkkkkkkk..',
   '.kddddcccddddk.',

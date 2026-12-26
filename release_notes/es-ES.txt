@@ -1,5 +1,5 @@
 • Cada aspecto conduce a su manera: el autobús urbano se balancea y usa intermitentes, el coche de carreras derrapa y el cohete flota.
-• Aspecto Coche de carreras: ahora se ve al piloto en marcha.
+• Aspecto Coche de carreras: ahora se ve al piloto en marcha y en la tienda.
 • Aspecto Cohete: fuselaje de placas más detallado y chorros de gas al girar y dar marcha atrás.
 • Los autobuses ya no giran de golpe al salir.
 • La salida del aparcamiento es el doble de ancha: los autobuses tienen más espacio para salir.
