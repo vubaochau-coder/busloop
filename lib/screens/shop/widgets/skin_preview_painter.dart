@@ -25,8 +25,8 @@ class SkinPreviewPainter extends CustomPainter {
   final bool sideways;
 
   /// Whether the shop shows [skin] with the arrow it has in the lot. The
-  /// arrow hides the driver and the engine cover of the race car, so the
-  /// shop shows that one as it looks on the road.
+  /// arrow hides the driver of the race car, so the shop shows that one as
+  /// it looks on the road.
   static bool arrowOn(BusSkin skin) => skin != BusSkin.raceCar;
 
   @override

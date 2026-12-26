@@ -53,6 +53,21 @@ void main() {
     }
   });
 
+  test('the race car has the same engine cover in the lot and on the road', () {
+    for (final length in [2, 3]) {
+      final lot = skinBusPixels(BusSkin.raceCar, length, arrow: true);
+      final road = skinBusPixels(BusSkin.raceCar, length);
+      final cover = busArrowTop + 11;
+      expect(lot.sublist(cover), road.sublist(cover));
+      expect(lot.sublist(cover).where((row) => row.contains('l')), isNotEmpty);
+      expect(
+        lot.where((row) => row.startsWith('..kd') && row.contains('ddd')),
+        isNotEmpty,
+        reason: 'vents',
+      );
+    }
+  });
+
   test('the race car shows its driver on the road, clear of the seats', () {
     for (final length in [2, 3]) {
       final rows = skinBusPixels(BusSkin.raceCar, length);
