@@ -1,7 +1,9 @@
 import 'package:flutter/rendering.dart';
 
+import '../../../economy/bus_skin.dart';
 import '../../../game/motion/pose.dart';
 import '../../../game/painters/bus_sprite_painter.dart';
+import '../../../game/painters/signal_lamp_painter.dart';
 import '../../../game/painters/skin_light_painter.dart';
 import '../../../game/painters/skin_trail_painter.dart';
 import '../../../game/scene/stage_bus.dart';
@@ -43,7 +45,7 @@ class BusStagePainter extends CustomPainter {
     if (drive.started && drive.effects) {
       const SkinLightPainter(pixel).paint(
         canvas,
-        drive.pose,
+        drive.body,
         mover.length,
         drive.skin,
         drive.clock,
@@ -59,10 +61,19 @@ class BusStagePainter extends CustomPainter {
       canvas,
       buses,
       mover,
-      drive.pose,
+      drive.body,
       arrow: !drive.driving,
       squash: drive.squash,
     );
+    if (drive.effects && drive.skin == BusSkin.city) {
+      const SignalLampPainter(pixel).paint(
+        canvas,
+        drive.body,
+        mover.length,
+        drive.clock,
+        side: drive.signal,
+      );
+    }
     canvas.restore();
   }
 

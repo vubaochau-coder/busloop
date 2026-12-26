@@ -30,11 +30,17 @@ final class SkinTrails {
   /// Seconds of driving since each bus last threw up dust.
   final Map<int, double> _sinceDust = {};
 
+  /// Seconds since the tires of each bus last smoked.
+  final Map<int, double> _sinceSmoke = {};
+
   /// Turning faster than this (radians a second) leaves tire marks.
   static const double skidTurnRate = 1.6;
 
   /// Seconds between two puffs of a race car.
   static const double dustGap = 0.035;
+
+  /// Seconds between two puffs of each rear tire in a drift.
+  static const double smokeGap = 0.03;
 
   /// At most this many marks stay: the oldest go first.
   static const int maxMarks = 600;
@@ -88,10 +94,15 @@ final class SkinTrails {
           now,
           dusty: thrusting(bus, now),
         );
+        if (scene.sway.drifting(bus)) {
+          final body = scene.sway.bodyOf(scene, bus, skin);
+          smoke(bus.bus.id, bus.bus.length, body, pixel, dt);
+        }
       }
     }
     _last.removeWhere((id, _) => !seen.contains(id));
     _sinceDust.removeWhere((id, _) => !seen.contains(id));
+    _sinceSmoke.removeWhere((id, _) => !seen.contains(id));
     fade(dt, now);
   }
 
@@ -160,10 +171,33 @@ final class SkinTrails {
     );
   }
 
+  /// Smoke of the rear tires of race car [id], drawn at [body] in a drift.
+  void smoke(int id, int length, Pose body, double pixel, double dt) {
+    final since = (_sinceSmoke[id] ?? smokeGap) + dt;
+    _sinceSmoke[id] = since;
+    if (since < smokeGap) return;
+    _sinceSmoke[id] = 0;
+    final axle = busPixelLength(length) / 2 - 6;
+    for (final side in [-wheelSide, wheelSide]) {
+      final y = axle + _random.nextDouble() * 4;
+      puffs.add(
+        DustPuff(
+          position: at(body, side, y, pixel),
+          velocity:
+              Offset(_random.nextDouble() - 0.5, _random.nextDouble() - 0.5) *
+              pixel *
+              15,
+          size: pixel * (2 + _random.nextInt(2)),
+        ),
+      );
+    }
+  }
+
   void clear() {
     puffs.clear();
     marks.clear();
     _last.clear();
     _sinceDust.clear();
+    _sinceSmoke.clear();
   }
 }

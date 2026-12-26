@@ -252,11 +252,7 @@ class LotGame extends FlameGame {
   void update(double dt) {
     super.update(dt);
     scene.update(dt);
-    if (effectsOf()) {
-      scene.trails.update(scene, skinOf(), dt);
-    } else {
-      scene.trails.clear();
-    }
+    scene.moveSkin(skinOf(), dt, effects: effectsOf());
     final shown = scene.passengersLeft;
     if (shown != _shownPassengers) {
       _shownPassengers = shown;

@@ -1,3 +1,4 @@
+import '../../economy/bus_skin.dart';
 import 'bay_places.dart';
 import 'bus_phase.dart';
 import 'lot_scene.dart';
@@ -25,4 +26,16 @@ extension LotSceneStatus on LotScene {
   /// Buses that left the lot in the engine but still stand there on screen.
   Iterable<VisualBus> get waiting =>
       buses.where((bus) => bus.phase == BusPhase.waiting);
+
+  /// Moves on what [skin] shows on the road, [dt] seconds later; without
+  /// [effects] it is all gone at once (a setting).
+  void moveSkin(BusSkin skin, double dt, {required bool effects}) {
+    if (effects) {
+      sway.update(this, skin, dt);
+      trails.update(this, skin, dt);
+    } else {
+      sway.clear();
+      trails.clear();
+    }
+  }
 }

@@ -1,3 +1,4 @@
+• Tiap skin melaju dengan gayanya: bus kota bergoyang dan menyalakan sein, mobil balap drifting, roket melayang.
 • Skin Mobil balap: pembalapnya kini terlihat saat di jalan.
 • Skin Roket: badan berpanel yang lebih detail, dan semburan gas saat berbelok dan mundur.
 • Bus tidak lagi berputar mendadak saat keluar.
