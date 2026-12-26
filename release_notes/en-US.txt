@@ -1,5 +1,5 @@
 • Each bus skin now drives in its own way: the city bus sways and signals, the race car drifts, the rocket hovers.
-• Race car skin: you can now see the driver at the wheel on the road.
+• Race car skin: you can now see the driver at the wheel on the road and in the shop.
 • Rocket skin: a more detailed body made of plates, and gas jets when turning and backing out.
 • Buses no longer spin round on the spot on their way out.
 • The way out of the parking lot is twice as wide, so buses have more room to drive out.

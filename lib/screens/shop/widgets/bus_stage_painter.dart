@@ -8,6 +8,7 @@ import '../../../game/painters/skin_light_painter.dart';
 import '../../../game/painters/skin_trail_painter.dart';
 import '../../../game/scene/stage_bus.dart';
 import '../../../game/scene/stage_drive.dart';
+import 'skin_preview_painter.dart';
 
 /// The bus skin tried on the stage of the shop (roadmap 10): three buses
 /// parked in a small lot, one of them driving off with the lights, flames,
@@ -62,7 +63,7 @@ class BusStagePainter extends CustomPainter {
       buses,
       mover,
       drive.body,
-      arrow: !drive.driving,
+      arrow: !drive.driving && SkinPreviewPainter.arrowOn(drive.skin),
       squash: drive.squash,
     );
     if (drive.effects && drive.skin == BusSkin.city) {

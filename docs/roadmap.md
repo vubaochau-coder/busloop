@@ -1326,6 +1326,9 @@ Bảng tham số ban đầu (lấy từ bản thử, chỉnh lại theo số li�
     sáng, tên lửa lửa nhỏ), rồi chạy sang phải qua hai khúc cua và ra khỏi
     khung, với đúng hiệu ứng khi chạy của skin. Xe ra khỏi khung thì chu
     trình lặp lại từ đầu.
+  - **Xe đua F1 trong cửa hàng** (thẻ skin và xe đỏ chạy thử) luôn vẽ như
+    khi ra đường: có tay đua và nắp máy, không có mũi tên
+    (`SkinPreviewPainter.arrowOn`). Hai xe đỗ vẫn có mũi tên như trong bãi.
   - Khung khách: 6 khách đủ 6 màu đứng một hàng, nhảy lần lượt. Máy
     tắt hiệu ứng chuyển động thì khung đứng yên; tắt "Hiệu ứng xe" trong Cài đặt
     thì xe trên khung cũng không có hiệu ứng, đúng như trong bãi.
@@ -1911,6 +1914,8 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
   mất sau 3 giây, giới hạn số vệt, lúc nào phun lửa; công tắc "Hiệu ứng
   xe" trong Cài đặt lưu / đọc, tắt là sạch hiệu ứng. Chưa làm: đo trên
   máy thật.
+- ✅ Thẻ skin và xe chạy thử F1 trong cửa hàng hiện tay đua và nắp máy
+  (`fix/shop-skin-detail`, mục 10). Test: chỉ F1 bỏ mũi tên trong cửa hàng.
 - ✅ Dáng chạy riêng từng skin (`feat/skin-handling`, chủ dự án chọn
   2026-12-26 sau các GIF, mục 10): Thành phố lắc thân, xi-nhan, đèn lùi; F1
   drift; Tên lửa lơ lửng. Bản 0.9.0. Test: thân về đúng chỗ sau cua, không
@@ -2111,6 +2116,7 @@ việc nào thì đánh dấu ✅ kèm số PR trong cùng PR đó.
 
 | Ngày | Quyết định |
 |---|---|
+| 2026-12-26 | **Cửa hàng hiện F1 bản đủ chi tiết** (chủ dự án hỏi vì sao xem trước vẫn là xe trơn): bản có mũi tên giấu tay đua và nắp máy, nên người chơi không thấy thứ họ mua |
 | 2026-12-26 | **Mỗi skin xe vào cua, lùi và quay đầu một kiểu** (chủ dự án đề xuất, chọn mức như GIF): Thành phố lắc thân có xi-nhan và đèn lùi, F1 drift, Tên lửa lơ lửng. Chỉ đổi chỗ vẽ thân xe, không đổi đường chạy; chấp nhận đuôi xe lấn nhẹ hàng rào hoặc xe bên cạnh trong khúc cua |
 | 2026-12-25 | **Lối mở của hàng rào rộng gấp đôi** (chủ dự án yêu cầu: tránh cảm giác xe bị chạm khi đi ra): 2 làn thay vì 1, hở đều hai bên làn L. Chỉ đổi hình vẽ hàng rào, đường xe chạy và luật chơi giữ nguyên |
 | 2026-12-25 | **Xe quay lên ở cột sát làn L chờ trong bãi thay vì trên T**: điểm chờ trên T nằm bên phải cột đó, nên xe phải nhích sang phải rồi quay ngoắt 180 độ |
